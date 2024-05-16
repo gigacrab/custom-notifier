@@ -1,4 +1,4 @@
-package com.littlecrabby.customnotifier.ui.home
+package com.littlecrabby.customnotifier.ui.notifications
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -25,15 +25,15 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.littlecrabby.customnotifier.MainActivity.Companion.sharedPreferences
 import com.littlecrabby.customnotifier.R
-import com.littlecrabby.customnotifier.databinding.FragmentHomeBinding
+import com.littlecrabby.customnotifier.databinding.FragmentNotificationsBinding
 
 
-class HomeFragment : Fragment() {
+class NotificationsFragment : Fragment() {
 
     private lateinit var builder: NotificationCompat.Builder
     private lateinit var permissions: Array<String>
     private lateinit var CHANNEL_ID: String
-    private var _binding: FragmentHomeBinding? = null
+    private var _binding: FragmentNotificationsBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -48,12 +48,12 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val homeViewModel =
-            ViewModelProvider(this)[HomeViewModel::class.java]
+        val notificationsViewModel =
+            ViewModelProvider(this)[NotificationsViewModel::class.java]
 
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         val root: View = binding.root
-        val textView: TextView = binding.textHome
+        val textView: TextView = binding.textNotifications
         return root
     }
 
@@ -66,7 +66,7 @@ class HomeFragment : Fragment() {
 
         createNotificationChannel()
 
-        val intent = Intent(requireContext(), HomeFragment::class.java).apply {
+        val intent = Intent(requireContext(), NotificationsFragment::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         val pendingIntent: PendingIntent =
@@ -102,7 +102,7 @@ class HomeFragment : Fragment() {
         }
         var currentTitle = ""
         val stringSet: Set<String>? = sharedPreferences.getStringSet(currentId.toString(), null)
-        val headerText = view.findViewById<TextView>(R.id.text_home)
+        val headerText = view.findViewById<TextView>(R.id.text_notifications)
         Log.d("hello", headerText.text.toString())
         if (stringSet != null) {
             for (string in stringSet) {

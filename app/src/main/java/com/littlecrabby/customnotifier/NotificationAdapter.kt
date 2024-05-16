@@ -7,7 +7,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.littlecrabby.customnotifier.ui.home.HomeFragment
 import com.littlecrabby.customnotifier.ui.notifications.NotificationsFragment
 
 class NotificationAdapter(private val dataSet: List<MyData>) :
@@ -43,7 +42,7 @@ class NotificationAdapter(private val dataSet: List<MyData>) :
     private fun updateNotification(view: View, id: Int) {
         val msg = Toast.makeText(view.context, "the item's id is $id", Toast.LENGTH_SHORT)
         msg.show()
-        HomeFragment.currentId = id
-        view.findNavController().navigate(R.id.action_navigation_dashboard_to_navigation_home)
+        NotificationsFragment.currentId = id
+        view.findNavController().navigate(R.id.action_navigation_dashboard_to_navigation_notification)
     }
 }
