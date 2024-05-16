@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Custom Notifier</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="noti_title_hint">Enter Notification Title</string>
+    <string name="noti_title">Notification Title</string>
+    <string name="noti_desc">Notification Description</string>
+    <string name="submit_button">Submit</string>
+    <string name="channel_description">Custom Notifier</string>
+    <string name="channel_name">Custom Notifier</string>
+    <string name="action_button">Action</string>
+    <string name="clear_button">Clear</string>
+    <string name="show_button">Show</string>
+</resources>

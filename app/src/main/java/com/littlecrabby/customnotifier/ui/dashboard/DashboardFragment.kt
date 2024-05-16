@@ -1,0 +1,94 @@
+package com.littlecrabby.customnotifier.ui.dashboard
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.littlecrabby.customnotifier.MainActivity.Companion.sharedPreferences
+import com.littlecrabby.customnotifier.MyData
+import com.littlecrabby.customnotifier.NotificationAdapter
+import com.littlecrabby.customnotifier.R
+import com.littlecrabby.customnotifier.databinding.FragmentDashboardBinding
+
+
+class DashboardFragment : Fragment() {
+
+private var _binding: FragmentDashboardBinding? = null
+  // This property is only valid between onCreateView and
+  // onDestroyView.
+  private val binding get() = _binding!!
+
+  override fun onCreateView(
+
+    inflater: LayoutInflater,
+    container: ViewGroup?,
+    savedInstanceState: Bundle?
+  ): View {
+    val dashboardViewModel =
+        ViewModelProvider(this).get(DashboardViewModel::class.java)
+
+    _binding = FragmentDashboardBinding.inflate(inflater, container, false)
+    val root: View = binding.root
+
+    val textView: TextView = binding.textDashboard
+    dashboardViewModel.text.observe(viewLifecycleOwner) {
+      textView.text = it
+    }
+    return root
+  }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+        createCards(view)
+        view.findViewById<Button>(R.id.clear_button).setOnClickListener() {
+            val msg = Toast.makeText(requireContext(), "dafads", Toast.LENGTH_SHORT)
+            msg.show()
+            Log.d("hfds", "fdsfsfsd")
+            val editor = sharedPreferences.edit()
+            editor.clear()
+            editor.apply()
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    private fun createCards(view: View) {
+        val pref = sharedPreferences
+        val storageSize = pref.all.size
+        val dataSet = mutableListOf<MyData>()
+        var title = ""
+        var desc = ""
+        val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
+        val layoutManager = GridLayoutManager(requireContext(), 2) // 2 columns for grid layout
+        recyclerView.layoutManager = layoutManager
+        for(item in 1..storageSize) {
+            val stringSet: Set<String>? = pref.getStringSet(item.toString(), null)
+            if (stringSet != null) {
+                for (string in stringSet) {
+                    if (string.isNotEmpty()) {
+                        if (string[0] == 'T') {
+                            title = string.substring(1, string.length)
+                        } else if (string[0] == 'D'){
+                            desc = string.substring(1, string.length)
+                        }
+                    }
+
+                }
+            }
+            dataSet.add(MyData(title, desc, item))
+        }
+        val adapter = NotificationAdapter(dataSet)
+        recyclerView.adapter = adapter
+    }
+}
