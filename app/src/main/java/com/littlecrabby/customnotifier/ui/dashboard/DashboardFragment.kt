@@ -1,5 +1,7 @@
 package com.littlecrabby.customnotifier.ui.dashboard
 
+import android.app.NotificationManager
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -22,16 +24,16 @@ import com.littlecrabby.customnotifier.databinding.FragmentDashboardBinding
 class DashboardFragment : Fragment() {
 
 private var _binding: FragmentDashboardBinding? = null
-  // This property is only valid between onCreateView and
-  // onDestroyView.
-  private val binding get() = _binding!!
+    // This property is only valid between onCreateView and
+    // onDestroyView.
+    private val binding get() = _binding!!
 
-  override fun onCreateView(
+    override fun onCreateView(
 
     inflater: LayoutInflater,
     container: ViewGroup?,
     savedInstanceState: Bundle?
-  ): View {
+    ): View {
     val dashboardViewModel =
         ViewModelProvider(this).get(DashboardViewModel::class.java)
 
@@ -40,27 +42,32 @@ private var _binding: FragmentDashboardBinding? = null
 
     val textView: TextView = binding.textDashboard
     dashboardViewModel.text.observe(viewLifecycleOwner) {
-      textView.text = it
+        textView.text = it
     }
     return root
-  }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
         createCards(view)
         view.findViewById<Button>(R.id.clear_button).setOnClickListener() {
-            val msg = Toast.makeText(requireContext(), "dafads", Toast.LENGTH_SHORT)
-            msg.show()
-            Log.d("hfds", "fdsfsfsd")
-            val editor = sharedPreferences.edit()
-            editor.clear()
-            editor.apply()
+            clearAll(view)
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun clearAll(view: View) {
+        val notificationManager = requireContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.cancelAll() 
+        val editor = sharedPreferences.edit()
+        editor.clear()
+        editor.apply()
+        val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
+        recyclerView.adapter = null
     }
 
     private fun createCards(view: View) {

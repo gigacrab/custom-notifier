@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/navigation_notification">
+    app:startDestination="@+id/navigation_home">
 
     <fragment
         android:id="@+id/navigation_notification"
         android:name="com.littlecrabby.customnotifier.ui.notifications.NotificationsFragment"
-        android:label="@string/title_home"
+        android:label="@string/title_notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment
@@ -18,7 +18,9 @@
         tools:layout="@layout/fragment_dashboard" >
         <action
             android:id="@+id/action_navigation_dashboard_to_navigation_notification"
-            app:destination="@id/navigation_notification" />
+            app:destination="@id/navigation_notification"
+            app:popUpTo="@id/navigation_dashboard"
+            app:popUpToInclusive="true"/>
     </fragment>
 
     <fragment

@@ -82,12 +82,15 @@ class NotificationsFragment : Fragment() {
         modifyHeader(view)
 
         view.findViewById<Button>(R.id.submit_button).setOnClickListener {
-            val msg = Toast.makeText(requireContext(), "hel", Toast.LENGTH_SHORT)
-            msg.show()
-            Log.d("h", "dfjal")
             val title = view.findViewById<EditText>(R.id.noti_title_input).text.toString()
             val desc = view.findViewById<EditText>(R.id.noti_desc_input).text.toString()
             setNotification(title, desc)
+            modifyHeader(view)
+        }
+
+        view.findViewById<Button>(R.id.new_button).setOnClickListener() {
+            currentId = 0
+            modifyHeader(view)
         }
     }
 
@@ -101,18 +104,29 @@ class NotificationsFragment : Fragment() {
             currentId = sharedPreferences.all.size + 1
         }
         var currentTitle = ""
+        var currentDesc = ""
         val stringSet: Set<String>? = sharedPreferences.getStringSet(currentId.toString(), null)
         val headerText = view.findViewById<TextView>(R.id.text_notifications)
-        Log.d("hello", headerText.text.toString())
+        val inputTitle = view.findViewById<EditText>(R.id.noti_title_input)
+        val inputDesc = view.findViewById<EditText>(R.id.noti_desc_input)
         if (stringSet != null) {
             for (string in stringSet) {
-                if (string.isNotEmpty() && string[0] == 'T') {
-                    currentTitle = string.substring(1, string.length)
+                if (string.isNotEmpty()) {
+                    if (string[0] == 'T') {
+                        currentTitle = string.substring(1, string.length)
+                    } else if (string[0] == 'D') {
+                        currentDesc = string.substring(1, string.length)
+                    }
                 }
             }
             headerText.text = "currently editing id: $currentId, title: $currentTitle"
+            inputTitle.setText(currentTitle)
+            inputDesc.setText(currentDesc)
+
         } else {
             headerText.text = "currently editing id: $currentId, new notification!"
+            inputTitle.setText("")
+            inputDesc.setText("")
         }
     }
 
@@ -178,7 +192,7 @@ class NotificationsFragment : Fragment() {
     private val singlePermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
-                Toast.makeText(requireContext(), "Permission granted", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Permission granted. Kindly press the button again", Toast.LENGTH_SHORT).show()
             } else {
                 Toast.makeText(requireContext(), "Permission not granted!", Toast.LENGTH_SHORT).show()
             }

@@ -2,6 +2,7 @@ package com.littlecrabby.customnotifier
 
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
@@ -32,11 +33,14 @@ class MainActivity : AppCompatActivity() {
         val MyPREFERENCES = "MyPrefs"
         sharedPreferences = getSharedPreferences(MyPREFERENCES, MODE_PRIVATE)
         val navController = findNavController(R.id.nav_host_fragment_activity_main)
+        navController.addOnDestinationChangedListener { controller, destination, arguments ->
+            Log.d("NavigationLogger", "Navigated to ${destination.label}")
+        }
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         val appBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.navigation_home, R.id.navigation_dashboard, R.id.navigation_notification
+                R.id.navigation_notification, R.id.navigation_dashboard, R.id.navigation_home
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)

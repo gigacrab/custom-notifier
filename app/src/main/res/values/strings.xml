@@ -12,4 +12,5 @@
     <string name="action_button">Action</string>
     <string name="clear_button">Clear</string>
     <string name="show_button">Show</string>
+    <string name="new_button">New</string>
 </resources>
