@@ -28,6 +28,14 @@ private var _binding: FragmentDashboardBinding? = null
     // onDestroyView.
     private val binding get() = _binding!!
 
+    companion object {
+        /*fun refreshView(dataSet: MutableList<MyData>) {
+            val recyclerView = requireView().findViewById<RecyclerView>(R.id.recyclerView)
+            val adapter = NotificationAdapter(dataSet)
+            recyclerView.adapter = adapter
+        }*/
+    }
+
     override fun onCreateView(
 
     inflater: LayoutInflater,
@@ -62,7 +70,7 @@ private var _binding: FragmentDashboardBinding? = null
 
     private fun clearAll(view: View) {
         val notificationManager = requireContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.cancelAll() 
+        notificationManager.cancelAll()
         val editor = sharedPreferences.edit()
         editor.clear()
         editor.apply()
@@ -72,28 +80,31 @@ private var _binding: FragmentDashboardBinding? = null
 
     private fun createCards(view: View) {
         val pref = sharedPreferences
-        val storageSize = pref.all.size
         val dataSet = mutableListOf<MyData>()
         var title = ""
         var desc = ""
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
         val layoutManager = GridLayoutManager(requireContext(), 2) // 2 columns for grid layout
         recyclerView.layoutManager = layoutManager
-        for(item in 1..storageSize) {
-            val stringSet: Set<String>? = pref.getStringSet(item.toString(), null)
+        val idStringList: List<String> = sharedPreferences.all.keys.toList()
+        val idIntList: List<Int> = idStringList.map { it.toInt() }
+        val idIntMutableList: MutableList<Int> = idIntList.toMutableList()
+        idIntMutableList.sort()
+        for (i in idIntMutableList) {
+            val stringSet: Set<String>? = pref.getStringSet(i.toString(), null)
             if (stringSet != null) {
                 for (string in stringSet) {
                     if (string.isNotEmpty()) {
                         if (string[0] == 'T') {
                             title = string.substring(1, string.length)
-                        } else if (string[0] == 'D'){
+                        } else if (string[0] == 'D') {
                             desc = string.substring(1, string.length)
                         }
                     }
 
                 }
             }
-            dataSet.add(MyData(title, desc, item))
+            dataSet.add(MyData(title, desc, i))
         }
         val adapter = NotificationAdapter(dataSet)
         recyclerView.adapter = adapter

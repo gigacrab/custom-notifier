@@ -13,4 +13,8 @@
     <string name="clear_button">Clear</string>
     <string name="show_button">Show</string>
     <string name="new_button">New</string>
+    <string name="post_button">Post</string>
+    <string name="save_button">Save</string>
+    <string name="icon_button">Icon</string>
+    <string name="edit_label">Edit</string>
 </resources>
