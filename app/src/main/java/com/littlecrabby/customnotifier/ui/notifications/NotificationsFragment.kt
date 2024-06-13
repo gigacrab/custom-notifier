@@ -1,6 +1,7 @@
 package com.littlecrabby.customnotifier.ui.notifications
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -67,7 +68,6 @@ class NotificationsFragment : Fragment() {
 
         _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         val root: View = binding.root
-        val textView: TextView = binding.textNotifications
         return root
     }
 
@@ -88,7 +88,7 @@ class NotificationsFragment : Fragment() {
             .setSmallIcon(R.drawable.ic_customnotifier_black)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             // Set the intent that fires when the user taps the notification.
-            .setAutoCancel(true)
+            //.setAutoCancel(true)
 
         //if (args.incomingId != 0) currentId = args.incomingId
         modifyHeader(view)
@@ -129,8 +129,11 @@ class NotificationsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        //currentId = if (args.incomingId != 0) args.incomingId
-        //else 0
+        modifyHeader(requireView())
+    }
+
+    override fun onStart() {
+        super.onStart()
         modifyHeader(requireView())
     }
 
@@ -149,7 +152,7 @@ class NotificationsFragment : Fragment() {
         _binding = null
     }
 
-    private fun modifyHeader(view: View) {
+    fun modifyHeader(view: View) {
         if (currentId == 0) {
             val idStringList: List<String> = sharedPreferences.all.keys.toList()
             val idIntList: List<Int> = idStringList.map { it.toInt() }
@@ -260,7 +263,7 @@ class NotificationsFragment : Fragment() {
             .addRemoteInput(remoteTitleInput)
             .build()
 
-        val editDescLabel = "Edit Description"
+        val editDescLabel = "Edit Desc"
         val remoteDescInput: RemoteInput = RemoteInput.Builder(NotificationsFragment.KEY_TEXT_DESC).run {
             setLabel(editDescLabel)
             build()
@@ -273,6 +276,7 @@ class NotificationsFragment : Fragment() {
 
         val intent = Intent(requireContext(), MainActivity::class.java).apply {
             putExtra("NotificationId", id)
+            //editor.putInt("0", id).apply()
         }
         val pendingIntent: PendingIntent =
             PendingIntent.getActivity(requireContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)

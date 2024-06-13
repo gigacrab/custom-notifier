@@ -57,6 +57,7 @@ private var _binding: FragmentDashboardBinding? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
+        Log.d("SharedPreferences All", requireContext().getSharedPreferences("NotificationList", Context.MODE_PRIVATE).all.toString())
         createCards(view)
         view.findViewById<Button>(R.id.clear_button).setOnClickListener() {
             clearAll(view)
@@ -71,7 +72,7 @@ private var _binding: FragmentDashboardBinding? = null
     private fun clearAll(view: View) {
         val notificationManager = requireContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.cancelAll()
-        val editor = sharedPreferences.edit()
+        val editor = requireContext().getSharedPreferences("NotificationList", Context.MODE_PRIVATE).edit()
         editor.clear()
         editor.apply()
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
@@ -79,14 +80,14 @@ private var _binding: FragmentDashboardBinding? = null
     }
 
     private fun createCards(view: View) {
-        val pref = sharedPreferences
+        val pref = requireContext().getSharedPreferences("NotificationList", Context.MODE_PRIVATE)
         val dataSet = mutableListOf<MyData>()
         var title = ""
         var desc = ""
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
         val layoutManager = GridLayoutManager(requireContext(), 2) // 2 columns for grid layout
         recyclerView.layoutManager = layoutManager
-        val idStringList: List<String> = sharedPreferences.all.keys.toList()
+        val idStringList: List<String> = pref.all.keys.toList()
         val idIntList: List<Int> = idStringList.map { it.toInt() }
         val idIntMutableList: MutableList<Int> = idIntList.toMutableList()
         idIntMutableList.sort()

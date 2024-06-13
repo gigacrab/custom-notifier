@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools" >
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -16,6 +17,7 @@
         tools:targetApi="tiramisu" >
         <receiver android:name="EditReceiver" />
         <receiver android:name="DeleteReceiver" />
+        <receiver android:name="DismissReceiver" />
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"

@@ -14,6 +14,7 @@ import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import com.littlecrabby.customnotifier.MainActivity.Companion.sharedPreferences
 import com.littlecrabby.customnotifier.ui.dashboard.DashboardFragmentDirections
 import com.littlecrabby.customnotifier.ui.notifications.NotificationsFragment
 
@@ -60,7 +61,7 @@ class NotificationAdapter(private val dataSet: MutableList<MyData>) :
     private fun deleteNotification(view: View, id: Int) {
         val notificationManager = view.context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.cancel(id)
-        val editor = MainActivity.sharedPreferences.edit()
+        val editor = view.context.getSharedPreferences("NotificationList", Context.MODE_PRIVATE).edit()
         editor.remove(id.toString())
         editor.apply()
         val iterator = dataSet.iterator()

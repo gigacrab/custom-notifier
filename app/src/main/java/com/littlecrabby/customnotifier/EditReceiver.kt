@@ -48,7 +48,7 @@ class EditReceiver : BroadcastReceiver() {
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
-    private fun updateNotificationTitle(newText: String, oldTitle: String, oldDesc: String, id: Int, context: Context) {
+    fun updateNotificationTitle(newText: String, oldTitle: String, oldDesc: String, id: Int, context: Context) {
         var title = oldTitle
         var desc = oldDesc
         if(newText[0] == 'T') {
@@ -56,7 +56,7 @@ class EditReceiver : BroadcastReceiver() {
         } else if (newText[0] == 'D') {
             desc = newText.substring(1, newText.length)
         }
-        val editor = MainActivity.sharedPreferences.edit()
+        val editor = context.getSharedPreferences("NotificationList", Context.MODE_PRIVATE).edit()
 
         val deleteLabel = "Delete"
         val deleteIntent = Intent(context, DeleteReceiver::class.java).apply {
@@ -78,7 +78,7 @@ class EditReceiver : BroadcastReceiver() {
                 .addRemoteInput(remoteTitleInput)
                 .build()
 
-        val editDescLabel = "Edit Description"
+        val editDescLabel = "Edit Desc"
         val remoteDescInput: RemoteInput = RemoteInput.Builder(NotificationsFragment.KEY_TEXT_DESC).run {
             setLabel(editDescLabel)
             build()
@@ -106,7 +106,7 @@ class EditReceiver : BroadcastReceiver() {
             .addAction(titleAction)
             .addAction(descAction)
             .addAction(deleteAction)
-            .setAutoCancel(true)
+            //.setAutoCancel(true)
         with(NotificationManagerCompat.from(context)) {
             if (ActivityCompat.checkSelfPermission(
                     context,
