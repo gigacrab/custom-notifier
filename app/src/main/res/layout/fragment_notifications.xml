@@ -38,13 +38,14 @@
         android:layout_width="305dp"
         android:layout_height="48dp"
         android:autofillHints=""
+        android:inputType="textMultiLine"
         android:hint="@string/noti_title_hint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.6"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints" />    
 
     <TextView
         android:id="@+id/noti_title"
