@@ -17,7 +17,11 @@
     <string name="post_button">Post</string>
     <string name="save_button">Save</string>
     <string name="icon_button">Icon</string>
+    <string name="file_button">File</string>
     <string name="edit_label">Edit</string>
     <string name="info_button_desc">Information</string>
     <string name="settings_text">Settings</string>
+    <string name="appwidget_text">EXAMPLE</string>
+    <string name="add_widget">Add widget</string>
+    <string name="app_widget_description">This is an app widget description</string>
 </resources>
