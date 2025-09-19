@@ -13,6 +13,7 @@ import android.widget.RemoteViews
  * Implementation of App Widget functionality.
  */
 class NotesWidget : AppWidgetProvider() {
+
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -33,7 +34,9 @@ class NotesWidget : AppWidgetProvider() {
                 // Whole widget opens file picker
                 val fileIntent = Intent(context, FileActivity::class.java)
                 val pendingFileIntent = PendingIntent.getActivity(
-                    context, 0, fileIntent,
+                    context,
+                    0,
+                    fileIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 setOnClickPendingIntent(R.id.widget_root, pendingFileIntent)
@@ -43,7 +46,9 @@ class NotesWidget : AppWidgetProvider() {
                     action = "com.littlecrabby.customnotifier.ITEM_CLICK"
                 }
                 val clickPendingIntent = PendingIntent.getBroadcast(
-                    context, 0, clickIntent,
+                    context,
+                    0,
+                    clickIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 setPendingIntentTemplate(R.id.widget_list, clickPendingIntent)
@@ -55,12 +60,14 @@ class NotesWidget : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
+
         if (intent.action == "com.littlecrabby.customnotifier.ITEM_CLICK") {
             val prefs = context.getSharedPreferences("notes_widget", Context.MODE_PRIVATE)
             val uriString = prefs.getString("file_uri", null)
 
             if (uriString != null) {
                 val uri = Uri.parse(uriString)
+
                 val newContent = context.contentResolver.openInputStream(uri)
                     ?.bufferedReader()?.use { it.readText() } ?: ""
 
@@ -77,5 +84,4 @@ class NotesWidget : AppWidgetProvider() {
             }
         }
     }
-
 }
