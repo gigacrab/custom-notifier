@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a204 media_rw  54 2026-12-24 12:56 Shopping.md\n-rw-rw---- 1 u0_a204 media_rw 398 2026-12-24 12:56 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a202 media_rw  54 2026-12-24 13:22 Shopping.md\n-rw-rw---- 1 u0_a202 media_rw 398 2026-12-24 13:22 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -27,62 +27,77 @@
  {
   "check": "refresh, sync 1",
   "ok": true,
-  "detail": "1671 ms, app was closed"
+  "detail": "576 ms, app was closed"
  },
  {
   "check": "refresh, sync 2",
   "ok": true,
-  "detail": "821 ms, app was closed"
+  "detail": "566 ms, app was closed"
  },
  {
   "check": "refresh, sync 3",
   "ok": true,
-  "detail": "535 ms, app was running"
+  "detail": "570 ms, app was closed"
  },
  {
   "check": "refresh, sync 4",
   "ok": true,
-  "detail": "600 ms, app was closed"
+  "detail": "560 ms, app was closed"
  },
  {
   "check": "refresh, sync 5",
   "ok": true,
-  "detail": "564 ms, app was closed"
+  "detail": "588 ms, app was closed"
  },
  {
   "check": "refresh, sync 6",
   "ok": true,
-  "detail": "579 ms, app was closed"
+  "detail": "523 ms, app was running"
  },
  {
   "check": "refresh, noscan 1",
   "ok": true,
-  "detail": "592 ms, app was closed"
+  "detail": "594 ms, app was closed"
  },
  {
   "check": "refresh, noscan 2",
   "ok": true,
-  "detail": "558 ms, app was closed"
+  "detail": "611 ms, app was closed"
  },
  {
   "check": "refresh, noscan 3",
   "ok": true,
-  "detail": "579 ms, app was closed"
+  "detail": "574 ms, app was closed"
  },
  {
   "check": "refresh, edit 1",
   "ok": true,
-  "detail": "30004 ms, app was closed"
+  "detail": "18237 ms, app was closed"
  },
  {
   "check": "refresh, edit 2",
   "ok": true,
-  "detail": "35210 ms, app was closed"
+  "detail": "45068 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 1",
+  "ok": true,
+  "detail": "563 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 2",
+  "ok": true,
+  "detail": "591 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 3",
+  "ok": true,
+  "detail": "572 ms, app was closed"
  },
  {
   "check": "refresh after waking",
   "ok": true,
-  "detail": "3003 ms after waking"
+  "detail": "2988 ms after waking"
  },
  {
   "check": "a notification is sent",
@@ -110,9 +125,9 @@
   "detail": ""
  },
  {
-  "check": "text edited in the bar",
+  "check": "text edited in the bar, five times",
   "ok": true,
-  "detail": ""
+  "detail": "[True, True, True, True, True]"
  },
  {
   "check": "title edited in the bar",
@@ -210,22 +225,47 @@
   "detail": "about None s late"
  },
  {
-  "check": "own_icon ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: My own icon')"
+  "check": "Done in the app removes it",
+  "ok": true,
+  "detail": ""
  },
  {
-  "check": "backup ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Notifications')"
+  "check": "the own icon is used",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a backup file is made",
+  "ok": true,
+  "detail": "['/storage/emulated/0/Download/custom-notifier-backup.json']"
+ },
+ {
+  "check": "it holds the notifications and the own icon",
+  "ok": true,
+  "detail": "11633"
+ },
+ {
+  "check": "importing adds them",
+  "ok": true,
+  "detail": ""
  },
  {
   "check": "the Quick Settings button opens a new notification",
-  "ok": false,
+  "ok": true,
   "detail": ""
  },
  {
   "check": "four widgets at once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the widget lands on the real home screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it shows the note there",
   "ok": true,
   "detail": ""
  },
@@ -242,32 +282,32 @@
  {
   "check": "an exact alarm is set",
   "ok": true,
-  "detail": "    RTC_WAKEUP #10: Alarm{31d36cb type 0 origWhen 1798120800000 whenElapsed 1810112 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 14:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+12m"
+  "detail": "    RTC_WAKEUP #16: Alarm{bf1e3e4 type 0 origWhen 1798124400000 whenElapsed 3808653 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+42m"
  },
  {
   "check": "the app knows the next time",
   "ok": true,
-  "detail": "[1798120800000]"
+  "detail": "[1798124400000]"
  },
  {
   "check": "it arrives at the planned time, with the app closed",
   "ok": true,
-  "detail": "1033 ms after the minute"
+  "detail": "1010 ms after the minute"
  },
  {
   "check": "the next day is planned",
   "ok": true,
-  "detail": "[1798207200000]"
+  "detail": "[1798210800000]"
  },
  {
   "check": "notifications come back after a restart",
   "ok": true,
-  "detail": "[3, 4, 5, 6, 9, 10] -> [3, 4, 5, 6, 9, 10]"
+  "detail": "[3, 4, 5, 6, 10, 21] -> [3, 4, 5, 6, 10, 21]"
  },
  {
   "check": "schedules come back after a restart",
   "ok": true,
-  "detail": "RTC_WAKEUP #13: Alarm{e5aa4d9 type 0 origWhen 1798119687109 whenElapsed 1708883 com.littlecrabby.notifier}\n    RTC_WAKEUP #17: Alarm{72a024d type 0 origWhen 1798120800000 whenElapsed 2821773 com.l"
+  "detail": "RTC_WAKEUP #19: Alarm{6385140 type 0 origWhen 1798124400000 whenElapsed 4637765 com.littlecrabby.notifier}"
  },
  {
   "check": "the note is watched again after a restart",
