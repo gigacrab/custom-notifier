@@ -1,0 +1,75 @@
+16
+36.1
+google/sdk_gphone64_x86_64/emu64xa:16/BE4B.251210.005/14574095:userdebug/dev-keys
+
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS  test note written  [total 16
+-rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 11:41 Shopping.md
+-rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 11:41 To-do.md]
+PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
+Performing Streamed Install
+Success
+  Schemes:
+          Scheme: "obsidian"
+    versionName=1.16.2
+
+--- obsidian-start: []
+pressed Use my existing vault
+--- obsidian-1: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-2: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-3: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-4: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-5: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-6: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-7: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-8: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed Vault
+--- obsidian-9: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: md.obsidian/.MainActivity
+TotalTime: 0
+WaitTime: 5
+Complete
+--- path-open: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+FAIL  path-open  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
+Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: md.obsidian/.MainActivity
+TotalTime: 0
+WaitTime: 5
+Complete
+--- path-switch: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+FAIL  path-switch  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FTo-do.md]
+Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
+Status: ok
+LaunchState: COLD
+Activity: md.obsidian/.MainActivity
+TotalTime: 2014
+WaitTime: 2021
+Complete
+--- path-closed: []
+FAIL  path-closed  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
+Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
+Status: ok
+LaunchState: COLD
+Activity: md.obsidian/.MainActivity
+TotalTime: 973
+WaitTime: 1001
+Complete
+--- name-closed: []
+FAIL  name-closed  [obsidian://open?vault=Vault&file=To-do]

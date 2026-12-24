@@ -1,0 +1,32 @@
+[
+ {
+  "check": "test note written",
+  "ok": true,
+  "detail": "total 16\n-rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 11:41 Shopping.md\n-rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 11:41 To-do.md"
+ },
+ {
+  "check": "only the four agreed permissions",
+  "ok": true,
+  "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
+ },
+ {
+  "check": "path-open",
+  "ok": false,
+  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md"
+ },
+ {
+  "check": "path-switch",
+  "ok": false,
+  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FTo-do.md"
+ },
+ {
+  "check": "path-closed",
+  "ok": false,
+  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md"
+ },
+ {
+  "check": "name-closed",
+  "ok": false,
+  "detail": "obsidian://open?vault=Vault&file=To-do"
+ }
+]
