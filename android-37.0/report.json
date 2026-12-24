@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1322 ms"
+  "more": "1339 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{126355608 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{12489811 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
