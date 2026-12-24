@@ -1,0 +1,167 @@
+[
+ {
+  "check": "test note written",
+  "ok": false,
+  "detail": "ls: /storage/emulated/0/Documents/Vault: No such file or directory"
+ },
+ {
+  "check": "only the four agreed permissions",
+  "ok": true,
+  "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
+ },
+ {
+  "check": "front page opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "add_widget ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Vault')"
+ },
+ {
+  "check": "refresh, sync 1",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 2",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 3",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 4",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 5",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 6",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 1",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 2",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 3",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 1",
+  "ok": false,
+  "detail": "None ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 2",
+  "ok": false,
+  "detail": "None ms, app was running"
+ },
+ {
+  "check": "refresh after waking",
+  "ok": false,
+  "detail": "None ms after waking"
+ },
+ {
+  "check": "editor ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Text')"
+ },
+ {
+  "check": "edit_in_bar ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Edit')"
+ },
+ {
+  "check": "snooze_and_done ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Snooze')"
+ },
+ {
+  "check": "shared words are filled in",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "share ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Send now')"
+ },
+ {
+  "check": "looks ran to the end",
+  "ok": false,
+  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
+ },
+ {
+  "check": "the Quick Settings button opens a new notification",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "sizes ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Background colour: Mint')"
+ },
+ {
+  "check": "a missing note keeps its last copy and says so",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "the next times are shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "an exact alarm is set",
+  "ok": true,
+  "detail": "    RTC_WAKEUP #13: Alarm{66b9a84 type 0 origWhen 1798113600000 whenElapsed 3378686 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 12:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+34m"
+ },
+ {
+  "check": "the app knows the next time",
+  "ok": true,
+  "detail": "[1798113600000]"
+ },
+ {
+  "check": "it arrives at the planned time, with the app closed",
+  "ok": true,
+  "detail": "1007 ms after the minute"
+ },
+ {
+  "check": "the next day is planned",
+  "ok": true,
+  "detail": "[1798200000000]"
+ },
+ {
+  "check": "notifications come back after a restart",
+  "ok": true,
+  "detail": "[1] -> [1]"
+ },
+ {
+  "check": "schedules come back after a restart",
+  "ok": true,
+  "detail": "RTC_WAKEUP #15: Alarm{919e42a type 0 origWhen 1798113600000 whenElapsed 2041641 com.littlecrabby.notifier}"
+ },
+ {
+  "check": "the note is watched again after a restart",
+  "ok": true,
+  "detail": ""
+ }
+]
