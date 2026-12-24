@@ -26,7 +26,7 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Warning: Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15983 MiB)
 USER_WARNING | Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15983 MiB).
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2511
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2419
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -134,7 +134,7 @@ INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0
 INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAAKeGNuvpPoVuh+8a/qkWSgdvHOpO/9o8ohdgVYz+g4ML+ox9ICnhr1QC81R37OCjF1balknil0RlmfglguvvDxLviQcfiR6Aa4zStCzC95Y68MhZ4h+Ur8DqcQAWActgQar785NfkUZhXWH1zQk5BD9WieYsTBRraW5lsByOfCKQDW3e0LH7KqeriE+zRQreP3H6xAXLswYtX4L6DnRU/BkdQt6fY+M93SZWJb0LeYjqdxax5FIiEZhbPJlXM7wstRnZlZa8bVSsJfDLWzh1LOnSmC+4o/juBWxpakzHOw45R+wms7XoVZzJ6bYN4QCT0BYhae+RMi8A/afXsh5SNaT/hEG/Dy1U9uYc+NOO9q9AyduI+4MoiJ7RAm/1jGJcTrK/vty+RLq9WgJlLX1Z8KC7y68+8IOevyjlMhhB8rqXG+cUsyVxkRaB76QpvHs5lBQbXLPX/TlNjACOogWhjH/ElmF+tmGSKJrXTOnmhVux2N6g6BkDDId5dwWFH/vWoprgyuw/8xtH5zRvEYPL6tCR5ZTS+PUU0hcqUl8y3JA3oB6OjUB4i9xKaXYqA7RaLbjWdjsuWtjw4P8m3wmH+i0WpJXM6JAE2BoowdF8WA4UF33I6xfEN6zQD8Iug85M3tzIjGN1rjG/gtzzEjAD+wurnegb+t27qukcxg1xFy1s4yeuDAEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAAJkmyvlXMrtHV10DM2YzHkeE2jQ+hLzkuIQuUT+1gqmjw7fvM2fAFDvM5nWiSOpXGfGyYZRPvW4hY4YlpBGp1vePp40JrpKPNN9mOxPQ44fgZ2tWxmpiYNxgw2SnjG1y3jN95RZv13qzRmkbR2jgQ+I5j22pDQTNC9njuJMoJobh+wroyzRYwlAU+ZU5l8lFg6NYIfYAy0bDQAHmmBg3WbxWKQ7Pt0dH5ACnJhAE8W1jhsfBjT7pvrs3M9SLOI4VNGcnfkbg8uyPWNkR/Z6jWJnuWLIohF2+B1FxWmgJR3J4pnnE+W0yQ70Eqc5ylbId9VWTfirUCeBPRGNVUYdiKW5RTB+6f8/Fl2du+R0VTcGEaJ/jCH3uyqfNCVSnN2oGaRPRy95lEokXVhRBUDh0IfrZDcPfqYyfVx2QGZGEO7SGRuSe/rPO4/cbMBM/aoPoHIC+awveaGoy1MKJzmOOS2aosOxJWRylmgVtdqdP0Z6M6mRkFULFLowblm8mOy+4wjwkN5//denUqnCIroGmvClfi6n3DnhUPHPncSgP61SADIChWqlU9AkbE0gko0zAqZJRTOsB+s9DdZCI/9NzxTsPEQ70vmNfGpeCgGzah1YJhpGYImTdeunGR1Lqyfnehx8vWDMs8+Dcm6SukZPgtJ3yfK1aiqPcARqJnlqq7aXwkb70dQEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -146,7 +146,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAKeGNuvpPoVuh+8a/qkWSgdvHOpO/9o8ohdgVYz+g4ML+ox9ICnhr1QC81R37OCjF1balknil0RlmfglguvvDxLviQcfiR6Aa4zStCzC95Y68MhZ4h+Ur8DqcQAWActgQar785NfkUZhXWH1zQk5BD9WieYsTBRraW5lsByOfCKQDW3e0LH7KqeriE+zRQreP3H6xAXLswYtX4L6DnRU/BkdQt6fY+M93SZWJb0LeYjqdxax5FIiEZhbPJlXM7wstRnZlZa8bVSsJfDLWzh1LOnSmC+4o/juBWxpakzHOw45R+wms7XoVZzJ6bYN4QCT0BYhae+RMi8A/afXsh5SNaT/hEG/Dy1U9uYc+NOO9q9AyduI+4MoiJ7RAm/1jGJcTrK/vty+RLq9WgJlLX1Z8KC7y68+8IOevyjlMhhB8rqXG+cUsyVxkRaB76QpvHs5lBQbXLPX/TlNjACOogWhjH/ElmF+tmGSKJrXTOnmhVux2N6g6BkDDId5dwWFH/vWoprgyuw/8xtH5zRvEYPL6tCR5ZTS+PUU0hcqUl8y3JA3oB6OjUB4i9xKaXYqA7RaLbjWdjsuWtjw4P8m3wmH+i0WpJXM6JAE2BoowdF8WA4UF33I6xfEN6zQD8Iug85M3tzIjGN1rjG/gtzzEjAD+wurnegb+t27qukcxg1xFy1s4yeuDAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJkmyvlXMrtHV10DM2YzHkeE2jQ+hLzkuIQuUT+1gqmjw7fvM2fAFDvM5nWiSOpXGfGyYZRPvW4hY4YlpBGp1vePp40JrpKPNN9mOxPQ44fgZ2tWxmpiYNxgw2SnjG1y3jN95RZv13qzRmkbR2jgQ+I5j22pDQTNC9njuJMoJobh+wroyzRYwlAU+ZU5l8lFg6NYIfYAy0bDQAHmmBg3WbxWKQ7Pt0dH5ACnJhAE8W1jhsfBjT7pvrs3M9SLOI4VNGcnfkbg8uyPWNkR/Z6jWJnuWLIohF2+B1FxWmgJR3J4pnnE+W0yQ70Eqc5ylbId9VWTfirUCeBPRGNVUYdiKW5RTB+6f8/Fl2du+R0VTcGEaJ/jCH3uyqfNCVSnN2oGaRPRy95lEokXVhRBUDh0IfrZDcPfqYyfVx2QGZGEO7SGRuSe/rPO4/cbMBM/aoPoHIC+awveaGoy1MKJzmOOS2aosOxJWRylmgVtdqdP0Z6M6mRkFULFLowblm8mOy+4wjwkN5//denUqnCIroGmvClfi6n3DnhUPHPncSgP61SADIChWqlU9AkbE0gko0zAqZJRTOsB+s9DdZCI/9NzxTsPEQ70vmNfGpeCgGzah1YJhpGYImTdeunGR1Lqyfnehx8vWDMs8+Dcm6SukZPgtJ3yfK1aiqPcARqJnlqq7aXwkb70dQEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -165,26 +165,26 @@ INFO         |   androidboot.vbmeta.digest=b486c947d336ef3fcf9dd40bb66aa55c11e4f
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6848
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fedcca01000 as it is in the protected range from 0x7feccca00000 to 0x7fedccc00000
+WARNING: cannnot unmap ptr 0x7f2f8ea01000 as it is in the protected range from 0x7f2e8ea00000 to 0x7f2f8ec00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2511/jwks/c9042ad4-a370-47b3-9f69-bcd52b81b534/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2511/jwks/c9042ad4-a370-47b3-9f69-bcd52b81b534 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2419/jwks/d7e40718-699b-4b18-a527-c114d0e597fe/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2419/jwks/d7e40718-699b-4b18-a527-c114d0e597fe for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2511.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2419.ini
 INFO         | Activated packet streamer for uwb emulation
 INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2340
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 40394 ms
+INFO         | Boot completed in 38085 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | bad color buffer handle 285
-INFO         | Boot completed in 22090 ms
+ERROR        | bad color buffer handle 348
+INFO         | Boot completed in 21960 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
