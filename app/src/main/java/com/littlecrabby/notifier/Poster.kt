@@ -50,8 +50,7 @@ object Poster {
      * Whether the icon can stand where the app's logo would be. Android does that only for chats, where the
      * icon is somebody's profile picture. A chat cannot be pinned, have a background or carry a picture.
      */
-    fun chat(c: Context, item: Item) = Store.swap(c) && plain(c, item)
-    fun plain(c: Context, item: Item) = !(item.pin && canPin(c)) && item.ink == 0 && item.ground == 0 && item.picture.isEmpty()
+    fun chat(c: Context, item: Item) = Store.swap(c) && !(item.pin && canPin(c)) && item.ink == 0 && item.ground == 0 && item.picture.isEmpty()
 
     /** Sends the notification now, with its sound. */
     fun send(c: Context, id: Int) {
@@ -304,7 +303,6 @@ object Poster {
             if (most == 1) { val dp = c.resources.displayMetrics.density; v.setViewPadding(R.id.root, (12 * dp).toInt(), dp.toInt(), (12 * dp).toInt(), dp.toInt()) }   // folded, there is only just room for two lines
         } else v.setViewPadding(R.id.root, 0, 0, 0, 0)
         if (ink != 0) { v.setTextColor(R.id.title, ink); v.setTextColor(R.id.text, ink) }
-        else { v.setColorInt(R.id.title, "setTextColor", 0xFF1A1A1C.toInt(), 0xFFF4F4F6.toInt()); v.setColorInt(R.id.text, "setTextColor", 0xFF48484E.toInt(), 0xFFC6C6CC.toInt()) }   // by day, by night
         return v
     }
 
