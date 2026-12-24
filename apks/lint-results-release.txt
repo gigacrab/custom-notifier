@@ -4,10 +4,10 @@
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:46: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putInt("last", last).commit()
                                              ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:85: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:89: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putString("face_$widget", Json.write(face).toString()).commit()
                                                                                ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:99: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:103: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
     fun see(c: Context, widget: Int, seen: Seen) { prefs(c).edit().putString("seen_$widget", "${seen.modified},${seen.size},${seen.trouble}").commit() }
                                                                                                                                               ~~~~~~~~
 
@@ -125,8 +125,8 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    Some methods allocate memory on your behalf (such as Bitmap.create), and
    these should be handled in the same way.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:161: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
-            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(10).trim())
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:162: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
+            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(brief(title))
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    Explanation for issues of type "ObsoleteSdkInt":
@@ -169,7 +169,7 @@ class ColourBoard(c: Context, now: Int, private val change: (Int) -> Unit) : Vie
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:401: Warning: Custom view Fade is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 class Fade(c: Context, private val ground: Int) : ScrollView(c) {
       ~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/WidgetPage.kt:165: Warning: Custom view Hole is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/WidgetPage.kt:182: Warning: Custom view Hole is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 private class Hole(c: Context, private val color: Int, private val side: Float, private val radius: Float) : FrameLayout(c) {
               ~~~~
 
