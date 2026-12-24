@@ -197,6 +197,7 @@ sand[1] = n;   // and once more`,
     friend: "hitode",
     cells: 4,
     news: ["add", "sub"],
+    brief: "Write the sum at 8, and the difference at 12.",
     goal: "Write the sum of the first two numbers at 8. At 12, write the first minus the second.",
     lesson: "`add` and `sub` work on two shells and put the answer in a third. The answer comes first: `sub x7, x5, x6` means x7 = x5 − x6.",
     beaches: (r) => [[30, 12], [5, 5], [3, 40], ...Array.from({ length: 6 }, () => r.list(2, -99, 99))].map(([a, b]) => ({ sand: [a, b, _, _], goal: { 8: a + b, 12: a - b } })),
@@ -238,7 +239,7 @@ sw x6, 4(x0)`,
     cpp: `int* p = map;   // an address
 found = *p;     // go there and look`,
     after: "That is a pointer. In C++, p is the shell with an address in it, and *p is the walk to that address.",
-    rv: "This is the longest path in a single-cycle CPU: register, ALU, data memory, back to a register. It decides how fast your clock can run."
+    rv: "A load is the longest path in a single-cycle CPU: program memory, registers, ALU, data memory, and back to a register. It decides how fast your clock can run."
   },
   {
     id: "loop",
@@ -374,7 +375,7 @@ F:  sw  x5, 28(x0)`,
 for (int i = 0; i < 7; i++)
     if (sand[i] > best) best = sand[i];`,
     after: "You made one pass over the row, however the numbers were arranged. That's as good as it gets: every number has to be looked at once.",
-    rv: "Loops like this are mostly branches, so one wasted cycle per jump would cost you a lot. A single-cycle CPU wastes none."
+    rv: "Loops jump all the time. A pipelined CPU loses a cycle or two on many of those jumps, and a single-cycle CPU loses none."
   },
   {
     id: "bugs",
@@ -382,6 +383,7 @@ for (int i = 0; i < 7; i++)
     friend: "kabutomushi",
     cells: 8,
     news: ["jal"],
+    brief: "This program should count the numbers before the first 0, but it has two bugs.",
     goal: "This program should count the numbers before the first 0, and write the count at 28. It has two bugs. Find and fix them.",
     lesson: "`jal x0` always jumps, with no question asked. Here it closes a loop that has its exit at the top. Run the program first and watch where it goes wrong.",
     beaches: (r) => [[8, 3, 5, 9, 0, 4, 1], [7, 0, 0, 0, 0, 0, 0], [0, 5, 5, 5, 0, 5, 5], [1, 2, 3, 4, 5, 6, 0], ...[2, 3, 5].map((k) => {
@@ -524,6 +526,7 @@ sw   x5, 28(x0)`,
     cells: 4,
     news: ["srli", "srai", "sll", "srl", "sra"],
     limit: 400,
+    brief: "Multiply the numbers at 0 and 4. Adding over and over takes too long.",
     goal: "Multiply the numbers at 0 and 4. Write the answer at 8. Some beaches have big numbers, so adding over and over takes too long.",
     lesson: "Do it like on paper, but in binary. For each bit of the second number that is 1, add the first number, shifted to match. `srli` slides bits to the right, so the next bit is always at the end.",
     beaches: (r) => [[13, 11], [0, 9], [9, 0], [1, 1], [3e3, 4095], [7, 2048], [4095, 1], ...Array.from({ length: 5 }, () => r.list(2, 0, 4095))].map(([a, b]) => ({ sand: [a, b, _, _], goal: { 8: a * b } })),
@@ -541,7 +544,7 @@ B:  slli x5, x5, 1     # x5 counts double next time
     hints: ["Look at the last bit with `andi`. If it's 1, add the first number to the total.", "Then double the first number, halve the second, and go round until the second is 0."],
     cpp: `for (; b != 0; b >>= 1, a <<= 1)
     if (b & 1) total += a;`,
-    after: 'In Japan, growth by doubling is called ねずみ算, "mouse arithmetic". Each round here doubles the number, so 4095 takes 12 rounds and not 4095.',
+    after: 'In Japanese, growing by multiplying is called ねずみ算, "mouse arithmetic". Here the first number doubles every round, so multiplying by 4095 takes 12 rounds and not 4095.',
     rv: "A hardware multiplier does all these rounds at once: a row of AND gates and an adder for each bit. That's why it takes so much space, and why your Tang Nano has ready-made ones."
   },
   {
@@ -552,6 +555,7 @@ B:  slli x5, x5, 1     # x5 counts double next time
     unit: 1,
     news: ["lbu", "lb", "sb", "lhu", "lh", "sh"],
     term: true,
+    brief: "Print the message on the terminal, one byte at a time.",
     goal: "Print the message on the terminal, one byte at a time. Stop at the 0, and don't print it.",
     lesson: `Letters are small numbers, one byte each, so these addresses go up by 1. \`lbu\` reads one byte. The terminal lives at address ${TERM}: whatever you write there with \`sb\` appears on screen.`,
     beaches: () => ["こんにちは", "Hi!", "A", "CrabRV", "しお", "3.14159"].map((t) => ({ bytes: bytes(t), goal: { text: t } })),
@@ -582,6 +586,7 @@ A:  sb   x5, 256(x0)
     unit: 1,
     news: ["slt", "slti", "sltu", "sltiu"],
     term: true,
+    brief: "Print the text in capital letters. Only a to z change.",
     goal: "Print the text in capital letters. Only a to z change. Leave everything else as it is.",
     lesson: "Small letters are the numbers 97 (a) to 122 (z). The capitals are exactly 32 lower: 65 (A) to 90 (Z).",
     beaches: () => ["kani desu!", "CRAB", "a{z}`", "Kyoto 2026", "[az]", "ok"].map((t) => ({ bytes: bytes(t), goal: { text: t.replace(/[a-z]/g, (c) => c.toUpperCase()) } })),
@@ -621,6 +626,7 @@ B:  sb   x5, 256(x0)
     unit: 1,
     news: [],
     lamps: true,
+    brief: "Light 8 rows of lanterns. Each row is worked out from the one above it.",
     goal: "Light the 8 rows. The byte at 0 is the first row. Each new row is the row above, XORed with itself moved one lantern left.",
     lesson: `The lantern panel is at address ${LAMPS}, one byte for each row. Every bit is a lantern, and 1 means lit. \`xor\` gives 1 where two bits are different.`,
     beaches: () => [1, 3, 5, 129, 17, 36].map((v) => {
@@ -679,6 +685,7 @@ sb   x5, 519(x0)`,
     unit: 1,
     news: [],
     term: true,
+    brief: "Print a secret note. Every letter was XORed with the key at 0.",
     goal: "The byte at 0 is the key. The note starts at 4, and every letter was XORed with the key. Print the real letters, and stop when one comes out as 0.",
     lesson: "XOR undoes itself: hide a letter with a key, then XOR with the same key again, and you get the letter back.",
     beaches: () => [["わかりません", 90], ["ok", 17], ["XOR!", 32], ["かに", 255], ["5 Jan", 7]].map(([t, k]) => ({ bytes: [k, 0, 0, 0, ...bytes(t).map((b) => b ^ k)], goal: { text: t } })),
@@ -702,7 +709,7 @@ A:  xor  x5, x5, x7
     hints: ["Read the key once, before the loop, and keep it in a shell.", "A byte that equals the key comes out as 0, so you can compare with the key instead of doing the XOR first."],
     cpp: `for (; *p != key; p++)
     std::cout << char(*p ^ key);`,
-    after: `わかりません, wakarimasen: "I don't understand". It starts with わ, not は. It's a good one to know on this trip.`,
+    after: `わかりません, wakarimasen: "I don't understand". It starts with わ, not は. It's a good one to know in Kyoto.`,
     rv: "XOR is also how your ALU can turn add into sub: flip every bit of the second number, and add 1."
   },
   {
@@ -712,6 +719,7 @@ A:  xor  x5, x5, x7
     cells: 4,
     news: [],
     term: true,
+    brief: "Print the number at 0 in ordinary digits.",
     goal: "Print the number at 0 in ordinary digits. It's between 0 and 99. Don't print a 0 in front.",
     lesson: "The terminal wants letters, not numbers. The digit 0 is letter 48, 1 is 49, and so on up to 9. To split off the tens, take away 10 until you can't, and count how often you did.",
     beaches: (r) => [57, 0, 9, 10, 99, 40, 7, ...r.list(4, 10, 99)].map((v) => ({ sand: [v, _, _, _], goal: { text: String(v) } })),
@@ -742,6 +750,7 @@ std::cout << char('0' + n);`,
     cells: 8,
     news: [],
     wave: true,
+    brief: "Calm the sea, by smoothing out the numbers one after the other.",
     goal: "Calm the sea. Keep a calm value y, starting at 0. For each number x, do y = y + (x − y) ÷ 4, rounded down, and write y over x.",
     lesson: "`srai` shifts right and keeps the sign, so shifting by 2 divides by 4 and rounds down, even below zero. `srli` would turn a negative number into a huge positive one.",
     beaches: (r) => [[40, -36, 44, -40, 36, -44, 40, -36], ...Array.from({ length: 6 }, () => r.list(8, -99, 99))].map((s) => {
@@ -840,7 +849,7 @@ C:  sw   x5, 0(x6)
     for (int i = 0; i < end; i++)
         if (sand[i] > sand[i + 1])
             std::swap(sand[i], sand[i + 1]);`,
-    after: "This is bubble sort. It takes about n² steps. std::sort needs about n log n, which hardly matters for 8 numbers and matters a lot for 8 million.",
+    after: "Swapping neighbours until everything is in order is called bubble sort. It takes about n² steps. std::sort needs about n log n, which hardly matters for 8 numbers and matters a lot for 8 million.",
     rv: "Sorting uses loads, stores, branches and adds, all mixed together. If your CPU can sort, most of it works."
   },
   {
@@ -850,6 +859,7 @@ C:  sw   x5, 0(x6)
     cells: 6,
     news: ["jalr"],
     limit: 3e3,
+    brief: "Use the helper on all six numbers, and write down what it gives back.",
     goal: "The helper at the top counts the 1 bits in x10, and gives you the count back in x10. Use it on all six numbers, and write each count over its number.",
     lesson: "`jal x1` jumps to the helper and leaves a note in `x1`: the address of your next line. The helper's last line, `jalr x0, 0(x1)`, follows that note back.",
     locked: `    jal  x0, main
@@ -905,6 +915,7 @@ sw  x10, 20(x0)`,
     news: [],
     term: true,
     limit: 1500,
+    brief: "Make every animal in the line speak, each in its own way.",
     goal: "The row from 0 to 12 is a line of animals. Each number points at that animal's table, and the table holds the address of its speak(). Make all of them speak in order, and stop at the 0.",
     lesson: "`jal` always jumps to the same place. `jalr x1, 0(x5)` jumps to whatever address is in `x5`, so the program can decide while it runs.",
     locked: `    jal  x0, main
@@ -975,7 +986,7 @@ A:  lw   x6, 0(x6)
     hints: ["There are two walks: from the animal to its table, then from the table to the function. That's two `lw` in a row, like the treasure map twice.", "Call with `jalr x1, 0(x6)`, so that x1 remembers the way back.", "The animals use x5 while they speak. Keep your own address in `x8`."],
     cpp: `for (Animal** a = row; *a; a++)
     (*a)->speak();   // virtual void speak()`,
-    after: "This is what virtual does in C++. Every object starts with a hidden pointer to its class's table, and a virtual call is two loads and a jalr. A normal call is one jal.",
+    after: "This is what virtual does in C++. An object with virtual functions starts with a hidden pointer to its class's table, and a virtual call is two loads and a jalr. A normal call is one jal.",
     rv: "jalr is the only instruction that jumps to an address from a register. The target comes out of the ALU, so your PC multiplexer needs an input for it."
   },
   {
@@ -984,7 +995,8 @@ A:  lw   x6, 0(x6)
     friend: "shiomaneki",
     cells: 16,
     news: ["lui", "auipc"],
-    goal: "Be the CPU. The word at 0 is a real instruction, an add or a sub. The spots from 32 to 60 are its registers x0 to x7. Do what the instruction says.",
+    brief: "Be the CPU. The word at 0 is a real instruction. Do what it says.",
+    goal: "Be the CPU. The word at 0 is a real instruction, an add or a sub. Its registers x0 to x7 are the spots from 32 to 60. Do what it says.",
     lesson: "An instruction is a number with fields inside. Bits 7 to 11 are rd, bits 15 to 19 are rs1, and bits 20 to 24 are rs2. Bit 30 is 1 for sub and 0 for add. Shift and mask to get them out.",
     hex: [0],
     beaches: (r) => {
@@ -1027,7 +1039,7 @@ int a = w >> 15 & 31, b = w >> 20 & 31;
 bool sub = w >> 30 & 1;
 if (rd) x[rd] = sub ? x[a] - x[b]
                     : x[a] + x[b];`,
-    after: "Fetch, decode, read registers, execute, write back. You just wrote a CPU in 15 lines of its own machine code.",
+    after: "Fetch, decode, read registers, execute, write back. You just wrote a small CPU in its own machine code.",
     rv: "This is CrabRV. The hardware does the same five steps, only all at once and on every tick of the clock. You're ready to build it."
   }
 ];
