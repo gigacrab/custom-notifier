@@ -142,9 +142,10 @@ object Poster {
             else -> item.text
         }
         val short: CharSequence = if (item.checklist) progress(item) else body.toString().substringBefore('\n')
-        val pinned = item.pin && canPin(c)
-        // Android 17's own notification bar crashes when one text box is used a second time. While editing, the
-        // notification has a different layout, so that Android has to make a new text box for every edit.
+        // Android shows no text boxes in a pinned notification, so it is not pinned while it is edited.
+        val pinned = item.pin && canPin(c) && mode != Mode.EDIT
+        // Android 17's own notification bar crashes when one text box is used a second time. So there, a notification
+        // has a plain layout while it is edited, which makes Android build a new text box for every edit.
         val renew = mode == Mode.EDIT && Build.VERSION.SDK_INT >= 37
 
         val b = Notification.Builder(c, channel(c, item))
@@ -172,12 +173,8 @@ object Poster {
         }
 
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
-        if (chat(c, item) && talk(c, b, item, title, lines, live.since)) {
-            // The icon is on the left, except while editing on Android 17.
-            if (renew) {
-                b.setLargeIcon(Icon.createWithBitmap(Images.face(c, item, spare = false)))
-                b.setCustomContentView(card(c, item, title, short, 1)).setCustomHeadsUpContentView(card(c, item, title, short, 1)).setCustomBigContentView(card(c, item, title, body, 9))
-            }
+        if (!renew && chat(c, item) && talk(c, b, item, title, lines, live.since)) {
+            // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
             if (item.bigPicture && picture != null && !pinned && !renew) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))

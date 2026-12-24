@@ -78,7 +78,7 @@ def keyboard(limit=4):
         end = time.time() + limit
         while time.time() < end:
             if "mInputShown=true" in sh("dumpsys input_method"):
-                time.sleep(.8); return k == 0
+                time.sleep(1.6); return k == 0   # it slides up first
             time.sleep(.3)
         n = find(cls="EditText", wait=1)
         if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.6); sh("input keyevent 123")   # and moves to the end of the text
