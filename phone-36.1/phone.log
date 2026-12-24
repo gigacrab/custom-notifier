@@ -9,19 +9,158 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a224 media_rw  54 2026-12-24 17:21 Shopping.md
--rw-rw---- 1 u0_a224 media_rw 398 2026-12-24 17:21 To-do.md]
+-rw-rw---- 1 u0_a200 media_rw  54 2026-12-24 17:28 Shopping.md
+-rw-rw---- 1 u0_a200 media_rw 398 2026-12-24 17:28 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
 PASS  front page opens
 
+== add_widget: Adds a widget, chooses the note and looks at the settings
+PASS  widget settings show the note
+PASS  widget shows the formatted note
+
+== refresh: Changes the note from another app while this app is closed, and times the widget
+jobs:   JOB #u0a226/1: 169d34f com.littlecrabby.notifier/.WatchJob
+    u0a226 tag=*job*r/com.littlecrabby.notifier/.WatchJob
+    Source: uid=u0a226 user=0 pkg=com.littlecrabby.notifier
+    JobInfo:
+      Service: com.littlecrabby.notifier/.WatchJob
+      Priority: 300 [DEFAULT]
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Trigger content URIs:
+        1 content://media/external_primary/file
+        1 content://media/external/file
+      Trigger update delay: +500ms
+      Trigger max delay: +1s500ms
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: FLEXIBILITY CONTENT_TRIGGER [0x4200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: CONTENT_TRIGGER [0x4000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -44s178ms = FLEXIBILITY [0x200000]
+      -44s178ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -44s178ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -44s178ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Uid: active
+    Tracking: CONTENT QUOTA
+    Implicit constraints:
+
+PASS  refresh, sync 1  [638 ms, app was closed]
+PASS  refresh, sync 2  [596 ms, app was closed]
+PASS  refresh, sync 3  [617 ms, app was closed]
+PASS  refresh, sync 4  [565 ms, app was running]
+PASS  refresh, sync 5  [611 ms, app was closed]
+PASS  refresh, sync 6  [563 ms, app was closed]
+PASS  refresh, noscan 1  [594 ms, app was closed]
+PASS  refresh, noscan 2  [589 ms, app was closed]
+PASS  refresh, noscan 3  [575 ms, app was closed]
+PASS  refresh, edit 1  [5109 ms, app was closed]
+PASS  refresh, edit 2  [36377 ms, app was closed]
+PASS  refresh, hidden 1  [575 ms, app was closed]
+PASS  refresh, hidden 2  [562 ms, app was closed]
+PASS  refresh, hidden 3  [566 ms, app was closed]
+refresh times: {'sync': [638, 596, 617, 565, 611, 563], 'noscan': [594, 589, 575], 'edit': [5109, 36377], 'hidden': [575, 562, 566]}
+
+== asleep: Changes the note while the phone sleeps, then wakes it
+PASS  refresh after waking  [401 ms after waking]
+
+== editor: Writes a notification and sends it
+PASS  a notification is sent
+PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
+PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
+PASS  it has Edit, Snooze and Done
+
+== edit_in_bar: Edits the notification inside the notification bar
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  the current text is offered as a starting point
+PASS  text edited in the bar, four times  [[{'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]]
+PASS  title edited in the bar
+PASS  its own buttons come back
+
+== snooze_and_done: Snoozes, comes back, and is finished with Done
+PASS  snooze hides it
+PASS  the app says when it returns
+PASS  it comes back after the snooze, without the exact alarm permission  [about 0.2 s late]
+PASS  Done removes it
+PASS  the front page keeps up with the bar
+PASS  nothing is left planned
+
+== leaving: Leaves the editor with changes that are not saved
+PASS  it asks before throwing words away
+PASS  Save keeps them
+PASS  it doesn't ask when nothing changed
+
 == duplicate: Makes a copy of a saved notification
 PASS  a copy opens as a new one with the same contents
 PASS  the copy is saved next to the first one
 
-== note_colours: Gives links and done tasks their own colours in a widget
-FAIL  links and done tasks get their own colours  [{'link': [730, 7313], 'done': 1011} then {'link': [0, 8114], 'done': 1540}]
+== share: Shares text from another app into a notification
+PASS  shared words are filled in
+PASS  a shared link gets an Open button
 
-5 of 6 checks passed
- - links and done tasks get their own colours {'link': [730, 7313], 'done': 1011} then {'link': [0, 8114], 'done': 1540}
+== looks: Colours, pictures, checklists, pinning and coming back
+PASS  Tick next ticks two items
+PASS  it comes back after a swipe
+PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
+
+== short_and_long: A title alone, and a long text
+PASS  both arrive
+
+== countdown: Sends a notification with a countdown
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+   the bar is not being read, try 4
+   the bar is not being read, try 5
+PASS  the notification counts down
+PASS  it says when time is up  [about 0.1 s late]
+PASS  Done in the app removes it
+
+== own_icon: Uses a picture from the phone as the icon
+PASS  the own icon is used
+
+== backup: Exports everything and imports it again
+PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
+PASS  it holds the notifications and the own icon  [12558]
+PASS  importing adds them
+
+== tile: Uses the Quick Settings button
+PASS  the Quick Settings button opens a new notification
+
+== sizes: Widgets in several sizes and styles
+PASS  four widgets at once
+
+== launcher: Adds a widget from the app to the phone's real home screen
+PASS  the widget lands on the real home screen
+PASS  it shows the note there
+
+== access_lost: Takes away access to the note, and deletes a note
+PASS  a missing note keeps its last copy and says so
+
+== note_colours: Gives links and done tasks their own colours in a widget
+PASS  links and done tasks get their own colours  [[[0, 0], [638, 0], [638, 1304]]]
+
+== themes: Looks at every screen in other themes
+
+== schedule: Schedules a notification and moves the clock to that time
+PASS  the next times are shown
+PASS  an exact alarm is set  [    RTC_WAKEUP #12: Alarm{786cfa7 type 0 origWhen 1798138800000 whenElapsed 3479002 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 19:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+35m]
+PASS  the app knows the next time  [[1798138800000]]
+PASS  it arrives at the planned time, with the app closed  [1009 ms after the minute]
+PASS  the next day is planned  [[1798225200000]]
+
+== restart: Restarts the phone
+PASS  notifications come back after a restart  [[5, 6, 7, 8, 12, 25] -> [5, 6, 7, 8, 12, 25]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #18: Alarm{ba4266c type 0 origWhen 1798138800000 whenElapsed 4231688 com.littlecrabby.notifier}]
+PASS  the note is watched again after a restart
+
+66 of 66 checks passed
