@@ -30,7 +30,9 @@ const smooth = async (what) => { const r = await page.evaluate(() => new Promise
 const saved = () => { try { return JSON.parse(sh(`run-as ${APP} cat files/progress.json`)); } catch { return null; } };
 
 [device] = await _android.devices(); device.setDefaultTimeout(30000);
+const angry = () => { const l = sh('logcat -d -b events | grep am_anr || true').split('\n').filter((x) => x.includes(APP)); return l; };
 await step('install and open', async () => {
+  sh('settings put global hide_error_dialogs 1'); for (let k = 0; k < 40; k++) { const l = parseFloat(sh('cat /proc/loadavg')); if (k % 5 === 0) console.log(`load ${l}`); if (l < 3.5) break; await sleep(5000); }
   console.log(sh('getprop ro.build.version.release; getprop ro.build.version.sdk; dumpsys webviewupdate | grep -i "current webview"'));
   console.log(adb('install', '-r', '-t', 'sidestep-test.apk').toString().trim()); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put secure immersive_mode_confirmations confirmed; settings put global window_animation_scale 1'); adb('logcat', '-b', 'crash', '-c');
   const p = sh(`dumpsys package ${APP}`); const asked = (/requested permissions:([\s\S]*?)(install permissions|User 0)/.exec(p) || [])[1] || ''; note('asks for no permissions', !/android\.permission/.test(asked), asked.trim().slice(0, 200));
@@ -52,12 +54,15 @@ await step('closed and opened again', async () => {
   await web.close?.().catch(() => {}); sh(`am force-stop ${APP}`); await sleep(1000); await launch(); await sleep(1500); note('remembers the solved puzzle', (await page.evaluate(() => document.querySelectorAll('.stamp.on').length)) >= 0 && saved().solved.copycat); shot('again'); note('greets with one friend on the beach', (await page.locator('.friend').count()) === 1);
 });
 await step('typing with the keyboard', async () => {
-  await page.locator('.spot').nth(1).tap(); await sleep(1200); await page.locator('.card .btn').tap(); await sleep(400); await page.locator('.sheet footer .btn').tap(); await page.locator('.icon[aria-label="Type the program"]').tap(); await sleep(500); await page.locator('#program-text').tap(); await sleep(2200); shot('keyboard');
+  await page.locator('.spot').nth(1).tap(); await sleep(1200); await page.locator('.card .btn').tap(); await sleep(400); await page.locator('.sheet footer .btn').tap(); await page.locator('.icon[aria-label="Type the program"]').tap(); await sleep(500); await page.locator('#program-text').tap(); for (let k = 0; k < 30 && (await page.evaluate(() => innerHeight)) > 2340 / dens - 150; k++) await sleep(500); await sleep(2500); shot('keyboard');
   const g = await page.evaluate(() => ({ h: innerHeight, btn: document.querySelector('.sheet footer .btn').getBoundingClientRect().bottom, area: document.querySelector('#program-text').getBoundingClientRect().height })); const full = 2340 / dens; note('the keyboard doesn\'t cover the button', g.h < full - 150 && g.btn <= g.h + 1 && g.area > 90, JSON.stringify(g));
   for (const w of ['lw%sx5,0(x0)', 'lw%sx6,4(x0)', 'sw%sx6,0(x0)', 'sw%sx5,4(x0)']) { await send(`input text '${w}'`); await send('input keyevent 66'); } await sleep(400); await page.locator('.sheet footer .btn').tap(); await sleep(700); shot('typed'); note('typed text becomes a program', (await page.locator('.row[data-id]').count()) === 4, await page.locator('.row[data-id]').count());
   await speed('max'); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 20000 }); await page.locator('.names button', { hasText: exact('rakko') }).tap(); await page.locator('.sheet footer .btn').last().tap(); await sleep(400);
 });
+// this phone has no graphics chip, so from here on a smaller screen with the same layout
+const screen = async (small) => { sh(small ? 'wm size 720x1560; wm density 280' : 'wm size reset; wm density reset'); await sleep(4000); const i = await page.evaluate(() => ({ r: devicePixelRatio, w: innerWidth, h: innerHeight })); dens = i.r; console.log(`screen ${JSON.stringify(i)}`); return i; };
 await step('all the other puzzles', async () => {
+  const at = await screen(true); note('another screen size keeps the layout', at.w > 400 && at.w < 420 && (await page.locator('.puzzle').count()) === 1, JSON.stringify(at)); await smooth('smaller screen');
   let done = 2, t = Date.now();
   for (let n = 2; n < LEVELS.length; n++) {
     const l = LEVELS[n]; await page.waitForSelector('.sheet footer .btn'); await page.locator('.sheet footer .btn').last().tap(); await sleep(150);
@@ -75,15 +80,18 @@ await step('saving the test pack', async () => {
   await page.locator('.scroll > .btn').tap(); await sleep(2500); await back(); await sleep(1500); if (!(await page.locator('.scroll').count())) note('cancelling keeps you on the page', false); else note('cancelling the dialog is fine', !/couldn't be saved/.test(await page.locator('.scroll').textContent())); await back(); await sleep(400);
 });
 await step('turned sideways, big text, day colours', async () => {
+  await screen(false);
   if (!(await page.locator('.home').count())) await back(); await page.evaluate(() => { window.sameOne = 2; }); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); await sleep(6000); shot('sideways'); note('turning the phone keeps everything', (await page.evaluate(() => window.sameOne)) === 2); await page.locator('.card .btn').tap(); await sleep(2500); shot('sideways-puzzle'); await back(); sh('settings put system user_rotation 0'); await sleep(2500);
   await page.locator('.icon[aria-label="Settings"]').tap(); await sleep(300); await page.locator('.pick button', { hasText: 'Day' }).tap(); await sleep(800); shot('day-settings'); await back(); await sleep(900); shot('day'); await page.locator('.icon[aria-label="Settings"]').tap(); await page.locator('.pick button', { hasText: 'Black' }).tap(); await back(); await sleep(700); shot('black');
   await web.close?.().catch(() => {}); sh(`settings put system font_scale 1.3; am force-stop ${APP}`); await sleep(1500); await launch(); await sleep(1500); shot('big-text'); await page.locator('.card .btn').tap(); await sleep(900); shot('big-text-puzzle'); await page.locator('.row .arg').first().tap(); await sleep(500); shot('big-text-editing'); const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); note('big text still fits', over <= 1, over); sh('settings put system font_scale 1.0'); await back(); await back(); await sleep(400);
 });
 await step('free play', async () => {
   while (!(await page.locator('.home').count())) await back(); await page.locator('.card nav button').nth(2).tap(); await sleep(400); await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(500); await page.locator('.programs button', { hasText: 'Mandelbrot' }).tap(); const t = Date.now(); await page.locator('button.moon').tap(); await page.waitForFunction(() => /Finished after/.test(document.querySelector('.say')?.textContent || ''), null, { timeout: 60000 }); note('the Mandelbrot set is drawn', true, `907,200 instructions in ${Date.now() - t} ms`); await sleep(400); shot('mandelbrot');
-  await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(400); await page.locator('.programs button', { hasText: 'Game of life' }).tap(); await page.locator('button.moon').tap(); await sleep(2500); shot('life'); await page.locator('button.moon').tap(); await back(); await sleep(300);
+  await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(400); await page.locator('.programs button', { hasText: 'Game of life' }).tap(); await page.locator('button.moon').tap(); await sleep(2500); shot('life'); await page.locator('button.moon').tap(); await sleep(500);
+  await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(500); await page.locator('.programs button', { hasText: 'Typewriter' }).tap(); await page.locator('button.moon').tap(); await page.locator('.typein').tap(); await sleep(2500); await send("input text 'hello'"); await sleep(2500); shot('typewriter'); const said = await page.locator('.term').textContent(); note('the program hears the phone\'s keyboard', /HELLO/.test(said), said.slice(0, 40)); await back(); await sleep(600); await back(); await sleep(300);
 });
 await step('five thousand random touches', async () => {
+  await screen(true);
   const errors = page.errors ? page.errors.length : 0, pid = sh(`pidof ${APP}`); let done = 0, runs = []; for (const seed of [7, 8, 9, 10]) {
     sh(`rm -f /data/local/tmp/m.txt; monkey -p ${APP} --throttle 12 --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --pct-flip 0 -s ${seed} -v 1250 > /data/local/tmp/m.txt 2>&1 < /dev/null &`); let o = ''; for (let k = 0; k < 90 && !/Events injected|crashed at event|aborted/.test(o); k++) { await sleep(2000); o = sh('tail -n 12 /data/local/tmp/m.txt'); }
     const all = sh('cat /data/local/tmp/m.txt'); writeFileSync(`${OUT}/monkey-${seed}.txt`, all); const n = +(/Events injected: (\d+)/.exec(o) || [])[1] || 0, bad = /CRASH: com.littlecrabby|NOT RESPONDING: com.littlecrabby/.test(all); done += n; runs.push(`${seed}: ${n}${bad ? ' BROKE' : ''} ${(/\*\* .*/.exec(all) || [''])[0]}`.trim()); sh('cmd statusbar collapse'); await back(); if (sh('dumpsys activity activities | grep -m1 -i topResumedActivity').includes(APP) === false) sh(`am start -W -n ${APP}/.MainActivity`); await sleep(1500);
@@ -91,6 +99,7 @@ await step('five thousand random touches', async () => {
   shot('after-monkey'); note('nothing breaks', pid && sh(`pidof ${APP}`) === pid && !runs.some((r) => /BROKE/.test(r)), `${done} events. ${runs.join(' | ')}`.slice(0, 500)); note('no errors on the page', (page.errors || []).length === errors, (page.errors || []).slice(errors, errors + 3).join(' | ').slice(0, 500)); note('the page still answers', (await page.evaluate(() => !!document.querySelector('.home, .puzzle, .page'))) === true);
 });
 await step('the real app, as it will be installed', async () => {
+  sh('wm size reset; wm density reset'); await sleep(3000); const mad = angry(); note('never stopped answering', !mad.length, mad.join(' | ').slice(0, 400));
   await web.close?.().catch(() => {}); sh(`pm uninstall ${APP}`); console.log(adb('install', 'Sidestep.apk').toString().trim()); sh('cmd statusbar collapse'); const t = sh(`am start -W -n ${APP}/.MainActivity`); await sleep(12000); shot('real-app'); note('opens', /Status: ok/.test(t)); await send('input tap 540 2050'); await sleep(1800); shot('real-app-puzzle'); const x = sh('dumpsys activity activities | grep -m1 -i topResumedActivity'); note('stays open', x.includes(APP), x.slice(0, 100)); note('can\'t be debugged', !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(sh(`dumpsys package ${APP}`)));
   await send('input keyevent 3'); await sleep(1500); sh('input swipe 540 1900 540 500 300'); await sleep(2000); shot('app-drawer');
 });
