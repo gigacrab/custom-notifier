@@ -7,21 +7,22 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-PASS  opens  [2999 ms]
+PASS  opens  [4055 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
+beach map: 7 pictures a second, 7 frame callbacks, longest gap 250 ms
 PASS  fills the screen  [411 x 891]
 PASS  can't reach the internet  [Failed to fetch]
 
 == first puzzle, by touch
+puzzle: 10 pictures a second, 12 frame callbacks, longest gap 233 ms
 PASS  progress is written to the app's own file  [copycat]
 
 == the back gesture
 PASS  closes the sheet
 PASS  leaves the puzzle
 PASS  leaves settings
-Failed to write while dumping service activity: Broken pipe
-PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{95154118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{118044908 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  comes back to the same place
 
 == closed and opened again
@@ -29,49 +30,7 @@ PASS  remembers the solved puzzle
 PASS  greets with one friend on the beach
 
 == typing with the keyboard
-FAIL  typing with the keyboard: ran to the end  [locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:38
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:7]
+PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
+PASS  typed text becomes a program  [4]
 
 == all the other puzzles
-FAIL  all the other puzzles: ran to the end  [page.waitForSelector: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('.sheet footer .btn') to be visible
-
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:62:37
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:7]
-
-== saving the test pack
-FAIL  saving the test pack: ran to the end  [locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:49
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:7]
-
-== turned sideways, big text, day colours
-PASS  turning the phone keeps everything
-FAIL  turned sideways, big text, day colours: ran to the end  [locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:299
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1]
-
-== free play
-FAIL  free play: ran to the end  [locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:110
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:1]
-
-== five thousand random touches
-FAIL  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed time=87550ms (0ms mobile, 0ms wifi, 87550ms not connected) ** System appears to have crashed at event 2777 of 50]
-PASS  no errors on the page
-
-== the real app, as it will be installed
-Performing Streamed Install
-Success
-PASS  opens
-Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{53876497 u0 com.littlecrabby.sidestep/.MainActivity t11}]
-PASS  can't be debugged
-
-18 of 24 checks passed
