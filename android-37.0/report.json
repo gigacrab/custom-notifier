@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "3216 ms"
+  "more": "5587 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -25,13 +25,13 @@
   "more": "Failed to fetch"
  },
  {
-  "what": "progress is written to the app's own file",
-  "ok": true,
-  "more": "copycat"
+  "what": "first puzzle, by touch: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:43:116\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:1"
  },
  {
   "what": "closes the sheet",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
@@ -46,8 +46,8 @@
  },
  {
   "what": "then goes to the home screen",
-  "ok": true,
-  "more": "topResumedActivity=ActivityRecord{70971875 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}"
+  "ok": false,
+  "more": "topResumedActivity=ActivityRecord{83015232 u0 com.littlecrabby.sidestep/.MainActivity t9}"
  },
  {
   "what": "comes back to the same place",
@@ -55,29 +55,34 @@
   "more": ""
  },
  {
-  "what": "remembers the solved puzzle",
-  "ok": true,
-  "more": ""
+  "what": "closed and opened again: ran to the end",
+  "ok": false,
+  "more": "TypeError: Cannot read properties of null (reading 'solved')\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:52:248\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:51:1"
  },
  {
-  "what": "greets with one friend on the beach",
+  "what": "the keyboard doesn't cover the button",
   "ok": true,
-  "more": ""
+  "more": "{\"h\":555,\"btn\":540.0476379394531,\"area\":226.61904907226562}"
+ },
+ {
+  "what": "typed text becomes a program",
+  "ok": true,
+  "more": "4"
  },
  {
   "what": "typing with the keyboard: ran to the end",
   "ok": false,
-  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:38\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:7"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.names button').filter({ hasText: /^rakko$/ }) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:58:195\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:1"
  },
  {
   "what": "all the other puzzles: ran to the end",
   "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:62:37\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:7"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.opkey b').filter({ hasText: /^addi$/ }) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at add (/home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:1462:57)\n    at async enter (/home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:1483:44)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:388\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:60:1"
  },
  {
   "what": "saving the test pack: ran to the end",
   "ok": false,
-  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:7"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:71:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:7"
  },
  {
   "what": "turning the phone keeps everything",
@@ -87,17 +92,27 @@
  {
   "what": "turned sideways, big text, day colours: ran to the end",
   "ok": false,
-  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card .btn') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:367\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1"
  },
  {
   "what": "free play: ran to the end",
   "ok": false,
-  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:110\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:1"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.icon[aria-label=\"Programs\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:186\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1"
  },
  {
-  "what": "five thousand random touches: ran to the end",
-  "ok": false,
-  "more": "Error: spawnSync adb ETIMEDOUT\n    at Object.spawnSync (node:internal/child_process:1120:20)\n    at spawnSync (node:child_process:902:24)\n    at execFileSync (node:child_process:945:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:23)\n    at sh (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:100)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:66\n    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:7"
+  "what": "nothing breaks",
+  "ok": true,
+  "more": "5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250"
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page still answers",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "opens",
@@ -107,7 +122,7 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{198754237 u0 com.littlecrabby.sidestep/.MainActivity t12}"
+  "more": "topResumedActivity=ActivityRecord{115851365 u0 com.littlecrabby.sidestep/.MainActivity t11}"
  },
  {
   "what": "can't be debugged",
