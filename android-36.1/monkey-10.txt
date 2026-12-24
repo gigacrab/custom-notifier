@@ -67,13 +67,13 @@ data="10"
 :Sending Trackball (ACTION_MOVE): 0:(4.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
-    //[calendar_time:2026-12-24 18:51:06.579  system_uptime:755501]
+    //[calendar_time:2026-12-24 19:32:35.115  system_uptime:2245682]
     // Sending event #100
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,4.0)
-    //[calendar_time:2026-12-24 18:51:09.014  system_uptime:757931]
+    //[calendar_time:2026-12-24 19:32:35.828  system_uptime:2246387]
     // Sending event #200
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-5.0)
@@ -81,58 +81,58 @@ data="10"
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
-    //[calendar_time:2026-12-24 18:51:12.038  system_uptime:760953]
+    //[calendar_time:2026-12-24 19:32:36.524  system_uptime:2247082]
     // Sending event #300
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,1.0)
-    //[calendar_time:2026-12-24 18:51:14.835  system_uptime:763750]
+    //[calendar_time:2026-12-24 19:32:37.255  system_uptime:2247814]
     // Sending event #400
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-1.0)
 :Sending Trackball (ACTION_UP): 0:(0.0,0.0)
-    //[calendar_time:2026-12-24 18:51:18.120  system_uptime:767036]
+    //[calendar_time:2026-12-24 19:32:38.206  system_uptime:2248765]
     // Sending event #500
 :Sending Trackball (ACTION_MOVE): 0:(-1.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,3.0)
-    //[calendar_time:2026-12-24 18:51:20.595  system_uptime:769511]
+    //[calendar_time:2026-12-24 19:32:39.127  system_uptime:2249686]
     // Sending event #600
 :Sending Trackball (ACTION_MOVE): 0:(1.0,2.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,-2.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,4.0)
-    // Rejecting start of Intent { act=android.intent.action.SHOW_ALARMS cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls } in package com.google.android.deskclock
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,2.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-2.0)
-    //[calendar_time:2026-12-24 18:51:25.440  system_uptime:774356]
+    //[calendar_time:2026-12-24 19:32:41.793  system_uptime:2252352]
     // Sending event #700
 :Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-5.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
-    //[calendar_time:2026-12-24 18:51:28.130  system_uptime:777046]
+    //[calendar_time:2026-12-24 19:32:45.300  system_uptime:2255859]
     // Sending event #800
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-3.0)
-    //[calendar_time:2026-12-24 18:51:30.373  system_uptime:779289]
+    //[calendar_time:2026-12-24 19:32:46.975  system_uptime:2257534]
     // Sending event #900
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-4.0)
-    //[calendar_time:2026-12-24 18:51:32.970  system_uptime:781885]
+    //[calendar_time:2026-12-24 19:32:50.289  system_uptime:2260848]
     // Sending event #1000
-    //[calendar_time:2026-12-24 18:51:32.982  system_uptime:781898]
+    //[calendar_time:2026-12-24 19:32:50.301  system_uptime:2260860]
     // Sending event #1000
 :Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
+    // Rejecting start of Intent { act=android.settings.NOTIFICATION_SETTINGS cmp=com.android.settings/.Settings$ConfigureNotificationSettingsActivity } in package com.android.settings
 :Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-2.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,3.0)
-    //[calendar_time:2026-12-24 18:51:36.288  system_uptime:785203]
+    //[calendar_time:2026-12-24 19:32:51.604  system_uptime:2262162]
     // Sending event #1100
 :Sending Trackball (ACTION_MOVE): 0:(0.0,-5.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
@@ -140,12 +140,12 @@ data="10"
 :Sending Trackball (ACTION_MOVE): 0:(0.0,-1.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
-    //[calendar_time:2026-12-24 18:51:37.659  system_uptime:786575]
+    //[calendar_time:2026-12-24 19:32:52.282  system_uptime:2262841]
     // Sending event #1200
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
 Events injected: 1250
 :Sending rotation degree=0, persist=false
 :Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
-## Network stats: elapsed time=33938ms (0ms mobile, 0ms wifi, 33938ms not connected)
+## Network stats: elapsed time=17884ms (0ms mobile, 0ms wifi, 17884ms not connected)
 // Monkey finished

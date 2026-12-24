@@ -1,13 +1,12 @@
 
 == install and open  (at 0 s)
-load 31.78
-load 35.97
-load 27.91
-load 18.52
-load 12.2
-load 8.04
-load 5.29
-load 3.71
+load 26.48
+load 28.43
+load 21.38
+load 14.37
+load 9.47
+load 6.23
+load 4.11
 16
 36
 Current WebView Update Service state
@@ -15,76 +14,82 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-am start came back after 1908 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1865 WaitTime: 1869 Complete
-PASS  opens  [1865 ms]
+am start came back after 1463 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1425 WaitTime: 1432 Complete
+PASS  opens  [1425 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
-beach map: 6 pictures a second, 6 frame callbacks, longest gap 283 ms
+beach map: 9 pictures a second, 10 frame callbacks, longest gap 217 ms
 PASS  fills the screen  [411 x 891]
 PASS  can't reach the internet  [Failed to fetch]
 
-== first puzzle, by touch  (at 209 s)
-puzzle: 12 pictures a second, 12 frame callbacks, longest gap 133 ms
+== first puzzle, by touch  (at 179 s)
+puzzle: 16 pictures a second, 21 frame callbacks, longest gap 133 ms
 PASS  progress is written to the app's own file  [copycat]
 
-== the back gesture  (at 277 s)
+== the back gesture  (at 234 s)
 PASS  closes the sheet
 PASS  leaves the puzzle
 PASS  leaves settings
 Failed to write while dumping service activity: Broken pipe
-PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{218707059 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{151499138 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  comes back to the same place
 
-== closed and opened again  (at 289 s)
-am start came back after 1825 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1459 WaitTime: 1464 Complete
+== closed and opened again  (at 244 s)
+am start came back after 1581 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1322 WaitTime: 1324 Complete
 PASS  remembers the solved puzzle
 PASS  greets with one friend on the beach
 
-== typing with the keyboard  (at 306 s)
+== typing with the keyboard  (at 256 s)
 PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
 PASS  typed text becomes a program  [4]
-the emulator's own finger: good [[200,300,"touch"]]
+the emulator's own finger: good [[200,600,"touch"]]
 
-== all the other puzzles  (at 386 s)
+== all the other puzzles  (at 323 s)
 screen {"r":1.75,"w":411,"h":891}
 PASS  another screen size keeps the layout  [{"r":1.75,"w":411,"h":891}]
-smaller screen: 12 pictures a second, 12 frame callbacks, longest gap 550 ms
-FAIL  all the other puzzles: ran to the end  [page.waitForSelector: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('.sheet footer .btn') to be visible
+smaller screen: 16 pictures a second, 23 frame callbacks, longest gap 350 ms
+puzzle 3 after 57 s
+puzzle 4 after 111 s
+puzzle 5 after 148 s
+puzzle 6 after 203 s
+puzzle 7 after 271 s
+puzzle 8 after 321 s
+puzzle 9 after 397 s
+puzzle 10 after 420 s
+puzzle 11 after 503 s
+puzzle 12 after 550 s
+puzzle 13 after 627 s
+puzzle 14 after 716 s
+puzzle 15 after 781 s
+puzzle 16 after 884 s
+puzzle 17 after 970 s
+puzzle 18 after 1050 s
+puzzle 19 after 1168 s
+puzzle 20 after 1257 s
+puzzle 21 after 1353 s
+puzzle 22 after 1417 s
+puzzle 23 after 1490 s
+puzzle 24 after 1643 s
+PASS  all 24 solved by touch  [1643 s]
 
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:37
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:10]
+== saving the test pack  (at 1981 s)
+PASS  Android asks where to save it
+PASS  the page says it was saved  [/sdcard/Documents: /sdcard/Download: crabrv-tests.zip]
+/sdcard/Download/crabrv-tests.zip: 1 file pulled, 0 skipped. 86.3 MB/s (324856 bytes in 0.004s)
+PASS  the saved tests pass on PicoRV32  [All 61 tests passed.]
+PASS  cancelling the dialog is fine
 
-== saving the test pack  (at 425 s)
-FAIL  saving the test pack: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.card nav button').nth(3) to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7]
-
-== turned sideways, big text, day colours  (at 441 s)
+== turned sideways, big text, day colours  (at 1999 s)
 screen {"r":2.625,"w":411,"h":891}
 PASS  turning the phone keeps everything
-am start came back after 1697 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1562 WaitTime: 1592 Complete
-FAIL  turned sideways, big text, day colours: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.row .arg').first() to be visible
+am start came back after 1284 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1230 WaitTime: 1251 Complete
+PASS  big text still fits  [0]
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:299
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1]
-
-== free play  (at 515 s)
-PASS  the Mandelbrot set is drawn  [907,200 instructions in 1362 ms]
+== free play  (at 2058 s)
+PASS  the Mandelbrot set is drawn  [907,200 instructions in 961 ms]
 FAIL  the program hears the phone's keyboard  [Terminal]
 
-== five thousand random touches  (at 542 s)
+== five thousand random touches  (at 2082 s)
 screen {"r":1.75,"w":411,"h":891}
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
@@ -95,13 +100,13 @@ PASS  no errors on the page
 PASS  nothing can zoom the page  [1]
 PASS  the page still answers
 
-== the real app, as it will be installed  (at 699 s)
+== the real app, as it will be installed  (at 2201 s)
 PASS  never stopped answering
 Performing Streamed Install
 Success
 PASS  opens
 Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{182833352 u0 com.littlecrabby.sidestep/.MainActivity t11}]
+PASS  stays open  [topResumedActivity=ActivityRecord{17391607 u0 com.littlecrabby.sidestep/.MainActivity t11}]
 PASS  can't be debugged
 
-26 of 30 checks passed
+32 of 33 checks passed

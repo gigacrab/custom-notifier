@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1865 ms"
+  "more": "1425 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{218707059 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{151499138 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -80,14 +80,29 @@
   "more": "{\"r\":1.75,\"w\":411,\"h\":891}"
  },
  {
-  "what": "all the other puzzles: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:10"
+  "what": "all 24 solved by touch",
+  "ok": true,
+  "more": "1643 s"
  },
  {
-  "what": "saving the test pack: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7"
+  "what": "Android asks where to save it",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page says it was saved",
+  "ok": true,
+  "more": "/sdcard/Documents: /sdcard/Download: crabrv-tests.zip"
+ },
+ {
+  "what": "the saved tests pass on PicoRV32",
+  "ok": true,
+  "more": "All 61 tests passed."
+ },
+ {
+  "what": "cancelling the dialog is fine",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "turning the phone keeps everything",
@@ -95,14 +110,14 @@
   "more": ""
  },
  {
-  "what": "turned sideways, big text, day colours: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.row .arg').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1"
+  "what": "big text still fits",
+  "ok": true,
+  "more": "0"
  },
  {
   "what": "the Mandelbrot set is drawn",
   "ok": true,
-  "more": "907,200 instructions in 1362 ms"
+  "more": "907,200 instructions in 961 ms"
  },
  {
   "what": "the program hears the phone's keyboard",
@@ -142,7 +157,7 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{182833352 u0 com.littlecrabby.sidestep/.MainActivity t11}"
+  "more": "topResumedActivity=ActivityRecord{17391607 u0 com.littlecrabby.sidestep/.MainActivity t11}"
  },
  {
   "what": "can't be debugged",
