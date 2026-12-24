@@ -1,5 +1,5 @@
 """Checks that "Open in Obsidian" opens the right note in the real Obsidian app."""
-import sys, time
+import re, sys, time
 import phone
 from phone import NOTE, OUT, adb, find, middle, nodes, note, setup, sh, shot
 
@@ -11,12 +11,19 @@ def look(name):
     print(f"--- {name}:", [((n.get("text") or n.get("content-desc"))[:60], n["bounds"]) for n in nodes() if n.get("text") or n.get("content-desc")][:45], flush=True)
 
 
-def press(*names, wait=5):
-    for w in names:
-        n = find(text=w, wait=wait) or find(has=w, wait=1)
-        if n:
-            x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(4); print("pressed", w, flush=True)
-            return w
+ORDER = [r"Use my existing vault", r"On this device", r"(Open|Select|Choose|Connect|Use|Pick|Browse)\b.*(folder|device|storage).*", r"Device storage", r"Documents", r"Vault",
+         r"USE THIS FOLDER", r"Use this folder", r"ALLOW", r"Allow", r"Trust author.*", r"Continue", r"Get started"]
+
+
+def press(done):
+    """Presses the most useful thing on the first-start screens that was not pressed on the same screen before."""
+    seen = [(t.strip(), n) for n in nodes() for t in [n.get("text") or n.get("content-desc") or ""] if t.strip()]
+    screen = "|".join(t for t, _ in seen)[:300]
+    for want in ORDER:
+        for t, n in seen:
+            if re.fullmatch(want, t) and "Obsidian Sync" not in t and (screen, t) not in done:
+                done.add((screen, t)); x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(5); print("pressed", t, flush=True)
+                return t
 
 
 setup()
@@ -25,8 +32,9 @@ print(sh(f"dumpsys package {OBS} | grep -E 'versionName|scheme|Scheme' | head"))
 sh(f"appops set {OBS} MANAGE_EXTERNAL_STORAGE allow")
 sh("mkdir -p /storage/emulated/0/Documents/Vault/.obsidian; echo {} > /storage/emulated/0/Documents/Vault/.obsidian/app.json; echo 'Another note' > /storage/emulated/0/Documents/Vault/Other.md")
 sh(f"monkey -p {OBS} -c android.intent.category.LAUNCHER 1"); time.sleep(20); look("obsidian-start")
-for k in range(9):
-    w = press("Use my existing vault", "Open folder as vault", "Use existing vault", "Get started", "Device storage", "USE THIS FOLDER", "Use this folder", "ALLOW", "Allow", "Vault", "Documents", "Trust author and enable plugins", "Skip", "Continue", wait=1)
+done = set()
+for k in range(14):
+    w = press(done)
     look(f"obsidian-{k + 1}")
     if not w:
         break

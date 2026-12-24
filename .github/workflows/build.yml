@@ -45,6 +45,7 @@ jobs:
 
   phone:
     needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[only obsidian]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
@@ -87,7 +88,7 @@ jobs:
   # Only when asked for, with [obsidian] in the message: does the button really open the note?
   obsidian:
     needs: build
-    if: contains(github.event.head_commit.message, '[obsidian]')
+    if: contains(github.event.head_commit.message, 'obsidian]')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

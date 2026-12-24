@@ -1,6 +1,7 @@
 package com.littlecrabby.notifier
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.PendingIntent
 import android.content.Intent
@@ -85,6 +86,7 @@ class EditPage : Page() {
         if (on) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ask) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(ask)
     }
 
+    @SuppressLint("GestureBackNavigation")
     @Deprecated("Only used before Android 13")
     override fun onBackPressed() = leave()
 
