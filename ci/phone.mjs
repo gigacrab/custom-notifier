@@ -28,8 +28,14 @@ function touch(p) {
   } });
   return new Proxy(p, { get(t, k) { if (k === 'locator') return (...a) => wrap(t.locator(...a)); const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
 }
+const within = (ms, what, f) => Promise.race([f, new Promise((_, no) => setTimeout(() => no(new Error(`${what} took longer than ${ms / 1000} s`)), ms))]);
+let launches = 0;
 async function launch() {
-  const t = sh(`am start -W -n ${APP}/.MainActivity`); web = await device.webView({ pkg: APP }, { timeout: 40000 }); const p = await web.page(); p.errors ||= []; p.on('pageerror', (e) => { p.errors.push(e.message); console.log('PAGE ERROR', e.stack); }); await p.waitForSelector('.home, .puzzle', { timeout: 20000 }); page = touch(p); return t;
+  adb('logcat', '-c'); const t0 = Date.now(), t = sh(`am start -W -n ${APP}/.MainActivity`); console.log(`am start came back after ${Date.now() - t0} ms: ${t.replace(/\s+/g, ' ').slice(0, 200)}`);
+  try { return await connect(t); } catch (e) { shot('no-connection'); writeFileSync(`${OUT}/no-connection-${++launches}.txt`, adb('logcat', '-d').toString().split('\n').filter((l) => /sidestep|chromium|WebView|ActivityTaskManager|WindowManager|AndroidRuntime|FATAL|splash/i.test(l)).slice(-400).join('\n')); console.log(sh('cat /proc/net/unix | grep webview || true')); throw e; }
+}
+async function connect(t) {
+  web = await within(60000, 'finding the page', device.webView({ pkg: APP }, { timeout: 40000 })); const p = await within(40000, 'connecting to the page', web.page()); p.errors ||= []; p.on('pageerror', (e) => { p.errors.push(e.message); console.log('PAGE ERROR', e.stack); }); await p.waitForSelector('.home, .puzzle', { timeout: 20000 }); page = touch(p); return t;
 }
 const speed = async (want) => { for (let k = 0; k < 5 && (await page.locator('.speed').textContent()) !== want; k++) await page.locator('.speed').tap(); };
 const smooth = async (what) => { const r = await page.evaluate(() => new Promise((done) => { const proto = CanvasRenderingContext2D.prototype, was = proto.setTransform, c = document.querySelector('canvas'); let n = 0, spent = 0, t0 = performance.now(), raf = 0, last = t0, worst = 0; proto.setTransform = function (...a) { if (this.canvas === c) n++; return was.apply(this, a); }; const tick = (t) => { raf++; worst = Math.max(worst, t - last); last = t; if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else { proto.setTransform = was; done({ pictures: Math.round(n / 4), callbacks: Math.round(raf / 4), worst: Math.round(worst) }); } }; requestAnimationFrame(tick); })); console.log(`${what}: ${r.pictures} pictures a second, ${r.callbacks} frame callbacks, longest gap ${r.worst} ms`); return r; };
