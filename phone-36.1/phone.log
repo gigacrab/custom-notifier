@@ -8,9 +8,7 @@ Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-PASS  test note written  [total 16
--rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 15:19 Shopping.md
--rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 15:19 To-do.md]
+FAIL  test note written  [ls: /storage/emulated/0/Documents/Vault: No such file or directory]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -22,40 +20,42 @@ PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 
 PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
-== edit_table: Tries different texts and different ways of answering, and counts crashes of the phone's own bar
-   way 0, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
-FAIL  way 0  [6 of 7 right, 0 crashes of the phone's own bar]
-   way 1, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  way 1  [7 of 7 right, 0 crashes of the phone's own bar]
-   way 2, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  way 2  [7 of 7 right, 0 crashes of the phone's own bar]
-   way 3, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
-   way 3, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-FAIL  way 3  [6 of 7 right, 0 crashes of the phone's own bar]
+== edit_rows: Edits the same notification three times in a row, with different ways of answering, and counts crashes of the phone's own bar
+   way 0, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 4, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 4, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 4, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, edit 1: {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   way 0 stopped: TypeError("'NoneType' object is not subscriptable")
+   way 1, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, edit 1: {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   way 3 stopped: TypeError("'NoneType' object is not subscriptable")
+   way 4, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 4, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 4, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  way 0  [3 of 4 right, 0 crashes of the phone's own bar]
+PASS  way 1  [6 of 6 right, 0 crashes of the phone's own bar]
+PASS  way 2  [6 of 6 right, 0 crashes of the phone's own bar]
+FAIL  way 3  [3 of 4 right, 0 crashes of the phone's own bar]
+PASS  way 4  [6 of 6 right, 0 crashes of the phone's own bar]
 
-9 of 11 checks passed
- - way 0 6 of 7 right, 0 crashes of the phone's own bar
- - way 3 6 of 7 right, 0 crashes of the phone's own bar
+9 of 12 checks passed
+ - test note written ls: /storage/emulated/0/Documents/Vault: No such file or directory
+ - way 0 3 of 4 right, 0 crashes of the phone's own bar
+ - way 3 3 of 4 right, 0 crashes of the phone's own bar
