@@ -409,9 +409,14 @@ class Inbox : BroadcastReceiver() {
             SET_TITLE, SET_TEXT -> {
                 val words = RemoteInput.getResultsFromIntent(i)?.getCharSequence("words")?.toString()?.trim()
                 if (!words.isNullOrEmpty()) Store.change(c, id) { if (i.action == SET_TITLE) it.copy(title = words) else it.copy(text = words, live = it.live?.copy(ticks = emptySet())) }
-                show(c, id, Mode.NORMAL)
                 val pending = goAsync()
-                Poster.repeat(c, id) { pending.finish() }
+                val hand = Handler(Looper.getMainLooper())
+                when (android.provider.Settings.Global.getInt(c.contentResolver, "cn_try", 0)) {   // EXPERIMENT, to be removed
+                    0 -> { show(c, id, Mode.NORMAL); Poster.repeat(c, id) { pending.finish() } }
+                    1 -> { show(c, id, Mode.EDIT); hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1500) }
+                    2 -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1000)
+                    else -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 2500)
+                }
             }
             GONE -> {
                 val item = Store.item(c, id) ?: return

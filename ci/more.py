@@ -126,24 +126,24 @@ def edit_in_bar():
     shade(False)
 
 
-def edit_many():
-    """Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong"""
-    # Android 17's own bar can crash while its text box empties itself. This shows how often, and when.
-    for by_touch in (True, False, True):
-        rows = []
-        for k in range(8):
-            now = re.search(r"\((Locker 14 before 20:00[^)]*)\)", titled("Locker 14") or "")
-            now = now[1] if now else "Locker 14 before 20:00"
-            if len(now) > 60:   # start again with a short text
-                shade(False); make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
-                front(); rows_ = [n for n in nodes() if n.get("text") == "Pick up parcel"]   # finish the older one
-                if len(rows_) > 1: x, y = middle(rows_[-1]); sh(f"input tap 960 {y}"); time.sleep(1)
+TEXTS = [("Locker 14 before 20:00 again", " again"), ("Locker 14 before 20:00 again", " today"), ("Take the blue bag to the lab", " today"),
+         ("Buy milk", " and eggs"), ("Call home", " home"), ("Read", " more"), ("Take the blue bag to the lab", " at nine")]
+
+
+def edit_table():
+    """Tries different texts and different ways of answering, and counts crashes of the phone's own bar"""
+    for how in (0, 1, 2, 3):
+        sh(f"settings put global cn_try {how}"); rows = []
+        for k, (old, more) in enumerate(TEXTS):
             try:
-                r = edit_once(now, now + " again", by_touch)
+                shade(False); make(f"Try {how}{k}", old); tap(text="Send now", cls="Button"); time.sleep(2.5)
+                r = edit_once(old, old + more)
+                shade(False); front(); n = find(text="Done", cls="Button", wait=3)
+                if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.8)
             except Exception as e:
-                r = {"stopped": repr(e)[:80], "shown": False, "saved": False, "crashed": None}; shot("many-stopped")
-            rows.append(r); print("  ", "touch" if by_touch else "keys", k + 1, r, flush=True)
-        note(f"edits {'by touch' if by_touch else 'with a hardware keyboard'}", all(r["shown"] and r["saved"] for r in rows),
+                r = {"stopped": repr(e)[:80], "shown": False, "saved": False, "crashed": None}; shot("table-stopped")
+            rows.append(r); print(f"   way {how}, {len(old + more)} letters, {old + more!r}:", r, flush=True)
+        note(f"way {how}", all(r["shown"] and r["saved"] and not r["crashed"] for r in rows),
              f"{sum(bool(r['shown'] and r['saved']) for r in rows)} of {len(rows)} right, {sum(bool(r['crashed']) for r in rows)} crashes of the phone's own bar")
 
 
@@ -412,4 +412,4 @@ def access_lost():
 
 
 MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
-EXTRA = [edit_many]   # only when asked for by name
+EXTRA = [edit_table]   # only when asked for by name
