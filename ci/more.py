@@ -149,7 +149,7 @@ def backup():
         text = sh(f"cat '{where[0]}'")
         note("it holds the notifications and the own icon", '"Own icon"' in text and "-full.png" in text, len(text))
         seek(text="Import"); tap(text="Import"); time.sleep(2)
-        tap(has="custom-notifier", wait=6); time.sleep(2.5); shot("imported")
+        tap(has="custom-notifier", wait=6, last=True); time.sleep(2.5); shot("imported")
         tap(desc="Notifications"); time.sleep(1); shot("front-imported")
         note("importing adds them", len([n for n in nodes() if n.get("text") == "Own icon"]) >= 1)
 
