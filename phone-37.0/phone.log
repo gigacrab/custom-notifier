@@ -8,9 +8,9 @@ Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-FAIL  test note written  [total 16
--rw-rw---- 1 u0_a231 media_rw  54 2026-12-24 16:12 .syncthing.Shopping.md.tmp
--rw-rw---- 1 u0_a231 media_rw 398 2026-12-24 16:12 .syncthing.To-do.md.tmp]
+PASS  test note written  [total 16
+-rw-rw---- 1 u0_a231 media_rw  54 2026-12-24 16:29 Shopping.md
+-rw-rw---- 1 u0_a231 media_rw 398 2026-12-24 16:29 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -24,21 +24,20 @@ PASS  it has Edit, Snooze and Done
 
 == edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
    Chat one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-FAIL  Chat one: edited four times in a row  [RuntimeError('not on screen: Cancel')]
-FAIL  Pinned one: edited four times in a row  [TypeError("'NoneType' object is not subscriptable")]
-   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
-   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
-   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
-FAIL  Coloured one: edited four times in a row  [0 of 3 texts right, 0 crashes of the phone's own bar]
-   Logo one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Chat one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Chat one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Chat one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+   Pinned one 1 {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Pinned one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Pinned one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Pinned one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Coloured one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+   Logo one 1 {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    Logo one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    Logo one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
 PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
 
-7 of 11 checks passed
- - test note written total 16
--rw-rw---- 1 u0_a231 media_rw  54 2026-12-24 16:12 .syncthing.Shopping.md.tmp
--rw-rw---- 1 u0_a231 media_rw 398 2026-12-24 16:12 .syncthing.To-do.md.tmp
- - Chat one: edited four times in a row RuntimeError('not on screen: Cancel')
- - Pinned one: edited four times in a row TypeError("'NoneType' object is not subscriptable")
- - Coloured one: edited four times in a row 0 of 3 texts right, 0 crashes of the phone's own bar
+11 of 11 checks passed
