@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1466 ms"
+  "more": "1411 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{258648589 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{31139259 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -75,29 +75,74 @@
   "more": "4"
  },
  {
-  "what": "progress from an earlier day: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('.home, .puzzle') to be visible\n\n    at connect (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:287)\n    at async launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:36:16)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:457\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:12"
+  "what": "comes back with all 24 solved",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "saving the test pack: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Target page, context or browser has been closed\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:28:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7"
+  "what": "the last puzzle runs",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "turned sideways, big text, day colours: ran to the end",
-  "ok": false,
-  "more": "page.evaluate: Target page, context or browser has been closed\n    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:100:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1"
+  "what": "Android asks where to save it",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "free play: ran to the end",
-  "ok": false,
-  "more": "locator.count: Target page, context or browser has been closed\n    at Proxy.<anonymous> (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:29:91)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:107:40\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:105:7"
+  "what": "the page says it was saved",
+  "ok": true,
+  "more": "/sdcard/Documents: /sdcard/Download: crabrv-tests.zip"
  },
  {
-  "what": "five thousand random touches: ran to the end",
-  "ok": false,
-  "more": "page.evaluate: Target page, context or browser has been closed\n    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:111:1"
+  "what": "the saved tests pass on PicoRV32",
+  "ok": true,
+  "more": "All 61 tests passed."
+ },
+ {
+  "what": "cancelling the dialog is fine",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "turning the phone keeps everything",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text still fits",
+  "ok": true,
+  "more": "0"
+ },
+ {
+  "what": "the Mandelbrot set is drawn",
+  "ok": true,
+  "more": "907,200 instructions in 491 ms"
+ },
+ {
+  "what": "the program hears the phone's keyboard",
+  "ok": true,
+  "more": "HELLO"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": true,
+  "more": "5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250"
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing can zoom the page",
+  "ok": true,
+  "more": "1"
+ },
+ {
+  "what": "the page still answers",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "never stopped answering",
@@ -112,7 +157,7 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{106245884 u0 com.littlecrabby.sidestep/.MainActivity t11}"
+  "more": "topResumedActivity=ActivityRecord{25144520 u0 com.littlecrabby.sidestep/.MainActivity t12}"
  },
  {
   "what": "can't be debugged",
