@@ -1,12 +1,12 @@
 
 == install and open  (at 0 s)
-load 26.48
-load 28.43
-load 21.38
-load 14.37
-load 9.47
-load 6.23
-load 4.11
+load 30.99
+load 31.47
+load 24.3
+load 16.01
+load 10.68
+load 7.04
+load 4.63
 16
 36
 Current WebView Update Service state
@@ -14,99 +14,84 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-am start came back after 1463 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1425 WaitTime: 1432 Complete
-PASS  opens  [1425 ms]
+am start came back after 1500 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1466 WaitTime: 1467 Complete
+PASS  opens  [1466 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
-beach map: 9 pictures a second, 10 frame callbacks, longest gap 217 ms
+beach map: 7 pictures a second, 11 frame callbacks, longest gap 267 ms
 PASS  fills the screen  [411 x 891]
 PASS  can't reach the internet  [Failed to fetch]
 
-== first puzzle, by touch  (at 179 s)
-puzzle: 16 pictures a second, 21 frame callbacks, longest gap 133 ms
+== first puzzle, by touch  (at 192 s)
+puzzle: 14 pictures a second, 15 frame callbacks, longest gap 133 ms
 PASS  progress is written to the app's own file  [copycat]
 
-== the back gesture  (at 234 s)
+== the back gesture  (at 253 s)
 PASS  closes the sheet
 PASS  leaves the puzzle
 PASS  leaves settings
 Failed to write while dumping service activity: Broken pipe
-PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{151499138 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{258648589 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  comes back to the same place
 
-== closed and opened again  (at 244 s)
-am start came back after 1581 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1322 WaitTime: 1324 Complete
+== closed and opened again  (at 264 s)
+am start came back after 1371 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1278 WaitTime: 1286 Complete
 PASS  remembers the solved puzzle
 PASS  greets with one friend on the beach
 
-== typing with the keyboard  (at 256 s)
+== typing with the keyboard  (at 280 s)
 PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
 PASS  typed text becomes a program  [4]
-the emulator's own finger: good [[200,600,"touch"]]
 
-== all the other puzzles  (at 323 s)
-screen {"r":1.75,"w":411,"h":891}
-PASS  another screen size keeps the layout  [{"r":1.75,"w":411,"h":891}]
-smaller screen: 16 pictures a second, 23 frame callbacks, longest gap 350 ms
-puzzle 3 after 57 s
-puzzle 4 after 111 s
-puzzle 5 after 148 s
-puzzle 6 after 203 s
-puzzle 7 after 271 s
-puzzle 8 after 321 s
-puzzle 9 after 397 s
-puzzle 10 after 420 s
-puzzle 11 after 503 s
-puzzle 12 after 550 s
-puzzle 13 after 627 s
-puzzle 14 after 716 s
-puzzle 15 after 781 s
-puzzle 16 after 884 s
-puzzle 17 after 970 s
-puzzle 18 after 1050 s
-puzzle 19 after 1168 s
-puzzle 20 after 1257 s
-puzzle 21 after 1353 s
-puzzle 22 after 1417 s
-puzzle 23 after 1490 s
-puzzle 24 after 1643 s
-PASS  all 24 solved by touch  [1643 s]
+== progress from an earlier day  (at 349 s)
+p.json: 1 file pushed, 0 skipped. 66.2 MB/s (8258 bytes in 0.000s)
+am start came back after 1547 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1327 WaitTime: 1329 Complete
+0000000000000000: 00000002 00000000 00010000 0001 01 58214 @webview_devtools_remote_8576
+FAIL  progress from an earlier day: ran to the end  [page.waitForSelector: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('.home, .puzzle') to be visible
 
-== saving the test pack  (at 1981 s)
-PASS  Android asks where to save it
-PASS  the page says it was saved  [/sdcard/Documents: /sdcard/Download: crabrv-tests.zip]
-/sdcard/Download/crabrv-tests.zip: 1 file pulled, 0 skipped. 86.3 MB/s (324856 bytes in 0.004s)
-PASS  the saved tests pass on PicoRV32  [All 61 tests passed.]
-PASS  cancelling the dialog is fine
+    at connect (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:287)
+    at async launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:36:16)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:457
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:12]
 
-== turned sideways, big text, day colours  (at 1999 s)
-screen {"r":2.625,"w":411,"h":891}
-PASS  turning the phone keeps everything
-am start came back after 1284 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1230 WaitTime: 1251 Complete
-PASS  big text still fits  [0]
+== saving the test pack  (at 354 s)
+FAIL  saving the test pack: ran to the end  [locator.waitFor: Target page, context or browser has been closed
+    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:28:57)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7]
 
-== free play  (at 2058 s)
-PASS  the Mandelbrot set is drawn  [907,200 instructions in 961 ms]
-FAIL  the program hears the phone's keyboard  [Terminal]
+== turned sideways, big text, day colours  (at 355 s)
+FAIL  turned sideways, big text, day colours: ran to the end  [page.evaluate: Target page, context or browser has been closed
+    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:100:3
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1]
 
-== five thousand random touches  (at 2082 s)
-screen {"r":1.75,"w":411,"h":891}
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-PASS  nothing breaks  [5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250]
-PASS  no errors on the page
-PASS  nothing can zoom the page  [1]
-PASS  the page still answers
+== free play  (at 359 s)
+FAIL  free play: ran to the end  [locator.count: Target page, context or browser has been closed
+    at Proxy.<anonymous> (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:29:91)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:107:40
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:105:7]
 
-== the real app, as it will be installed  (at 2201 s)
+== five thousand random touches  (at 360 s)
+FAIL  five thousand random touches: ran to the end  [page.evaluate: Target page, context or browser has been closed
+    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:3
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:111:1]
+
+== the real app, as it will be installed  (at 366 s)
 PASS  never stopped answering
 Performing Streamed Install
 Success
 PASS  opens
 Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{17391607 u0 com.littlecrabby.sidestep/.MainActivity t11}]
+PASS  stays open  [topResumedActivity=ActivityRecord{106245884 u0 com.littlecrabby.sidestep/.MainActivity t11}]
 PASS  can't be debugged
 
-32 of 33 checks passed
+19 of 24 checks passed
