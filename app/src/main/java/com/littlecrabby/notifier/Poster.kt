@@ -169,7 +169,8 @@ object Poster {
         }
 
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
-        if (chat(c, item) && talk(c, b, item, title, lines, live.since)) {
+        val trial = mode == Mode.EDIT && android.provider.Settings.Global.getInt(c.contentResolver, "cn_try", 0) == 4   // EXPERIMENT, to be removed
+        if (!trial && chat(c, item) && talk(c, b, item, title, lines, live.since)) {
             // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
@@ -412,7 +413,7 @@ class Inbox : BroadcastReceiver() {
                 val pending = goAsync()
                 val hand = Handler(Looper.getMainLooper())
                 when (android.provider.Settings.Global.getInt(c.contentResolver, "cn_try", 0)) {   // EXPERIMENT, to be removed
-                    0 -> { show(c, id, Mode.NORMAL); Poster.repeat(c, id) { pending.finish() } }
+                    0, 4 -> { show(c, id, Mode.NORMAL); Poster.repeat(c, id) { pending.finish() } }
                     1 -> { show(c, id, Mode.EDIT); hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1500) }
                     2 -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1000)
                     else -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 2500)

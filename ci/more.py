@@ -126,23 +126,24 @@ def edit_in_bar():
     shade(False)
 
 
-TEXTS = [("Locker 14 before 20:00 again", " again"), ("Locker 14 before 20:00 again", " today"), ("Take the blue bag to the lab", " today"),
-         ("Buy milk", " and eggs"), ("Call home", " home"), ("Read", " more"), ("Take the blue bag to the lab", " at nine")]
-
-
-def edit_table():
-    """Tries different texts and different ways of answering, and counts crashes of the phone's own bar"""
-    for how in (0, 1, 2, 3):
-        sh(f"settings put global cn_try {how}"); rows = []
-        for k, (old, more) in enumerate(TEXTS):
+def edit_rows():
+    """Edits the same notification three times in a row, with different ways of answering, and counts crashes of the phone's own bar"""
+    totals = {}
+    for turn in range(2):
+        for how in (0, 1, 2, 3, 4):
+            sh(f"settings put global cn_try {how}")
+            now = "Locker 14 before 20:00"
             try:
-                shade(False); make(f"Try {how}{k}", old); tap(text="Send now", cls="Button"); time.sleep(2.5)
-                r = edit_once(old, old + more)
+                shade(False); make(f"Try {how}{turn}", now); tap(text="Send now", cls="Button"); time.sleep(2.5)
+                for k in range(3):
+                    r = edit_once(now, now + " again")
+                    totals.setdefault(how, []).append(r); print(f"   way {how}, edit {k + 1}:", r, flush=True)
+                    if r["saved"]: now += " again"
                 shade(False); front(); n = find(text="Done", cls="Button", wait=3)
                 if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.8)
             except Exception as e:
-                r = {"stopped": repr(e)[:80], "shown": False, "saved": False, "crashed": None}; shot("table-stopped")
-            rows.append(r); print(f"   way {how}, {len(old + more)} letters, {old + more!r}:", r, flush=True)
+                print(f"   way {how} stopped:", repr(e)[:200], flush=True); shot("rows-stopped")
+    for how, rows in totals.items():
         note(f"way {how}", all(r["shown"] and r["saved"] and not r["crashed"] for r in rows),
              f"{sum(bool(r['shown'] and r['saved']) for r in rows)} of {len(rows)} right, {sum(bool(r['crashed']) for r in rows)} crashes of the phone's own bar")
 
@@ -412,4 +413,4 @@ def access_lost():
 
 
 MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
-EXTRA = [edit_table]   # only when asked for by name
+EXTRA = [edit_rows]   # only when asked for by name
