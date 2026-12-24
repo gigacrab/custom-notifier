@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a202 media_rw  54 2026-12-24 13:22 Shopping.md
--rw-rw---- 1 u0_a202 media_rw 398 2026-12-24 13:22 To-do.md]
+-rw-rw---- 1 u0_a208 media_rw  54 2026-12-24 13:54 Shopping.md
+-rw-rw---- 1 u0_a208 media_rw 398 2026-12-24 13:54 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -21,7 +21,7 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a226/1: 2fadac4 com.littlecrabby.notifier/.WatchJob
+jobs:   JOB #u0a226/1: e63d37f com.littlecrabby.notifier/.WatchJob
     u0a226 tag=*job*r/com.littlecrabby.notifier/.WatchJob
     Source: uid=u0a226 user=0 pkg=com.littlecrabby.notifier
     JobInfo:
@@ -43,32 +43,32 @@ jobs:   JOB #u0a226/1: 2fadac4 com.littlecrabby.notifier/.WatchJob
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -50s84ms = FLEXIBILITY [0x200000]
-      -50s84ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -50s84ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -50s84ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -51s819ms = FLEXIBILITY [0x200000]
+      -51s819ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -51s819ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -51s819ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
     Uid: active
     Tracking: CONTENT QUOTA
     Implicit constraints:
 
-PASS  refresh, sync 1  [576 ms, app was closed]
+PASS  refresh, sync 1  [599 ms, app was closed]
 PASS  refresh, sync 2  [566 ms, app was closed]
-PASS  refresh, sync 3  [570 ms, app was closed]
-PASS  refresh, sync 4  [560 ms, app was closed]
-PASS  refresh, sync 5  [588 ms, app was closed]
-PASS  refresh, sync 6  [523 ms, app was running]
-PASS  refresh, noscan 1  [594 ms, app was closed]
-PASS  refresh, noscan 2  [611 ms, app was closed]
-PASS  refresh, noscan 3  [574 ms, app was closed]
-PASS  refresh, edit 1  [18237 ms, app was closed]
-PASS  refresh, edit 2  [45068 ms, app was closed]
-PASS  refresh, hidden 1  [563 ms, app was closed]
-PASS  refresh, hidden 2  [591 ms, app was closed]
-PASS  refresh, hidden 3  [572 ms, app was closed]
-refresh times: {'sync': [576, 566, 570, 560, 588, 523], 'noscan': [594, 611, 574], 'edit': [18237, 45068], 'hidden': [563, 591, 572]}
+PASS  refresh, sync 3  [592 ms, app was closed]
+PASS  refresh, sync 4  [574 ms, app was closed]
+PASS  refresh, sync 5  [570 ms, app was closed]
+PASS  refresh, sync 6  [572 ms, app was closed]
+PASS  refresh, noscan 1  [565 ms, app was closed]
+PASS  refresh, noscan 2  [564 ms, app was closed]
+PASS  refresh, noscan 3  [554 ms, app was closed]
+PASS  refresh, edit 1  [14849 ms, app was closed]
+PASS  refresh, edit 2  [45153 ms, app was closed]
+PASS  refresh, hidden 1  [560 ms, app was closed]
+PASS  refresh, hidden 2  [571 ms, app was closed]
+PASS  refresh, hidden 3  [579 ms, app was closed]
+refresh times: {'sync': [599, 566, 592, 574, 570, 572], 'noscan': [565, 564, 554], 'edit': [14849, 45153], 'hidden': [560, 571, 579]}
 
 == asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [2988 ms after waking]
+PASS  refresh after waking  [432 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
@@ -85,7 +85,7 @@ PASS  its own buttons come back
 == snooze_and_done: Snoozes, comes back, and is finished with Done
 PASS  snooze hides it
 PASS  the app says when it returns
-PASS  it comes back after the snooze, without the exact alarm permission  [about 0.1 s late]
+PASS  it comes back after the snooze, without the exact alarm permission  [about 0.2 s late]
 PASS  Done removes it
 PASS  the front page keeps up with the bar
 PASS  nothing is left planned
@@ -109,7 +109,7 @@ PASS  both arrive
 
 == countdown: Sends a notification with a countdown
 PASS  the notification counts down
-FAIL  it says when time is up  [about None s late]
+PASS  it says when time is up  [about 0.2 s late]
 PASS  Done in the app removes it
 
 == own_icon: Uses a picture from the phone as the icon
@@ -137,15 +137,14 @@ PASS  a missing note keeps its last copy and says so
 
 == schedule: Schedules a notification and moves the clock to that time
 PASS  the next times are shown
-PASS  an exact alarm is set  [    RTC_WAKEUP #16: Alarm{bf1e3e4 type 0 origWhen 1798124400000 whenElapsed 3808653 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+42m]
+PASS  an exact alarm is set  [    RTC_WAKEUP #10: Alarm{bf0126 type 0 origWhen 1798124400000 whenElapsed 1891008 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+12m1]
 PASS  the app knows the next time  [[1798124400000]]
-PASS  it arrives at the planned time, with the app closed  [1010 ms after the minute]
+PASS  it arrives at the planned time, with the app closed  [1011 ms after the minute]
 PASS  the next day is planned  [[1798210800000]]
 
 == restart: Restarts the phone
 PASS  notifications come back after a restart  [[3, 4, 5, 6, 10, 21] -> [3, 4, 5, 6, 10, 21]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #19: Alarm{6385140 type 0 origWhen 1798124400000 whenElapsed 4637765 com.littlecrabby.notifier}]
+PASS  schedules come back after a restart  [RTC_WAKEUP #16: Alarm{964f1a4 type 0 origWhen 1798124400000 whenElapsed 2817582 com.littlecrabby.notifier}]
 PASS  the note is watched again after a restart
 
-62 of 63 checks passed
- - it says when time is up about None s late
+63 of 63 checks passed

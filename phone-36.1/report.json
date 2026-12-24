@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a202 media_rw  54 2026-12-24 13:22 Shopping.md\n-rw-rw---- 1 u0_a202 media_rw 398 2026-12-24 13:22 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a208 media_rw  54 2026-12-24 13:54 Shopping.md\n-rw-rw---- 1 u0_a208 media_rw 398 2026-12-24 13:54 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -27,7 +27,7 @@
  {
   "check": "refresh, sync 1",
   "ok": true,
-  "detail": "576 ms, app was closed"
+  "detail": "599 ms, app was closed"
  },
  {
   "check": "refresh, sync 2",
@@ -37,67 +37,67 @@
  {
   "check": "refresh, sync 3",
   "ok": true,
-  "detail": "570 ms, app was closed"
+  "detail": "592 ms, app was closed"
  },
  {
   "check": "refresh, sync 4",
   "ok": true,
-  "detail": "560 ms, app was closed"
+  "detail": "574 ms, app was closed"
  },
  {
   "check": "refresh, sync 5",
   "ok": true,
-  "detail": "588 ms, app was closed"
+  "detail": "570 ms, app was closed"
  },
  {
   "check": "refresh, sync 6",
   "ok": true,
-  "detail": "523 ms, app was running"
+  "detail": "572 ms, app was closed"
  },
  {
   "check": "refresh, noscan 1",
   "ok": true,
-  "detail": "594 ms, app was closed"
+  "detail": "565 ms, app was closed"
  },
  {
   "check": "refresh, noscan 2",
   "ok": true,
-  "detail": "611 ms, app was closed"
+  "detail": "564 ms, app was closed"
  },
  {
   "check": "refresh, noscan 3",
   "ok": true,
-  "detail": "574 ms, app was closed"
+  "detail": "554 ms, app was closed"
  },
  {
   "check": "refresh, edit 1",
   "ok": true,
-  "detail": "18237 ms, app was closed"
+  "detail": "14849 ms, app was closed"
  },
  {
   "check": "refresh, edit 2",
   "ok": true,
-  "detail": "45068 ms, app was closed"
+  "detail": "45153 ms, app was closed"
  },
  {
   "check": "refresh, hidden 1",
   "ok": true,
-  "detail": "563 ms, app was closed"
+  "detail": "560 ms, app was closed"
  },
  {
   "check": "refresh, hidden 2",
   "ok": true,
-  "detail": "591 ms, app was closed"
+  "detail": "571 ms, app was closed"
  },
  {
   "check": "refresh, hidden 3",
   "ok": true,
-  "detail": "572 ms, app was closed"
+  "detail": "579 ms, app was closed"
  },
  {
   "check": "refresh after waking",
   "ok": true,
-  "detail": "2988 ms after waking"
+  "detail": "432 ms after waking"
  },
  {
   "check": "a notification is sent",
@@ -152,7 +152,7 @@
  {
   "check": "it comes back after the snooze, without the exact alarm permission",
   "ok": true,
-  "detail": "about 0.1 s late"
+  "detail": "about 0.2 s late"
  },
  {
   "check": "Done removes it",
@@ -221,8 +221,8 @@
  },
  {
   "check": "it says when time is up",
-  "ok": false,
-  "detail": "about None s late"
+  "ok": true,
+  "detail": "about 0.2 s late"
  },
  {
   "check": "Done in the app removes it",
@@ -282,7 +282,7 @@
  {
   "check": "an exact alarm is set",
   "ok": true,
-  "detail": "    RTC_WAKEUP #16: Alarm{bf1e3e4 type 0 origWhen 1798124400000 whenElapsed 3808653 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+42m"
+  "detail": "    RTC_WAKEUP #10: Alarm{bf0126 type 0 origWhen 1798124400000 whenElapsed 1891008 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+12m1"
  },
  {
   "check": "the app knows the next time",
@@ -292,7 +292,7 @@
  {
   "check": "it arrives at the planned time, with the app closed",
   "ok": true,
-  "detail": "1010 ms after the minute"
+  "detail": "1011 ms after the minute"
  },
  {
   "check": "the next day is planned",
@@ -307,7 +307,7 @@
  {
   "check": "schedules come back after a restart",
   "ok": true,
-  "detail": "RTC_WAKEUP #19: Alarm{6385140 type 0 origWhen 1798124400000 whenElapsed 4637765 com.littlecrabby.notifier}"
+  "detail": "RTC_WAKEUP #16: Alarm{964f1a4 type 0 origWhen 1798124400000 whenElapsed 2817582 com.littlecrabby.notifier}"
  },
  {
   "check": "the note is watched again after a restart",
