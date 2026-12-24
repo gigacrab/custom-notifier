@@ -149,7 +149,8 @@ object Poster {
             else b.setSubText("Time is up").setWhen(live.timerAt)
         }
 
-        if (chat(c, item) && talk(c, b, item, title, if (item.checklist) SpannableStringBuilder(short).append('\n').append(body) else body, live.since)) {
+        val lines = listOfNotNull(if (item.timer == Timer.COUNTDOWN && live.timerAt <= now) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
+        if (chat(c, item) && talk(c, b, item, title, lines, live.since)) {
             // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
@@ -158,7 +159,7 @@ object Poster {
 
         if (pinned) {
             b.addExtras(Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
-            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(10).trim())
+            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(brief(title))
         } else if (item.ink != 0 || item.ground != 0) {
             b.setStyle(Notification.DecoratedCustomViewStyle())
             b.setCustomContentView(card(c, item, title, short, 1))
@@ -179,7 +180,11 @@ object Poster {
     }
 
     /** Turns it into a chat with one message, from somebody whose name is the title and whose picture is the icon. */
-    private fun talk(c: Context, b: Notification.Builder, item: Item, title: String, words: CharSequence, at: Long): Boolean = runCatching {
+    private fun talk(c: Context, b: Notification.Builder, item: Item, title: String, lines: List<CharSequence>, at: Long): Boolean = runCatching {
+        val words = SpannableStringBuilder()
+        lines.forEach { if (words.isNotEmpty()) words.append('\n'); words.append(it) }
+        // Folded, only the first line shows, and Android cuts its end off when more lines follow. These spaces are there to be cut instead of letters.
+        words.indexOf('\n').let { if (it > 0) words.insert(it, "\u00A0\u00A0\u00A0\u00A0") }
         val key = "item_${item.id}"
         val face = Icon.createWithAdaptiveBitmap(Images.face(c, item))
         val from = Person.Builder().setKey(key).setName(title).setIcon(face).build()
@@ -189,6 +194,9 @@ object Poster {
         )
         b.setShortcutId(key).setStyle(Notification.MessagingStyle(Person.Builder().setName("Me").build()).addMessage(words, at, from))
     }.onFailure { android.util.Log.w("Notifier", it) }.isSuccess
+
+    /** As many whole words as fit in the small label in the status bar. */
+    fun brief(title: String): String = if (title.length <= 10) title else title.take(11).substringBeforeLast(' ', "").trim().ifEmpty { title.take(10) }
 
     /** "30 min", "1 hour", and the evening, or tomorrow morning when it is already late. */
     private fun snoozes(c: Context): List<Pair<String, Int>> {
@@ -270,6 +278,7 @@ object Poster {
         if (item.ground != 0) {
             v.setInt(R.id.root, "setBackgroundColor", item.ground)
             v.setViewOutlinePreferredRadius(R.id.root, 14f, TypedValue.COMPLEX_UNIT_DIP)
+            if (most == 1) { val dp = c.resources.displayMetrics.density; v.setViewPadding(R.id.root, (12 * dp).toInt(), dp.toInt(), (12 * dp).toInt(), dp.toInt()) }   // folded, there is only just room for two lines
         } else v.setViewPadding(R.id.root, 0, 0, 0, 0)
         if (ink != 0) { v.setTextColor(R.id.title, ink); v.setTextColor(R.id.text, ink) }
         return v

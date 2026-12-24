@@ -108,6 +108,16 @@ def leaving():
     note("it doesn't ask when nothing changed", find(text="Discard", wait=1) is None and find(text="Half an idea", wait=3) is not None)
 
 
+def short_and_long():
+    """A title alone, and a long text"""
+    make("Only a title", ""); tap(text="Send now", cls="Button"); time.sleep(1.5)
+    make("Long one", "The first line is this one\nSecond line\nA third line that is much longer than the others, so that it has to wrap onto another line in the notification"); tap(text="Send now", cls="Button"); time.sleep(1.5)
+    shade(); shot("bar-short-and-long")
+    note("both arrive", titled("Only a title") is not None and titled("Long one") is not None); shade(False)
+    for t in ("Only a title", "Long one"):
+        front(); n = find(text=t, wait=4); x, y = middle(n); sh(f"input tap 960 {y}"); time.sleep(1)
+
+
 def countdown():
     """Sends a notification with a countdown"""
     make("Tea", "Take out the bag")
@@ -257,7 +267,7 @@ def tile():
 
 def restart():
     """Restarts the phone"""
-    before = sorted(records())
+    before = sorted(set(records()) - {0})   # 0 is the bundle that Android makes itself
     write(NOTE, "## Today\\n- [ ] Before the restart\\n"); time.sleep(4)
     adb("reboot"); time.sleep(20)
     adb("wait-for-device", timeout=300)
@@ -267,7 +277,7 @@ def restart():
         time.sleep(3)
     time.sleep(35); adb("root"); time.sleep(4); adb("wait-for-device")
     sh("svc power stayon true; input keyevent 224; input keyevent 82"); time.sleep(3)
-    after = sorted(records())
+    after = sorted(set(records()) - {0})
     note("notifications come back after a restart", bool(before) and set(before) <= set(after), f"{before} -> {after}")
     alarms = sh(f"dumpsys alarm | grep 'RTC_WAKEUP.*{APP}' | head")
     note("schedules come back after a restart", APP in alarms, alarms[:200].strip())
@@ -315,4 +325,4 @@ def access_lost():
     sh("mv /storage/emulated/0/Documents/Vault/Gone.md /storage/emulated/0/Documents/Vault/Shopping.md")
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, countdown, own_icon, backup, tile, sizes, access_lost, themes, schedule, restart]
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, access_lost, themes, schedule, restart]

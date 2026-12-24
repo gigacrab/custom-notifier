@@ -43,7 +43,7 @@ def button():
     note("it asks which folder is the vault", find(has="Which folder", wait=3) is not None)
     tap(text="Vault"); time.sleep(12); look("opened-from-the-app")
     note("the button opens the note in Obsidian, from closed", any("Finish lab report" in w for w in words()))
-    sh(f"am start -W -a android.intent.action.VIEW -d 'obsidian://open?vault=Vault\\&file=Other'"); time.sleep(6); look("another-note")
+    sh(f"am start -W -a android.intent.action.VIEW -d 'obsidian://open?vault=Vault&file=Other'"); time.sleep(6); look("another-note")
     sh(f"am start -W -n {APP}/.MainPage"); time.sleep(2); tap(desc="Widgets"); tap(text="To-do"); time.sleep(1.5); shot("vault-remembered"); tap(text="Open in Obsidian"); time.sleep(6); look("opened-again")
     note("and it does so again without asking", any("Finish lab report" in w for w in words()))
 
