@@ -1,527 +1,560 @@
-12-24 11:56:56.831 I/kprobes (    0): kprobe jump-optimization is enabled. All kprobes are optimized if possible.
-12-24 11:57:01.789 I/apexd-bootstrap(    0): Found pre-installed APEX /system/apex/com.google.android.uprobestats.apex
-12-24 11:57:02.070 I/init    (    0): starting service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)'...
-12-24 11:57:02.073 I/init    (    0): ... started service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' has pid 202
-12-24 11:57:02.075 I/init    (    0): SVC_EXEC service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' pid 202 (uid 0 gid 0+0 context u:r:modprobe:s0) started; waiting...
-12-24 11:57:02.087 I/init    (    0): Service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' (pid 202) exited with status 0 waiting took 0.014000 seconds
-12-24 11:57:02.090 I/init    (    0): Sending SIGKILL to service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' (pid 202) process group...
-12-24 11:57:02.877 I/apexd   (    0): Found pre-installed APEX /system/apex/com.google.android.uprobestats.apex
-12-24 11:57:03.132 I/apexd   (    0): Processing compressed APEX /system/apex/com.google.android.uprobestats.apex
-12-24 11:57:03.135 I/apexd   (    0): Skipping decompression for /system/apex/com.google.android.uprobestats.apex
-12-24 11:57:03.574 I/init    (    0): Parsing file /apex/com.android.uprobestats/etc/init.rc...
-12-24 11:57:04.620 I/NetBpfLoad(    0): done, transferring control to uprobestatsbpfload.
-12-24 11:57:04.635 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/BitmapAllocation.o with license GPL
-12-24 11:57:04.640 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output_buf id 40
-12-24 11:57:04.640 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_active_bitmaps id 41
-12-24 11:57:04.640 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output id 42
-12-24 11:57:04.641 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_constructor_heap id 33
-12-24 11:57:04.642 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation id 34
-12-24 11:57:04.642 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation_for_snapshot id 35
-12-24 11:57:04.643 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_apply_free_function id 36
-12-24 11:57:04.643 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_activity_perform_start id 37
-12-24 11:57:04.644 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/Binder.o with license GPL
-12-24 11:57:04.647 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_Binder_interfaces id 43
-12-24 11:57:04.649 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_Binder_output_buf id 44
-12-24 11:57:04.650 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_Binder_uprobe_exec_transact_internal id 38
-12-24 11:57:04.650 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/GenericInstrumentation.o with license GPL
-12-24 11:57:04.655 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_detail_buf id 45
-12-24 11:57:04.656 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_timestamp_buf id 46
-12-24 11:57:04.657 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_detail id 39
-12-24 11:57:04.658 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_1 id 40
-12-24 11:57:04.658 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_2 id 41
-12-24 11:57:04.659 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_3 id 42
-12-24 11:57:04.659 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_4 id 43
-12-24 11:57:04.660 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_5 id 44
-12-24 11:57:04.660 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o with license GPL
-12-24 11:57:04.665 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_output_buf id 47
-12-24 11:57:04.665 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_update_device_idle_temp_allowlist_records id 48
-12-24 11:57:04.665 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_process_change_output_buf id 49
-12-24 11:57:04.666 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_set_uid_temp_allowlist_state id 45
-12-24 11:57:04.667 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD call for /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o (uprobe_update_device_idle_temp_allowlist) returned fd: -1 (Permission denied)
-12-24 11:57:04.670 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - BEGIN log_buf contents:
-12-24 11:57:04.672 W/UprobeStatsBpfLoad(    0): 0: R1=ctx() R10=fp0
-12-24 11:57:04.675 W/UprobeStatsBpfLoad(    0): 0: (bf) r7 = r1                       ; R1=ctx() R7_w=ctx()
-12-24 11:57:04.677 W/UprobeStatsBpfLoad(    0): 1: (b7) r8 = 0                        ; R8_w=0
-12-24 11:57:04.678 W/UprobeStatsBpfLoad(    0): 2: (18) r1 = 0xffff975b001cf000       ; R1_w=map_ptr(map=update_device_i,ks=0,vs=0)
-12-24 11:57:04.680 W/UprobeStatsBpfLoad(    0): 4: (b7) r2 = 288                      ; R2_w=288
-12-24 11:57:04.684 W/UprobeStatsBpfLoad(    0): 5: (b7) r3 = 0                        ; R3_w=0
-12-24 11:57:04.686 W/UprobeStatsBpfLoad(    0): 6: (85) call bpf_ringbuf_reserve#131          ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.688 W/UprobeStatsBpfLoad(    0): 7: (bf) r6 = r0                       ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) R6_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.694 W/UprobeStatsBpfLoad(    0): 8: (b7) r0 = 1                        ; R0_w=1 refs=2
-12-24 11:57:04.695 W/UprobeStatsBpfLoad(    0): 9: (15) if r6 == 0x0 goto pc+49       ; R6_w=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.700 W/UprobeStatsBpfLoad(    0): 10: (79) r1 = *(u64 *)(r7 +24)        ; R1_w=scalar() R7_w=ctx() refs=2
-12-24 11:57:04.703 W/UprobeStatsBpfLoad(    0): 11: (63) *(u32 *)(r6 +0) = r1         ; R1_w=scalar() R6_w=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.707 W/UprobeStatsBpfLoad(    0): 12: (79) r2 = *(u64 *)(r7 +32)        ; R2_w=scalar() R7_w=ctx() refs=2
-12-24 11:57:04.709 W/UprobeStatsBpfLoad(    0): 13: (b7) r1 = 1                       ; R1=1 refs=2
-12-24 11:57:04.710 W/UprobeStatsBpfLoad(    0): 14: (55) if r2 != 0x0 goto pc+1       ; R2=0 refs=2
-12-24 11:57:04.712 W/UprobeStatsBpfLoad(    0): 15: (b7) r1 = 0                       ; R1_w=0 refs=2
-12-24 11:57:04.713 W/UprobeStatsBpfLoad(    0): 16: (73) *(u8 *)(r6 +4) = r1          ; R1_w=0 R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.716 W/UprobeStatsBpfLoad(    0): 17: (79) r1 = *(u64 *)(r7 +40)        ; R1_w=scalar() R7=ctx() refs=2
-12-24 11:57:04.718 W/UprobeStatsBpfLoad(    0): 18: (7b) *(u64 *)(r6 +8) = r1         ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.721 W/UprobeStatsBpfLoad(    0): 19: (79) r1 = *(u64 *)(r7 +48)        ; R1_w=scalar() R7=ctx() refs=2
-12-24 11:57:04.723 W/UprobeStatsBpfLoad(    0): 20: (63) *(u32 *)(r6 +16) = r1        ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.727 W/UprobeStatsBpfLoad(    0): 21: (79) r1 = *(u64 *)(r7 +56)        ; R1_w=scalar() R7=ctx() refs=2
-12-24 11:57:04.729 W/UprobeStatsBpfLoad(    0): 22: (63) *(u32 *)(r6 +20) = r1        ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
-12-24 11:57:04.732 W/UprobeStatsBpfLoad(    0): 23: (7b) *(u64 *)(r10 -16) = r8       ; R8=0 R10=fp0 fp-16_w=0 refs=2
-12-24 11:57:04.735 W/UprobeStatsBpfLoad(    0): 24: (79) r3 = *(u64 *)(r7 +248)
-12-24 11:57:04.738 W/UprobeStatsBpfLoad(    0): invalid bpf_context access off=248 size=8
-12-24 11:57:04.739 W/UprobeStatsBpfLoad(    0): processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 1
-12-24 11:57:04.742 W/UprobeStatsBpfLoad(    0):  
-12-24 11:57:04.742 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - END log_buf contents.
-12-24 11:57:04.745 E/UprobeStatsBpfLoad(    0): non-optional program failed to load.
-12-24 11:57:04.747 E/UprobeStatsBpfLoad(    0): Failed to load programs, loadCodeSections ret=-1
-12-24 11:57:04.750 E/UprobeStatsBpfLoad(    0): Failed to load object: /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o, ret: Operation not permitted
-12-24 11:57:04.752 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o with license GPL
-12-24 11:57:04.757 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_DisruptiveApp_BindServiceLocked_output_buf id 50
-12-24 11:57:04.758 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_DisruptiveApp_ComponentEnabledSetting_output_buf id 51
-12-24 11:57:04.758 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD call for /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o (uprobe_bind_service_locked) returned fd: -1 (Permission denied)
-12-24 11:57:04.762 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - BEGIN log_buf contents:
-12-24 11:57:04.765 W/UprobeStatsBpfLoad(    0): 0: R1=ctx() R10=fp0
-12-24 11:57:04.768 W/UprobeStatsBpfLoad(    0): 0: (bf) r7 = r1                       ; R1=ctx() R7_w=ctx()
-12-24 11:57:04.771 W/UprobeStatsBpfLoad(    0): 1: (b7) r9 = 0                        ; R9_w=0
-12-24 11:57:04.774 W/UprobeStatsBpfLoad(    0): 2: (18) r1 = 0xffff975b001cec00       ; R1_w=map_ptr(map=BindServiceLock,ks=0,vs=0)
-12-24 11:57:04.774 W/UprobeStatsBpfLoad(    0): 4: (b7) r2 = 648                      ; R2_w=648
-12-24 11:57:04.777 W/UprobeStatsBpfLoad(    0): 5: (b7) r3 = 0                        ; R3_w=0
-12-24 11:57:04.780 W/UprobeStatsBpfLoad(    0): 6: (85) call bpf_ringbuf_reserve#131          ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 7: (bf) r6 = r0                       ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) R6_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 8: (b7) r0 = 1                        ; R0_w=1 refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 9: (15) if r6 == 0x0 goto pc+145      ; R6_w=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 10: (79) r8 = *(u64 *)(r7 +32)        ; R7_w=ctx() R8_w=scalar() refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 11: (7b) *(u64 *)(r10 -24) = r9       ; R9_w=0 R10=fp0 fp-24_w=0 refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 12: (bf) r3 = r8                      ; R3_w=scalar(id=3) R8_w=scalar(id=3) refs=2
-12-24 11:57:04.783 W/UprobeStatsBpfLoad(    0): 13: (07) r3 += 48                     ; R3_w=scalar(id=3+48) refs=2
-12-24 11:57:04.792 W/UprobeStatsBpfLoad(    0): 14: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.800 W/UprobeStatsBpfLoad(    0): 15: (07) r1 += -24                    ; R1_w=fp-24 refs=2
-12-24 11:57:04.803 W/UprobeStatsBpfLoad(    0): 16: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.806 W/UprobeStatsBpfLoad(    0): 17: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-24=mmmmmmmm refs=2
-12-24 11:57:04.809 W/UprobeStatsBpfLoad(    0): 18: (79) r9 = *(u64 *)(r10 -24)       ; R9_w=scalar() R10=fp0 fp-24=mmmmmmmm refs=2
-12-24 11:57:04.811 W/UprobeStatsBpfLoad(    0): 19: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.816 W/UprobeStatsBpfLoad(    0): 20: (07) r1 += -16                    ; R1_w=fp-16 refs=2
-12-24 11:57:04.825 W/UprobeStatsBpfLoad(    0): 21: (bf) r3 = r9                      ; R3_w=scalar(id=4) R9_w=scalar(id=4) refs=2
-12-24 11:57:04.827 W/UprobeStatsBpfLoad(    0): 22: (07) r3 += 8                      ; R3_w=scalar(id=4+8) refs=2
-12-24 11:57:04.828 W/UprobeStatsBpfLoad(    0): 23: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.830 W/UprobeStatsBpfLoad(    0): 24: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-16=????mmmm refs=2
-12-24 11:57:04.832 W/UprobeStatsBpfLoad(    0): 25: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
-12-24 11:57:04.835 W/UprobeStatsBpfLoad(    0): 26: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.838 W/UprobeStatsBpfLoad(    0): 27: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=5,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=5,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.842 W/UprobeStatsBpfLoad(    0): 28: (b7) r1 = 127                     ; R1_w=127 refs=2
-12-24 11:57:04.844 W/UprobeStatsBpfLoad(    0): 29: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=5,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.847 W/UprobeStatsBpfLoad(    0): 30: (b7) r2 = 127                     ; R2=127 refs=2
-12-24 11:57:04.849 W/UprobeStatsBpfLoad(    0): 31: (07) r2 += 1                      ; R2_w=128 refs=2
-12-24 11:57:04.851 W/UprobeStatsBpfLoad(    0): 32: (07) r9 += 16                     ; R9_w=scalar(id=4+16) refs=2
-12-24 11:57:04.852 W/UprobeStatsBpfLoad(    0): 33: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.855 W/UprobeStatsBpfLoad(    0): 34: (07) r1 += 128                    ; R1_w=ringbuf_mem(ref_obj_id=2,off=128,sz=648) refs=2
-12-24 11:57:04.857 W/UprobeStatsBpfLoad(    0): 35: (bf) r3 = r9                      ; R3_w=scalar(id=6) R9_w=scalar(id=6) refs=2
-12-24 11:57:04.859 W/UprobeStatsBpfLoad(    0): 36: (85) call bpf_probe_read_user_str#114     ; R0_w=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
-12-24 11:57:04.862 W/UprobeStatsBpfLoad(    0): 37: (b7) r1 = 0                       ; R1_w=0 refs=2
-12-24 11:57:04.863 W/UprobeStatsBpfLoad(    0): 38: (7b) *(u64 *)(r10 -32) = r1       ; R1_w=0 R10=fp0 fp-32_w=0 refs=2
-12-24 11:57:04.865 W/UprobeStatsBpfLoad(    0): 39: (bf) r3 = r8                      ; R3_w=scalar(id=3) R8=scalar(id=3) refs=2
-12-24 11:57:04.867 W/UprobeStatsBpfLoad(    0): 40: (07) r3 += 8                      ; R3_w=scalar(id=3+8) refs=2
-12-24 11:57:04.869 W/UprobeStatsBpfLoad(    0): 41: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.871 W/UprobeStatsBpfLoad(    0): 42: (07) r1 += -32                    ; R1_w=fp-32 refs=2
-12-24 11:57:04.873 W/UprobeStatsBpfLoad(    0): 43: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.874 W/UprobeStatsBpfLoad(    0): 44: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-32=mmmmmmmm refs=2
-12-24 11:57:04.876 W/UprobeStatsBpfLoad(    0): 45: (79) r9 = *(u64 *)(r10 -32)       ; R9_w=scalar() R10=fp0 fp-32=mmmmmmmm refs=2
-12-24 11:57:04.878 W/UprobeStatsBpfLoad(    0): 46: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.880 W/UprobeStatsBpfLoad(    0): 47: (07) r1 += -16                    ; R1_w=fp-16 refs=2
-12-24 11:57:04.882 W/UprobeStatsBpfLoad(    0): 48: (bf) r3 = r9                      ; R3_w=scalar(id=7) R9_w=scalar(id=7) refs=2
-12-24 11:57:04.884 W/UprobeStatsBpfLoad(    0): 49: (07) r3 += 8                      ; R3_w=scalar(id=7+8) refs=2
-12-24 11:57:04.886 W/UprobeStatsBpfLoad(    0): 50: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.887 W/UprobeStatsBpfLoad(    0): 51: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-16=????mmmm refs=2
-12-24 11:57:04.889 W/UprobeStatsBpfLoad(    0): 52: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
-12-24 11:57:04.892 W/UprobeStatsBpfLoad(    0): 53: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.895 W/UprobeStatsBpfLoad(    0): 54: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=8,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=8,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.900 W/UprobeStatsBpfLoad(    0): 55: (b7) r1 = 127                     ; R1_w=127 refs=2
-12-24 11:57:04.901 W/UprobeStatsBpfLoad(    0): 56: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=8,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.905 W/UprobeStatsBpfLoad(    0): 57: (b7) r2 = 127                     ; R2=127 refs=2
-12-24 11:57:04.906 W/UprobeStatsBpfLoad(    0): 58: (07) r2 += 1                      ; R2_w=128 refs=2
-12-24 11:57:04.908 W/UprobeStatsBpfLoad(    0): 59: (07) r9 += 16                     ; R9_w=scalar(id=7+16) refs=2
-12-24 11:57:04.910 W/UprobeStatsBpfLoad(    0): 60: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.912 W/UprobeStatsBpfLoad(    0): 61: (bf) r3 = r9                      ; R3_w=scalar(id=9) R9_w=scalar(id=9) refs=2
-12-24 11:57:04.914 W/UprobeStatsBpfLoad(    0): 62: (85) call bpf_probe_read_user_str#114     ; R0_w=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
-12-24 11:57:04.917 W/UprobeStatsBpfLoad(    0): 63: (07) r8 += 20                     ; R8_w=scalar(id=3+20) refs=2
-12-24 11:57:04.919 W/UprobeStatsBpfLoad(    0): 64: (b7) r9 = 0                       ; R9_w=0 refs=2
-12-24 11:57:04.920 W/UprobeStatsBpfLoad(    0): 65: (7b) *(u64 *)(r10 -40) = r9       ; R9_w=0 R10=fp0 fp-40_w=0 refs=2
-12-24 11:57:04.922 W/UprobeStatsBpfLoad(    0): 66: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.924 W/UprobeStatsBpfLoad(    0): 67: (07) r1 += -40                    ; R1_w=fp-40 refs=2
-12-24 11:57:04.926 W/UprobeStatsBpfLoad(    0): 68: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.927 W/UprobeStatsBpfLoad(    0): 69: (bf) r3 = r8                      ; R3_w=scalar(id=10) R8_w=scalar(id=10) refs=2
-12-24 11:57:04.929 W/UprobeStatsBpfLoad(    0): 70: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-40=mmmmmmmm refs=2
-12-24 11:57:04.931 W/UprobeStatsBpfLoad(    0): 71: (7b) *(u64 *)(r10 -48) = r9       ; R9=0 R10=fp0 fp-48_w=0 refs=2
-12-24 11:57:04.933 W/UprobeStatsBpfLoad(    0): 72: (79) r3 = *(u64 *)(r10 -40)       ; R3_w=scalar() R10=fp0 fp-40=mmmmmmmm refs=2
-12-24 11:57:04.935 W/UprobeStatsBpfLoad(    0): 73: (07) r3 += 12                     ; R3_w=scalar() refs=2
-12-24 11:57:04.937 W/UprobeStatsBpfLoad(    0): 74: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.939 W/UprobeStatsBpfLoad(    0): 75: (07) r1 += -48                    ; R1_w=fp-48 refs=2
-12-24 11:57:04.940 W/UprobeStatsBpfLoad(    0): 76: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.942 W/UprobeStatsBpfLoad(    0): 77: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-48_w=mmmmmmmm refs=2
-12-24 11:57:04.944 W/UprobeStatsBpfLoad(    0): 78: (79) r8 = *(u64 *)(r10 -48)       ; R8_w=scalar() R10=fp0 fp-48_w=mmmmmmmm refs=2
-12-24 11:57:04.946 W/UprobeStatsBpfLoad(    0): 79: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.948 W/UprobeStatsBpfLoad(    0): 80: (07) r1 += -16                    ; R1_w=fp-16 refs=2
-12-24 11:57:04.950 W/UprobeStatsBpfLoad(    0): 81: (bf) r3 = r8                      ; R3_w=scalar(id=11) R8_w=scalar(id=11) refs=2
-12-24 11:57:04.952 W/UprobeStatsBpfLoad(    0): 82: (07) r3 += 8                      ; R3_w=scalar(id=11+8) refs=2
-12-24 11:57:04.953 W/UprobeStatsBpfLoad(    0): 83: (b7) r2 = 4                       ; R2_w=4 refs=2
-12-24 11:57:04.955 W/UprobeStatsBpfLoad(    0): 84: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-16=????mmmm refs=2
-12-24 11:57:04.957 W/UprobeStatsBpfLoad(    0): 85: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
-12-24 11:57:04.960 W/UprobeStatsBpfLoad(    0): 86: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.963 W/UprobeStatsBpfLoad(    0): 87: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=12,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=12,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.967 W/UprobeStatsBpfLoad(    0): 88: (b7) r1 = 127                     ; R1_w=127 refs=2
-12-24 11:57:04.969 W/UprobeStatsBpfLoad(    0): 89: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=12,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:04.972 W/UprobeStatsBpfLoad(    0): 90: (b7) r2 = 127                     ; R2_w=127 refs=2
-12-24 11:57:04.974 W/UprobeStatsBpfLoad(    0): 91: (07) r2 += 1                      ; R2_w=128 refs=2
-12-24 11:57:04.976 W/UprobeStatsBpfLoad(    0): 92: (07) r8 += 16                     ; R8_w=scalar(id=11+16) refs=2
-12-24 11:57:04.977 W/UprobeStatsBpfLoad(    0): 93: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:04.980 W/UprobeStatsBpfLoad(    0): 94: (07) r1 += 256                    ; R1_w=ringbuf_mem(ref_obj_id=2,off=256,sz=648) refs=2
-12-24 11:57:04.982 W/UprobeStatsBpfLoad(    0): 95: (bf) r3 = r8                      ; R3_w=scalar(id=13) R8_w=scalar(id=13) refs=2
-12-24 11:57:04.985 W/UprobeStatsBpfLoad(    0): 96: (85) call bpf_probe_read_user_str#114     ; R0=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
-12-24 11:57:04.987 W/UprobeStatsBpfLoad(    0): 97: (7b) *(u64 *)(r10 -56) = r9       ; R9=0 R10=fp0 fp-56_w=0 refs=2
-12-24 11:57:04.989 W/UprobeStatsBpfLoad(    0): 98: (79) r3 = *(u64 *)(r10 -40)       ; R3_w=scalar() R10=fp0 fp-40=mmmmmmmm refs=2
-12-24 11:57:04.991 W/UprobeStatsBpfLoad(    0): 99: (07) r3 += 8                      ; R3_w=scalar() refs=2
-12-24 11:57:04.993 W/UprobeStatsBpfLoad(    0): 100: (bf) r1 = r10                    ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:04.994 W/UprobeStatsBpfLoad(    0): 101: (07) r1 += -56                   ; R1_w=fp-56 refs=2
-12-24 11:57:04.996 W/UprobeStatsBpfLoad(    0): 102: (b7) r2 = 4                      ; R2_w=4 refs=2
-12-24 11:57:04.998 W/UprobeStatsBpfLoad(    0): 103: (85) call bpf_probe_read_user#112        ; R0_w=scalar() fp-56_w=mmmmmmmm refs=2
-12-24 11:57:05.000 W/UprobeStatsBpfLoad(    0): 104: (79) r8 = *(u64 *)(r10 -56)      ; R8_w=scalar() R10=fp0 fp-56_w=mmmmmmmm refs=2
-12-24 11:57:05.002 W/UprobeStatsBpfLoad(    0): 105: (bf) r1 = r10                    ; R1_w=fp0 R10=fp0 refs=2
-12-24 11:57:05.004 W/UprobeStatsBpfLoad(    0): 106: (07) r1 += -16                   ; R1_w=fp-16 refs=2
-12-24 11:57:05.006 W/UprobeStatsBpfLoad(    0): 107: (bf) r3 = r8                     ; R3_w=scalar(id=14) R8_w=scalar(id=14) refs=2
-12-24 11:57:05.008 W/UprobeStatsBpfLoad(    0): 108: (07) r3 += 8                     ; R3_w=scalar(id=14+8) refs=2
-12-24 11:57:05.010 W/UprobeStatsBpfLoad(    0): 109: (b7) r2 = 4                      ; R2_w=4 refs=2
-12-24 11:57:05.011 W/UprobeStatsBpfLoad(    0): 110: (85) call bpf_probe_read_user#112        ; R0=scalar() fp-16=????mmmm refs=2
-12-24 11:57:05.013 W/UprobeStatsBpfLoad(    0): 111: (61) r2 = *(u32 *)(r10 -16)      ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
-12-24 11:57:05.016 W/UprobeStatsBpfLoad(    0): 112: (77) r2 >>= 1                    ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:05.019 W/UprobeStatsBpfLoad(    0): 113: (63) *(u32 *)(r10 -16) = r2      ; R2_w=scalar(id=15,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=15,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:05.024 W/UprobeStatsBpfLoad(    0): 114: (b7) r1 = 127                    ; R1_w=127 refs=2
-12-24 11:57:05.025 W/UprobeStatsBpfLoad(    0): 115: (2d) if r1 > r2 goto pc+1        ; R1_w=127 R2_w=scalar(id=15,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
-12-24 11:57:05.029 W/UprobeStatsBpfLoad(    0): 116: (b7) r2 = 127                    ; R2_w=127 refs=2
-12-24 11:57:05.030 W/UprobeStatsBpfLoad(    0): 117: (07) r2 += 1                     ; R2_w=128 refs=2
-12-24 11:57:05.032 W/UprobeStatsBpfLoad(    0): 118: (07) r8 += 16                    ; R8_w=scalar(id=14+16) refs=2
-12-24 11:57:05.034 W/UprobeStatsBpfLoad(    0): 119: (bf) r1 = r6                     ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:05.037 W/UprobeStatsBpfLoad(    0): 120: (07) r1 += 384                   ; R1_w=ringbuf_mem(ref_obj_id=2,off=384,sz=648) refs=2
-12-24 11:57:05.039 W/UprobeStatsBpfLoad(    0): 121: (bf) r3 = r8                     ; R3_w=scalar(id=16) R8_w=scalar(id=16) refs=2
-12-24 11:57:05.041 W/UprobeStatsBpfLoad(    0): 122: (85) call bpf_probe_read_user_str#114    ; R0=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
-12-24 11:57:05.043 W/UprobeStatsBpfLoad(    0): 123: (79) r1 = *(u64 *)(r7 +56)       ; R1_w=scalar() R7=ctx() refs=2
-12-24 11:57:05.045 W/UprobeStatsBpfLoad(    0): 124: (7b) *(u64 *)(r6 +512) = r1      ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
-12-24 11:57:05.047 W/UprobeStatsBpfLoad(    0): 125: (7b) *(u64 *)(r10 -16) = r9      ; R9=0 R10=fp0 fp-16_w=0 refs=2
-12-24 11:57:05.049 W/UprobeStatsBpfLoad(    0): 126: (79) r3 = *(u64 *)(r7 +248)
-12-24 11:57:05.051 W/UprobeStatsBpfLoad(    0): invalid bpf_context access off=248 size=8
-12-24 11:57:05.052 W/UprobeStatsBpfLoad(    0): processed 126 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 9
-12-24 11:57:05.054 W/UprobeStatsBpfLoad(    0):  
-12-24 11:57:05.055 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - END log_buf contents.
-12-24 11:57:05.056 E/UprobeStatsBpfLoad(    0): non-optional program failed to load.
-12-24 11:57:05.058 E/UprobeStatsBpfLoad(    0): Failed to load programs, loadCodeSections ret=-1
-12-24 11:57:05.059 E/UprobeStatsBpfLoad(    0): Failed to load object: /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o, ret: Operation not permitted
-12-24 11:57:05.990 I/init    (    0): starting service 'traced_probes'...
-12-24 11:57:05.992 I/init    (    0): ... started service 'traced_probes' has pid 620
-12-24 11:57:06.020 I/init    (    0): service 'traced_probes' requested start, but it is already running (flags: 132, pid: 620, started 29ms ago)
-12-24 11:57:06.266 I/init    (    0): service 'traced_probes' requested start, but it is already running (flags: 132, pid: 620, started 275ms ago)
-12-24 11:57:06.637 I/AconfigPackage(  495): android.uprobestats.mainline.flags is mapped to com.android.uprobestats
-12-24 11:57:07.848 W/PackageManager(  692): No package known for package restrictions com.google.android.uprobestats
-12-24 11:57:07.856 W/PackageSettings(  692): Missing permission state for package com.littlecrabby.notifier on user 0
-12-24 11:57:07.856 W/PackageSettings(  692): Missing permission state for package com.littlecrabby.probe on user 0
-12-24 11:57:07.888 D/PackageManager(  692): Directories scanned as system partitions: [/system:0, /vendor:524288, /odm:4194304, /oem:262144, /product:1048576, /system_ext:2097152, /apex/com.android.hardware.dumpstate:42467328, /apex/com.android.hardware.uwb:42467328, /apex/com.android.hardware.power:42467328, /apex/com.android.conscrypt:41943040, /apex/com.android.media.swcodec:41943040, /apex/com.android.devicelock:41943040, /apex/com.android.hardware.authsecret:42467328, /apex/com.android.adbd:41943040, /apex/com.android.hardware.rebootescrow:42467328, /apex/com.android.crashrecovery:41943040, /apex/com.android.media:41943040, /apex/com.android.nfcservices:41943040, /apex/com.android.apex.cts.shim:41943040, /apex/com.android.healthfitness:41943040, /apex/com.android.tethering:41943040, /apex/com.android.configinfrastructure:41943040, /apex/com.android.permission:41943040, /apex/com.android.hardware.cas:42467328, /apex/com.android.profiling:41943040, /apex/com.android.tzdata:41943040, /apex/com.android.telephonycore:41943040, /apex/com.android.hardware.neuralnetworks:42467328, /apex/com.android.art:41943040, /apex/com.android.uwb:41943040, /apex/com.android.extservices:41943040, /apex/com.android.rkpd:41943040, /apex/com.android.hardware.thermal:42467328, /apex/com.google.android.widevine:42467328, /apex/com.android.compos:44040192, /apex/com.android.ondevicepersonalization:41943040, /apex/com.android.hardware.threadnetwork:42467328, /apex/com.android.ipsec:41943040, /apex/com.android.resolv:41943040, /apex/com.android.cellbroadcast:41943040, /apex/com.android.hardware.contexthub:42467328, /apex/com.android.wifi:41943040, /apex/com.android.i18n:41943040, /apex/com.android.mediaprovider:41943040, /apex/com.android.sdkext:41943040, /apex/com.android.neuralnetworks:41943040, /apex/com.android.adservices:41943040, /apex/com.android.appsearch:41943040, /apex/com.android.scheduling:41943040, /apex/com.android.hardware.gatekeeper:42467328, /apex/com.android.hardware.vibrator:42467328, /apex/com.android.virt:41943040, /apex/com.android.runtime:41943040, /apex/com.android.os.statsd:41943040, /apex/com.android.bt:41943040, /apex/com.android.uprobestats:41943040]
-12-24 11:57:08.001 I/PackageManager(  692): /data/apex/decompressed/com.android.uprobestats@361153320.decompressed.apex changed; collecting certs
-12-24 11:57:08.039 D/PackageManager(  692): No files in app dir /apex/com.android.uprobestats/priv-app
-12-24 11:57:08.039 D/PackageManager(  692): No files in app dir /apex/com.android.uprobestats/app
-12-24 11:57:08.486 W/PackageManager(  692): Skipping preparing app data for com.google.android.uprobestats
-12-24 11:57:09.300 D/WifiOpenNetworkNotifier(  692): Settings toggle enabled=true
-12-24 11:57:09.497 I/CaptureStateNotifier(  560): Registering a listener
-12-24 11:57:09.588 D/SystemServerTiming(  692): StartAppWidgetService
-12-24 11:57:09.588 I/SystemServiceManager(  692): Starting com.android.server.appwidget.AppWidgetService
-12-24 11:57:09.591 V/SystemServerTiming(  692): StartAppWidgetService took to complete: 3ms
-12-24 11:57:09.733 D/SystemServer(  692): UprobeStatsService disabled by flag
-12-24 11:57:09.754 D/SystemServerTiming(  692): OnBootPhase_480_com.android.server.appwidget.AppWidgetService
-12-24 11:57:09.754 V/SystemServerTiming(  692): OnBootPhase_480_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:09.790 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:09.790 E/AppWidgetManager(  692): Notify service of inheritance info
-12-24 11:57:09.790 E/AppWidgetManager(  692): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:1152)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:1137)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(AppWidgetServiceImpl.java:2692)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:1162)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:1096)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:659)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.appwidget.AppWidgetManager.$r8$lambda$WKLPyaeqLNLNb3560d7QJuq2DwQ(Unknown Source:0)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.Handler.handleCallback(Handler.java:1070)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.Handler.dispatchMessage(Handler.java:125)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.Looper.dispatchMessage(Looper.java:333)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.Looper.loopOnce(Looper.java:263)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.Looper.loop(Looper.java:367)
-12-24 11:57:09.790 E/AppWidgetManager(  692): 	at android.os.HandlerThread.run(HandlerThread.java:139)
-12-24 11:57:09.869 D/SystemServerTiming(  692): OnBootPhase_500_com.android.server.appwidget.AppWidgetService
-12-24 11:57:09.869 V/SystemServerTiming(  692): OnBootPhase_500_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:09.904 I/ot-daemon(  916): [I] Notifier------: StateChanged (0x00038210) [MLAddr NetData PanId NetName ExtPanId]
-12-24 11:57:09.914 I/ot-daemon(  916): [I] Notifier------: StateChanged (0x40400000) [ChanMask Nat64]
-12-24 11:57:10.000 D/SystemServerTiming(  692): OnBootPhase_520_com.android.server.appwidget.AppWidgetService
-12-24 11:57:10.000 V/SystemServerTiming(  692): OnBootPhase_520_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:10.263 D/SystemServerTiming(  692): OnBootPhase_550_com.android.server.appwidget.AppWidgetService
-12-24 11:57:10.263 V/SystemServerTiming(  692): OnBootPhase_550_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:10.555 I/AndroidRuntime(  961): VM exiting with result code 0, cleanup skipped.
-12-24 11:57:10.591 D/SystemServerTiming(  692): OnBootPhase_600_com.android.server.appwidget.AppWidgetService
-12-24 11:57:10.591 V/SystemServerTiming(  692): OnBootPhase_600_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:10.680 V/StorageManagerService(  692): Package com.littlecrabby.notifier does not have legacy storage
-12-24 11:57:10.704 V/StorageManagerService(  692): Package com.littlecrabby.probe does not have legacy storage
-12-24 11:57:10.720 D/SystemServerTimingAsync(  692): ssm.onStartUser-0_com.android.server.appwidget.AppWidgetService
-12-24 11:57:10.720 V/SystemServerTimingAsync(  692): ssm.onStartUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:11.613 I/Telecom (  692): MissedCallNotifierImpl: reloadFromDatabase: user=0: TS.init@AAA❗
-12-24 11:57:11.613 I/Telecom (  692): MissedCallNotifierImpl: reloadFromDatabase: Boot not yet complete -- call log db may not be available. Deferring loading until boot complete for user 0: TS.init@AAA❗
-12-24 11:57:11.617 I/Telecom (  692): MissedCallNotifierImpl: reloadFromDatabase: user=0: TS.init@AAA🔒
-12-24 11:57:11.970 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:11.980 E/AppWidgetManager(  945): Notify service of inheritance info
-12-24 11:57:11.980 E/AppWidgetManager(  945): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3381)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Parcel.createException(Parcel.java:3357)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Parcel.readException(Parcel.java:3340)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Parcel.readException(Parcel.java:3282)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at com.android.internal.appwidget.IAppWidgetService$Stub$Proxy.getInstalledProvidersForProfile(IAppWidgetService.java:1146)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:1162)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:1096)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:659)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.appwidget.AppWidgetManager.$r8$lambda$WKLPyaeqLNLNb3560d7QJuq2DwQ(Unknown Source:0)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Handler.handleCallback(Handler.java:1070)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Handler.dispatchMessage(Handler.java:125)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Looper.dispatchMessage(Looper.java:333)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Looper.loopOnce(Looper.java:263)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.Looper.loop(Looper.java:367)
-12-24 11:57:11.980 E/AppWidgetManager(  945): 	at android.os.HandlerThread.run(HandlerThread.java:139)
-12-24 11:57:12.205 I/AppWidgetServiceImpl(  692): saveWidgetEvents
-12-24 11:57:12.583 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:12.671 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:12.957 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:12.957 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.015 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.016 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:13.016 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.071 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.262 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.322 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.373 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.435 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.436 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:13.440 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:13.440 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:13.440 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.498 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.520 I/CallNotifier( 1064): onMessageWaitingIndicatorChanged(): subId=1, visible=N
-12-24 11:57:13.522 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:13.523 I/CallNotifier( 1064): onCallForwardingIndicatorChanged(): subId=1, visible=N
-12-24 11:57:13.524 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:13.588 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.652 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.665 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.728 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.731 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:13.731 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:13.869 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.927 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.938 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:13.939 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:13.940 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:13.997 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:13.998 I/CallNotifier( 1064): onMessageWaitingIndicatorChanged(): subId=1, visible=N
-12-24 11:57:13.999 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:14.130 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:14.175 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:14.197 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:14.198 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:14.199 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:14.356 I/CallNotifier( 1064): onCallForwardingIndicatorChanged(): subId=1, visible=N
-12-24 11:57:14.365 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:14.442 D/NetworkMonitor/100( 1006): PROBE_DNS connectivitycheck.gstatic.com 11ms OK 142.251.150.120
-12-24 11:57:14.451 D/NetworkMonitor/100( 1006): PROBE_DNS www.google.com 21ms OK 142.251.150.119,142.251.155.119,142.251.151.119,142.251.156.119,142.251.152.119,142.251.153.119,142.251.157.119,142.251.154.119
-12-24 11:57:14.463 D/NetworkMonitor/100( 1006): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=14ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 11:57:14 GMT], X-Android-Received-Millis=[1798113434463], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798113434460]}
-12-24 11:57:14.482 D/NetworkMonitor/100( 1006): PROBE_HTTPS https://www.google.com/generate_204 time=27ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 11:57:14 GMT], X-Android-Received-Millis=[1798113434481], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798113434478]}
-12-24 11:57:18.449 D/ActivityManagerTiming(  692): OnBootPhase_1000_com.android.server.appwidget.AppWidgetService
-12-24 11:57:18.449 V/ActivityManagerTiming(  692): OnBootPhase_1000_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:19.341 D/vold_prepare_subdirs( 1499): Setting up mode 771 uid 0 gid 1000 context u:object_r:apex_module_data_file:s0 on path: /data/misc_ce/0/apexdata/com.android.uprobestats
-12-24 11:57:19.788 W/PackageManager(  692): Skipping preparing app data for com.google.android.uprobestats
-12-24 11:57:19.933 V/SystemUIBootTiming(  945): StartServices com.android.systemui.communal.widgets.CommunalAppWidgetHostStartable took to complete: 1ms
-12-24 11:57:20.538 D/SystemServerTimingAsync(  692): ssm.onUnlockingUser-0_com.android.server.appwidget.AppWidgetService
-12-24 11:57:20.538 V/SystemServerTimingAsync(  692): ssm.onUnlockingUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
-12-24 11:57:21.776 I/AppWidgetServiceImpl(  692): loadGeneratedPreviewCategoriesLocked 0 Provider{ProviderId{user:0, app:10185, cmp:ComponentInfo{com.android.systemui/com.android.systemui.people.widget.PeopleSpaceWidgetProvider}}} categories 3
-12-24 11:57:21.782 I/AppWidgetServiceImpl(  692): addWidgetLocked() AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.782 I/AppWidgetServiceImpl(  692): addWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.782 I/AppWidgetServiceImpl(  692): addWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.782 I/AppWidgetServiceImpl(  692): addWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.789 I/AppWidgetServiceImpl(  692): Widget update scheduled on unlock AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.789 I/AppWidgetServiceImpl(  692): Widget update scheduled on unlock AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.789 I/AppWidgetServiceImpl(  692): Widget update scheduled on unlock AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:21.789 I/AppWidgetServiceImpl(  692): Widget update scheduled on unlock AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:22.209 I/AppWidgetServiceImpl(  692): Processing of handleUserUnlocked u0 took 701 ms
-12-24 11:57:22.685 D/wpa_supplicant(  930): nl80211: Scan probed for SSID ''
-12-24 11:57:23.139 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:23.157 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:23.564 V/SystemUIBootTiming(  945): StartServices com.android.systemui.statusbar.notification.InstantAppNotifier took to complete: 158ms
-12-24 11:57:24.107 I/CallNotifier( 1064): onSubscriptionsChanged
-12-24 11:57:24.140 I/CallNotifier( 1064): updatePhoneStateListeners: update CF/MWI for subId=1
-12-24 11:57:24.222 I/Telephony( 1064): PstnIncomingCallNotifier: Unregistering: [0]
-12-24 11:57:24.513 I/Telephony( 1064): PstnIncomingCallNotifier: Registering: [0]
-12-24 11:57:24.525 W/Looper  (  692): Slow delivery took 302ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$$ExternalSyntheticLambda2@f685eea m=0
-12-24 11:57:24.927 I/ActivityManager(  692): Start proc 1842:com.littlecrabby.notifier/u0a226 for broadcast {com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}
-12-24 11:57:25.030 I/Zygote  ( 1842): Process 1842 created for com.littlecrabby.notifier
-12-24 11:57:25.034 I/crabby.notifier( 1842): Using CollectorTypeCMC GC.
-12-24 11:57:25.035 W/crabby.notifier( 1842): Unexpected CPU variant for x86: x86_64.
-12-24 11:57:25.035 W/crabby.notifier( 1842): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
-12-24 11:57:25.713 D/nativeloader( 1842): Configuring clns-9 for other apk /data/app/~~fmliqJyvz4drSFkTCXY8Ug==/com.littlecrabby.notifier-LGc4KkiKk7rM5ERLPqd4ig==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~fmliqJyvz4drSFkTCXY8Ug==/com.littlecrabby.notifier-LGc4KkiKk7rM5ERLPqd4ig==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.littlecrabby.notifier
-12-24 11:57:25.841 V/GraphicsEnvironment( 1842): com.littlecrabby.notifier is not listed in per-application setting
-12-24 11:57:25.994 W/Looper  (  692): Slow dispatch took 151ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$$ExternalSyntheticLambda2@c73dbd5 m=0
-12-24 11:57:26.090 I/Telecom (  692): MissedCallNotifierImpl: reloadAfterBootComplete: user=0: TSBCR.oR@AF8🔒
-12-24 11:57:26.090 I/Telecom (  692): MissedCallNotifierImpl: reloadFromDatabase: user=0: TSBCR.oR@AF8🔒
-12-24 11:57:26.186 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:26.186 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:26.202 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:26.205 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:26.286 I/ActivityThread( 1842): ApplicationInfo updating for com.littlecrabby.notifier, new timestamp: 30129
-12-24 11:57:26.545 D/NetworkMonitor/101( 1006): PROBE_DNS www.google.com 287ms OK 142.251.151.119,142.251.154.119,142.251.153.119,142.251.157.119,142.251.156.119,142.251.150.119,142.251.155.119,142.251.152.119,2001:4860:482a:7700::,2001:4860:4828:7700::,2001:4860:4827:7700::,2001:4860:482b:7700::,2001:4860:482d:7700::,2001:4860:4829:7700::,2001:4860:482c:7700::,2001:4860:4826:7700::
-12-24 11:57:26.619 D/NetworkMonitor/101( 1006): PROBE_DNS connectivitycheck.gstatic.com 367ms OK 142.251.150.120,2001:4860:4826:7800::
-12-24 11:57:27.101 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:27.102 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:27.107 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:27.113 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:27.304 D/NetworkMonitor/101( 1006): PROBE_HTTPS https://www.google.com/generate_204 time=749ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 11:57:27 GMT], X-Android-Received-Millis=[1798113447293], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798113447287]}
-12-24 11:57:27.311 D/NetworkMonitor/101( 1006): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=686ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 11:57:26 GMT], X-Android-Received-Millis=[1798113447274], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798113446746]}
-12-24 11:57:27.414 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:28.027 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:28.027 I/AppWidgetServiceImpl(  692): Widget update received AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:28.456 W/Looper  (  692): Slow dispatch took 139ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$ScreenTimeoutPolicyListenersContainer$$ExternalSyntheticLambda0@5832d61 m=0
-12-24 11:57:29.179 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:29.180 I/AppWidgetServiceImpl(  692): Widget update received AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:29.186 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:29.186 I/AppWidgetServiceImpl(  692): Widget update received AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:29.315 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:29.315 I/AppWidgetServiceImpl(  692): Widget update received AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
-12-24 11:57:29.315 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:29.380 E/JobScheduler.JobStatus(  692): App com.littlecrabby.notifier became active but still in NEVER bucket
-12-24 11:57:29.423 W/ActivityThread( 1842): getPackageInfo() called with an older ApplicationInfo than the cached version for package com.littlecrabby.notifier
-12-24 11:57:30.157 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:30.220 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:30.267 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:30.280 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:30.302 I/AppWidgetServiceImpl(  692): updateAppWidgetIds() 0
-12-24 11:57:30.303 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:32.600 I/AppWidgetServiceImpl(  692): startListening() 0
-12-24 11:57:32.654 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:32.681 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:32.785 I/AppWidgetServiceImpl(  692): startListening() 0
-12-24 11:57:34.636 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:35.069 D/NexusLauncherModelDelegate( 1068): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=8}
-12-24 11:57:35.133 I/DialerVoicemailNotifierImpl( 1353): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:184 enter
-12-24 11:57:35.260 D/NexusLauncherModelDelegate( 1068): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
-12-24 11:57:35.260 D/NexusLauncherModelDelegate( 1068): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
-12-24 11:57:35.485 I/AppWidgetServiceImpl(  692): getAppWidgetIdsForHost() 0
-12-24 11:57:35.534 D/NexusLauncherModelDelegate( 1068): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
-12-24 11:57:35.534 D/NexusLauncherModelDelegate( 1068): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
-12-24 11:57:35.669 W/Looper  (  692): Slow dispatch took 180ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$ScreenTimeoutPolicyListenersContainer$$ExternalSyntheticLambda0@e73c22c m=0
-12-24 11:57:35.704 I/DialerVoicemailNotifierImpl( 1353): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:184 enter
-12-24 11:57:35.966 D/WellbeingModel( 1068): retrieveActions() called with: packageNames = [com.android.camera2, com.android.chrome, com.android.settings, com.google.android.apps.docs, com.google.android.apps.maps, com.google.android.apps.messaging, com.google.android.apps.photos, com.google.android.apps.youtube.music, com.google.android.calendar, com.google.android.contacts, com.google.android.deskclock, com.google.android.dialer, com.google.android.gm, com.google.android.youtube, com.android.stk, com.google.android.apps.safetyhub, com.google.android.documentsui, com.google.android.googlequicksearchbox, com.littlecrabby.notifier, com.littlecrabby.probe]
-12-24 11:57:36.190 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:36.293 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:36.636 I/DialerVoicemailNotifierImpl( 1353): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:212 no voicemails to notify about
-12-24 11:57:36.825 I/DialerVoicemailNotifierImpl( 1353): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:212 no voicemails to notify about
-12-24 11:57:37.112 I/DialerCoalescedRowsUpdatedNotifier( 1353): com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForConversationHistory:53 notifyForConversationHistory
-12-24 11:57:37.775 V/Backup  ( 1225): [BackupAccountNotifier] Handling new intent. Show notification: true
-12-24 11:57:38.830 D/wpa_supplicant(  930): nl80211: Scan probed for SSID ''
-12-24 11:57:39.172 I/Launcher.IconCache( 1068): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}
-12-24 11:57:39.174 W/LauncherActivityCachingLogic( 1068): loadIcon: Default app icon returned from PackageManager. component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, user=UserHandle{0}
-12-24 11:57:39.174 D/LoaderTask( 1068): LoadAllAppsIconsInBulk: default icon found for ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, will attempt to load from iconBlob: null
-12-24 11:57:39.174 D/IconRequestInfo( 1068): loadIconFromDb: icon blob null, returning. Component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}
-12-24 11:57:39.176 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:39.176 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Probe sectionName: P
-12-24 11:57:39.481 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:39.581 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:39.668 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:39.756 W/LauncherActivityCachingLogic( 1068): loadIcon: Default app icon returned from PackageManager. component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, user=UserHandle{0}
-12-24 11:57:39.848 W/NotifCollection(  945): Collection missing 8 entries in ranking update. Just lost 8: -1|android|55|null|1000, 0|android|2345|ChRBbmRyb2lkSWRlbnRpdHlDaGVjaxIbSWRlbnRpdHlDaGVja1Byb21vQ2FyZElzc3VlGAA=|1000, 0|com.littlecrabby.notifier|1|null|10226, 0|com.littlecrabby.notifier|3|null|10226, 0|com.littlecrabby.notifier|4|null|10226, 0|com.littlecrabby.notifier|5|null|10226, 0|com.littlecrabby.notifier|7|null|10226, 0|com.littlecrabby.notifier|8|null|10226
-12-24 11:57:40.124 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:40.721 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:40.727 I/AppWidgetServiceImpl(  692): setWidgetPreview() 0
-12-24 11:57:40.962 I/AppWidgetServiceImpl(  692): Writing widget preview file AtomicFile[/data/system_ce/0/appwidget/previews/com.android.systemui-com.android.systemui.people.widget.PeopleSpaceWidgetProvider-10185.binpb]
-12-24 11:57:40.988 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:41.399 D/AppWidgetServiceImpl(  692): Trying to notify widget providers changed
-12-24 11:57:41.405 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:41.450 W/NotifCollection(  945): Ranking update is missing ranking for 6 entries (6 new): 0|com.littlecrabby.notifier|0|0|com.littlecrabby.notifier|g:Aggregate_AlertingSection|10226|0|com.littlecrabby.notifier|g:Aggregate_AlertingSection, 0|com.littlecrabby.notifier|1|null|10226, 0|com.littlecrabby.notifier|3|null|10226, 0|com.littlecrabby.notifier|4|null|10226, 0|com.littlecrabby.notifier|5|null|10226, 0|com.littlecrabby.notifier|7|null|10226
-12-24 11:57:41.467 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:41.896 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:41.898 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:42.018 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:42.931 W/Looper  (  692): Slow delivery took 209ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=null m=7
-12-24 11:57:44.117 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:44.118 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:44.133 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:44.133 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:44.595 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:44.606 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:45.155 W/crabby.notifier( 1842): userfaultfd: MOVE ioctl seems unsupported: Connection timed out
-12-24 11:57:45.589 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:45.595 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:46.138 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:46.138 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:46.402 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:46.402 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:46.793 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.793 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.794 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.794 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.794 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.794 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.795 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:46.795 E/WorkSourceUtil( 1225): Could not find package: gms_cast_prober
-12-24 11:57:47.806 I/AppsFilter(  692): interaction: PackageSetting{67572d7 com.littlecrabby.probe/10227} -> PackageSetting{8985256 com.google.android.googlequicksearchbox/10156} BLOCKED
-12-24 11:57:47.806 I/AppsFilter(  692): interaction: PackageSetting{67572d7 com.littlecrabby.probe/10227} -> PackageSetting{24997c4 com.google.android.apps.safetyhub/10144} BLOCKED
-12-24 11:57:47.806 I/AppsFilter(  692): interaction: PackageSetting{67572d7 com.littlecrabby.probe/10227} -> PackageSetting{b2b86ad com.google.android.apps.docs/10178} BLOCKED
-12-24 11:57:47.941 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:47.941 D/AppWidgetServiceImpl(  692): Trying to notify widget providers changed
-12-24 11:57:47.960 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:47.960 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:48.131 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:48.132 D/AppWidgetServiceImpl(  692): Trying to notify widget providers changed
-12-24 11:57:48.199 D/WellbeingModel( 1068): retrieveActions() called with: packageNames = [com.android.camera2, com.android.chrome, com.android.settings, com.google.android.apps.docs, com.google.android.apps.maps, com.google.android.apps.messaging, com.google.android.apps.photos, com.google.android.apps.youtube.music, com.google.android.calendar, com.google.android.contacts, com.google.android.deskclock, com.google.android.dialer, com.google.android.gm, com.google.android.youtube, com.android.stk, com.google.android.apps.safetyhub, com.google.android.documentsui, com.google.android.googlequicksearchbox, com.littlecrabby.notifier, com.littlecrabby.probe]
-12-24 11:57:48.230 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:48.230 D/AppWidgetServiceImpl(  692): Trying to notify widget providers changed
-12-24 11:57:48.271 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:48.276 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:48.820 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:48.945 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:49.344 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:49.345 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:49.454 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|3|null|10226 wasDrawing:false
-12-24 11:57:49.455 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|4|null|10226 wasDrawing:false
-12-24 11:57:49.456 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|5|null|10226 wasDrawing:false
-12-24 11:57:49.459 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|7|null|10226 wasDrawing:false
-12-24 11:57:49.459 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|8|null|10226 wasDrawing:false
-12-24 11:57:49.460 W/NotifRow(  945): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|1|null|10226 wasDrawing:false
-12-24 11:57:49.919 V/Backup  ( 1225): [BackupAccountNotifier] Handling new intent. Show notification: true
-12-24 11:57:49.953 V/Backup  ( 1225): [BackupAccountNotifier] Handling new intent. Show notification: true
-12-24 11:57:49.957 V/Backup  ( 1225): [BackupAccountNotifier] Handling new intent. Show notification: true
-12-24 11:57:50.059 D/AlphabeticIndexCompat( 1068): computeSectionName: cs: Custom Notifier sectionName: C
-12-24 11:57:50.083 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:50.180 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:50.181 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:52.949 D/WellbeingModel( 1068): ....actionId: pause, packages: com.android.camera2, com.android.chrome, com.google.android.apps.docs, com.google.android.apps.maps, com.google.android.apps.messaging, com.google.android.apps.photos, com.google.android.apps.youtube.music, com.google.android.calendar, com.google.android.contacts, com.google.android.deskclock, com.google.android.gm, com.google.android.youtube, com.android.stk, com.google.android.apps.safetyhub, com.google.android.documentsui, com.google.android.googlequicksearchbox, com.littlecrabby.notifier, com.littlecrabby.probe
-12-24 11:57:53.987 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:53.987 I/AppWidgetServiceImpl(  692): getInstalledProvidersForProfiles() 0
-12-24 11:57:53.997 I/AppWidgetServiceImpl(  692): notifyProviderInheritance() 0
-12-24 11:57:54.042 I/AppWidgetServiceImpl(  692): getAppWidgetIds() 0
-12-24 11:57:54.049 E/JobScheduler.JobStatus(  692): App com.littlecrabby.notifier became active but still in NEVER bucket
-12-24 11:57:54.051 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:54.051 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:54.076 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:57:54.079 W/JobScheduler(  692): Job didn't exist in JobStore: cf3702c #u0a226/1 com.littlecrabby.notifier/.WatchJob
-12-24 11:57:55.344 W/PlatformConfigurator( 1225): Failed to set runtime properties for com.google.android.platform.com_android_uprobestats [CONTEXT service_id=204 ]
-12-24 11:57:55.344 W/PlatformConfigurator( 1225): Failed to set runtime properties for com_android_uprobestats [CONTEXT service_id=204 ]
-12-24 11:57:56.058 V/Backup  ( 1225): [BackupAccountNotifier] Handling new intent. Show notification: true
-12-24 11:57:57.840 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:57.846 I/AppWidgetServiceImpl(  692): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
-12-24 11:57:58.697 D/wpa_supplicant(  930): nl80211: Scan probed for SSID ''
-12-24 11:57:59.604 W/PlatformConfigurator( 1225): Failed to set runtime properties for com.google.android.platform.com_android_uprobestats [CONTEXT service_id=204 ]
-12-24 11:57:59.604 W/PlatformConfigurator( 1225): Failed to set runtime properties for com_android_uprobestats [CONTEXT service_id=204 ]
-12-24 11:58:00.255 D/AndroidRuntime( 3486): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-24 11:58:00.260 I/AndroidRuntime( 3486): Using default boot image
-12-24 11:58:00.261 I/AndroidRuntime( 3486): Leaving lock profiling enabled
-12-24 11:58:00.498 D/AndroidRuntime( 3486): Calling main entry com.android.commands.svc.Svc
-12-24 11:58:00.504 I/AconfigPackage( 3486): android.uprobestats.mainline.flags is mapped to com.android.uprobestats
-12-24 11:58:00.515 D/AndroidRuntime( 3486): Shutting down VM
-12-24 11:58:06.760 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:58:06.769 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
-12-24 11:58:06.769 I/AiAiEcho( 1600): #remoteViewsTwiddler: feature disabled.
+12-24 12:25:04.843 I/kprobes (    0): kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+12-24 12:25:10.090 I/apexd-bootstrap(    0): Found pre-installed APEX /system/apex/com.google.android.uprobestats.apex
+12-24 12:25:10.340 I/init    (    0): starting service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)'...
+12-24 12:25:10.343 I/init    (    0): ... started service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' has pid 205
+12-24 12:25:10.345 I/init    (    0): SVC_EXEC service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' pid 205 (uid 0 gid 0+0 context u:r:modprobe:s0) started; waiting...
+12-24 12:25:10.359 I/init    (    0): Service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' (pid 205) exited with status 0 waiting took 0.016000 seconds
+12-24 12:25:10.361 I/init    (    0): Sending SIGKILL to service 'exec 1 (/system/bin/modprobe -a -d /system/lib/modules zram.ko)' (pid 205) process group...
+12-24 12:25:11.101 I/apexd   (    0): Found pre-installed APEX /system/apex/com.google.android.uprobestats.apex
+12-24 12:25:11.290 I/apexd   (    0): Processing compressed APEX /system/apex/com.google.android.uprobestats.apex
+12-24 12:25:11.293 I/apexd   (    0): Skipping decompression for /system/apex/com.google.android.uprobestats.apex
+12-24 12:25:11.663 I/init    (    0): Parsing file /apex/com.android.uprobestats/etc/init.rc...
+12-24 12:25:12.828 I/NetBpfLoad(    0): done, transferring control to uprobestatsbpfload.
+12-24 12:25:12.843 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/BitmapAllocation.o with license GPL
+12-24 12:25:12.847 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output_buf id 40
+12-24 12:25:12.847 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_active_bitmaps id 41
+12-24 12:25:12.847 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output id 42
+12-24 12:25:12.848 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_constructor_heap id 33
+12-24 12:25:12.849 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation id 34
+12-24 12:25:12.850 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation_for_snapshot id 35
+12-24 12:25:12.850 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_apply_free_function id 36
+12-24 12:25:12.851 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_activity_perform_start id 37
+12-24 12:25:12.851 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/Binder.o with license GPL
+12-24 12:25:12.854 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_Binder_interfaces id 43
+12-24 12:25:12.854 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_Binder_output_buf id 44
+12-24 12:25:12.856 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_Binder_uprobe_exec_transact_internal id 38
+12-24 12:25:12.857 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/GenericInstrumentation.o with license GPL
+12-24 12:25:12.861 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_detail_buf id 45
+12-24 12:25:12.861 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_timestamp_buf id 46
+12-24 12:25:12.862 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_detail id 39
+12-24 12:25:12.863 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_1 id 40
+12-24 12:25:12.863 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_2 id 41
+12-24 12:25:12.864 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_3 id 42
+12-24 12:25:12.864 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_4 id 43
+12-24 12:25:12.865 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_5 id 44
+12-24 12:25:12.865 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o with license GPL
+12-24 12:25:12.869 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_output_buf id 47
+12-24 12:25:12.869 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_update_device_idle_temp_allowlist_records id 48
+12-24 12:25:12.869 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_ProcessManagement_process_change_output_buf id 49
+12-24 12:25:12.870 D/UprobeStatsBpfLoad(    0): prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_set_uid_temp_allowlist_state id 45
+12-24 12:25:12.871 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD call for /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o (uprobe_update_device_idle_temp_allowlist) returned fd: -1 (Permission denied)
+12-24 12:25:12.873 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - BEGIN log_buf contents:
+12-24 12:25:12.874 W/UprobeStatsBpfLoad(    0): 0: R1=ctx() R10=fp0
+12-24 12:25:12.875 W/UprobeStatsBpfLoad(    0): 0: (bf) r7 = r1                       ; R1=ctx() R7_w=ctx()
+12-24 12:25:12.876 W/UprobeStatsBpfLoad(    0): 1: (b7) r8 = 0                        ; R8_w=0
+12-24 12:25:12.877 W/UprobeStatsBpfLoad(    0): 2: (18) r1 = 0xffff93f8c8215c00       ; R1_w=map_ptr(map=update_device_i,ks=0,vs=0)
+12-24 12:25:12.879 W/UprobeStatsBpfLoad(    0): 4: (b7) r2 = 288                      ; R2_w=288
+12-24 12:25:12.880 W/UprobeStatsBpfLoad(    0): 5: (b7) r3 = 0                        ; R3_w=0
+12-24 12:25:12.881 W/UprobeStatsBpfLoad(    0): 6: (85) call bpf_ringbuf_reserve#131          ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.883 W/UprobeStatsBpfLoad(    0): 7: (bf) r6 = r0                       ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) R6_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.885 W/UprobeStatsBpfLoad(    0): 8: (b7) r0 = 1                        ; R0_w=1 refs=2
+12-24 12:25:12.886 W/UprobeStatsBpfLoad(    0): 9: (15) if r6 == 0x0 goto pc+49       ; R6_w=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.888 W/UprobeStatsBpfLoad(    0): 10: (79) r1 = *(u64 *)(r7 +24)        ; R1_w=scalar() R7_w=ctx() refs=2
+12-24 12:25:12.889 W/UprobeStatsBpfLoad(    0): 11: (63) *(u32 *)(r6 +0) = r1         ; R1_w=scalar() R6_w=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.891 W/UprobeStatsBpfLoad(    0): 12: (79) r2 = *(u64 *)(r7 +32)        ; R2_w=scalar() R7_w=ctx() refs=2
+12-24 12:25:12.892 W/UprobeStatsBpfLoad(    0): 13: (b7) r1 = 1                       ; R1=1 refs=2
+12-24 12:25:12.893 W/UprobeStatsBpfLoad(    0): 14: (55) if r2 != 0x0 goto pc+1       ; R2=0 refs=2
+12-24 12:25:12.894 W/UprobeStatsBpfLoad(    0): 15: (b7) r1 = 0                       ; R1_w=0 refs=2
+12-24 12:25:12.895 W/UprobeStatsBpfLoad(    0): 16: (73) *(u8 *)(r6 +4) = r1          ; R1_w=0 R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.897 W/UprobeStatsBpfLoad(    0): 17: (79) r1 = *(u64 *)(r7 +40)        ; R1_w=scalar() R7=ctx() refs=2
+12-24 12:25:12.898 W/UprobeStatsBpfLoad(    0): 18: (7b) *(u64 *)(r6 +8) = r1         ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.900 W/UprobeStatsBpfLoad(    0): 19: (79) r1 = *(u64 *)(r7 +48)        ; R1_w=scalar() R7=ctx() refs=2
+12-24 12:25:12.901 W/UprobeStatsBpfLoad(    0): 20: (63) *(u32 *)(r6 +16) = r1        ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.903 W/UprobeStatsBpfLoad(    0): 21: (79) r1 = *(u64 *)(r7 +56)        ; R1_w=scalar() R7=ctx() refs=2
+12-24 12:25:12.904 W/UprobeStatsBpfLoad(    0): 22: (63) *(u32 *)(r6 +20) = r1        ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=288) refs=2
+12-24 12:25:12.906 W/UprobeStatsBpfLoad(    0): 23: (7b) *(u64 *)(r10 -16) = r8       ; R8=0 R10=fp0 fp-16_w=0 refs=2
+12-24 12:25:12.907 W/UprobeStatsBpfLoad(    0): 24: (79) r3 = *(u64 *)(r7 +248)
+12-24 12:25:12.908 W/UprobeStatsBpfLoad(    0): invalid bpf_context access off=248 size=8
+12-24 12:25:12.909 W/UprobeStatsBpfLoad(    0): processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 1
+12-24 12:25:12.911 W/UprobeStatsBpfLoad(    0):  
+12-24 12:25:12.911 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - END log_buf contents.
+12-24 12:25:12.912 E/UprobeStatsBpfLoad(    0): non-optional program failed to load.
+12-24 12:25:12.913 E/UprobeStatsBpfLoad(    0): Failed to load programs, loadCodeSections ret=-1
+12-24 12:25:12.915 E/UprobeStatsBpfLoad(    0): Failed to load object: /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o, ret: Operation not permitted
+12-24 12:25:12.917 I/UprobeStatsBpfLoad(    0): UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o with license GPL
+12-24 12:25:12.920 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_DisruptiveApp_BindServiceLocked_output_buf id 50
+12-24 12:25:12.920 D/UprobeStatsBpfLoad(    0): map /sys/fs/bpf/uprobestats/map_DisruptiveApp_ComponentEnabledSetting_output_buf id 51
+12-24 12:25:12.921 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD call for /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o (uprobe_bind_service_locked) returned fd: -1 (Permission denied)
+12-24 12:25:12.923 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - BEGIN log_buf contents:
+12-24 12:25:12.924 W/UprobeStatsBpfLoad(    0): 0: R1=ctx() R10=fp0
+12-24 12:25:12.925 W/UprobeStatsBpfLoad(    0): 0: (bf) r7 = r1                       ; R1=ctx() R7_w=ctx()
+12-24 12:25:12.926 W/UprobeStatsBpfLoad(    0): 1: (b7) r9 = 0                        ; R9_w=0
+12-24 12:25:12.927 W/UprobeStatsBpfLoad(    0): 2: (18) r1 = 0xffff93f8c8215400       ; R1_w=map_ptr(map=BindServiceLock,ks=0,vs=0)
+12-24 12:25:12.929 W/UprobeStatsBpfLoad(    0): 4: (b7) r2 = 648                      ; R2_w=648
+12-24 12:25:12.930 W/UprobeStatsBpfLoad(    0): 5: (b7) r3 = 0                        ; R3_w=0
+12-24 12:25:12.931 W/UprobeStatsBpfLoad(    0): 6: (85) call bpf_ringbuf_reserve#131          ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) refs=2
+12-24 12:25:12.933 W/UprobeStatsBpfLoad(    0): 7: (bf) r6 = r0                       ; R0_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) R6_w=ringbuf_mem_or_null(id=2,ref_obj_id=2,sz=648) refs=2
+12-24 12:25:12.935 W/UprobeStatsBpfLoad(    0): 8: (b7) r0 = 1                        ; R0_w=1 refs=2
+12-24 12:25:12.936 W/UprobeStatsBpfLoad(    0): 9: (15) if r6 == 0x0 goto pc+145      ; R6_w=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:12.938 W/UprobeStatsBpfLoad(    0): 10: (79) r8 = *(u64 *)(r7 +32)        ; R7_w=ctx() R8_w=scalar() refs=2
+12-24 12:25:12.939 W/UprobeStatsBpfLoad(    0): 11: (7b) *(u64 *)(r10 -24) = r9       ; R9_w=0 R10=fp0 fp-24_w=0 refs=2
+12-24 12:25:12.940 W/UprobeStatsBpfLoad(    0): 12: (bf) r3 = r8                      ; R3_w=scalar(id=3) R8_w=scalar(id=3) refs=2
+12-24 12:25:12.942 W/UprobeStatsBpfLoad(    0): 13: (07) r3 += 48                     ; R3_w=scalar(id=3+48) refs=2
+12-24 12:25:12.943 W/UprobeStatsBpfLoad(    0): 14: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:12.945 W/UprobeStatsBpfLoad(    0): 15: (07) r1 += -24                    ; R1_w=fp-24 refs=2
+12-24 12:25:12.946 W/UprobeStatsBpfLoad(    0): 16: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:12.947 W/UprobeStatsBpfLoad(    0): 17: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-24=mmmmmmmm refs=2
+12-24 12:25:12.948 W/UprobeStatsBpfLoad(    0): 18: (79) r9 = *(u64 *)(r10 -24)       ; R9_w=scalar() R10=fp0 fp-24=mmmmmmmm refs=2
+12-24 12:25:12.950 W/UprobeStatsBpfLoad(    0): 19: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:12.951 W/UprobeStatsBpfLoad(    0): 20: (07) r1 += -16                    ; R1_w=fp-16 refs=2
+12-24 12:25:12.952 W/UprobeStatsBpfLoad(    0): 21: (bf) r3 = r9                      ; R3_w=scalar(id=4) R9_w=scalar(id=4) refs=2
+12-24 12:25:12.954 W/UprobeStatsBpfLoad(    0): 22: (07) r3 += 8                      ; R3_w=scalar(id=4+8) refs=2
+12-24 12:25:12.955 W/UprobeStatsBpfLoad(    0): 23: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:12.956 W/UprobeStatsBpfLoad(    0): 24: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-16=????mmmm refs=2
+12-24 12:25:12.958 W/UprobeStatsBpfLoad(    0): 25: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
+12-24 12:25:12.960 W/UprobeStatsBpfLoad(    0): 26: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:12.962 W/UprobeStatsBpfLoad(    0): 27: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=5,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=5,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:12.965 W/UprobeStatsBpfLoad(    0): 28: (b7) r1 = 127                     ; R1_w=127 refs=2
+12-24 12:25:12.966 W/UprobeStatsBpfLoad(    0): 29: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=5,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:12.969 W/UprobeStatsBpfLoad(    0): 30: (b7) r2 = 127                     ; R2=127 refs=2
+12-24 12:25:12.970 W/UprobeStatsBpfLoad(    0): 31: (07) r2 += 1                      ; R2_w=128 refs=2
+12-24 12:25:12.971 W/UprobeStatsBpfLoad(    0): 32: (07) r9 += 16                     ; R9_w=scalar(id=4+16) refs=2
+12-24 12:25:12.972 W/UprobeStatsBpfLoad(    0): 33: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:12.974 W/UprobeStatsBpfLoad(    0): 34: (07) r1 += 128                    ; R1_w=ringbuf_mem(ref_obj_id=2,off=128,sz=648) refs=2
+12-24 12:25:12.976 W/UprobeStatsBpfLoad(    0): 35: (bf) r3 = r9                      ; R3_w=scalar(id=6) R9_w=scalar(id=6) refs=2
+12-24 12:25:12.977 W/UprobeStatsBpfLoad(    0): 36: (85) call bpf_probe_read_user_str#114     ; R0_w=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
+12-24 12:25:12.979 W/UprobeStatsBpfLoad(    0): 37: (b7) r1 = 0                       ; R1_w=0 refs=2
+12-24 12:25:12.980 W/UprobeStatsBpfLoad(    0): 38: (7b) *(u64 *)(r10 -32) = r1       ; R1_w=0 R10=fp0 fp-32_w=0 refs=2
+12-24 12:25:12.982 W/UprobeStatsBpfLoad(    0): 39: (bf) r3 = r8                      ; R3_w=scalar(id=3) R8=scalar(id=3) refs=2
+12-24 12:25:12.983 W/UprobeStatsBpfLoad(    0): 40: (07) r3 += 8                      ; R3_w=scalar(id=3+8) refs=2
+12-24 12:25:12.984 W/UprobeStatsBpfLoad(    0): 41: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:12.986 W/UprobeStatsBpfLoad(    0): 42: (07) r1 += -32                    ; R1_w=fp-32 refs=2
+12-24 12:25:12.987 W/UprobeStatsBpfLoad(    0): 43: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:12.988 W/UprobeStatsBpfLoad(    0): 44: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-32=mmmmmmmm refs=2
+12-24 12:25:12.990 W/UprobeStatsBpfLoad(    0): 45: (79) r9 = *(u64 *)(r10 -32)       ; R9_w=scalar() R10=fp0 fp-32=mmmmmmmm refs=2
+12-24 12:25:12.991 W/UprobeStatsBpfLoad(    0): 46: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:12.992 W/UprobeStatsBpfLoad(    0): 47: (07) r1 += -16                    ; R1_w=fp-16 refs=2
+12-24 12:25:12.994 W/UprobeStatsBpfLoad(    0): 48: (bf) r3 = r9                      ; R3_w=scalar(id=7) R9_w=scalar(id=7) refs=2
+12-24 12:25:12.995 W/UprobeStatsBpfLoad(    0): 49: (07) r3 += 8                      ; R3_w=scalar(id=7+8) refs=2
+12-24 12:25:12.996 W/UprobeStatsBpfLoad(    0): 50: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:12.997 W/UprobeStatsBpfLoad(    0): 51: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-16=????mmmm refs=2
+12-24 12:25:12.999 W/UprobeStatsBpfLoad(    0): 52: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
+12-24 12:25:13.001 W/UprobeStatsBpfLoad(    0): 53: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.003 W/UprobeStatsBpfLoad(    0): 54: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=8,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=8,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.006 W/UprobeStatsBpfLoad(    0): 55: (b7) r1 = 127                     ; R1_w=127 refs=2
+12-24 12:25:13.007 W/UprobeStatsBpfLoad(    0): 56: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=8,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.010 W/UprobeStatsBpfLoad(    0): 57: (b7) r2 = 127                     ; R2=127 refs=2
+12-24 12:25:13.011 W/UprobeStatsBpfLoad(    0): 58: (07) r2 += 1                      ; R2_w=128 refs=2
+12-24 12:25:13.012 W/UprobeStatsBpfLoad(    0): 59: (07) r9 += 16                     ; R9_w=scalar(id=7+16) refs=2
+12-24 12:25:13.014 W/UprobeStatsBpfLoad(    0): 60: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:13.016 W/UprobeStatsBpfLoad(    0): 61: (bf) r3 = r9                      ; R3_w=scalar(id=9) R9_w=scalar(id=9) refs=2
+12-24 12:25:13.017 W/UprobeStatsBpfLoad(    0): 62: (85) call bpf_probe_read_user_str#114     ; R0_w=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
+12-24 12:25:13.019 W/UprobeStatsBpfLoad(    0): 63: (07) r8 += 20                     ; R8_w=scalar(id=3+20) refs=2
+12-24 12:25:13.020 W/UprobeStatsBpfLoad(    0): 64: (b7) r9 = 0                       ; R9_w=0 refs=2
+12-24 12:25:13.021 W/UprobeStatsBpfLoad(    0): 65: (7b) *(u64 *)(r10 -40) = r9       ; R9_w=0 R10=fp0 fp-40_w=0 refs=2
+12-24 12:25:13.023 W/UprobeStatsBpfLoad(    0): 66: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:13.024 W/UprobeStatsBpfLoad(    0): 67: (07) r1 += -40                    ; R1_w=fp-40 refs=2
+12-24 12:25:13.025 W/UprobeStatsBpfLoad(    0): 68: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:13.026 W/UprobeStatsBpfLoad(    0): 69: (bf) r3 = r8                      ; R3_w=scalar(id=10) R8_w=scalar(id=10) refs=2
+12-24 12:25:13.028 W/UprobeStatsBpfLoad(    0): 70: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-40=mmmmmmmm refs=2
+12-24 12:25:13.029 W/UprobeStatsBpfLoad(    0): 71: (7b) *(u64 *)(r10 -48) = r9       ; R9=0 R10=fp0 fp-48_w=0 refs=2
+12-24 12:25:13.031 W/UprobeStatsBpfLoad(    0): 72: (79) r3 = *(u64 *)(r10 -40)       ; R3_w=scalar() R10=fp0 fp-40=mmmmmmmm refs=2
+12-24 12:25:13.032 W/UprobeStatsBpfLoad(    0): 73: (07) r3 += 12                     ; R3_w=scalar() refs=2
+12-24 12:25:13.033 W/UprobeStatsBpfLoad(    0): 74: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:13.035 W/UprobeStatsBpfLoad(    0): 75: (07) r1 += -48                    ; R1_w=fp-48 refs=2
+12-24 12:25:13.036 W/UprobeStatsBpfLoad(    0): 76: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:13.037 W/UprobeStatsBpfLoad(    0): 77: (85) call bpf_probe_read_user#112         ; R0_w=scalar() fp-48_w=mmmmmmmm refs=2
+12-24 12:25:13.038 W/UprobeStatsBpfLoad(    0): 78: (79) r8 = *(u64 *)(r10 -48)       ; R8_w=scalar() R10=fp0 fp-48_w=mmmmmmmm refs=2
+12-24 12:25:13.040 W/UprobeStatsBpfLoad(    0): 79: (bf) r1 = r10                     ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:13.041 W/UprobeStatsBpfLoad(    0): 80: (07) r1 += -16                    ; R1_w=fp-16 refs=2
+12-24 12:25:13.042 W/UprobeStatsBpfLoad(    0): 81: (bf) r3 = r8                      ; R3_w=scalar(id=11) R8_w=scalar(id=11) refs=2
+12-24 12:25:13.044 W/UprobeStatsBpfLoad(    0): 82: (07) r3 += 8                      ; R3_w=scalar(id=11+8) refs=2
+12-24 12:25:13.045 W/UprobeStatsBpfLoad(    0): 83: (b7) r2 = 4                       ; R2_w=4 refs=2
+12-24 12:25:13.046 W/UprobeStatsBpfLoad(    0): 84: (85) call bpf_probe_read_user#112         ; R0=scalar() fp-16=????mmmm refs=2
+12-24 12:25:13.048 W/UprobeStatsBpfLoad(    0): 85: (61) r2 = *(u32 *)(r10 -16)       ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
+12-24 12:25:13.050 W/UprobeStatsBpfLoad(    0): 86: (77) r2 >>= 1                     ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.052 W/UprobeStatsBpfLoad(    0): 87: (63) *(u32 *)(r10 -16) = r2       ; R2_w=scalar(id=12,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=12,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.055 W/UprobeStatsBpfLoad(    0): 88: (b7) r1 = 127                     ; R1_w=127 refs=2
+12-24 12:25:13.056 W/UprobeStatsBpfLoad(    0): 89: (2d) if r1 > r2 goto pc+1         ; R1_w=127 R2_w=scalar(id=12,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.059 W/UprobeStatsBpfLoad(    0): 90: (b7) r2 = 127                     ; R2_w=127 refs=2
+12-24 12:25:13.060 W/UprobeStatsBpfLoad(    0): 91: (07) r2 += 1                      ; R2_w=128 refs=2
+12-24 12:25:13.061 W/UprobeStatsBpfLoad(    0): 92: (07) r8 += 16                     ; R8_w=scalar(id=11+16) refs=2
+12-24 12:25:13.062 W/UprobeStatsBpfLoad(    0): 93: (bf) r1 = r6                      ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:13.065 W/UprobeStatsBpfLoad(    0): 94: (07) r1 += 256                    ; R1_w=ringbuf_mem(ref_obj_id=2,off=256,sz=648) refs=2
+12-24 12:25:13.066 W/UprobeStatsBpfLoad(    0): 95: (bf) r3 = r8                      ; R3_w=scalar(id=13) R8_w=scalar(id=13) refs=2
+12-24 12:25:13.068 W/UprobeStatsBpfLoad(    0): 96: (85) call bpf_probe_read_user_str#114     ; R0=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
+12-24 12:25:13.070 W/UprobeStatsBpfLoad(    0): 97: (7b) *(u64 *)(r10 -56) = r9       ; R9=0 R10=fp0 fp-56_w=0 refs=2
+12-24 12:25:13.071 W/UprobeStatsBpfLoad(    0): 98: (79) r3 = *(u64 *)(r10 -40)       ; R3_w=scalar() R10=fp0 fp-40=mmmmmmmm refs=2
+12-24 12:25:13.073 W/UprobeStatsBpfLoad(    0): 99: (07) r3 += 8                      ; R3_w=scalar() refs=2
+12-24 12:25:13.074 W/UprobeStatsBpfLoad(    0): 100: (bf) r1 = r10                    ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:13.075 W/UprobeStatsBpfLoad(    0): 101: (07) r1 += -56                   ; R1_w=fp-56 refs=2
+12-24 12:25:13.076 W/UprobeStatsBpfLoad(    0): 102: (b7) r2 = 4                      ; R2_w=4 refs=2
+12-24 12:25:13.077 W/UprobeStatsBpfLoad(    0): 103: (85) call bpf_probe_read_user#112        ; R0_w=scalar() fp-56_w=mmmmmmmm refs=2
+12-24 12:25:13.079 W/UprobeStatsBpfLoad(    0): 104: (79) r8 = *(u64 *)(r10 -56)      ; R8_w=scalar() R10=fp0 fp-56_w=mmmmmmmm refs=2
+12-24 12:25:13.080 W/UprobeStatsBpfLoad(    0): 105: (bf) r1 = r10                    ; R1_w=fp0 R10=fp0 refs=2
+12-24 12:25:13.082 W/UprobeStatsBpfLoad(    0): 106: (07) r1 += -16                   ; R1_w=fp-16 refs=2
+12-24 12:25:13.083 W/UprobeStatsBpfLoad(    0): 107: (bf) r3 = r8                     ; R3_w=scalar(id=14) R8_w=scalar(id=14) refs=2
+12-24 12:25:13.084 W/UprobeStatsBpfLoad(    0): 108: (07) r3 += 8                     ; R3_w=scalar(id=14+8) refs=2
+12-24 12:25:13.086 W/UprobeStatsBpfLoad(    0): 109: (b7) r2 = 4                      ; R2_w=4 refs=2
+12-24 12:25:13.087 W/UprobeStatsBpfLoad(    0): 110: (85) call bpf_probe_read_user#112        ; R0=scalar() fp-16=????mmmm refs=2
+12-24 12:25:13.088 W/UprobeStatsBpfLoad(    0): 111: (61) r2 = *(u32 *)(r10 -16)      ; R2_w=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=????mmmm refs=2
+12-24 12:25:13.090 W/UprobeStatsBpfLoad(    0): 112: (77) r2 >>= 1                    ; R2_w=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.092 W/UprobeStatsBpfLoad(    0): 113: (63) *(u32 *)(r10 -16) = r2      ; R2_w=scalar(id=15,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=????scalar(id=15,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.096 W/UprobeStatsBpfLoad(    0): 114: (b7) r1 = 127                    ; R1_w=127 refs=2
+12-24 12:25:13.097 W/UprobeStatsBpfLoad(    0): 115: (2d) if r1 > r2 goto pc+1        ; R1_w=127 R2_w=scalar(id=15,smin=umin=smin32=umin32=127,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=2
+12-24 12:25:13.099 W/UprobeStatsBpfLoad(    0): 116: (b7) r2 = 127                    ; R2_w=127 refs=2
+12-24 12:25:13.100 W/UprobeStatsBpfLoad(    0): 117: (07) r2 += 1                     ; R2_w=128 refs=2
+12-24 12:25:13.102 W/UprobeStatsBpfLoad(    0): 118: (07) r8 += 16                    ; R8_w=scalar(id=14+16) refs=2
+12-24 12:25:13.103 W/UprobeStatsBpfLoad(    0): 119: (bf) r1 = r6                     ; R1_w=ringbuf_mem(ref_obj_id=2,sz=648) R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:13.105 W/UprobeStatsBpfLoad(    0): 120: (07) r1 += 384                   ; R1_w=ringbuf_mem(ref_obj_id=2,off=384,sz=648) refs=2
+12-24 12:25:13.106 W/UprobeStatsBpfLoad(    0): 121: (bf) r3 = r8                     ; R3_w=scalar(id=16) R8_w=scalar(id=16) refs=2
+12-24 12:25:13.108 W/UprobeStatsBpfLoad(    0): 122: (85) call bpf_probe_read_user_str#114    ; R0=scalar(smin=smin32=-4095,smax=smax32=128) refs=2
+12-24 12:25:13.110 W/UprobeStatsBpfLoad(    0): 123: (79) r1 = *(u64 *)(r7 +56)       ; R1_w=scalar() R7=ctx() refs=2
+12-24 12:25:13.111 W/UprobeStatsBpfLoad(    0): 124: (7b) *(u64 *)(r6 +512) = r1      ; R1_w=scalar() R6=ringbuf_mem(ref_obj_id=2,sz=648) refs=2
+12-24 12:25:13.113 W/UprobeStatsBpfLoad(    0): 125: (7b) *(u64 *)(r10 -16) = r9      ; R9=0 R10=fp0 fp-16_w=0 refs=2
+12-24 12:25:13.114 W/UprobeStatsBpfLoad(    0): 126: (79) r3 = *(u64 *)(r7 +248)
+12-24 12:25:13.115 W/UprobeStatsBpfLoad(    0): invalid bpf_context access off=248 size=8
+12-24 12:25:13.116 W/UprobeStatsBpfLoad(    0): processed 126 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 9
+12-24 12:25:13.118 W/UprobeStatsBpfLoad(    0):  
+12-24 12:25:13.118 W/UprobeStatsBpfLoad(    0): BPF_PROG_LOAD - END log_buf contents.
+12-24 12:25:13.119 E/UprobeStatsBpfLoad(    0): non-optional program failed to load.
+12-24 12:25:13.120 E/UprobeStatsBpfLoad(    0): Failed to load programs, loadCodeSections ret=-1
+12-24 12:25:13.121 E/UprobeStatsBpfLoad(    0): Failed to load object: /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o, ret: Operation not permitted
+12-24 12:25:13.745 D/AndroidRuntime(  500): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-24 12:25:13.756 I/AndroidRuntime(  500): Using default boot image
+12-24 12:25:13.756 I/AndroidRuntime(  500): Leaving lock profiling enabled
+12-24 12:25:13.943 W/BatteryNotifier(  565): batterystats service unavailable!
+12-24 12:25:14.121 I/init    (    0): starting service 'traced_probes'...
+12-24 12:25:14.140 I/init    (    0): ... started service 'traced_probes' has pid 611
+12-24 12:25:14.153 I/init    (    0): service 'traced_probes' requested start, but it is already running (flags: 132, pid: 611, started 24ms ago)
+12-24 12:25:14.018 I/perfetto(  611):           probes.cc:103 Starting /system/bin/traced_probes service
+12-24 12:25:14.020 I/perfetto(  611):  probes_producer.cc:417 Disconnected from tracing service
+12-24 12:25:14.381 I/init    (    0): service 'traced_probes' requested start, but it is already running (flags: 132, pid: 611, started 251ms ago)
+12-24 12:25:14.228 I/perfetto(  611):  probes_producer.cc:376 Connected to the service
+12-24 12:25:14.268 W/BatteryNotifier(  640): batterystats service unavailable!
+12-24 12:25:14.274 W/BatteryNotifier(  640): batterystats service unavailable!
+12-24 12:25:14.519 W/BatteryNotifier(  628): batterystats service unavailable!
+12-24 12:25:14.519 W/BatteryNotifier(  628): batterystats service unavailable!
+12-24 12:25:15.004 I/AconfigPackage(  500): android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-24 12:25:16.519 W/PackageManager(  697): No package known for package restrictions com.google.android.uprobestats
+12-24 12:25:16.534 W/PackageSettings(  697): Missing permission state for package com.littlecrabby.notifier on user 0
+12-24 12:25:16.535 W/PackageSettings(  697): Missing permission state for package com.littlecrabby.probe on user 0
+12-24 12:25:16.583 D/PackageManager(  697): Directories scanned as system partitions: [/system:0, /vendor:524288, /odm:4194304, /oem:262144, /product:1048576, /system_ext:2097152, /apex/com.android.media:41943040, /apex/com.android.hardware.thermal:42467328, /apex/com.android.configinfrastructure:41943040, /apex/com.android.crashrecovery:41943040, /apex/com.android.appsearch:41943040, /apex/com.android.extservices:41943040, /apex/com.android.hardware.contexthub:42467328, /apex/com.android.ipsec:41943040, /apex/com.android.sdkext:41943040, /apex/com.android.rkpd:41943040, /apex/com.android.media.swcodec:41943040, /apex/com.android.tzdata:41943040, /apex/com.android.hardware.gatekeeper:42467328, /apex/com.android.hardware.power:42467328, /apex/com.android.hardware.authsecret:42467328, /apex/com.android.apex.cts.shim:41943040, /apex/com.android.hardware.dumpstate:42467328, /apex/com.android.conscrypt:41943040, /apex/com.android.cellbroadcast:41943040, /apex/com.android.os.statsd:41943040, /apex/com.android.virt:41943040, /apex/com.android.hardware.uwb:42467328, /apex/com.android.uprobestats:41943040, /apex/com.android.hardware.vibrator:42467328, /apex/com.android.ondevicepersonalization:41943040, /apex/com.android.healthfitness:41943040, /apex/com.android.hardware.neuralnetworks:42467328, /apex/com.android.wifi:41943040, /apex/com.android.devicelock:41943040, /apex/com.google.android.widevine:42467328, /apex/com.android.tethering:41943040, /apex/com.android.nfcservices:41943040, /apex/com.android.compos:44040192, /apex/com.android.profiling:41943040, /apex/com.android.neuralnetworks:41943040, /apex/com.android.hardware.rebootescrow:42467328, /apex/com.android.hardware.cas:42467328, /apex/com.android.mediaprovider:41943040, /apex/com.android.bt:41943040, /apex/com.android.resolv:41943040, /apex/com.android.runtime:41943040, /apex/com.android.scheduling:41943040, /apex/com.android.art:41943040, /apex/com.android.telephonycore:41943040, /apex/com.android.adservices:41943040, /apex/com.android.adbd:41943040, /apex/com.android.permission:41943040, /apex/com.android.i18n:41943040, /apex/com.android.uwb:41943040, /apex/com.android.hardware.threadnetwork:42467328]
+12-24 12:25:16.703 I/PackageManager(  697): /data/apex/decompressed/com.android.uprobestats@361153320.decompressed.apex changed; collecting certs
+12-24 12:25:16.743 D/PackageManager(  697): No files in app dir /apex/com.android.uprobestats/priv-app
+12-24 12:25:16.743 D/PackageManager(  697): No files in app dir /apex/com.android.uprobestats/app
+12-24 12:25:17.195 W/PackageManager(  697): Skipping preparing app data for com.google.android.uprobestats
+12-24 12:25:18.105 D/WifiOpenNetworkNotifier(  697): Settings toggle enabled=true
+12-24 12:25:18.367 I/CaptureStateNotifier(  565): Registering a listener
+12-24 12:25:18.426 D/SystemServerTiming(  697): StartAppWidgetService
+12-24 12:25:18.426 I/SystemServiceManager(  697): Starting com.android.server.appwidget.AppWidgetService
+12-24 12:25:18.432 V/SystemServerTiming(  697): StartAppWidgetService took to complete: 5ms
+12-24 12:25:18.595 D/SystemServer(  697): UprobeStatsService disabled by flag
+12-24 12:25:18.619 D/SystemServerTiming(  697): OnBootPhase_480_com.android.server.appwidget.AppWidgetService
+12-24 12:25:18.619 V/SystemServerTiming(  697): OnBootPhase_480_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:18.649 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:18.649 E/AppWidgetManager(  697): Notify service of inheritance info
+12-24 12:25:18.649 E/AppWidgetManager(  697): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:1152)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:1137)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(AppWidgetServiceImpl.java:2692)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:1162)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:1096)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:659)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.appwidget.AppWidgetManager.$r8$lambda$WKLPyaeqLNLNb3560d7QJuq2DwQ(Unknown Source:0)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.Handler.handleCallback(Handler.java:1070)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.Looper.loopOnce(Looper.java:263)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.Looper.loop(Looper.java:367)
+12-24 12:25:18.649 E/AppWidgetManager(  697): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-24 12:25:18.778 D/SystemServerTiming(  697): OnBootPhase_500_com.android.server.appwidget.AppWidgetService
+12-24 12:25:18.778 V/SystemServerTiming(  697): OnBootPhase_500_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:18.824 I/ot-daemon(  933): [I] Notifier------: StateChanged (0x00038210) [MLAddr NetData PanId NetName ExtPanId]
+12-24 12:25:18.834 I/ot-daemon(  933): [I] Notifier------: StateChanged (0x00400000) [ChanMask]
+12-24 12:25:18.848 I/ot-daemon(  933): [I] Notifier------: StateChanged (0x40000000) [Nat64]
+12-24 12:25:19.030 D/SystemServerTiming(  697): OnBootPhase_520_com.android.server.appwidget.AppWidgetService
+12-24 12:25:19.030 V/SystemServerTiming(  697): OnBootPhase_520_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:19.346 D/SystemServerTiming(  697): OnBootPhase_550_com.android.server.appwidget.AppWidgetService
+12-24 12:25:19.352 V/SystemServerTiming(  697): OnBootPhase_550_com.android.server.appwidget.AppWidgetService took to complete: 5ms
+12-24 12:25:19.692 I/AndroidRuntime(  980): VM exiting with result code 0, cleanup skipped.
+12-24 12:25:19.705 D/SystemServerTiming(  697): OnBootPhase_600_com.android.server.appwidget.AppWidgetService
+12-24 12:25:19.705 V/SystemServerTiming(  697): OnBootPhase_600_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:19.764 V/StorageManagerService(  697): Package com.littlecrabby.notifier does not have legacy storage
+12-24 12:25:19.767 V/StorageManagerService(  697): Package com.littlecrabby.probe does not have legacy storage
+12-24 12:25:19.778 D/SystemServerTimingAsync(  697): ssm.onStartUser-0_com.android.server.appwidget.AppWidgetService
+12-24 12:25:19.778 V/SystemServerTimingAsync(  697): ssm.onStartUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:20.599 I/Telecom (  697): MissedCallNotifierImpl: reloadFromDatabase: user=0: TS.init@AAA❗
+12-24 12:25:20.601 I/Telecom (  697): MissedCallNotifierImpl: reloadFromDatabase: Boot not yet complete -- call log db may not be available. Deferring loading until boot complete for user 0: TS.init@AAA❗
+12-24 12:25:20.617 I/Telecom (  697): MissedCallNotifierImpl: reloadFromDatabase: user=0: TS.init@AAA🔒
+12-24 12:25:21.169 I/AppWidgetServiceImpl(  697): saveWidgetEvents
+12-24 12:25:21.684 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:21.690 E/AppWidgetManager(  965): Notify service of inheritance info
+12-24 12:25:21.690 E/AppWidgetManager(  965): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3381)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Parcel.createException(Parcel.java:3357)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Parcel.readException(Parcel.java:3340)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Parcel.readException(Parcel.java:3282)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at com.android.internal.appwidget.IAppWidgetService$Stub$Proxy.getInstalledProvidersForProfile(IAppWidgetService.java:1146)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:1162)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:1096)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:659)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.appwidget.AppWidgetManager.$r8$lambda$WKLPyaeqLNLNb3560d7QJuq2DwQ(Unknown Source:0)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Handler.handleCallback(Handler.java:1070)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Looper.loopOnce(Looper.java:263)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.Looper.loop(Looper.java:367)
+12-24 12:25:21.690 E/AppWidgetManager(  965): 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-24 12:25:22.115 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:22.206 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:22.408 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:22.408 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:22.465 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:22.466 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:22.466 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:22.523 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:22.873 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:22.933 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:22.967 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:22.968 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.026 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.048 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:23.049 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.049 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.105 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.133 I/CallNotifier( 1072): onMessageWaitingIndicatorChanged(): subId=1, visible=N
+12-24 12:25:23.134 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.141 I/CallNotifier( 1072): onCallForwardingIndicatorChanged(): subId=1, visible=N
+12-24 12:25:23.141 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.144 I/CallNotifier( 1072): onMessageWaitingIndicatorChanged(): subId=1, visible=N
+12-24 12:25:23.144 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.209 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.275 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.299 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.373 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.382 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:23.382 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.590 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.659 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.671 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:23.673 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.674 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.698 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:25:23.739 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.837 I/CallNotifier( 1072): onMessageWaitingIndicatorChanged(): subId=1, visible=N
+12-24 12:25:23.837 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:23.909 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:23.992 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:23.994 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:23.995 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:24.183 I/CallNotifier( 1072): onCallForwardingIndicatorChanged(): subId=1, visible=N
+12-24 12:25:24.183 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:24.284 D/NetworkMonitor/100( 1049): PROBE_DNS www.google.com 40ms OK 142.251.157.119,142.251.150.119,142.251.152.119,142.251.151.119,142.251.155.119,142.251.156.119,142.251.154.119,142.251.153.119,2001:4860:4829:7700::,2001:4860:4826:7700::,2001:4860:482b:7700::,2001:4860:482d:7700::,2001:4860:482a:7700::,2001:4860:4827:7700::,2001:4860:482c:7700::,2001:4860:4828:7700::
+12-24 12:25:24.287 D/NetworkMonitor/100( 1049): PROBE_DNS connectivitycheck.gstatic.com 42ms OK 142.251.150.120,2001:4860:4826:7800::
+12-24 12:25:24.312 D/NetworkMonitor/100( 1049): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=22ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 12:25:25 GMT], X-Android-Received-Millis=[1798115124311], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798115124304]}
+12-24 12:25:24.338 D/NetworkMonitor/100( 1049): PROBE_HTTPS https://www.google.com/generate_204 time=44ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 12:25:25 GMT], X-Android-Received-Millis=[1798115124337], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798115124330]}
+12-24 12:25:31.306 D/ActivityManagerTiming(  697): OnBootPhase_1000_com.android.server.appwidget.AppWidgetService
+12-24 12:25:31.306 V/ActivityManagerTiming(  697): OnBootPhase_1000_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:31.717 D/vold_prepare_subdirs( 1539): Setting up mode 771 uid 0 gid 1000 context u:object_r:apex_module_data_file:s0 on path: /data/misc_ce/0/apexdata/com.android.uprobestats
+12-24 12:25:31.971 W/PackageManager(  697): Skipping preparing app data for com.google.android.uprobestats
+12-24 12:25:32.887 D/SystemServerTimingAsync(  697): ssm.onUnlockingUser-0_com.android.server.appwidget.AppWidgetService
+12-24 12:25:32.887 V/SystemServerTimingAsync(  697): ssm.onUnlockingUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:33.406 D/SystemServerTimingAsync(  697): ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService
+12-24 12:25:33.406 V/SystemServerTimingAsync(  697): ssm.onUnlockedUser-0_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:33.620 I/AppWidgetServiceImpl(  697): loadGeneratedPreviewCategoriesLocked 0 Provider{ProviderId{user:0, app:10185, cmp:ComponentInfo{com.android.systemui/com.android.systemui.people.widget.PeopleSpaceWidgetProvider}}} categories 3
+12-24 12:25:33.621 I/AppWidgetServiceImpl(  697): addWidgetLocked() AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.621 I/AppWidgetServiceImpl(  697): addWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.621 I/AppWidgetServiceImpl(  697): addWidgetLocked() AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.621 I/AppWidgetServiceImpl(  697): addWidgetLocked() AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.740 I/AppWidgetServiceImpl(  697): Widget update scheduled on unlock AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.777 I/AppWidgetServiceImpl(  697): Widget update scheduled on unlock AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.777 I/AppWidgetServiceImpl(  697): Widget update scheduled on unlock AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.777 I/AppWidgetServiceImpl(  697): Widget update scheduled on unlock AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:33.865 I/AppWidgetServiceImpl(  697): Processing of handleUserUnlocked u0 took 324 ms
+12-24 12:25:35.056 I/Telephony( 1072): PstnIncomingCallNotifier: Unregistering: [0]
+12-24 12:25:35.682 D/wpa_supplicant(  947): nl80211: Scan probed for SSID ''
+12-24 12:25:35.839 I/Telephony( 1072): PstnIncomingCallNotifier: Registering: [0]
+12-24 12:25:35.845 I/CallNotifier( 1072): onSubscriptionsChanged
+12-24 12:25:35.848 I/CallNotifier( 1072): updatePhoneStateListeners: update CF/MWI for subId=1
+12-24 12:25:35.877 V/SystemUIBootTiming(  965): StartServices com.android.systemui.communal.widgets.CommunalAppWidgetHostStartable took to complete: 0ms
+12-24 12:25:36.348 I/ActivityManager(  697): Start proc 1790:com.littlecrabby.notifier/u0a226 for broadcast {com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}
+12-24 12:25:36.421 I/Zygote  ( 1790): Process 1790 created for com.littlecrabby.notifier
+12-24 12:25:36.424 I/crabby.notifier( 1790): Using CollectorTypeCMC GC.
+12-24 12:25:36.425 W/crabby.notifier( 1790): Unexpected CPU variant for x86: x86_64.
+12-24 12:25:36.425 W/crabby.notifier( 1790): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-24 12:25:37.201 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:37.272 D/nativeloader( 1790): Configuring clns-9 for other apk /data/app/~~XWeP4gBecm7_CcpnbHZSpQ==/com.littlecrabby.notifier-5-BiRvhf0Y3-RyWl3MQxuw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~XWeP4gBecm7_CcpnbHZSpQ==/com.littlecrabby.notifier-5-BiRvhf0Y3-RyWl3MQxuw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.littlecrabby.notifier
+12-24 12:25:37.403 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:37.453 V/GraphicsEnvironment( 1790): com.littlecrabby.notifier is not listed in per-application setting
+12-24 12:25:38.021 I/Telecom (  697): MissedCallNotifierImpl: reloadAfterBootComplete: user=0: TSBCR.oR@AGA🔒
+12-24 12:25:38.021 I/Telecom (  697): MissedCallNotifierImpl: reloadFromDatabase: user=0: TSBCR.oR@AGA🔒
+12-24 12:25:38.371 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:38.371 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:38.399 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:38.406 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:38.410 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:38.550 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:38.722 D/SystemServerTimingAsync(  697): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService
+12-24 12:25:38.722 V/SystemServerTimingAsync(  697): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.appwidget.AppWidgetService took to complete: 0ms
+12-24 12:25:40.942 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:40.984 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:40.985 I/AppWidgetServiceImpl(  697): Widget update received AppWidgetId{5:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:41.162 D/NetworkMonitor/101( 1049): PROBE_DNS www.google.com 517ms OK 142.251.154.119,142.251.151.119,142.251.153.119,142.251.155.119,142.251.157.119,142.251.156.119,142.251.152.119,142.251.150.119,2001:4860:4829:7700::,2001:4860:482a:7700::,2001:4860:4827:7700::,2001:4860:482c:7700::,2001:4860:4828:7700::,2001:4860:4826:7700::,2001:4860:482d:7700::,2001:4860:482b:7700::
+12-24 12:25:41.165 D/NetworkMonitor/101( 1049): PROBE_DNS connectivitycheck.gstatic.com 519ms OK 142.251.150.120,2001:4860:4826:7800::
+12-24 12:25:41.677 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:41.718 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:41.721 I/AppWidgetServiceImpl(  697): Widget update received AppWidgetId{4:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:41.886 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:41.896 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:41.898 I/AppWidgetServiceImpl(  697): Widget update received AppWidgetId{3:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:42.015 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:42.031 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:42.199 D/NetworkMonitor/101( 1049): PROBE_HTTPS https://www.google.com/generate_204 time=956ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 12:25:43 GMT], X-Android-Received-Millis=[1798115142198], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798115142184]}
+12-24 12:25:42.221 D/NetworkMonitor/101( 1049): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=831ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 24 Dec 2026 12:25:43 GMT], X-Android-Received-Millis=[1798115142221], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798115141682]}
+12-24 12:25:42.515 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:42.518 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:42.518 I/AppWidgetServiceImpl(  697): Widget update received AppWidgetId{2:Host{HostId{user:0, app:10227, hostId:7, pkg:com.littlecrabby.probe}}:Provider{ProviderId{user:0, app:10226, cmp:ComponentInfo{com.littlecrabby.notifier/com.littlecrabby.notifier.NoteWidget}}}}
+12-24 12:25:42.566 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:25:42.847 V/SystemUIBootTiming(  965): StartServices com.android.systemui.statusbar.notification.InstantAppNotifier took to complete: 50ms
+12-24 12:25:43.095 E/JobScheduler.JobStatus(  697): App com.littlecrabby.notifier became active but still in NEVER bucket
+12-24 12:25:44.636 I/AppWidgetServiceImpl(  697): startListening() 0
+12-24 12:25:44.876 I/AppWidgetServiceImpl(  697): startListening() 0
+12-24 12:25:44.986 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:45.000 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:45.132 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:25:45.148 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:45.174 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:45.243 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:45.256 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:45.494 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:45.495 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:45.569 I/AppWidgetServiceImpl(  697): getAppWidgetOptions() 0
+12-24 12:25:45.571 I/AppWidgetServiceImpl(  697): updateAppWidgetIds() 0
+12-24 12:25:45.610 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:25:45.962 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=8}
+12-24 12:25:46.130 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
+12-24 12:25:46.130 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
+12-24 12:25:49.963 I/DialerVoicemailNotifierImpl( 1389): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:184 enter
+12-24 12:25:50.086 I/ActivityThread( 1790): ApplicationInfo updating for com.littlecrabby.notifier, new timestamp: 45789
+12-24 12:25:51.475 D/wpa_supplicant(  947): nl80211: Scan probed for SSID ''
+12-24 12:25:51.748 I/DialerVoicemailNotifierImpl( 1389): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:184 enter
+12-24 12:25:51.828 I/AppWidgetServiceImpl(  697): setAppWidgetHidden() 0
+12-24 12:25:52.034 I/AppWidgetServiceImpl(  697): setAppWidgetHidden() 0
+12-24 12:25:52.616 I/DialerVoicemailNotifierImpl( 1389): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:212 no voicemails to notify about
+12-24 12:25:52.629 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:25:52.638 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:25:53.095 W/Looper  (  697): Slow delivery took 264ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$$ExternalSyntheticLambda2@9ebd253 m=0
+12-24 12:25:53.107 I/AppWidgetServiceImpl(  697): startListening() 0
+12-24 12:25:54.187 I/DialerVoicemailNotifierImpl( 1389): com.android.dialer.voicemail.notification.impl.VoicemailNotifierImpl.updateNotification:212 no voicemails to notify about
+12-24 12:25:54.270 I/DialerCoalescedRowsUpdatedNotifier( 1389): com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForConversationHistory:53 notifyForConversationHistory
+12-24 12:25:54.314 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:25:54.531 V/Backup  ( 1241): [BackupAccountNotifier] Handling new intent. Show notification: true
+12-24 12:25:54.775 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=8}
+12-24 12:25:54.787 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
+12-24 12:25:54.787 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
+12-24 12:25:56.588 W/crabby.notifier( 1790): userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+12-24 12:26:00.758 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:00.787 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:26:01.022 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:02.553 W/Looper  (  965): Slow dispatch took 47ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.windowdecor.viewholder.AppHandleNotifier$AppHandlesImpl$addListener$1@1250965 m=0
+12-24 12:26:03.007 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:05.610 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:05.623 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:05.698 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:06.630 I/AppWidgetServiceImpl(  697): getAppWidgetIdsForHost() 0
+12-24 12:26:06.843 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
+12-24 12:26:06.844 D/NexusLauncherModelDelegate( 1080): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/w7.d0}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
+12-24 12:26:07.060 D/WellbeingModel( 1080): retrieveActions() called with: packageNames = [com.android.camera2, com.android.chrome, com.android.settings, com.google.android.apps.docs, com.google.android.apps.maps, com.google.android.apps.messaging, com.google.android.apps.photos, com.google.android.apps.youtube.music, com.google.android.calendar, com.google.android.contacts, com.google.android.deskclock, com.google.android.dialer, com.google.android.gm, com.google.android.youtube, com.android.stk, com.google.android.apps.safetyhub, com.google.android.documentsui, com.google.android.googlequicksearchbox, com.littlecrabby.notifier, com.littlecrabby.probe]
+12-24 12:26:08.115 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:08.148 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:11.533 I/Launcher.IconCache( 1080): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}
+12-24 12:26:11.543 W/LauncherActivityCachingLogic( 1080): loadIcon: Default app icon returned from PackageManager. component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, user=UserHandle{0}
+12-24 12:26:11.543 D/LoaderTask( 1080): LoadAllAppsIconsInBulk: default icon found for ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, will attempt to load from iconBlob: null
+12-24 12:26:11.543 D/IconRequestInfo( 1080): loadIconFromDb: icon blob null, returning. Component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}
+12-24 12:26:11.546 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:11.565 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Probe sectionName: P
+12-24 12:26:11.603 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:11.776 W/NotifCollection(  965): Collection missing 8 entries in ranking update. Just lost 8: -1|android|55|null|1000, 0|android|2345|ChRBbmRyb2lkSWRlbnRpdHlDaGVjaxIbSWRlbnRpdHlDaGVja1Byb21vQ2FyZElzc3VlGAA=|1000, 0|com.littlecrabby.notifier|3|null|10226, 0|com.littlecrabby.notifier|4|null|10226, 0|com.littlecrabby.notifier|5|null|10226, 0|com.littlecrabby.notifier|7|null|10226, 0|com.littlecrabby.notifier|8|null|10226, 0|com.littlecrabby.notifier|9|null|10226
+12-24 12:26:11.787 W/NotifCollection(  965): Ranking update is missing ranking for 4 entries (4 new): 0|com.littlecrabby.notifier|0|0|com.littlecrabby.notifier|g:Aggregate_AlertingSection|10226|0|com.littlecrabby.notifier|g:Aggregate_AlertingSection, 0|com.littlecrabby.notifier|3|null|10226, 0|com.littlecrabby.notifier|4|null|10226, 0|com.littlecrabby.notifier|5|null|10226
+12-24 12:26:11.820 D/wpa_supplicant(  947): nl80211: Scan probed for SSID ''
+12-24 12:26:11.993 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:12.101 D/AndroidRuntime( 2925): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 12:26:12.112 I/AndroidRuntime( 2925): Using default boot image
+12-24 12:26:12.112 I/AndroidRuntime( 2925): Leaving lock profiling enabled
+12-24 12:26:12.432 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:12.446 D/AndroidRuntime( 2925): Calling main entry com.android.commands.svc.Svc
+12-24 12:26:12.451 I/AconfigPackage( 2925): android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-24 12:26:12.467 I/AppWidgetServiceImpl(  697): setWidgetPreview() 0
+12-24 12:26:12.480 D/AndroidRuntime( 2925): Shutting down VM
+12-24 12:26:12.681 W/LauncherActivityCachingLogic( 1080): loadIcon: Default app icon returned from PackageManager. component=ComponentInfo{com.littlecrabby.probe/com.littlecrabby.probe.Host}, user=UserHandle{0}
+12-24 12:26:12.763 I/AppWidgetServiceImpl(  697): Writing widget preview file AtomicFile[/data/system_ce/0/appwidget/previews/com.android.systemui-com.android.systemui.people.widget.PeopleSpaceWidgetProvider-10185.binpb]
+12-24 12:26:12.912 W/Looper  (  697): Slow dispatch took 152ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$ScreenTimeoutPolicyListenersContainer$$ExternalSyntheticLambda0@3f4695f m=0
+12-24 12:26:13.247 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:13.265 D/AppWidgetServiceImpl(  697): Trying to notify widget providers changed
+12-24 12:26:13.284 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:13.290 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:13.318 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:26:13.597 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:13.910 W/PreparationCoordinator(  965): Group inflation took too long for 0|com.littlecrabby.notifier|g:Aggregate_AlertingSection, releasing children early
+12-24 12:26:14.031 D/ActivityManager(  697): freezing 1790 com.littlecrabby.notifier
+12-24 12:26:14.196 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:14.478 W/Looper  (  697): Slow delivery took 429ms main app=system_server main=true group=FOREGROUND h=com.android.server.power.Notifier$NotifierHandler c=com.android.server.power.Notifier$$ExternalSyntheticLambda2@7c6129d m=0
+12-24 12:26:15.011 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:15.454 D/ActivityManager(  697): sync unfroze 1790 com.littlecrabby.notifier for 6
+12-24 12:26:17.596 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:17.603 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:17.604 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:17.604 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:17.978 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:17.978 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:18.381 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.382 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.384 E/WorkSourceUtil( 1241): Could not find package: gms_cast_prober
+12-24 12:26:18.612 V/Backup  ( 1241): [BackupAccountNotifier] Handling new intent. Show notification: true
+12-24 12:26:18.728 V/Backup  ( 1241): [BackupAccountNotifier] Handling new intent. Show notification: true
+12-24 12:26:18.772 V/Backup  ( 1241): [BackupAccountNotifier] Handling new intent. Show notification: true
+12-24 12:26:19.740 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:19.914 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:20.077 D/WellbeingModel( 1080): retrieveActions() called with: packageNames = [com.android.camera2, com.android.chrome, com.android.settings, com.google.android.apps.docs, com.google.android.apps.maps, com.google.android.apps.messaging, com.google.android.apps.photos, com.google.android.apps.youtube.music, com.google.android.calendar, com.google.android.contacts, com.google.android.deskclock, com.google.android.dialer, com.google.android.gm, com.google.android.youtube, com.android.stk, com.google.android.apps.safetyhub, com.google.android.documentsui, com.google.android.googlequicksearchbox, com.littlecrabby.notifier, com.littlecrabby.probe]
+12-24 12:26:20.830 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:20.831 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:21.979 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:21.980 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:21.980 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:21.980 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:23.062 I/AppsFilter(  697): interaction: PackageSetting{6696f3 com.littlecrabby.probe/10227} -> PackageSetting{11d4562 com.google.android.googlequicksearchbox/10156} BLOCKED
+12-24 12:26:23.063 I/AppsFilter(  697): interaction: PackageSetting{6696f3 com.littlecrabby.probe/10227} -> PackageSetting{9e7fb0 com.google.android.apps.safetyhub/10144} BLOCKED
+12-24 12:26:23.063 I/AppsFilter(  697): interaction: PackageSetting{6696f3 com.littlecrabby.probe/10227} -> PackageSetting{842e29 com.google.android.apps.docs/10178} BLOCKED
+12-24 12:26:23.234 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:23.269 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:23.270 D/AppWidgetServiceImpl(  697): Trying to notify widget providers changed
+12-24 12:26:23.273 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:23.333 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:23.661 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|3|null|10226 wasDrawing:false
+12-24 12:26:23.665 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|4|null|10226 wasDrawing:false
+12-24 12:26:23.678 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|5|null|10226 wasDrawing:false
+12-24 12:26:23.695 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|7|null|10226 wasDrawing:false
+12-24 12:26:23.714 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|8|null|10226 wasDrawing:false
+12-24 12:26:23.719 W/NotifRow(  965): cancelAppearDrawing childKey: 0|com.littlecrabby.notifier|9|null|10226 wasDrawing:false
+12-24 12:26:24.294 W/system_server(  697): Long monitor contention with owner binder:697_1E (2078) at android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String)(AppWidgetServiceImpl.java:2724) waiters=0 in void com.android.server.appwidget.AppWidgetServiceImpl.onPackageBroadcastReceived(android.content.Intent, int) for 861ms
+12-24 12:26:24.295 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:24.295 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:24.295 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:24.295 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:24.295 D/AppWidgetServiceImpl(  697): Trying to notify widget providers changed
+12-24 12:26:24.297 D/AppWidgetServiceImpl(  697): Trying to notify widget providers changed
+12-24 12:26:24.349 W/libbinder.Binder(  697): Binder transaction to com.android.internal.appwidget.IAppWidgetService code 18 took 1076ms. Data bytes: 128 Reply bytes: 70308 Flags: 18
+12-24 12:26:24.485 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:24.546 W/system_server(  697): Long monitor contention with owner binder:697_1E (2078) at android.content.pm.ParceledListSlice com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(int, int, java.lang.String)(AppWidgetServiceImpl.java:2724) waiters=1 in boolean com.android.server.appwidget.AppWidgetServiceImpl.handleSaveMessage(android.os.Message) for 594ms
+12-24 12:26:24.694 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:24.834 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:24.841 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:24.932 D/AlphabeticIndexCompat( 1080): computeSectionName: cs: Custom Notifier sectionName: C
+12-24 12:26:26.106 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:26.121 I/AppWidgetServiceImpl(  697): getAppWidgetIds() 0
+12-24 12:26:26.183 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:26.186 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:26.187 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:26.187 I/AiAiEcho( 1605): #remoteViewsTwiddler: feature disabled.
+12-24 12:26:26.223 I/AppWidgetServiceImpl(  697): getInstalledProvidersForProfiles() 0
+12-24 12:26:26.238 I/AppWidgetServiceImpl(  697): notifyProviderInheritance() 0
+12-24 12:26:27.274 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-24 12:26:27.355 I/AppWidgetServiceImpl(  697): Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
