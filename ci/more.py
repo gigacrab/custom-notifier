@@ -19,7 +19,14 @@ def titled(word):
 
 
 def shade(open_=True):
-    sh("cmd statusbar " + ("expand-notifications" if open_ else "collapse")); time.sleep(1.6)
+    """Opens or closes the notification bar, and makes sure that the screen reader looks at it and not at the page behind it."""
+    for k in range(5):
+        sh("cmd statusbar " + ("expand-notifications" if open_ else "collapse")); time.sleep(1.6)
+        bar = any(n.get("package") == "com.android.systemui" and n.get("text") for n in nodes())
+        if bar or not open_:
+            return
+        print("   the bar is not being read, try", k + 1, flush=True)
+        sh("cmd statusbar collapse"); time.sleep(1.2)
 
 
 def typed(field, words):
@@ -128,8 +135,9 @@ def edit_many():
             now = re.search(r"\((Locker 14 before 20:00[^)]*)\)", titled("Locker 14") or "")
             now = now[1] if now else "Locker 14 before 20:00"
             if len(now) > 60:   # start again with a short text
-                make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
-                front(); n = find(text="Pick up parcel", wait=3, last=True); time.sleep(1)
+                shade(False); make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
+                front(); rows_ = [n for n in nodes() if n.get("text") == "Pick up parcel"]   # finish the older one
+                if len(rows_) > 1: x, y = middle(rows_[-1]); sh(f"input tap 960 {y}"); time.sleep(1)
             try:
                 r = edit_once(now, now + " again", by_touch)
             except Exception as e:
