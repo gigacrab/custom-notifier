@@ -19,6 +19,8 @@ import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.service.quicksettings.TileService
 import android.text.SpannableStringBuilder
@@ -97,6 +99,15 @@ object Poster {
     /** Android needs a moment to list a new notification as shown. Posting it again in that moment would cut off its sound. */
     private val times = java.util.concurrent.ConcurrentHashMap<Int, Long>()
     private fun fresh(id: Int): Boolean = times[id]?.let { SystemClock.elapsedRealtime() - it < 10_000 } ?: false
+
+    /**
+     * Shows it once more in a moment, unless something else happens to it first. After words were typed in the
+     * bar, Android 17 adds them to the old notification as a reply, and that can land on top of a quick update.
+     */
+    fun repeat(c: Context, id: Int, after: () -> Unit) {
+        val last = times[id]
+        Handler(Looper.getMainLooper()).postDelayed({ if (times[id] == last) Store.item(c, id)?.let { show(c, it) }; after() }, 1500)
+    }
 
     /** Puts back everything that should be on screen, without a sound. Used after a restart, and whenever the app is opened. */
     fun restore(c: Context) {
@@ -184,7 +195,7 @@ object Poster {
         val words = SpannableStringBuilder()
         lines.forEach { if (words.isNotEmpty()) words.append('\n'); words.append(it) }
         // Folded, only the first line shows, and Android cuts its end off when more lines follow. These spaces are there to be cut instead of letters.
-        words.indexOf('\n').let { if (it > 0) words.insert(it, "\u00A0\u00A0\u00A0\u00A0") }
+        words.indexOf('\n').let { if (it > 0) words.insert(it, "\u00A0\u00A0") }
         val key = "item_${item.id}"
         val face = Icon.createWithAdaptiveBitmap(Images.face(c, item))
         val from = Person.Builder().setKey(key).setName(title).setIcon(face).build()
@@ -385,6 +396,8 @@ class Inbox : BroadcastReceiver() {
                 val words = RemoteInput.getResultsFromIntent(i)?.getCharSequence("words")?.toString()?.trim()
                 if (!words.isNullOrEmpty()) Store.change(c, id) { if (i.action == SET_TITLE) it.copy(title = words) else it.copy(text = words, live = it.live?.copy(ticks = emptySet())) }
                 show(c, id, Mode.NORMAL)
+                val pending = goAsync()
+                Poster.repeat(c, id) { pending.finish() }
             }
             GONE -> {
                 val item = Store.item(c, id) ?: return

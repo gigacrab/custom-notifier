@@ -338,7 +338,7 @@ object Watch {
     fun tick(c: Context) {
         val awake = c.getSystemService(PowerManager::class.java).isInteractive
         val hurry = System.currentTimeMillis() < Store.time(c, "hurry")
-        val wait = if (hurry) 12_000L else if (awake) MINUTE / 2 else 5 * MINUTE
+        val wait = if (hurry) 12_000L else if (awake) MINUTE / 2 else MINUTE
         c.getSystemService(AlarmManager::class.java).set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + wait, Inbox.look(c))
     }
 

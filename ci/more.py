@@ -1,6 +1,6 @@
 """Second half of the phone tests: notifications, schedules, the editor, themes and restarts."""
 import re, time
-from __main__ import APP, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
+from __main__ import APP, OUT, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
 
 
 def records():
@@ -55,28 +55,26 @@ def editor():
 
 def edit_in_bar():
     """Edits the notification inside the notification bar"""
-    shade(); tap(text="Edit"); time.sleep(1.5); shot("bar-edit-mode")
-    n = find(text="Locker 14 before 20:00", cls="Button", wait=3)
-    note("the current text is offered as a starting point", n is not None)
-    if n is not None:
-        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2); shot("bar-edit-chip")
-        sh("input keyevent 123; input text '%snow'")
-    else:
-        tap(text="Text"); time.sleep(1.5); sh("input text 'Locker%s14%snow'")
-    time.sleep(1); shot("bar-edit-typing")
-    send = find(desc="Send", wait=4)
-    if send:
-        x, y = middle(send); sh(f"input tap {x} {y}")
-    else:
-        sh("input keyevent 66")
-    time.sleep(2); shot("bar-edited")
-    note("text edited in the bar", titled("now") is not None and "Locker 14" in (titled("now") or ""))
-    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5)
+    shade(); good = []
+    for k in range(5):   # several times, because the phone and the app both write to the notification at that moment
+        tap(text="Edit"); time.sleep(1.5)
+        if k == 0: shot("bar-edit-mode")
+        old = "Locker 14 before 20:00" + " again" * k
+        n = find(text=old, cls="Button", wait=3)
+        if k == 0: note("the current text is offered as a starting point", n is not None)
+        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1.5)
+        if k == 0: shot("bar-edit-chip")
+        sh("input keyevent 123; input text '%sagain'"); time.sleep(.8)
+        if k == 0: shot("bar-edit-typing")
+        x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3.5); shot(f"bar-edited-{k + 1}")
+        seen = [n.get("text", "") for n in nodes()]
+        good.append(old + " again" in seen and "Edit" in seen and "Cancel" not in seen and not any(t == "Me" or t.startswith("Me:") for t in seen) and f'({old} again)' in " ".join(records().values()))
+    note("text edited in the bar, five times", all(good), good)
+    tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5)
     sh("input text 'Fetch%sparcel'"); time.sleep(.8)
-    send = find(desc="Send", wait=4)
-    x, y = middle(send); sh(f"input tap {x} {y}"); time.sleep(2)
-    note("title edited in the bar", titled("Fetch parcel") is not None)
-    shade(); note("its own buttons come back", find(text="Snooze", wait=4) is not None and find(text="Cancel", wait=1) is None); shot("bar-after-edit")
+    x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3)
+    note("title edited in the bar", titled("(Fetch parcel)") is not None and find(text="Fetch parcel", wait=2) is not None)
+    note("its own buttons come back", find(text="Snooze", wait=4) is not None and find(text="Cancel", wait=1) is None); shot("bar-after-edit")
     shade(False)
 
 
@@ -128,7 +126,8 @@ def countdown():
     jump(5 * 60 + 5)
     late = until(lambda: "Time is up" in (titled("Take out the bag") or ""))
     note("it says when time is up", late is not None, f"about {late} s late"); shade(); shot("bar-time-is-up")
-    tap(text="Done", last=True); shade(False)
+    shade(False); time.sleep(1); front(); n = find(text="Tea", wait=4); x, y = middle(n); sh(f"input tap 960 {y}"); time.sleep(1)
+    note("Done in the app removes it", titled("Take out the bag") is None)
 
 
 def own_icon():
@@ -269,6 +268,8 @@ def restart():
     """Restarts the phone"""
     before = sorted(set(records()) - {0})   # 0 is the bundle that Android makes itself
     write(NOTE, "## Today\\n- [ ] Before the restart\\n"); time.sleep(4)
+    with open(f"{OUT}/app-log-before-restart.txt", "w") as f:
+        f.write(sh("logcat -d -v time | grep -i -E 'notifier|AndroidRuntime|NotificationService' | tail -3000"))
     adb("reboot"); time.sleep(20)
     adb("wait-for-device", timeout=300)
     for _ in range(120):
