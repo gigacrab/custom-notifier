@@ -210,14 +210,17 @@ def refresh():
     sh(f"am start -W -n {PROBE}/.Host --es sizes 380x420"); time.sleep(3)
     print("jobs:", sh(f"dumpsys jobscheduler | grep -A28 'JOB #.*{APP}' | head -45"))
     results = {}
-    for how, rounds, limit in (("sync", 6, 40), ("noscan", 3, 40), ("edit", 2, 160)):
+    for how, rounds, limit in (("sync", 6, 40), ("noscan", 3, 40), ("edit", 2, 160), ("hidden", 3, 90)):
+        if how == "hidden":   # a file that keeps pictures out of the gallery, which many vaults have
+            sh("touch /storage/emulated/0/Documents/Vault/.nomedia"); time.sleep(3)
         for k in range(rounds):
             sh(f"am kill {APP}"); time.sleep(3)
             alive = sh(f"pidof {APP}").strip()
-            before = len(re.findall(rf"WROTE {how} ", log()))
+            way = "sync" if how == "hidden" else how
+            before = len(re.findall(rf"WROTE {way} ", log()))
             word = f"Change {how} {k}"
-            write(NOTE, f"## Today\\n- [ ] {word}\\n- [ ] Finish lab report\\n- [x] Reply to Mei\\n", how)
-            t = wrote(how, before)
+            write(NOTE, f"## Today\\n- [ ] {word}\\n- [ ] Finish lab report\\n- [x] Reply to Mei\\n", way)
+            t = wrote(way, before)
             ms = drawn_after(t, limit)
             shown = ms is not None and find(text=word, wait=5) is not None
             results.setdefault(how, []).append(ms)

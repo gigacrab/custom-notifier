@@ -314,6 +314,22 @@ def sizes():
     note("four widgets at once", len(re.findall("Shopping", " ".join(n.get("text", "") for n in nodes()))) >= 1)
 
 
+def launcher():
+    """Adds a widget from the app to the phone's real home screen"""
+    front(); tap(desc="Widgets"); seek(text="Add a widget"); tap(text="Add a widget"); time.sleep(2.5); shot("home-add-dialog")
+    n = find(has="Add to home", cls="Button", wait=4) or find(has="Add automatically", wait=1) or find(has="Add to home", wait=1, last=True)
+    x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(3)
+    sh("input keyevent 3"); time.sleep(3); shot("home-new-widget")
+    n = find(text="Tap to choose a note", wait=4)
+    if n is None:   # it may have landed on the next page
+        sh("input swipe 900 1200 150 1200 250"); time.sleep(2); shot("home-next-page"); n = find(text="Tap to choose a note", wait=4)
+    note("the widget lands on the real home screen", n is not None)
+    x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2.5); pick("To-do.md"); time.sleep(1); sh("input keyevent 3"); time.sleep(2); shot("home-widget")
+    n = find(text="Finish lab report", wait=6)
+    note("it shows the note there", n is not None)
+    x, y = middle(n); sh(f"input swipe {x} {y} {x} {y} 1300"); time.sleep(1.5); shot("home-widget-held"); sh("input keyevent 4")
+
+
 def access_lost():
     """Takes away access to the note, and deletes a note"""
     sh(f"am start -W -n {PROBE}/.Host --es sizes 380x250,180x180,180x90"); time.sleep(2)
@@ -325,4 +341,4 @@ def access_lost():
     sh("mv /storage/emulated/0/Documents/Vault/Gone.md /storage/emulated/0/Documents/Vault/Shopping.md")
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, access_lost, themes, schedule, restart]
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
