@@ -8,7 +8,9 @@ Performing Streamed Install
 Success
 Performing Streamed Install
 Success
-FAIL  test note written  [ls: /storage/emulated/0/Documents/Vault: No such file or directory]
+PASS  test note written  [total 16
+-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 16:12 Shopping.md
+-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 16:12 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -20,42 +22,20 @@ PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 
 PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
-== edit_rows: Edits the same notification three times in a row, with different ways of answering, and counts crashes of the phone's own bar
-   way 0, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 4, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 4, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 4, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 0, edit 1: {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
-   way 0 stopped: TypeError("'NoneType' object is not subscriptable")
-   way 1, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 1, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 2, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 3, edit 1: {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
-   way 3 stopped: TypeError("'NoneType' object is not subscriptable")
-   way 4, edit 1: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 4, edit 2: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   way 4, edit 3: {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-FAIL  way 0  [3 of 4 right, 0 crashes of the phone's own bar]
-PASS  way 1  [6 of 6 right, 0 crashes of the phone's own bar]
-PASS  way 2  [6 of 6 right, 0 crashes of the phone's own bar]
-FAIL  way 3  [3 of 4 right, 0 crashes of the phone's own bar]
-PASS  way 4  [6 of 6 right, 0 crashes of the phone's own bar]
+== edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
+   Chat one 1 {'offered': True, 'keyboard': True, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+FAIL  Chat one: edited four times in a row  [TypeError("'NoneType' object is not subscriptable")]
+FAIL  Pinned one: edited four times in a row  [TypeError("'NoneType' object is not subscriptable")]
+   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
+   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
+   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': False, 'saved': True}
+FAIL  Coloured one: edited four times in a row  [0 of 3 texts right, 0 crashes of the phone's own bar]
+   Logo one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Logo one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Logo one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
 
-9 of 12 checks passed
- - test note written ls: /storage/emulated/0/Documents/Vault: No such file or directory
- - way 0 3 of 4 right, 0 crashes of the phone's own bar
- - way 3 3 of 4 right, 0 crashes of the phone's own bar
+8 of 11 checks passed
+ - Chat one: edited four times in a row TypeError("'NoneType' object is not subscriptable")
+ - Pinned one: edited four times in a row TypeError("'NoneType' object is not subscriptable")
+ - Coloured one: edited four times in a row 0 of 3 texts right, 0 crashes of the phone's own bar
