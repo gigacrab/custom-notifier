@@ -17,10 +17,14 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import org.json.JSONObject
 import java.time.DayOfWeek
 import java.time.Instant
@@ -36,23 +40,26 @@ class EditPage : Page() {
     private lateinit var item: Item
     private lateinit var preview: FrameLayout
     private lateinit var form: LinearLayout
+    private lateinit var start: Item
     private var allIcons = false
     private var sendAfterAsking = false
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         val saved = state?.getString("item")
+        start = Store.item(this, intent.getIntExtra("id", 0)) ?: Store.fresh(this)
         item = when {
             saved != null -> Json.item(JSONObject(saved))
             intent.action == Intent.ACTION_SEND -> shared(intent)
-            else -> Store.item(this, intent.getIntExtra("id", 0)) ?: Store.fresh(this)
+            else -> start
         }
         draw()
+        if (item.title.isEmpty() && item.text.isEmpty()) { form.findViewWithTag<View>("Title")?.requestFocus(); window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
     }
 
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("item", Json.write(item).toString()) }
 
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); intent = i; item = Store.item(this, i.getIntExtra("id", 0)) ?: Store.fresh(this); draw() }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); intent = i; start = Store.item(this, i.getIntExtra("id", 0)) ?: Store.fresh(this); item = start; draw() }
 
     /** Text that was shared from another app. */
     private fun shared(i: Intent): Item {
@@ -64,6 +71,32 @@ class EditPage : Page() {
     }
 
     private fun edit(change: (Item) -> Item) { item = change(item); show() }
+
+    // Leaving with changes that are not saved
+
+    private var guarded = false
+    private val ask by lazy { OnBackInvokedCallback { leave() } }
+
+    /** Android decides beforehand what the Back gesture will do, so it needs to know whenever there is something to save. */
+    private fun guard() {
+        val on = item != start
+        if (Build.VERSION.SDK_INT < 33 || on == guarded) return
+        guarded = on
+        if (on) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ask) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(ask)
+    }
+
+    @Deprecated("Only used before Android 13")
+    override fun onBackPressed() = leave()
+
+    override fun leave() {
+        if (item == start) return finish()
+        ui.sheet("Save your changes?") { d ->
+            listOf(ui.line(
+                ui.button("Discard", onCard = true) { d.dismiss(); finish() }.sized(0, ui.dp(52), 1f),
+                ui.button("Save", true) { d.dismiss(); save() }.sized(0, ui.dp(52), 1f), gap = 10,
+            ))
+        }
+    }
 
     private fun draw() {
         preview = FrameLayout(this)
@@ -80,9 +113,8 @@ class EditPage : Page() {
         root.setOnApplyWindowInsetsListener { _, all ->
             val i = all.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
             val keys = all.getInsets(WindowInsets.Type.ime()).bottom
-            foot.visibility = if (keys > 0) View.GONE else View.VISIBLE
-            foot.setPadding(i.left + ui.dp(16), ui.dp(10), i.right + ui.dp(16), i.bottom + ui.dp(12))
-            body.setPadding(i.left, i.top, i.right, if (keys > 0) keys else 0)
+            foot.setPadding(i.left + ui.dp(16), ui.dp(10), i.right + ui.dp(16), maxOf(i.bottom, keys) + ui.dp(if (keys > 0) 8 else 12))
+            body.setPadding(i.left, i.top, i.right, 0)
             WindowInsets.CONSUMED
         }
         setContentView(root)
@@ -99,19 +131,20 @@ class EditPage : Page() {
         val main = ui.column(ui.text(item.title.ifBlank { "Title" }, 17, if (item.title.isBlank()) Tone.alpha(ink, .55f) else ink, 700))
         if (words.isNotEmpty() || item.title.isBlank()) main.addView(ui.text(words.ifEmpty { "Text" }, 16, if (words.isEmpty()) Tone.alpha(ink, .55f) else ink).apply { maxLines = 8 }.sized(t = ui.dp(3)))
         val line = LinearLayout(this).apply { addView(ui.badge(item, 40).sized(ui.dp(40), ui.dp(40), r = ui.dp(14))); addView(main.sized(0, WRAP, 1f)) }
-        Images.load(this, item.picture)?.let { p ->
+        Images.right(this, item)?.let { p ->
             line.addView(ImageView(this).apply { setImageBitmap(p); scaleType = ImageView.ScaleType.CENTER_CROP; background = ui.round(0, 12); outlineProvider = object : android.view.ViewOutlineProvider() { override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, ui.dp(12).toFloat()) }; clipToOutline = true }.sized(ui.dp(48), ui.dp(48), l = ui.dp(12)))
         }
         card.addView(line)
         if (item.acts.isNotEmpty()) card.addView(LinearLayout(this).apply { setPadding(ui.dp(54), ui.dp(12), 0, ui.dp(4)); item.acts.forEach { addView(ui.text(names[it]!!, 16, ink, 700).sized(WRAP, r = ui.dp(22))) } })
         preview.removeAllViews(); preview.addView(card, FrameLayout.LayoutParams(FILL, WRAP))
         preview.contentDescription = "Preview"
+        guard()
     }
 
     private fun fields() {
         form.removeAllViews()
         form.addView(ui.card(
-            ui.field("Title", item.title) { t -> edit { it.copy(title = t) } },
+            ui.field("Title", item.title) { t -> edit { it.copy(title = t) } }.apply { tag = "Title" },
             ui.field(if (Act.TICK in item.acts) "One checklist item per line" else "Text", item.text, 2) { t -> edit { it.copy(text = t) } }, pad = 16, gap = 10,
         ))
         form.addView(icons())
@@ -177,7 +210,11 @@ class EditPage : Page() {
         val own = item.icon.startsWith("file:")
         return ui.card(ui.head("Icon"), grid,
             ui.value("My own icon", if (own) "Change" else "Choose image") { image(ICON) }.apply { setPadding(0, 0, 0, 0) },
-            ui.value("Picture on the right", if (item.picture.isEmpty()) "Add" else "Change") { if (item.picture.isEmpty()) image(PICTURE) else ui.pick("Picture on the right", listOf("Choose another", "Remove"), -1) { if (it == 0) image(PICTURE) else { edit { x -> x.copy(picture = "") }; fields() } } }.apply { setPadding(0, 0, 0, 0) },
+            ui.value("Picture on the right", if (item.picture.isNotEmpty()) "My picture" else if (item.iconRight) "Same icon" else "None") {
+                ui.pick("Picture on the right", listOf("Same icon", "My own picture", "None"), if (item.picture.isNotEmpty()) 1 else if (item.iconRight) 0 else 2) { i ->
+                    if (i == 1) image(PICTURE) else { edit { it.copy(picture = "", iconRight = i == 0) }; fields() }
+                }
+            }.apply { setPadding(0, 0, 0, 0) },
             pad = 16, gap = 8).apply {
             if (item.picture.isNotEmpty()) addView(ui.toggle("Show it large when opened", on = item.bigPicture) { v -> edit { it.copy(bigPicture = v) } }.apply { setPadding(0, 0, 0, 0) })
         }
@@ -255,6 +292,7 @@ class EditPage : Page() {
         val same = Store.item(this, item.id)?.text == item.text
         item = Store.put(this, item.copy(title = item.title.trim(), text = item.text.trimEnd(), live = if (same) live else live?.copy(ticks = emptySet())))
         Alarms.arm(this, item.id)
+        start = item
         if (live?.showing == true) Store.item(this, item.id)?.let { Poster.show(this, it) }
     }
 
@@ -311,10 +349,11 @@ class PlanPage : Page() {
     override fun onResume() { super.onResume(); draw() }
 
     private var arrive: LinearLayout? = null
+    private var body: ScrollView? = null
     private fun edit(redraw: Boolean = false, change: (Plan) -> Plan) { plan = change(plan); if (redraw) draw() else tell() }
 
     private fun draw() {
-        val at = (arrive?.parent?.parent as? android.widget.ScrollView)?.scrollY ?: 0
+        val at = body?.scrollY ?: 0
         val page = ui.column(top("Schedule “${intent.getStringExtra("name").orEmpty().lineSequence().first().take(40)}”"))
         val hour24 = DateFormat.is24HourFormat(this)
         val hours = ui.wheel("Hour", 0, 23, plan.time.hour, { if (hour24) "%02d".format(it) else "${(it + 11) % 12 + 1} ${if (it < 12) "am" else "pm"}" }) { h -> edit { it.copy(time = it.time.withHour(h)) } }
@@ -359,16 +398,25 @@ class PlanPage : Page() {
         val next = ui.card(ui.head("It will arrive"), pad = 16, gap = 8)
         arrive = next
         page.addView(next)
-        val exact = Alarms.exact(this)
-        page.addView(ui.rows(ui.next(if (exact) "On-the-minute timing is on" else "On-the-minute timing is off", if (exact) "Without it, this could arrive late" else "This could arrive late. Tap to turn it on") {
+        if (!Alarms.exact(this)) page.addView(ui.rows(ui.next("This could arrive a few minutes late", "Tap to allow exact alarms, then it arrives on the minute") {
             go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }))
-        page.addView(ui.button("Save schedule", true) { finish(plan) }.sized(FILL, ui.dp(56), t = ui.dp(4)))
-        if (old) page.addView(ui.button("Remove schedule") { finish(null) }.sized(FILL, ui.dp(56), t = ui.dp(10)))
-        val body = scroll(page)
-        setContentView(body)
+        val foot = ui.line(*listOfNotNull(
+            if (old) ui.button("Remove") { finish(null) }.sized(0, ui.dp(56), 1f) else null,
+            ui.button("Save schedule", true) { finish(plan) }.sized(0, ui.dp(56), 2f),
+        ).toTypedArray(), gap = 10)
+        val scroll = scroll(page, 0)
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(scroll.sized(FILL, 0, 1f)); addView(foot) }
+        root.setOnApplyWindowInsetsListener { _, all ->
+            val i = all.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            foot.setPadding(i.left + ui.dp(16), ui.dp(10), i.right + ui.dp(16), i.bottom + ui.dp(12))
+            scroll.setPadding(i.left, i.top, i.right, 0)
+            WindowInsets.CONSUMED
+        }
+        body = scroll
+        setContentView(root)
         tell()
-        if (at > 0) body.post { body.scrollTo(0, at) }
+        if (at > 0) scroll.post { scroll.scrollTo(0, at) }
     }
 
     private fun times() = plan.upcoming(Instant.now(), ZoneId.systemDefault(), 3)

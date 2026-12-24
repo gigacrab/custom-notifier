@@ -135,7 +135,7 @@ object Notes {
         val v = RemoteViews(c.packageName, if (face.shadow) R.layout.widget_shadow else R.layout.widget)
         val picked = face.uri.isNotEmpty()
 
-        v.setInt(R.id.root, "setBackgroundColor", Tone.alpha(face.ground, 1f - face.clear / 100f))
+        v.setInt(R.id.root, "setBackgroundColor", if (picked) Tone.alpha(face.ground, 1f - face.clear / 100f) else 0xA6000000.toInt())   // dark until a note is chosen, so it can be seen on any wallpaper
         v.setViewOutlinePreferredRadius(R.id.root, face.radius.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
         val pad = (face.pad * dp).roundToInt()
         v.setViewPadding(R.id.root, pad, pad, pad, pad)
@@ -166,7 +166,7 @@ object Notes {
                 else -> "Everything is done"
             }, emptyList()))
             v.setTextViewTextSize(R.id.empty, TypedValue.COMPLEX_UNIT_PX, size)
-            v.setTextColor(R.id.empty, face.text)
+            v.setTextColor(R.id.empty, if (picked) face.text else Color.WHITE)
         }
 
         val list = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(2)

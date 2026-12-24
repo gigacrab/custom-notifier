@@ -27,6 +27,7 @@ class MainPage : Page() {
     private var tab = 0
     private var find: String? = null
     private var list: ScrollView? = null
+    private var drawn: List<Item> = emptyList()
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -44,14 +45,18 @@ class MainPage : Page() {
 
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putInt("tab", tab) }
     override fun onResume() { super.onResume(); draw() }
+
+    /** The notification bar can change things while this page stays open underneath. */
+    override fun onWindowFocusChanged(has: Boolean) { super.onWindowFocusChanged(has); if (has && tab == 0 && Store.items(this) != drawn) draw() }
     override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) = draw()
 
     private fun open(t: Int) { tab = t; find = null; list = null; draw() }
 
     private fun draw() {
         val at = list?.scrollY ?: 0
+        drawn = Store.items(this)
         val content = when (tab) { 0 -> notifications(); 1 -> widgets(); else -> settings() }
-        val page = scroll(content, if (tab == 0) 176 else 108)
+        val page = scroll(content, if (tab == 0) 176 else 108, fade = 80)
         list = page
         val root = FrameLayout(this)
         root.addView(page)
@@ -85,7 +90,7 @@ class MainPage : Page() {
     private fun notifications(): View {
         val all = Store.items(this).filter { val f = find; f.isNullOrBlank() || it.title.contains(f, true) || it.text.contains(f, true) }
         val page = ui.column(ui.line(ui.title("Notifications").sized(0, WRAP, 1f, l = ui.dp(12), t = ui.dp(36), b = ui.dp(14)),
-            ui.tap(R.drawable.ui_find, "Search") { find = if (find == null) "" else null; draw() }.sized(ui.dp(48), ui.dp(48), t = ui.dp(22))))
+            ui.tap(R.drawable.ui_find, "Search") { find = if (find == null) "" else null; draw() }.sized(ui.dp(48), ui.dp(48), t = ui.dp(32))).apply { gravity = Gravity.TOP })
         if (find != null) page.addView(ui.field("Search", find!!) { find = it; page.post { refill(page) } }.apply { tag = "find"; requestFocus() }.sized(b = ui.dp(4)))
         fill(page, all)
         return page
@@ -202,7 +207,7 @@ class MainPage : Page() {
         val notes = contentResolver.persistedUriPermissions
         page.addView(ui.rows(
             ui.next("Notes it can read", if (notes.isEmpty()) "None yet" else "${notes.size} ${if (notes.size == 1) "note" else "notes"}. View or remove access") { access() },
-            ui.next("Show my icon, not the app’s", "Samsung hides your icons until you change this") {
+            ui.next("Show my icon, not the app’s", "Samsung shows the app’s logo until you change this") {
                 steps("Show your own icons", listOf("Tap Open settings", "Tap Advanced settings", "Turn off “Show app icon in notifications”"), Intent("android.settings.NOTIFICATION_SETTINGS"), "This changes the icons of every app’s notifications.")
             },
             ui.next("Show full text on the lock screen", "Samsung shows small icons by default") {
@@ -221,6 +226,7 @@ class MainPage : Page() {
                         ui.button("Save", true) { Store.set(this, "acts", now.joinToString(",") { it.name }); d.dismiss(); draw() })
                 }
             },
+            ui.value("Picture on the right", if (Store.right(this)) "Same icon" else "None") { ui.pick("Picture on the right", listOf("Same icon", "None"), if (Store.right(this)) 0 else 1) { Store.set(this, "right", it == 0); draw() } },
             ui.value("When swiped", if (Store.back(this)) "Comes back" else "Goes away") { ui.pick("When swiped", listOf("Goes away", "Comes back"), if (Store.back(this)) 1 else 0) { Store.set(this, "back", it == 1); draw() } },
             ui.value("Alert", alerts[Store.alert(this).ordinal]) { ui.pick("Alert", alerts, Store.alert(this).ordinal) { Store.set(this, "alert", Alert.entries[it].name); draw() } },
             ui.value("Snooze for", Poster.span(Store.snooze(this))) { ui.minutes("Snooze for", listOf(10, 15, 30, 60, 120), Store.snooze(this)) { Store.set(this, "snooze", it); draw() } },

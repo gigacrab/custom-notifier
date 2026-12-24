@@ -37,6 +37,8 @@ data class Item(
     val icon: String = "bell",
     /** Name of a saved image, or empty. */
     val picture: String = "",
+    /** Without a picture, repeat the icon on the right. Many phones show the app's logo where the icon used to be. */
+    val iconRight: Boolean = true,
     val bigPicture: Boolean = false,
     /** Colours, with 0 for the phone's own. */
     val ink: Int = 0,
@@ -104,7 +106,7 @@ object Json {
     }.getOrNull()
 
     fun write(i: Item): JSONObject = JSONObject()
-        .put("id", i.id).put("title", i.title).put("text", i.text).put("icon", i.icon).put("picture", i.picture).put("bigPicture", i.bigPicture)
+        .put("id", i.id).put("title", i.title).put("text", i.text).put("icon", i.icon).put("picture", i.picture).put("iconRight", i.iconRight).put("bigPicture", i.bigPicture)
         .put("ink", i.ink).put("ground", i.ground).put("acts", JSONArray(i.acts.map { it.name })).put("link", i.link)
         .put("alert", i.alert.name).put("sound", i.sound).put("soundName", i.soundName).put("buzz", i.buzz.name)
         .put("pin", i.pin).put("back", i.back).put("lock", i.lock).put("removeAfter", i.removeAfter)
@@ -118,7 +120,7 @@ object Json {
         val d = Item()
         val live = o.optJSONObject("live")
         return Item(
-            o.optInt("id"), o.optString("title"), o.optString("text"), o.optString("icon", d.icon), o.optString("picture"), o.optBoolean("bigPicture"),
+            o.optInt("id"), o.optString("title"), o.optString("text"), o.optString("icon", d.icon), o.optString("picture"), o.optBoolean("iconRight", true), o.optBoolean("bigPicture"),
             o.optInt("ink"), o.optInt("ground"),
             o.optJSONArray("acts")?.let { a -> (0 until a.length()).mapNotNull { k -> Act.entries.firstOrNull { it.name == a.optString(k) } }.distinct().take(3) } ?: d.acts,
             o.optString("link"), pick(o, "alert", d.alert), o.optString("sound"), o.optString("soundName"), pick(o, "buzz", d.buzz),

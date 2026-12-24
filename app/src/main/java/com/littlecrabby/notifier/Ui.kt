@@ -55,6 +55,9 @@ class Skin(val dark: Boolean, val bg: Int, val card: Int, val text: Int, val sub
         val accents = listOf("Wallpaper", "Orange", "Plain", "Custom")
         private fun hex(v: Long) = v.toInt()
 
+        /** The colour that marks this app's notifications: the accent, or a quiet grey when the accent is black or white. */
+        fun mark(c: Context): Int = if (Store.accent(c) == "Plain") hex(0xFF4A4A50) else of(c).fill
+
         fun of(c: Context): Skin {
             val night = c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
             val ground = Store.ground(c)
@@ -394,6 +397,23 @@ class ColourBoard(c: Context, now: Int, private val change: (Int) -> Unit) : Vie
     }
 }
 
+/** A scrolling page that fades out behind the clock at the top, and by [low] points at the bottom. */
+class Fade(c: Context, private val ground: Int) : ScrollView(c) {
+    var low = 0
+    private val paint = Paint()
+
+    override fun dispatchDraw(g: Canvas) {
+        super.dispatchDraw(g)
+        val top = scrollY.toFloat(); val end = top + height
+        fun shade(from: Float, to: Float) {   // solid at [from], clear at [to]
+            paint.shader = LinearGradient(0f, from, 0f, to, intArrayOf(ground, Tone.alpha(ground, .85f), Tone.alpha(ground, 0f)), floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)
+            g.drawRect(0f, minOf(from, to), width.toFloat(), maxOf(from, to), paint)
+        }
+        if (scrollY > 0 && paddingTop > 0) shade(top, top + paddingTop)
+        if (low > 0) shade(end, end - low)
+    }
+}
+
 /** What every screen of the app has in common. */
 abstract class Page : Activity() {
     protected lateinit var ui: Ui
@@ -415,18 +435,21 @@ abstract class Page : Activity() {
     }
 
     /** A scrolling page that stays clear of the status bar, the navigation bar and the keyboard. */
-    protected fun scroll(content: View, below: Int = 24): ScrollView = ScrollView(this).apply {
+    protected fun scroll(content: View, below: Int = 24, fade: Int = 0): ScrollView = Fade(this, s.bg).apply {
         isVerticalScrollBarEnabled = false; clipToPadding = false; isFillViewport = true
         addView(content, FrameLayout.LayoutParams(FILL, WRAP))
         content.setPadding(ui.dp(16), 0, ui.dp(16), 0)
         setOnApplyWindowInsetsListener { v, all ->
             val i = all.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.ime() or WindowInsets.Type.displayCutout())
-            v.setPadding(i.left, i.top, i.right, i.bottom + ui.dp(below)); all
+            v.setPadding(i.left, i.top, i.right, i.bottom + ui.dp(below)); low = if (fade > 0) i.bottom + ui.dp(fade) else 0; all
         }
     }
 
+    /** What the Back arrow and the Back gesture do. */
+    protected open fun leave() = finish()
+
     /** The bar at the top of a screen that was opened from another. */
-    protected fun top(title: String, vararg end: View) = ui.line(ui.tap(R.drawable.ui_back, "Back") { finish() }, ui.text(title, 24, weight = 700).apply { isAccessibilityHeading = true; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }.sized(0, WRAP, 1f, l = ui.dp(4)), *end)
+    protected fun top(title: String, vararg end: View) = ui.line(ui.tap(R.drawable.ui_back, "Back") { leave() }, ui.text(title, 24, weight = 700).apply { isAccessibilityHeading = true; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }.sized(0, WRAP, 1f, l = ui.dp(4)), *end)
         .apply { sized(t = ui.dp(12), b = ui.dp(12)) }
 
     protected fun say(words: String) = android.widget.Toast.makeText(this, words, android.widget.Toast.LENGTH_SHORT).show()

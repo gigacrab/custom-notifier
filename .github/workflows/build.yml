@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only to put test results on the temporary branch v2-results
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -40,6 +40,8 @@ jobs:
         with:
           name: apks
           path: apks
+      - env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}' }
+        run: bash ci/keep.sh apks apks
 
   phone:
     needs: build
@@ -76,28 +78,53 @@ jobs:
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           for i in 1 2 3 4 5 6; do adb root && break; sleep 6; done
           sleep 4; adb wait-for-device
-          cd ci && ln -s ../app.apk ../probe.apk . && OUT=../out python3 phone.py || true
+          cd ci && ln -s ../app.apk ../probe.apk . && OUT=../out python3 phone.py 2>&1 | tee ../phone.log || true; cp ../phone.log ../out/
+      # Screenshots and the built app go to a temporary branch, where they are easy to look at.
       - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: phone-${{ matrix.android }}
-          path: |
-            out
-            emulator.log
+        env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}' }
+        run: mkdir -p out; cp emulator.log out/ || true; bash ci/keep.sh phone-${{ matrix.android }} out
 
-  # Screenshots and the built app go to a temporary branch, where they are easy to look at.
-  results:
-    needs: [build, phone]
-    if: always()
+  # Only when asked for, with [obsidian] in the message: does the button really open the note?
+  obsidian:
+    needs: build
+    if: contains(github.event.head_commit.message, '[obsidian]')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          path: r
-      - run: |
-          cd r && git init -q -b v2-results
-          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -q -m "Test results for ${{ github.sha }}"
-          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v2-results
+          name: apks
+          path: .
+      - name: Get Obsidian from its makers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          U=$(gh api 'repos/obsidianmd/obsidian-releases/releases?per_page=40' --jq '[.[].assets[] | select(.name | endswith(".apk")) | .browser_download_url][0]'); echo "$U"
+          curl -sL -o obsidian.apk "$U"; ls -la obsidian.apk
+      - name: Start a simulated phone with Android 36.1
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-36.1;google_apis;x86_64"
+          yes | $T/sdkmanager --licenses > /dev/null 2>&1 || true
+          $T/sdkmanager "$I" emulator platform-tools > /dev/null
+          echo no | $T/avdmanager create avd -n phone -k "$I" -d pixel_7_pro
+          D=$ANDROID_AVD_HOME/phone.avd
+          sed -i '/hw.lcd/d; /hw.ramSize/d; /hw.keyboard/d; /disk.dataPartition/d' $D/config.ini
+          printf 'hw.lcd.width=1080\nhw.lcd.height=2340\nhw.lcd.density=420\nhw.ramSize=4096\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> $D/config.ini
+          $ANDROID_HOME/platform-tools/adb start-server
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none > emulator.log 2>&1 &
+          sleep 10; if grep -E "Unknown AVD|FATAL|PANIC" emulator.log; then exit 1; fi
+          timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done; sleep 15; getprop ro.build.version.release'
+      - name: Open a note in Obsidian
+        run: |
+          export PATH=$ANDROID_HOME/platform-tools:$PATH
+          for i in 1 2 3 4 5 6; do adb root && break; sleep 6; done
+          sleep 4; adb wait-for-device
+          cd ci && ln -s ../app.apk ../probe.apk ../obsidian.apk . && OUT=../out python3 obsidian.py 2>&1 | tee ../obsidian.log || true; mv ../obsidian.log ../out/
+      # Screenshots and the built app go to a temporary branch, where they are easy to look at.
+      - if: always()
+        env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}' }
+        run: mkdir -p out; bash ci/keep.sh obsidian out

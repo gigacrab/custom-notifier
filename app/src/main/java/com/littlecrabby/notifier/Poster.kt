@@ -51,16 +51,28 @@ object Poster {
             ))
         } ?: return
         manager(c).cancel(id)
+        forget(c, id)
         show(c, item, quiet = false)
-        if (item.timer == Timer.COUNTDOWN) Alarms.set(c, item.live!!.timerAt, Inbox.of(c, Inbox.TIME_UP, id))
+        ring(c, item)
     }
 
     /** Takes it off the screen for good. */
     fun done(c: Context, id: Int) {
         Store.change(c, id) { it.copy(live = null) }
         manager(c).cancel(id)
+        forget(c, id)
+    }
+
+    /** Cancels what was planned for the last time it was on screen: the end of a snooze or of a countdown. */
+    private fun forget(c: Context, id: Int) {
         Alarms.clear(c, Inbox.of(c, Inbox.TIME_UP, id))
         Alarms.clear(c, Inbox.of(c, Inbox.WAKE, id))
+    }
+
+    /** Plans the sound at the end of a countdown. */
+    private fun ring(c: Context, item: Item) {
+        val end = item.live?.timerAt ?: return
+        if (item.timer == Timer.COUNTDOWN && end > System.currentTimeMillis()) Alarms.set(c, end, Inbox.of(c, Inbox.TIME_UP, item.id))
     }
 
     fun snooze(c: Context, id: Int, until: Long) {
@@ -81,6 +93,7 @@ object Poster {
                 !live.showing -> Alarms.set(c, live.snoozedUntil, Inbox.of(c, Inbox.WAKE, item.id))
                 item.id !in shown -> show(c, item, quiet = true)
             }
+            ring(c, item)
         }
     }
 
@@ -99,7 +112,7 @@ object Poster {
 
         val b = Notification.Builder(c, channel(c, item))
             .setSmallIcon(Images.icon(c, item.icon))
-            .setColor(if (item.ground != 0) item.ground else 0xFFFF9500.toInt())
+            .setColor(if (item.ground != 0) item.ground else Skin.mark(c))
             .setContentTitle(title).setContentText(short)
             .setStyle(Notification.BigTextStyle().bigText(body))
             .setContentIntent(edit(c, item.id))
@@ -120,9 +133,9 @@ object Poster {
             else b.setSubText("Time is up").setWhen(live.timerAt)
         }
 
-        Images.load(c, item.picture)?.let { picture ->
+        Images.right(c, item)?.let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(Images.fit(picture, 256)))
-            if (item.bigPicture && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
+            if (item.bigPicture && item.picture.isNotEmpty() && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
         }
 
         if (pinned) {
@@ -301,12 +314,12 @@ class Inbox : BroadcastReceiver() {
             DUE -> {
                 // The alarm can be old news: the plan may have been changed or removed since.
                 val item = Store.item(c, id) ?: return
-                if (item.plan?.on != true) return
+                if (item.plan?.on != true || item.due > System.currentTimeMillis() + 2000) return
                 Poster.send(c, id)
                 Alarms.arm(c, id, Instant.ofEpochMilli(maxOf(System.currentTimeMillis(), item.due)))
             }
-            WAKE -> Store.change(c, id) { it.copy(live = it.live?.copy(snoozedUntil = 0)) }?.let { Poster.show(c, it, quiet = false, again = true) }
-            TIME_UP -> Store.item(c, id)?.takeIf { it.live?.showing == true }?.let { Poster.show(c, it, quiet = false, again = true) }
+            WAKE -> if (Store.item(c, id)?.live?.showing == false) Store.change(c, id) { it.copy(live = it.live?.copy(snoozedUntil = 0)) }?.let { Poster.show(c, it, quiet = false, again = true) }
+            TIME_UP -> Store.item(c, id)?.takeIf { it.timer == Timer.COUNTDOWN && it.live?.showing == true }?.let { Poster.show(c, it, quiet = false, again = true) }
             EDIT -> show(c, id, Mode.EDIT)
             SNOOZE -> show(c, id, Mode.SNOOZE)
             BACK -> show(c, id, Mode.NORMAL)

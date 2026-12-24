@@ -1,6 +1,6 @@
 """Second half of the phone tests: notifications, schedules, the editor, themes and restarts."""
 import re, time
-from __main__ import APP, PROBE, NOTE, adb, find, middle, nodes, note, seek, sh, shot, swipe, tap, write
+from __main__ import APP, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
 
 
 def records():
@@ -23,7 +23,7 @@ def shade(open_=True):
 
 
 def typed(field, words):
-    tap(text=field) if find(text=field, wait=2) else tap(has=field)
+    tap(text=field, cls="EditText")
     sh("input text '" + words.replace(" ", "%s") + "'"); time.sleep(.6)
 
 
@@ -40,11 +40,11 @@ def front():
 def editor():
     """Writes a notification and sends it"""
     front()
-    tap(desc="New notification"); time.sleep(1); shot("editor-empty")
-    typed("Title", "Pick up parcel"); typed("Text", "Locker 14 before 20:00"); hide_keys()
+    tap(desc="New notification"); time.sleep(1.5); shot("editor-empty")
+    typed("Title", "Pick up parcel"); typed("Text", "Locker 14 before 20:00"); shot("editor-typing"); hide_keys()
     tap(desc="box icon"); shot("editor-filled")
     swipe(); shot("editor-2"); swipe(); shot("editor-3"); swipe(); shot("editor-4")
-    tap(text="Send now"); time.sleep(2)
+    tap(text="Send now", cls="Button"); time.sleep(2)
     r = titled("Pick up parcel")
     note("a notification is sent", r is not None)
     note("it makes a sound and pops up", r is not None and "v2_POPUP_SHORT_default" in r, re.search(r"channel=\S+", r or "") and re.search(r"channel=\S+", r)[0])
@@ -84,13 +84,71 @@ def snooze_and_done():
     shade(); tap(text="Snooze"); time.sleep(1.2); shot("bar-snooze-mode")
     tap(text="30 min"); time.sleep(1.5)
     note("snooze hides it", titled("Fetch parcel") is None)
-    shade(False); front(); shot("front-snoozed")
+    shade(False); front(); time.sleep(1); shot("front-snoozed")
     note("the app says when it returns", find(has="Snoozed until") is not None)
     jump(31 * 60)
     note("it comes back after the snooze", titled("Fetch parcel") is not None)
     shade(); tap(text="Done"); time.sleep(1.5)
     note("Done removes it", titled("Fetch parcel") is None)
-    shade(False)
+    shade(False); time.sleep(1); shot("front-saved")
+    note("the front page keeps up with the bar", find(text="Send", wait=3) is not None and find(text="Showing now", wait=1) is None)
+    note("nothing is left planned", "tag=*walarm*:wake" not in sh(f"dumpsys alarm | grep -A1 '{APP}'"))
+
+
+def leaving():
+    """Leaves the editor with changes that are not saved"""
+    front(); tap(desc="New notification"); time.sleep(1); typed("Title", "Half an idea"); hide_keys()
+    sh("input keyevent 4"); time.sleep(1); shot("leaving")
+    note("it asks before throwing words away", find(text="Discard", wait=3) is not None)
+    tap(text="Save"); time.sleep(1)
+    note("Save keeps them", find(text="Half an idea", wait=4) is not None)
+    tap(text="Half an idea"); time.sleep(1); sh("input keyevent 4"); time.sleep(1)
+    note("it doesn't ask when nothing changed", find(text="Discard", wait=1) is None and find(text="Half an idea", wait=3) is not None)
+
+
+def countdown():
+    """Sends a notification with a countdown"""
+    make("Tea", "Take out the bag")
+    seek(text="Countdown or timer"); tap(text="Countdown or timer"); tap(text="Count down"); shot("countdown-choice"); tap(text="5 min")
+    tap(text="Send now", cls="Button"); time.sleep(1.5); shade(); shot("bar-countdown"); shade(False)
+    r = titled("Take out the bag") or ""
+    note("the notification counts down", "chronometerCountDown=true" in r.replace(" ", "") or "Chronometer" in r)
+    jump(5 * 60 + 5)
+    note("it says when time is up", "Time is up" in (titled("Take out the bag") or "")); shade(); shot("bar-time-is-up")
+    tap(text="Done", last=True); shade(False)
+
+
+def own_icon():
+    """Uses a picture from the phone as the icon"""
+    adb("push", "icon.png", "/sdcard/Pictures/icon.png")
+    sh("content call --method scan_file --uri content://media --arg /storage/emulated/0/Pictures/icon.png"); time.sleep(2)
+    make("Own icon", "From my photos")
+    tap(text="My own icon"); time.sleep(3); shot("photo-picker")
+    n = find(has="Photo taken", wait=5) or find(has="icon.png", wait=1)
+    if n:
+        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2)
+    if find(text="Done", cls="Button", wait=1) and not find(text="Send now", wait=1):
+        tap(text="Done")
+    shot("editor-own-icon")
+    note("the own icon is used", find(text="Change", wait=4) is not None)
+    tap(text="Send now", cls="Button"); time.sleep(1.5); shade(); shot("bar-own-icon"); shade(False)
+
+
+def backup():
+    """Exports everything and imports it again"""
+    front(); tap(desc="Settings"); seek(text="Export"); tap(text="Export"); time.sleep(2.5); shot("export")
+    save = find(text="SAVE", wait=4) or find(text="Save", wait=2)
+    if save:
+        x, y = middle(save); sh(f"input tap {x} {y}"); time.sleep(2)
+    where = sh("find /storage/emulated/0 -name 'custom-notifier-backup*.json' 2>/dev/null").split()
+    note("a backup file is made", bool(where), where)
+    if where:
+        text = sh(f"cat '{where[0]}'")
+        note("it holds the notifications and the own icon", '"Own icon"' in text and "-full.png" in text, len(text))
+        seek(text="Import"); tap(text="Import"); time.sleep(2)
+        tap(has="custom-notifier-backup", wait=6); time.sleep(2.5); shot("imported")
+        tap(desc="Notifications"); time.sleep(1); shot("front-imported")
+        note("importing adds them", len([n for n in nodes() if n.get("text") == "Own icon"]) >= 1)
 
 
 def jump(seconds):
@@ -147,8 +205,8 @@ def schedule():
 def looks():
     """Colours, pictures, checklists, pinning and coming back"""
     make("Leaving checklist", "Keys")
-    n = find(text="Keys"); x, y = middle(n); sh(f"input tap {x} {y}; input keyevent 123; input keyevent 66; input text Wallet; input keyevent 66; input text Charger"); hide_keys()
-    seek(text="Tick next"); tap(text="Edit"); tap(text="Tick next"); time.sleep(1); shot("editor-checklist")
+    n = find(text="Keys", cls="EditText"); x, y = middle(n); sh(f"input tap {x} {y}; input keyevent 123; input keyevent 66; input text Wallet; input keyevent 66; input text Charger"); hide_keys()
+    seek(text="Tick next", cls="Button"); tap(text="Edit", cls="Button"); tap(text="Tick next", cls="Button"); time.sleep(1); shot("editor-checklist")
     tap(text="Send now"); time.sleep(1.5); shade(); tap(text="Tick next"); time.sleep(1); tap(text="Tick next"); time.sleep(1.2); shot("bar-checklist")
     note("Tick next ticks two items", "2 of 3" in (titled("Leaving checklist") or "") or find(has="2 of 3", wait=2) is not None)
     shade(False)
@@ -221,8 +279,7 @@ def sizes():
     write(NOTE, "## Today\\n- [ ] Finish lab report\\n- [x] Reply to Mei\\n- [ ] Pick up parcel by 20:00\\n\\n## This week\\n- [ ] Book dentist\\n- [ ] Renew train pass\\n"); time.sleep(2)
     for k in range(3):
         sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3)
-        if find(text="Shopping.md", wait=5):
-            tap(text="Shopping.md" if k != 1 else "To-do.md"); time.sleep(1.5)
+        pick("Shopping.md" if k != 1 else "To-do.md")
         if k == 0:
             seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); shot("widget-mint")
             n = find(desc="Transparency", wait=2)
@@ -244,4 +301,4 @@ def access_lost():
     sh("mv /storage/emulated/0/Documents/Vault/Gone.md /storage/emulated/0/Documents/Vault/Shopping.md")
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, share, looks, tile, sizes, access_lost, themes, schedule, restart]
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, countdown, own_icon, backup, tile, sizes, access_lost, themes, schedule, restart]

@@ -2,8 +2,10 @@ package com.littlecrabby.notifier
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
+import android.graphics.Paint
 import android.graphics.drawable.Icon
 import android.net.Uri
 import java.io.File
@@ -37,15 +39,25 @@ object Images {
             val scale = most.toFloat() / maxOf(info.size.width, info.size.height)
             if (scale < 1) d.setTargetSize((info.size.width * scale).roundToInt().coerceAtLeast(1), (info.size.height * scale).roundToInt().coerceAtLeast(1))
         }
-        if (asIcon) image = mask(image)
         val name = "${UUID.randomUUID()}.png"
-        file(c, name).outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        fun keep(name: String) = file(c, name).outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        if (asIcon) { keep(full(name)); image = mask(image) }
+        keep(name)
         return name
+    }
+
+    /** An own icon is kept twice: its shape, and this copy in full colour. */
+    private fun full(name: String) = name.removeSuffix(".png") + "-full.png"
+
+    /** Every file that a notification needs. */
+    fun files(item: Item): List<String> {
+        val own = item.icon.takeIf { it.startsWith("file:") }?.removePrefix("file:")
+        return listOfNotNull(item.picture.ifEmpty { null }, own, own?.let(::full)).filter(::safe)
     }
 
     /** Deletes pictures that no notification uses any more. */
     fun tidy(c: Context) {
-        val used = Store.items(c).flatMap { listOf(it.picture, it.icon.removePrefix("file:")) }.toSet()
+        val used = Store.items(c).flatMap(::files).toSet()
         val old = System.currentTimeMillis() - 3_600_000
         folder(c).listFiles()?.forEach { if (it.name !in used && it.lastModified() < old) it.delete() }
     }
@@ -58,6 +70,20 @@ object Images {
     fun icon(c: Context, name: String): Icon {
         if (name.startsWith("file:")) load(c, name.removePrefix("file:"))?.let { return Icon.createWithBitmap(it) }
         return Icon.createWithResource(c, icons[name] ?: R.drawable.ic_bell)
+    }
+
+    /** What goes on the right of a notification: its picture, or else its icon on a coloured square. */
+    fun right(c: Context, item: Item): Bitmap? {
+        load(c, item.picture)?.let { return it }
+        if (!item.iconRight) return null
+        if (item.icon.startsWith("file:")) load(c, full(item.icon.removePrefix("file:")))?.let { return it }
+        val side = 192
+        val color = if (item.ground != 0) Tone.on(item.ground) else Skin.mark(c)
+        val image = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val g = Canvas(image)
+        g.drawRoundRect(0f, 0f, side.toFloat(), side.toFloat(), 48f, 48f, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
+        icon(c, item.icon).loadDrawable(c)?.apply { setTint(Tone.on(color)); setBounds(44, 44, side - 44, side - 44); draw(g) }
+        return image
     }
 
     /**

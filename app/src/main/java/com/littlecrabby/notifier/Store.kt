@@ -55,7 +55,7 @@ object Store {
     @Synchronized fun remove(c: Context, id: Int) = save(c, items(c).filter { it.id != id })
 
     /** An empty notification that starts with the choices made in Settings. */
-    fun fresh(c: Context) = Item(acts = acts(c), back = back(c), alert = alert(c))
+    fun fresh(c: Context) = Item(acts = acts(c), back = back(c), alert = alert(c), iconRight = right(c))
 
     // Settings
 
@@ -64,6 +64,7 @@ object Store {
     fun custom(c: Context) = prefs(c).getInt("custom", 0xFFC7B4F5.toInt())
     fun acts(c: Context) = prefs(c).getString("acts", "EDIT,SNOOZE,DONE")!!.split(',').mapNotNull { n -> Act.entries.firstOrNull { it.name == n } }
     fun back(c: Context) = prefs(c).getBoolean("back", false)
+    fun right(c: Context) = prefs(c).getBoolean("right", true)
     fun alert(c: Context) = Alert.entries.firstOrNull { it.name == prefs(c).getString("alert", "") } ?: Alert.POPUP
     fun snooze(c: Context) = prefs(c).getInt("snooze", 30)
     fun asked(c: Context) = prefs(c).getBoolean("asked", false)
@@ -103,7 +104,7 @@ object Store {
 
     fun export(c: Context): String {
         val pictures = JSONObject()
-        items(c).flatMap { listOf(it.picture, it.icon.removePrefix("file:").takeIf { n -> it.icon.startsWith("file:") && n.isNotEmpty() } ?: "") }.filter { it.isNotEmpty() }.toSet()
+        items(c).flatMap(Images::files).toSet()
             .forEach { name -> Images.file(c, name).takeIf { it.exists() }?.let { pictures.put(name, android.util.Base64.encodeToString(it.readBytes(), android.util.Base64.NO_WRAP)) } }
         return JSONObject().put("app", "Custom Notifier").put("version", 2)
             .put("items", Json.write(items(c).map { it.copy(live = null, due = 0) })).put("pictures", pictures).toString(1)

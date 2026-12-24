@@ -91,7 +91,9 @@ def seek(tries=9, **kw):
 
 
 def write(path, text, how="sync"):
-    sh(f"am startservice -n {PROBE}/.Writer --es how {how} --es path '{path}' --es text '{text}'")
+    out = sh(f"am startservice -n {PROBE}/.Writer --es how {how} --es path '{path}' --es text '{text}'")
+    if "rror" in out:
+        print("write:", out.strip()[:300], flush=True)
 
 
 def log(tag="Probe"):
@@ -100,6 +102,7 @@ def log(tag="Probe"):
 
 def step(f):
     print(f"\n== {f.__name__}: {f.__doc__}", flush=True)
+    sh("cmd statusbar collapse")
     try:
         f()
     except Exception as e:
@@ -131,7 +134,8 @@ def setup():
     for apk in ("app.apk", "probe.apk"):
         print(adb("install", "-r", "-g" if apk == "probe.apk" else "-t", apk, timeout=180).strip())
     sh(f"appops set {PROBE} MANAGE_EXTERNAL_STORAGE allow")
-    sh(f"appwidget grantbind --package {PROBE} --user 0")
+    sh(f"appwidget grantbind --package {PROBE} --user 0; cmd deviceidle whitelist +{PROBE}")
+    sh("settings put secure show_ime_with_hard_keyboard 1")
     sh("settings put system screen_off_timeout 1800000; svc power stayon true; settings put secure immersive_mode_confirmations confirmed")
     sh("logcat -G 8M; logcat -c; logcat -b crash -c")
     write(NOTE, TODO)

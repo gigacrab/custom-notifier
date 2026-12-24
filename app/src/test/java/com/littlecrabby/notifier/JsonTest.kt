@@ -11,7 +11,7 @@ import java.time.LocalTime
 
 class JsonTest {
     private val full = Item(
-        7, "Title “quoted”", "- [ ] Keys\n- Wallet\n\n 📦 ", "file:a.png", "b.png", true, 0xFF010203.toInt(), 0xFFFFFFFF.toInt(), listOf(Act.TICK, Act.OPEN), "https://a.b/?q=1&r=2",
+        7, "Title “quoted”", "- [ ] Keys\n- Wallet\n\n 📦 ", "file:a.png", "b.png", false, true, 0xFF010203.toInt(), 0xFFFFFFFF.toInt(), listOf(Act.TICK, Act.OPEN), "https://a.b/?q=1&r=2",
         Alert.SILENT, "content://x/1", "Chime", Buzz.DOUBLE, true, true, false, 90, Timer.COUNTDOWN, 45,
         Plan(LocalDate.of(2026, 12, 25), LocalTime.of(8, 30), Repeat.WEEKLY, setOf(DayOfWeek.MONDAY, DayOfWeek.SUNDAY), 3, Step.DAYS, LocalDate.of(2027, 2, 1), false),
         123456789012L, Live(1, setOf(0, 2), 5, 9, 11),
@@ -34,6 +34,7 @@ class JsonTest {
         assertEquals(listOf(Act.DONE), i.acts)
         assertNull(i.plan)
         assertEquals(true, i.lock)
+        assertEquals(true, i.iconRight)
     }
 
     @Test fun checklistLines() = assertEquals(listOf("Keys", "Wallet", "📦"), full.lines)
