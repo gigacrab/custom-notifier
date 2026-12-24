@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a220 media_rw  54 2026-12-24 13:22 Shopping.md
--rw-rw---- 1 u0_a220 media_rw 398 2026-12-24 13:22 To-do.md]
+-rw-rw---- 1 u0_a230 media_rw  54 2026-12-24 13:54 Shopping.md
+-rw-rw---- 1 u0_a230 media_rw 398 2026-12-24 13:54 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -21,7 +21,7 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a234/1: bd81b66 com.littlecrabby.notifier/.WatchJob
+jobs:   JOB #u0a234/1: 511df70 com.littlecrabby.notifier/.WatchJob
     u0a234 tag=*job*r/com.littlecrabby.notifier/.WatchJob
     Source: uid=u0a234 user=0 pkg=com.littlecrabby.notifier
     JobInfo:
@@ -43,32 +43,32 @@ jobs:   JOB #u0a234/1: bd81b66 com.littlecrabby.notifier/.WatchJob
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -39s241ms = FLEXIBILITY [0x200000]
-      -39s241ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -39s241ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -39s241ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -48s944ms = FLEXIBILITY [0x200000]
+      -48s944ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -48s944ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -48s944ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
     Uid: active
     Tracking: CONTENT QUOTA
     Implicit constraints:
 
-PASS  refresh, sync 1  [557 ms, app was closed]
-PASS  refresh, sync 2  [543 ms, app was closed]
-PASS  refresh, sync 3  [553 ms, app was closed]
-PASS  refresh, sync 4  [542 ms, app was closed]
-PASS  refresh, sync 5  [544 ms, app was closed]
-PASS  refresh, sync 6  [534 ms, app was closed]
-PASS  refresh, noscan 1  [541 ms, app was closed]
-PASS  refresh, noscan 2  [543 ms, app was closed]
-PASS  refresh, noscan 3  [543 ms, app was closed]
-PASS  refresh, edit 1  [225 ms, app was closed]
-PASS  refresh, edit 2  [45313 ms, app was closed]
-PASS  refresh, hidden 1  [539 ms, app was closed]
-PASS  refresh, hidden 2  [546 ms, app was closed]
-PASS  refresh, hidden 3  [555 ms, app was closed]
-refresh times: {'sync': [557, 543, 553, 542, 544, 534], 'noscan': [541, 543, 543], 'edit': [225, 45313], 'hidden': [539, 546, 555]}
+PASS  refresh, sync 1  [590 ms, app was closed]
+PASS  refresh, sync 2  [567 ms, app was closed]
+PASS  refresh, sync 3  [583 ms, app was closed]
+PASS  refresh, sync 4  [566 ms, app was closed]
+PASS  refresh, sync 5  [566 ms, app was closed]
+PASS  refresh, sync 6  [584 ms, app was closed]
+PASS  refresh, noscan 1  [582 ms, app was closed]
+PASS  refresh, noscan 2  [563 ms, app was closed]
+PASS  refresh, noscan 3  [571 ms, app was closed]
+PASS  refresh, edit 1  [21858 ms, app was closed]
+PASS  refresh, edit 2  [45108 ms, app was closed]
+PASS  refresh, hidden 1  [562 ms, app was closed]
+PASS  refresh, hidden 2  [567 ms, app was closed]
+PASS  refresh, hidden 3  [564 ms, app was closed]
+refresh times: {'sync': [590, 567, 583, 566, 566, 584], 'noscan': [582, 563, 571], 'edit': [21858, 45108], 'hidden': [562, 567, 564]}
 
 == asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [256 ms after waking]
+PASS  refresh after waking  [603 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
@@ -78,25 +78,31 @@ PASS  it has Edit, Snooze and Done
 
 == edit_in_bar: Edits the notification inside the notification bar
 PASS  the current text is offered as a starting point
-FAIL  edit_in_bar ran to the end  [RuntimeError('not on screen: Edit')]
+FAIL  edit_in_bar ran to the end  [TypeError("'NoneType' object is not subscriptable")]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 60, in edit_in_bar
-    tap(text="Edit"); time.sleep(1.5)
-    ~~~^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Edit
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 77, in edit_in_bar
+    x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1.5)
+           ~~~~~~^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 50, in middle
+    a, b, c, d = map(int, re.findall(r"-?\d+", n["bounds"]))
+                                               ~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
 
 == snooze_and_done: Snoozes, comes back, and is finished with Done
-PASS  snooze hides it
-PASS  the app says when it returns
-FAIL  it comes back after the snooze, without the exact alarm permission  [about None s late]
-PASS  Done removes it
-PASS  the front page keeps up with the bar
-PASS  nothing is left planned
+FAIL  snooze_and_done ran to the end  [RuntimeError('not on screen: Snooze')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 94, in snooze_and_done
+    shade(); tap(text="Snooze"); time.sleep(1.2); shot("bar-snooze-mode")
+             ~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Snooze
 
 == leaving: Leaves the editor with changes that are not saved
 PASS  it asks before throwing words away
@@ -117,7 +123,7 @@ PASS  both arrive
 
 == countdown: Sends a notification with a countdown
 PASS  the notification counts down
-FAIL  it says when time is up  [about None s late]
+PASS  it says when time is up  [about 0.1 s late]
 PASS  Done in the app removes it
 
 == own_icon: Uses a picture from the phone as the icon
@@ -125,7 +131,7 @@ PASS  the own icon is used
 
 == backup: Exports everything and imports it again
 PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
-PASS  it holds the notifications and the own icon  [11617]
+PASS  it holds the notifications and the own icon  [11605]
 PASS  importing adds them
 
 == tile: Uses the Quick Settings button
@@ -145,17 +151,16 @@ PASS  a missing note keeps its last copy and says so
 
 == schedule: Schedules a notification and moves the clock to that time
 PASS  the next times are shown
-PASS  an exact alarm is set  [    RTC_WAKEUP #15: Alarm{dfc85dc type 0 origWhen 1798124400000 whenElapsed 3819113 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+44m]
+PASS  an exact alarm is set  [    RTC_WAKEUP #15: Alarm{75243a type 0 origWhen 1798124400000 whenElapsed 3702161 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 15:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+43m5]
 PASS  the app knows the next time  [[1798124400000]]
-PASS  it arrives at the planned time, with the app closed  [1011 ms after the minute]
+PASS  it arrives at the planned time, with the app closed  [1014 ms after the minute]
 PASS  the next day is planned  [[1798210800000]]
 
 == restart: Restarts the phone
-PASS  notifications come back after a restart  [[3, 4, 5, 6, 10, 21] -> [3, 4, 5, 6, 10, 21]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #16: Alarm{6634d66 type 0 origWhen 1798124400000 whenElapsed 4739724 com.littlecrabby.notifier}]
+PASS  notifications come back after a restart  [[1, 3, 4, 5, 6, 10, 21] -> [1, 3, 4, 5, 6, 10, 21]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #13: Alarm{99b9d92 type 0 origWhen 1798124400000 whenElapsed 2911769 com.littlecrabby.notifier}]
 PASS  the note is watched again after a restart
 
-58 of 61 checks passed
- - edit_in_bar ran to the end RuntimeError('not on screen: Edit')
- - it comes back after the snooze, without the exact alarm permission about None s late
- - it says when time is up about None s late
+54 of 56 checks passed
+ - edit_in_bar ran to the end TypeError("'NoneType' object is not subscriptable")
+ - snooze_and_done ran to the end RuntimeError('not on screen: Snooze')
