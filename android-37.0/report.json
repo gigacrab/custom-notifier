@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1423 ms"
+  "more": "1438 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{37859472 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{237324933 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
@@ -75,43 +75,48 @@
   "more": "4"
  },
  {
-  "what": "another screen size keeps the layout",
-  "ok": true,
-  "more": "{\"r\":1.75,\"w\":411,\"h\":891}"
- },
- {
-  "what": "all 24 solved by touch",
-  "ok": true,
-  "more": "1857 s"
- },
- {
-  "what": "Android asks where to save it",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the page says it was saved",
-  "ok": true,
-  "more": "/sdcard/Documents: /sdcard/Download: crabrv-tests.zip"
- },
- {
-  "what": "the saved tests pass on PicoRV32",
-  "ok": true,
-  "more": "All 61 tests passed."
+  "what": "progress from an earlier day: ran to the end",
+  "ok": false,
+  "more": "page.waitForSelector: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('.home, .puzzle') to be visible\n\n    at connect (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:287)\n    at async launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:36:16)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:457\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:12"
  },
  {
   "what": "saving the test pack: ran to the end",
   "ok": false,
-  "more": "Error: saving the test pack took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+  "more": "locator.waitFor: Target page, context or browser has been closed\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:28:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7"
  },
  {
   "what": "turned sideways, big text, day colours: ran to the end",
   "ok": false,
-  "more": "Error: turned sideways, big text, day colours took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+  "more": "page.evaluate: Target page, context or browser has been closed\n    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:100:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1"
  },
  {
   "what": "free play: ran to the end",
   "ok": false,
-  "more": "Error: free play took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+  "more": "locator.count: Target page, context or browser has been closed\n    at Proxy.<anonymous> (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:29:91)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:107:40\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:105:7"
+ },
+ {
+  "what": "five thousand random touches: ran to the end",
+  "ok": false,
+  "more": "page.evaluate: Target page, context or browser has been closed\n    at screen (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:159)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:111:1"
+ },
+ {
+  "what": "never stopped answering",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "stays open",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{166401049 u0 com.littlecrabby.sidestep/.MainActivity t12}"
+ },
+ {
+  "what": "can't be debugged",
+  "ok": true,
+  "more": ""
  }
 ]
