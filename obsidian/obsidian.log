@@ -1,3 +1,32 @@
+['assets/public/app.js']
+[appUrlOpen @2830926] setItem(t$,"1"):localStorage.removeItem(t$)}register(e,i){if(this.handlers.has(e))throw new Error(`Action "${e}" is already registered as a handler.`);this.handlers.set(e,i)}unregister(e,i){(!i||this.handlers.get(e)===i)&&this.handlers.delete(e)}init(){let e=this.dispatch.bind(this),i=window.OBS_ACT;window.OBS_ACT=e,i&&e(i),Ei&&dt&&dt.addListener("appUrlOpen",r=>{this.execCapacitorUrl(r.url)})}execCapacitorUrl(e){if(!e)return;let i=Ag(e);if(i){if(i.vault&&i.vault.toLowerCase()!==this.app.vault.getName().toLowerCase()){sessionStorage.setItem("obsidian-uri",e),window.location.reload();return}this.dispatch(i)}}dispatch(e){if(!e)return;console.log("Received URL action",e),this.workspace.getFocusedContainer().focus();let i=e.action;if(!i||i==="open"&&Object.keys(e).length===1)return;if(!this.ha 
+
+[appUrlOpen @3819171] w()}backToLogin(){this.slide.finish();let{stack:e}=this;for(;e.length>1&&this.current.requiresAuth;)e.pop();this.current instanceof this.signInScreen?this.show():this.goTo(new this.signInScreen)}async createVault(e,i,r,n){await Zue(e,i,r,n,()=>this.unload())}async openVault(e,i){await Jv(e,i,()=>this.unload())}listenForUris(){let e=dt.addListener("appUrlOpen",({url:i})=>{let r=Ag(i);if(!(!r||XU(r))){if(!r.vault){R2(null,r,i),this.showPendingAction();return}this.openUriVault(r,i)}});this.register(()=>{e.then(i=>i.remove())})}async openUriVault(e,i){let r=await IA(e.vault);if(!this._loaded)return;if(r.length===0){this.showError(w.interface.startScreen.mobile.msgLinkVaultNotFound({vault:e.vault}));return}let n=!1;ZU()&&(n=R2(r[0],e,i),n&&this.showPendingAction()),Jue(()=>{this._loaded&&(n&&LA 
+
+[appUrlOpen @3844075] !o.isCurrent(e))return;r instanceof Il&&r.error==="Not logged in"?o.backToLogin():new F(w.plugins.sync.msgErrorFailedToFetch());return}o.isCurrent(e)&&(i.limit===0?(await $Z(be.token),o.goTo(new b7(be.email))):i.vaults.length>0||i.shared.length>0?o.goTo(new IX(i)):o.goTo(new Ml("obsidian-sync")))}function owe(o){if(!dt)return;let t=dt.addListener("appUrlOpen",async e=>{let i=Ag(e.url);if(i&&Object.hasOwn(i,"sync-setup")){let r=i.token;if(!r)return;let n=new F(he.msgLoginPending());n.containerEl.addClass("is-loading");try{await be.loginWithAuthToken(r),o.goTo(new Ml("obsidian-sync"))}catch{n.containerEl.removeClass("is-loading"),n.setMessage("Failed went wrong."),n.containerEl.addClass("mod-error")}}});o.register(()=>{t.then(e=>e.remove())})}var awe="I understand and agree that I am not all 
+
+[appUrlOpen @3847567] rd)}),GT(),Yw(),jr&&(oD(document),!Symbol||!Symbol.asyncIterator)){new BT(new UX,CE);return}await Uue();let i=localStorage.getItem("mobile-selected-vault"),r=null;if(i&&F2(i).isOpening&&(r=i,i=null),await(async()=>{let h=sessionStorage.getItem("obsidian-uri");if(h===null){let f=await dt.getLaunchUrl();f&&await new Promise(b=>{let v=dt.addListener("appUrlOpen",y=>{v.then(k=>k.remove()),b(y.url)});window.setTimeout(()=>{v.then(y=>y.remove()),b(null)},100)})&&(h=f.url)}if(sessionStorage.setItem("obsidian-uri",""),!h)return!1;let u=Ag(h);if(!u)return!1;window.OBS_ACT=u;let p=u.vault;if(!p)return R2(null,u,h),await Jv(i,!0);let m=await IA(p);return m.length>0&&F2(m[0]).isOpening?(r=m[0],i=null,R2(r,u,h),!1):await Que(m)})())return;delete window.OBS_ACT,dt.setQuickActions({actions:[{id:"close-va 
+
+["open" @1076554] back","download","draggable","enctype","enterkeyhint","exportparts","face","for","headers","height","hidden","high","href","hreflang","id","inert","inputmode","integrity","ismap","kind","label","lang","list","loading","loop","low","max","maxlength","media","method","min","minlength","multiple","muted","name","nonce","noshade","novalidate","nowrap","open","optimum","part","pattern","placeholder","playsinline","popover","popovertarget","popovertargetaction","poster","preload","pubdate","radiogroup","readonly","rel","required","rev","reversed","role","rows","rowspan","spellcheck","scope","selected","shape","size","sizes","slot","span","srclang","start","src","srcset","step","style","summary","tabindex","title","translate","type","usemap","valign","value","width","wrap","xmlns"]),wV=Go(["accen 
+
+["open" @1079641] ,"align","bevelled","close","columnalign","columnlines","columnspacing","columnspan","denomalign","depth","dir","display","displaystyle","encoding","fence","frame","height","href","id","largeop","length","linethickness","lquote","lspace","mathbackground","mathcolor","mathsize","mathvariant","maxsize","minsize","movablelimits","notation","numalign","open","rowalign","rowlines","rowspacing","rowspan","rspace","rquote","scriptlevel","scriptminsize","scriptsizemultiplier","selection","separator","separators","stretchy","subscriptshift","supscriptshift","symmetric","voffset","width","xmlns"]),_L=Go(["xlink:href","xml:id","xlink:title","xml:space","xmlns:xlink"]),gMe=ga(/{{[\w\W]*|^[\w\W]*}}/g),bMe=ga(/<%[\w\W]*|^[\w\W]*%>/g),vMe=ga(/\${[\w\W]*/g),wMe=ga(/^data-[\-\w.\u00B7-\uFFFF]+$/),yMe=ga(/^ 
+
+["open" @1213594] que(),"nav");for(let s of a)e.addItem(l=>{l.setTitle(s.title()).setIcon(s.icon()).setSection(s.section??"nav").setDisabled(s.isEnabled?.()===!1),s.isChecked&&l.setChecked(s.isChecked()),s.onSubmenu?s.onSubmenu(l.setSubmenu()):l.onClick(c=>s.onClick?.(c))})}let{app:r,leaf:n}=this;C.canSplit&&n.canPin()&&i!=="more-options"&&e.addItem(a=>a.setSection("open").setTitle(w.commands.splitRight()).setDisabled(r.workspace.isInSidebar(this.leaf)).setIcon("lucide-separator-vertical").onClick(()=>r.workspace.duplicateLeaf(n,"vertical"))).addItem(a=>a.setSection("open").setTitle(w.commands.splitDown()).setIcon("lucide-separator-horizontal").onClick(()=>r.workspace.duplicateLeaf(n,"horizontal")))}onTabMenu(e){super.onTabMenu(e);let{app:i,leaf:r}=this;r.canPin()&&e.addItem(n=>n.setSection("pane").setTitle 
+
+["open" @1213799] menu(l.setSubmenu()):l.onClick(c=>s.onClick?.(c))})}let{app:r,leaf:n}=this;C.canSplit&&n.canPin()&&i!=="more-options"&&e.addItem(a=>a.setSection("open").setTitle(w.commands.splitRight()).setDisabled(r.workspace.isInSidebar(this.leaf)).setIcon("lucide-separator-vertical").onClick(()=>r.workspace.duplicateLeaf(n,"vertical"))).addItem(a=>a.setSection("open").setTitle(w.commands.splitDown()).setIcon("lucide-separator-horizontal").onClick(()=>r.workspace.duplicateLeaf(n,"horizontal")))}onTabMenu(e){super.onTabMenu(e);let{app:i,leaf:r}=this;r.canPin()&&e.addItem(n=>n.setSection("pane").setTitle(r.pinned?w.interface.menu.unpin():w.interface.menu.pin()).setIcon("lucide-pin").onClick(()=>r.togglePinned())),r.group?e.addItem(n=>n.setSection("pane").setTitle(w.interface.menu.unlinkTab()).setIcon("luc 
+
+[getLaunchUrl @3847505] board().then(h=>{e||(C.hasPhysicalKeyboard=h.hasPhysicalKeyboard)}),GT(),Yw(),jr&&(oD(document),!Symbol||!Symbol.asyncIterator)){new BT(new UX,CE);return}await Uue();let i=localStorage.getItem("mobile-selected-vault"),r=null;if(i&&F2(i).isOpening&&(r=i,i=null),await(async()=>{let h=sessionStorage.getItem("obsidian-uri");if(h===null){let f=await dt.getLaunchUrl();f&&await new Promise(b=>{let v=dt.addListener("appUrlOpen",y=>{v.then(k=>k.remove()),b(y.url)});window.setTimeout(()=>{v.then(y=>y.remove()),b(null)},100)})&&(h=f.url)}if(sessionStorage.setItem("obsidian-uri",""),!h)return!1;let u=Ag(h);if(!u)return!1;window.OBS_ACT=u;let p=u.vault;if(!p)return R2(null,u,h),await Jv(i,!0);let m=await IA(p);return m.length>0&&F2(m[0]).isOpening?(r=m[0],i=null,R2(r,u,h),!1):await Que(m)})())return;de 
+
+[paneType @1594428] "external-link",l),s&&t.toggleClass("is-unresolved",n.metadataCache.isUnresolved(Fi(c),a)),t.onClickEvent(h=>{h.defaultPrevented||h.button!==0&&h.button!==1||(h.preventDefault(),s?n.workspace.openLinkText(c,a,X.isModEvent(h)):l&&window.open(c,"_blank"))}),r.addEventListener("open-link",h=>{h.preventDefault(),s?n.workspace.openLinkText(c,a,h.detail.paneType):l&&window.open(c,"_blank")}),t.addEventListener("contextmenu",h=>{s?n.workspace.handleLinkContextMenu(Y.forEvent(h),c,a,void 0,"properties"):l&&n.workspace.handleExternalLinkContextMenu(Y.forEvent(h),c)}),s&&(n.dragManager.handleDrag(t,h=>n.dragManager.dragLink(h,c,a)),t.addEventListener("mouseover",h=>{n.workspace.trigger("hover-link",{event:h,source:e.hoverSource,hoverParent:i,targetEl:t,sourcePath:a,linktext:c})})),!0)}var gW=class e 
+
+[paneType @2831992] rn C.isDesktopApp&&this.app.vault.adapter instanceof Ai&&(n.file=this.app.vault.adapter.getFilePath(i.path)),nve(Yh.addQuery(r,n)),!0}return!1}registerDefaultHandlers(){let{app:e,workspace:i}=this;this.register("open",r=>{if(r.file){let{path:n,subpath:a}=bt(r.file);n=Te(n);let s=e.metadataCache.getFirstLinkpathDest(n,"");if(s){let l=i.getLeaf(Pu(r.paneType)),c={};a&&(c.subpath=a),l.openFile(s,{active:!0,eState:c}),new F(w.interface.msgOpenFileThroughUri({path:s.path}))}else new F(w.interface.msgFileNotFoundThroughUri({name:r.file}))}}),this.register("new",async r=>{let n=r.append||r.prepend||r.heading;if(!n&&r.spacing){new F(w.interface.msgInsertParamRequiresMode({param:"spacing"}));return}let a=null,{vault:s,fileManager:l,metadataCache:c}=e,d=r.overwrite,h=n||d,u=(m,f)=>r.content||r.clipb 
+
+[paneType @2833433] eParent(f,m);try{a=await u(b,m)}catch(v){new F(v.toString());return}}}if(!a)return;let p=r.content;if(r.clipboard&&(p=await navigator.clipboard.readText()),p)if(n){let m=r.prepend?"prepend":"append";try{await l.insertIntoFile(a,p,m,r.heading,T8(r.spacing))}catch(f){new F(f.toString());return}}else await s.modify(a,p);r.silent||await i.getLeaf(Pu(r.paneType)).openFile(a,{active:!0,state:{mode:"source"},eState:{rename:"all"}}),this.handleXCallback(r,a)}),this.register("show-plugin",r=>{if(pP(r.id||"")){if(!e.plugins.isEnabled()){e.setting.openTabById("community-plugins");return}r.id&&new Tg(e).setAutoOpen(r.id).setDimBackground(!0).show()}}),this.register("show-theme",r=>{Ao(r.name||"")&&r.name&&new Dg(e).setAutoOpen(r.name).setDimBackground(!0).show()}),this.register("show-release-notes",r= 
+
+[paneType @2852499] CursorLink(),icon:"lucide-link",checkCallback:c=>{let{activeEditor:d}=this;if(d&&d.editor){let{editor:h,editMode:u}=d,p=h.getClickableTokenAt(h.getCursor());if(p)return c||u.triggerClickableToken(p,!1),!0}if(!c){let h=activeDocument.activeElement;h!==activeDocument.body&&h.dispatchEvent(new CustomEvent("open-link",{bubbles:!0,cancelable:!0,detail:{paneType:!1}}))}},hotkeys:[qe(["Alt"],"Enter")]}),s.addCommand({id:"editor:open-link-in-new-leaf",...H.commands.openCursorLinkInNewTab(),icon:"lucide-link",checkCallback:c=>{if(this.activeEditor){let{editor:d,editMode:h}=this.activeEditor;if(d){let u=d.getClickableTokenAt(d.getCursor());if(u)return c||h.triggerClickableToken(u,"tab"),!0}}c||activeDocument.activeElement!==activeDocument.body&&activeDocument.activeElement.dispatchEvent(new CustomEv 
+
+
+== setup: Installs the app and gives the test helper what it needs
 16
 36.1
 google/sdk_gphone64_x86_64/emu64xa:16/BE4B.251210.005/14574095:userdebug/dev-keys
@@ -7,70 +36,59 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 12:08 Shopping.md
--rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 12:08 To-do.md]
+-rw-rw---- 1 u0_a205 media_rw  54 2026-12-24 12:31 Shopping.md
+-rw-rw---- 1 u0_a205 media_rw 398 2026-12-24 12:31 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
+
+== begin: Gives Obsidian the test vault
 Performing Streamed Install
 Success
-  Schemes:
-          Scheme: "obsidian"
-    versionName=1.16.2
+--- missing-Vault: ['Obsidian', 'Back', 'Allow file access', 'Obsidian needs permission to access your device st', 'This allows your Obsidian data to be used with oth', 'All your data remains private and stored locally. ', '1.16.2', 'Allow file access', 'Cancel']
+FAIL  begin ran to the end  [RuntimeError('not on screen: Vault')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/obsidian.py", line 45, in begin
+    press("Vault")
+    ~~~~~^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/obsidian.py", line 22, in press
+    look("missing-" + re.sub(r"\W+", "-", name)); raise RuntimeError("not on screen: " + name)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: not on screen: Vault
 
---- obsidian-start: []
-pressed Use my existing vault
---- obsidian-1: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed On this device
---- obsidian-2: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[84,708][997,840]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Choose folder', '[84,1249][997,1367]')]
-pressed On this device
---- obsidian-3: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[84,708][997,840]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Choose folder', '[84,1249][997,1367]')]
-pressed Choose folder
---- obsidian-4: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
-pressed Documents
---- obsidian-5: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
-pressed Vault
---- obsidian-6: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][758,396]'), ('Vault', '[821,270][970,396]'), ('Files in Vault', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Vault', '[42,171][165,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Preview the file Other.md', '[403,565][529,691]'), ('Other.md', '[196,1051][347,1102]'), ('13 B', '[196,1102][260,1145]'), ('12:08\u202fPM', '[271,1102][407,1145]'), ('Preview the file Shopping.md', '[890,565][1016,691]'), ('Shopping.md', '[683,1051][901,1102]'), ('54 B', '[683,1102][747,1145]'), ('12:08\u202fPM', '[758,1102][894,1145]'), ('Preview the file To-do.md', '[403,1188][529,1314]'), ('To-do.md', '[196,1674][353,1725]'), ('398 B', '[196,1725][278,1768]'), ('12:08\u202fPM', '[289,1725][425,1768]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
-pressed Documents
---- obsidian-7: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
-pressed USE THIS FOLDER
---- obsidian-8: [('Allow Obsidian to access files in Documents?', '[154,1033][926,1151]'), ('This will let Obsidian access current and future content sto', '[91,1172][989,1266]'), ('CANCEL', '[570,1303][769,1429]'), ('ALLOW', '[790,1303][968,1429]')]
-pressed ALLOW
---- obsidian-9: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
---- obsidian-10: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
-Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
-Status: ok
-LaunchState: UNKNOWN (0)
-Activity: md.obsidian/.MainActivity
-TotalTime: 0
-WaitTime: 6
-Complete
---- path-open: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
-FAIL  path-open  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
-Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
-Warning: Activity not started, intent has been delivered to currently running top-most instance.
-Status: ok
-LaunchState: UNKNOWN (0)
-Activity: md.obsidian/.MainActivity
-TotalTime: 0
-WaitTime: 4
-Complete
---- path-switch: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
-FAIL  path-switch  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FTo-do.md]
-Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
-Status: ok
-LaunchState: COLD
-Activity: md.obsidian/.MainActivity
-TotalTime: 1322
-WaitTime: 1346
-Complete
---- path-closed: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]')]
-FAIL  path-closed  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
-Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
-Status: ok
-LaunchState: COLD
-Activity: md.obsidian/.MainActivity
-TotalTime: 1743
-WaitTime: 1795
-Complete
---- name-closed: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]')]
-FAIL  name-closed  [obsidian://open?vault=Vault&file=To-do]
+== add_widget: Adds a widget, chooses the note and looks at the settings
+PASS  widget settings show the note
+PASS  widget shows the formatted note
+
+== links: Tries every kind of link, with Obsidian open and closed
+path running []
+path closed []
+FAIL  link path  [{'running': False, 'closed': False} obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FProjects%2FDeep%20plan.md]
+path-plain running []
+path-plain closed []
+FAIL  link path-plain  [{'running': False, 'closed': False} obsidian://open?path=/storage/emulated/0/Documents/Vault/Projects/Deep%20plan.md]
+path-relative running []
+path-relative closed []
+FAIL  link path-relative  [{'running': False, 'closed': False} obsidian://open?path=Documents%2FVault%2FProjects%2FDeep%20plan.md]
+path-short running []
+path-short closed []
+FAIL  link path-short  [{'running': False, 'closed': False} obsidian:///storage/emulated/0/Documents/Vault/Projects/Deep%20plan]
+vault-and-file running []
+vault-and-file closed []
+FAIL  link vault-and-file  [{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Projects%2FDeep%20plan]
+vault-and-name running []
+vault-and-name closed []
+FAIL  link vault-and-name  [{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Deep%20plan]
+file-only running []
+file-only closed []
+FAIL  link file-only  [{'running': False, 'closed': False} obsidian://open?file=Projects%2FDeep%20plan]
+
+== typing: Types into the note in Obsidian, and times the widget
+--- to-do-open: ['Obsidian', 'Your thoughts are\xa0yours.', 'Obsidian stores notes on your device, so you can a', 'Your data is stored in a secure local folder calle', 'vault', '.', 'English', 'Pending action obsidian://open?file=Projects%2FDee', '1.16.2', 'Create a vault', 'Use my existing vault']
+--- typing: ['Obsidian', 'Your thoughts are\xa0yours.', 'Obsidian stores notes on your device, so you can a', 'Your data is stored in a secure local folder calle', 'vault', '.', 'English', 'Pending action obsidian://open?file=Projects%2FDee', '1.16.2', 'Create a vault', 'Use my existing vault']
+FAIL  edit in Obsidian 1  [note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s]
+FAIL  edit in Obsidian 2  [note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s]
+FAIL  edit in Obsidian 3  [note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.0 s]
+FAIL  edit in Obsidian 4  [note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s]
+--- typed: ['Obsidian', 'Your thoughts are\xa0yours.', 'Obsidian stores notes on your device, so you can a', 'Your data is stored in a secure local folder calle', 'vault', '.', 'English', 'Pending action obsidian://open?file=Projects%2FDee', '1.16.2', 'Create a vault', 'Use my existing vault']

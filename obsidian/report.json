@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 12:08 Shopping.md\n-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 12:08 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a205 media_rw  54 2026-12-24 12:31 Shopping.md\n-rw-rw---- 1 u0_a205 media_rw 398 2026-12-24 12:31 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -10,23 +10,73 @@
   "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
  },
  {
-  "check": "path-open",
+  "check": "begin ran to the end",
   "ok": false,
-  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md"
+  "detail": "RuntimeError('not on screen: Vault')"
  },
  {
-  "check": "path-switch",
-  "ok": false,
-  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FTo-do.md"
+  "check": "widget settings show the note",
+  "ok": true,
+  "detail": ""
  },
  {
-  "check": "path-closed",
-  "ok": false,
-  "detail": "obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md"
+  "check": "widget shows the formatted note",
+  "ok": true,
+  "detail": ""
  },
  {
-  "check": "name-closed",
+  "check": "link path",
   "ok": false,
-  "detail": "obsidian://open?vault=Vault&file=To-do"
+  "detail": "{'running': False, 'closed': False} obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FProjects%2FDeep%20plan.md"
+ },
+ {
+  "check": "link path-plain",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian://open?path=/storage/emulated/0/Documents/Vault/Projects/Deep%20plan.md"
+ },
+ {
+  "check": "link path-relative",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian://open?path=Documents%2FVault%2FProjects%2FDeep%20plan.md"
+ },
+ {
+  "check": "link path-short",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian:///storage/emulated/0/Documents/Vault/Projects/Deep%20plan"
+ },
+ {
+  "check": "link vault-and-file",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Projects%2FDeep%20plan"
+ },
+ {
+  "check": "link vault-and-name",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Deep%20plan"
+ },
+ {
+  "check": "link file-only",
+  "ok": false,
+  "detail": "{'running': False, 'closed': False} obsidian://open?file=Projects%2FDeep%20plan"
+ },
+ {
+  "check": "edit in Obsidian 1",
+  "ok": false,
+  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
+ },
+ {
+  "check": "edit in Obsidian 2",
+  "ok": false,
+  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
+ },
+ {
+  "check": "edit in Obsidian 3",
+  "ok": false,
+  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.0 s"
+ },
+ {
+  "check": "edit in Obsidian 4",
+  "ok": false,
+  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
  }
 ]
