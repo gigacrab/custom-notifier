@@ -125,7 +125,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    Some methods allocate memory on your behalf (such as Bitmap.create), and
    these should be handled in the same way.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:182: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:188: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
             if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(brief(title))
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
