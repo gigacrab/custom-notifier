@@ -1,11 +1,12 @@
 
-== install and open  (at 0 s)
-load 27.45
-load 23.6
-load 15.75
-load 10.37
-load 6.83
-load 4.5
+== install and open  (at 1 s)
+load 34.74
+load 29.62
+load 19.51
+load 15.02
+load 9.96
+load 6.56
+load 4.32
 17
 37
 Current WebView Update Service state
@@ -13,86 +14,83 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-am start came back after 1589 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1392 WaitTime: 1409 Complete
-PASS  opens  [1392 ms]
+am start came back after 1487 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1423 WaitTime: 1446 Complete
+PASS  opens  [1423 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE2A.260420.051.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
-beach map: 8 pictures a second, 9 frame callbacks, longest gap 217 ms
+beach map: 8 pictures a second, 9 frame callbacks, longest gap 250 ms
 PASS  fills the screen  [411 x 891]
 PASS  can't reach the internet  [Failed to fetch]
 
-== first puzzle, by touch  (at 163 s)
-puzzle: 15 pictures a second, 16 frame callbacks, longest gap 133 ms
+== first puzzle, by touch  (at 186 s)
+puzzle: 13 pictures a second, 13 frame callbacks, longest gap 133 ms
 PASS  progress is written to the app's own file  [copycat]
 
-== the back gesture  (at 221 s)
+== the back gesture  (at 254 s)
 PASS  closes the sheet
 PASS  leaves the puzzle
 PASS  leaves settings
-PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{236055695 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}]
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{37859472 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}]
 PASS  comes back to the same place
 
-== closed and opened again  (at 231 s)
-am start came back after 1406 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1319 WaitTime: 1329 Complete
+== closed and opened again  (at 265 s)
+am start came back after 1385 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1277 WaitTime: 1279 Complete
 PASS  remembers the solved puzzle
 PASS  greets with one friend on the beach
 
-== typing with the keyboard  (at 243 s)
+== typing with the keyboard  (at 280 s)
 PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
 PASS  typed text becomes a program  [4]
-the emulator's own finger: good [[200,300,"touch"]]
+the emulator's own finger: good [[200,600,"touch"]]
 
-== all the other puzzles  (at 304 s)
+== all the other puzzles  (at 356 s)
 screen {"r":1.75,"w":411,"h":891}
 PASS  another screen size keeps the layout  [{"r":1.75,"w":411,"h":891}]
-smaller screen: 17 pictures a second, 30 frame callbacks, longest gap 333 ms
-FAIL  all the other puzzles: ran to the end  [page.waitForSelector: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('.sheet footer .btn') to be visible
+smaller screen: 13 pictures a second, 17 frame callbacks, longest gap 450 ms
+puzzle 3 after 64 s
+puzzle 4 after 130 s
+puzzle 5 after 169 s
+puzzle 6 after 236 s
+puzzle 7 after 304 s
+puzzle 8 after 365 s
+puzzle 9 after 456 s
+puzzle 10 after 482 s
+puzzle 11 after 577 s
+puzzle 12 after 633 s
+puzzle 13 after 715 s
+puzzle 14 after 808 s
+puzzle 15 after 879 s
+puzzle 16 after 994 s
+puzzle 17 after 1091 s
+puzzle 18 after 1184 s
+puzzle 19 after 1311 s
+puzzle 20 after 1410 s
+puzzle 21 after 1522 s
+puzzle 22 after 1595 s
+puzzle 23 after 1679 s
+puzzle 24 after 1857 s
+PASS  all 24 solved by touch  [1857 s]
 
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:37
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:10]
+== saving the test pack  (at 2229 s)
+PASS  Android asks where to save it
+PASS  the page says it was saved  [/sdcard/Documents: /sdcard/Download: crabrv-tests.zip]
+/sdcard/Download/crabrv-tests.zip: 1 file pulled, 0 skipped. 50.9 MB/s (324856 bytes in 0.006s)
+PASS  the saved tests pass on PicoRV32  [All 61 tests passed.]
+FAIL  saving the test pack: ran to the end  [Error: saving the test pack took longer than 300 s
+    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)]
 
-== saving the test pack  (at 343 s)
-FAIL  saving the test pack: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.card nav button').nth(3) to be visible
+== turned sideways, big text, day colours  (at 2529 s)
+FAIL  turned sideways, big text, day colours: ran to the end  [Error: turned sideways, big text, day colours took longer than 300 s
+    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)]
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7]
+== free play  (at 2829 s)
+FAIL  free play: ran to the end  [Error: free play took longer than 300 s
+    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)]
 
-== turned sideways, big text, day colours  (at 358 s)
-screen {"r":2.625,"w":411,"h":891}
-PASS  turning the phone keeps everything
-am start came back after 1086 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1009 WaitTime: 1018 Complete
-FAIL  turned sideways, big text, day colours: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.row .arg').first() to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:299
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1]
-
-== free play  (at 422 s)
-PASS  the Mandelbrot set is drawn  [907,200 instructions in 491 ms]
-PASS  the program hears the phone's keyboard  [HELLO]
-
-== five thousand random touches  (at 444 s)
-screen {"r":1.75,"w":411,"h":891}
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-FAIL  nothing breaks  [4794 events. 7: 1250 | 8: 1044 BROKE ** Monkey aborted due to error. | 9: 1250 | 10: 1250]
-PASS  no errors on the page
-PASS  nothing can zoom the page  [1]
-PASS  the page still answers
-
-== the real app, as it will be installed  (at 583 s)
-FAIL  never stopped answering  [12-24 18:48:24.971   651  9820 I am_anr  : [0,8625,com.littlecrabby.sidestep,816332358,Input dispatching timed out (4fa1281 com.littlecrabby.sidestep/com.littlecrabby.sidestep.MainActivity is not responding. Waited 5000ms for TouchModeEvent(inTouchMode=true)).]]
-Performing Streamed Install
-Success
-PASS  opens
+== five thousand random touches  (at 3130 s)

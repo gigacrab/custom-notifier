@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1392 ms"
+  "more": "1423 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{236055695 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{37859472 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
@@ -80,63 +80,38 @@
   "more": "{\"r\":1.75,\"w\":411,\"h\":891}"
  },
  {
-  "what": "all the other puzzles: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:10"
+  "what": "all 24 solved by touch",
+  "ok": true,
+  "more": "1857 s"
+ },
+ {
+  "what": "Android asks where to save it",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page says it was saved",
+  "ok": true,
+  "more": "/sdcard/Documents: /sdcard/Download: crabrv-tests.zip"
+ },
+ {
+  "what": "the saved tests pass on PicoRV32",
+  "ok": true,
+  "more": "All 61 tests passed."
  },
  {
   "what": "saving the test pack: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7"
- },
- {
-  "what": "turning the phone keeps everything",
-  "ok": true,
-  "more": ""
+  "more": "Error: saving the test pack took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
  },
  {
   "what": "turned sideways, big text, day colours: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.row .arg').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1"
+  "more": "Error: turned sideways, big text, day colours took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
  },
  {
-  "what": "the Mandelbrot set is drawn",
-  "ok": true,
-  "more": "907,200 instructions in 491 ms"
- },
- {
-  "what": "the program hears the phone's keyboard",
-  "ok": true,
-  "more": "HELLO"
- },
- {
-  "what": "nothing breaks",
+  "what": "free play: ran to the end",
   "ok": false,
-  "more": "4794 events. 7: 1250 | 8: 1044 BROKE ** Monkey aborted due to error. | 9: 1250 | 10: 1250"
- },
- {
-  "what": "no errors on the page",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "nothing can zoom the page",
-  "ok": true,
-  "more": "1"
- },
- {
-  "what": "the page still answers",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "never stopped answering",
-  "ok": false,
-  "more": "12-24 18:48:24.971   651  9820 I am_anr  : [0,8625,com.littlecrabby.sidestep,816332358,Input dispatching timed out (4fa1281 com.littlecrabby.sidestep/com.littlecrabby.sidestep.MainActivity is not responding. Waited 5000ms for TouchModeEvent(inTouchMode=true)).]"
- },
- {
-  "what": "opens",
-  "ok": true,
-  "more": ""
+  "more": "Error: free play took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
  }
 ]
