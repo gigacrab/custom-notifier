@@ -1,0 +1,153 @@
+bash arg: -p
+  bash arg: com.littlecrabby.sidestep
+  bash arg: --throttle
+  bash arg: 12
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: --pct-anyevent
+  bash arg: 0
+  bash arg: --pct-flip
+  bash arg: 0
+  bash arg: -s
+  bash arg: 8
+  bash arg: -v
+  bash arg: 1250
+args: [-p, com.littlecrabby.sidestep, --throttle, 12, --pct-syskeys, 0, --pct-appswitch, 0, --pct-anyevent, 0, --pct-flip, 0, -s, 8, -v, 1250]
+ arg: "-p"
+ arg: "com.littlecrabby.sidestep"
+ arg: "--throttle"
+ arg: "12"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "--pct-anyevent"
+ arg: "0"
+ arg: "--pct-flip"
+ arg: "0"
+ arg: "-s"
+ arg: "8"
+ arg: "-v"
+ arg: "1250"
+data="com.littlecrabby.sidestep"
+arg="--throttle" mCurArgData="null" mNextArg=3 argwas="--throttle" nextarg="12"
+data="12"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=5 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=7 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--pct-anyevent" mCurArgData="null" mNextArg=9 argwas="--pct-anyevent" nextarg="0"
+data="0"
+arg="--pct-flip" mCurArgData="null" mNextArg=11 argwas="--pct-flip" nextarg="0"
+data="0"
+data="8"
+:Monkey: seed=8 count=1250
+:AllowPackage: com.littlecrabby.sidestep
+:IncludeCategory: android.intent.category.LAUNCHER
+:IncludeCategory: android.intent.category.MONKEY
+// Event percentages:
+//   0: 18.292683%
+//   1: 12.195122%
+//   2: 2.4390244%
+//   3: 18.292683%
+//   4: -0.0%
+//   5: -0.0%
+//   6: 30.487806%
+//   7: 18.292683%
+//   8: -0.0%
+//   9: -0.0%
+//   10: -0.0%
+//   11: -0.0%
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=com.littlecrabby.sidestep/.MainActivity;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.littlecrabby.sidestep/.MainActivity } in package com.littlecrabby.sidestep
+    // Rejecting start of Intent { act=android.intent.action.SAFETY_CENTER id=ChRBbmRyb2lkSWRlbnRpdHlDaGVjaxIbSWRlbnRpdHlDaGVja1Byb21vQ2FyZElzc3VlGAA= cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.ui.SafetyCenterActivity } in package com.google.android.permissioncontroller
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+    //[calendar_time:2026-12-24 17:18:04.894  system_uptime:2297513]
+    // Sending event #100
+:Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
+    //[calendar_time:2026-12-24 17:18:07.515  system_uptime:2300129]
+    // Sending event #200
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
+    //[calendar_time:2026-12-24 17:18:10.444  system_uptime:2303059]
+    // Sending event #300
+    //[calendar_time:2026-12-24 17:18:10.457  system_uptime:2303071]
+    // Sending event #300
+:Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+    //[calendar_time:2026-12-24 17:18:14.183  system_uptime:2306797]
+    // Sending event #400
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+    //[calendar_time:2026-12-24 17:18:16.647  system_uptime:2309261]
+    // Sending event #500
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+    //[calendar_time:2026-12-24 17:18:18.958  system_uptime:2311572]
+    // Sending event #600
+    //[calendar_time:2026-12-24 17:18:18.971  system_uptime:2311586]
+    // Sending event #600
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
+    //[calendar_time:2026-12-24 17:18:21.847  system_uptime:2314462]
+    // Sending event #700
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
+    //[calendar_time:2026-12-24 17:18:25.919  system_uptime:2318534]
+    // Sending event #800
+:Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
+    //[calendar_time:2026-12-24 17:18:27.390  system_uptime:2320005]
+    // Sending event #900
+:Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+    //[calendar_time:2026-12-24 17:18:31.830  system_uptime:2324444]
+    // Sending event #1000
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
+    //[calendar_time:2026-12-24 17:18:32.482  system_uptime:2325097]
+    // Sending event #1100
+    //[calendar_time:2026-12-24 17:18:32.496  system_uptime:2325110]
+    // Sending event #1100
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
+    //[calendar_time:2026-12-24 17:18:36.817  system_uptime:2329432]
+    // Sending event #1200
+:Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
+Events injected: 1250
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=37265ms (0ms mobile, 0ms wifi, 37265ms not connected)
+// Monkey finished

@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "4055 ms"
+  "more": "2690 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{118044908 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{76978665 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -73,5 +73,85 @@
   "what": "typed text becomes a program",
   "ok": true,
   "more": "4"
+ },
+ {
+  "what": "another screen size keeps the layout",
+  "ok": true,
+  "more": "{\"r\":1.75,\"w\":411,\"h\":891}"
+ },
+ {
+  "what": "all 24 solved by touch",
+  "ok": true,
+  "more": "1751 s"
+ },
+ {
+  "what": "Android asks where to save it",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page says it was saved",
+  "ok": true,
+  "more": "/sdcard/Documents: /sdcard/Download: crabrv-tests.zip"
+ },
+ {
+  "what": "saving the test pack: ran to the end",
+  "ok": false,
+  "more": "Error: Command failed: adb pull  pack.zip\nadb: error: failed to stat remote object '': No such file or directory\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:23)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:90\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:75:1"
+ },
+ {
+  "what": "turning the phone keeps everything",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text still fits",
+  "ok": true,
+  "more": "0"
+ },
+ {
+  "what": "the Mandelbrot set is drawn",
+  "ok": true,
+  "more": "907,200 instructions in 751 ms"
+ },
+ {
+  "what": "the program hears the phone's keyboard",
+  "ok": true,
+  "more": "HELLO"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": false,
+  "more": "4795 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1045 BROKE ** Monkey aborted due to error."
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page still answers",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "never stopped answering",
+  "ok": false,
+  "more": "12-24 17:19:17.663   732 28561 I am_anr  : [0,26754,com.littlecrabby.sidestep,816332358,Input dispatching timed out (5f1150b com.littlecrabby.sidestep/com.littlecrabby.sidestep.MainActivity is not responding. Waited 5000ms for MotionEvent(deviceId=-1, eventTime=2365258000000ns, source=TRACKBALL, displayId=-1,action=MOVE, actionButton=0x00000000, flags=0x0, metaState=0x00000000, buttonState=0x00000"
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "stays open",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{134291751 u0 com.littlecrabby.sidestep/.MainActivity t11}"
+ },
+ {
+  "what": "can't be debugged",
+  "ok": true,
+  "more": ""
  }
 ]
