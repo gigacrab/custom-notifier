@@ -4,10 +4,10 @@
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:46: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putInt("last", last).commit()
                                              ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:84: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:85: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putString("face_$widget", Json.write(face).toString()).commit()
                                                                                ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:98: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:99: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
     fun see(c: Context, widget: Int, seen: Seen) { prefs(c).edit().putString("seen_$widget", "${seen.modified},${seen.size},${seen.trouble}").commit() }
                                                                                                                                               ~~~~~~~~
 
@@ -125,7 +125,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    Some methods allocate memory on your behalf (such as Bitmap.create), and
    these should be handled in the same way.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:148: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:161: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
             if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(10).trim())
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -185,10 +185,10 @@ private class Hole(c: Context, private val color: Int, private val side: Float, 
    to see if View#isInEditMode() is false, since that method will return false
    at runtime but true within a user interface editor.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:161: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
         fun counted() { count.text = "${item.acts.size} of 3 chosen" }
                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:161: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:169: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
         fun counted() { count.text = "${item.acts.size} of 3 chosen" }
                                                        ~~~~~~~~~~~~
 
