@@ -236,7 +236,8 @@ def looks():
     make("Pinned parcel", "Locker 14")
     if seek(text="Pin to the Now Bar"):
         tap(text="Pin to the Now Bar"); shot("editor-pin")
-        tap(text="Send now"); time.sleep(2); shot("status-chip")
+        tap(text="Send now", cls="Button"); time.sleep(2); shot("pinned-pops-up")
+        sh("input keyevent 3"); time.sleep(9); shot("status-chip")
         r = titled("Pinned parcel") or ""
         note("Android accepts it as pinned", "PROMOTED_ONGOING" in r, (re.search(r"flags=\S+", r) or [""])[0])
         shade(); shot("bar-pinned"); shade(False)
