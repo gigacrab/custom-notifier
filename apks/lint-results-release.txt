@@ -1,13 +1,31 @@
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:89: Error: onBackPressed is no longer called for back gestures; migrate to AndroidX's backward compatible OnBackPressedDispatcher [GestureBackNavigation]
+    override fun onBackPressed() = leave()
+                 ~~~~~~~~~~~~~
+
+   Explanation for issues of type "GestureBackNavigation":
+   For apps targeting and running on Android 16+ (API 36+), predictive back
+   animations are enabled by default. A back gesture does not trigger
+   {Activity,Dialog}.onBackPressed, and does not dispatch
+   KeyEvent.KEYCODE_BACK.
+
+   Apps should migrate to AndroidX's backward compatible
+   OnBackPressedDispatcher.
+
+   This lint check does not consider per-activity opt-in/opt-out, so you may
+   need to suppress or baseline reported incidents if migrating per-activity.
+
+   https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
+
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:38: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putString(ITEMS, Json.write(items).toString()).commit()
                                                                        ~~~~~~~~
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:46: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putInt("last", last).commit()
                                              ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:83: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:84: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(c).edit().putString("face_$widget", Json.write(face).toString()).commit()
                                                                                ~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:97: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Store.kt:98: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
     fun see(c: Context, widget: Int, seen: Seen) { prefs(c).edit().putString("seen_$widget", "${seen.modified},${seen.size},${seen.trouble}").commit() }
                                                                                                                                               ~~~~~~~~
 
@@ -83,34 +101,34 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    MavenCentral dependency, and connects to the library every time, which
    makes it more flexible but also much slower.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:372: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:375: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = ComposeShader(LinearGradient(0f, 0f, 0f, squareEnd, Color.WHITE, Color.BLACK, Shader.TileMode.CLAMP), LinearGradient(0f, 0f, w, 0f, Color.WHITE, hue, Shader.TileMode.CLAMP), PorterDuff.Mode.MULTIPLY)
                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:374: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:377: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = LinearGradient(0f, 0f, w, 0f, IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f % 360f, 1f, 1f)) }, null, Shader.TileMode.CLAMP)
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:374: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:377: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = LinearGradient(0f, 0f, w, 0f, IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f % 360f, 1f, 1f)) }, null, Shader.TileMode.CLAMP)
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:374: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:377: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = LinearGradient(0f, 0f, w, 0f, IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f % 360f, 1f, 1f)) }, null, Shader.TileMode.CLAMP)
                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:374: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:377: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
         paint.shader = LinearGradient(0f, 0f, w, 0f, IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f % 360f, 1f, 1f)) }, null, Shader.TileMode.CLAMP)
                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -125,7 +143,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    Some methods allocate memory on your behalf (such as Bitmap.create), and
    these should be handled in the same way.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:128: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Poster.kt:143: Warning: Unnecessary; SDK_INT is always >= 36 [ObsoleteSdkInt]
             if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(10).trim())
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -163,9 +181,12 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    performance if you pre-mix the background with your drawable and use that
    resulting image or color as a custom theme background instead.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:357: Warning: Custom view ColourBoard is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:360: Warning: Custom view ColourBoard is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 class ColourBoard(c: Context, now: Int, private val change: (Int) -> Unit) : View(c) {
       ~~~~~~~~~~~
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:401: Warning: Custom view Fade is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class Fade(c: Context, private val ground: Int) : ScrollView(c) {
+      ~~~~
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/WidgetPage.kt:165: Warning: Custom view Hole is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 private class Hole(c: Context, private val color: Int, private val side: Float, private val radius: Float) : FrameLayout(c) {
               ~~~~
@@ -182,10 +203,10 @@ private class Hole(c: Context, private val color: Int, private val side: Float, 
    to see if View#isInEditMode() is false, since that method will return false
    at runtime but true within a user interface editor.
 
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:123: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:156: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
         fun counted() { count.text = "${item.acts.size} of 3 chosen" }
                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:123: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/EditPage.kt:156: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
         fun counted() { count.text = "${item.acts.size} of 3 chosen" }
                                                        ~~~~~~~~~~~~
 
@@ -202,4 +223,4 @@ private class Hole(c: Context, private val color: Int, private val side: Float, 
 
    https://developer.android.com/guide/topics/resources/localization.html
 
-0 errors, 24 warnings
+1 error, 25 warnings
