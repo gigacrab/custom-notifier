@@ -1,0 +1,331 @@
+package com.littlecrabby.notifier
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.net.Uri
+import android.os.Bundle
+import android.os.PowerManager
+import android.os.SystemClock
+import android.provider.DocumentsContract.Document
+import android.provider.MediaStore
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.format.DateFormat
+import android.text.format.DateUtils
+import android.text.style.BackgroundColorSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.StrikethroughSpan
+import android.text.style.StyleSpan
+import android.text.style.TypefaceSpan
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.widget.RemoteViews
+import java.io.FileNotFoundException
+import java.util.Date
+import kotlin.math.roundToInt
+
+/** The home screen widget. */
+class NoteWidget : AppWidgetProvider() {
+    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) = background { Notes.check(c, ids, redraw = true); Watch.arm(c) }
+
+    override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, options: Bundle) = background { Notes.check(c, intArrayOf(id), redraw = true) }
+
+    override fun onDeleted(c: Context, ids: IntArray) { ids.forEach { Store.dropFace(c, it) } }
+
+    override fun onDisabled(c: Context) = Watch.stop(c)
+
+    override fun onRestored(c: Context, old: IntArray, new: IntArray) {
+        old.map { Store.face(c, it) }.forEachIndexed { i, face -> Store.setFace(c, new[i], face) }
+    }
+
+    private fun background(job: () -> Unit) {
+        val pending = goAsync()
+        Work.run { try { job() } finally { pending.finish() } }
+    }
+}
+
+/** Reads the notes and draws them on the widgets. */
+object Notes {
+    private const val MOST_ROWS = 300
+    private const val MOST_BYTES = 1_000_000
+
+    fun widgets(c: Context): IntArray = AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, NoteWidget::class.java))
+
+    /** Reads each note again if its file has changed, and draws it if anything is new. */
+    @Synchronized fun check(c: Context, ids: IntArray = widgets(c), redraw: Boolean = false, tapped: Boolean = false) {
+        for (id in ids) {
+            val face = Store.face(c, id)
+            if (face.uri.isEmpty()) { if (redraw || tapped) draw(c, id, face, "", Seen(), false); continue }
+            val old = Store.seen(c, id)
+            var now = look(c, face.uri)
+            if (now.trouble == Trouble.MISSING && old.trouble != Trouble.MISSING) { SystemClock.sleep(700); now = look(c, face.uri) }
+            val copy = Store.note(c, id)
+            if (now.trouble == Trouble.NONE && (now != old || now.modified == 0L || !copy.exists())) {
+                val text = read(c, face.uri, now.size)
+                if (text == null) now = now.copy(trouble = Trouble.MISSING)
+                else if (now.modified == 0L && copy.exists() && copy.readText() == text && old.trouble == Trouble.NONE && !redraw && !tapped) continue
+                else { copy.writeText(text); now = look(c, face.uri).takeIf { it.trouble == Trouble.NONE } ?: now }
+            }
+            if (now == old && !redraw && !tapped) continue
+            Store.see(c, id, now)
+            draw(c, id, face, if (copy.exists()) copy.readText() else "", now, tapped)
+        }
+    }
+
+    private fun look(c: Context, uri: String): Seen = try {
+        c.contentResolver.query(Uri.parse(uri), arrayOf(Document.COLUMN_LAST_MODIFIED, Document.COLUMN_SIZE), null, null, null)?.use {
+            if (it.moveToFirst()) Seen(if (it.isNull(0)) 0 else it.getLong(0), if (it.isNull(1)) -1 else it.getLong(1)) else null
+        } ?: Seen(trouble = Trouble.MISSING)
+    } catch (e: SecurityException) {
+        Seen(trouble = Trouble.NO_ACCESS)
+    } catch (e: Exception) {
+        Seen(trouble = Trouble.MISSING)
+    }
+
+    /** Reads the file. Another app may be in the middle of writing it, so a short read is tried again. */
+    private fun read(c: Context, uri: String, size: Long): String? {
+        repeat(4) { round ->
+            val bytes = try {
+                c.contentResolver.openInputStream(Uri.parse(uri))?.use { it.readNBytes(MOST_BYTES) }
+            } catch (e: FileNotFoundException) { null } catch (e: Exception) { null }
+            if (bytes != null && (bytes.isNotEmpty() || size == 0L || round == 3) && (size < 0 || bytes.size >= minOf(size, MOST_BYTES.toLong()) || round == 3)) return String(bytes, Charsets.UTF_8)
+            SystemClock.sleep(300)
+        }
+        return null
+    }
+
+    fun draw(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean) {
+        var most = MOST_ROWS
+        while (true) {
+            try {
+                AppWidgetManager.getInstance(c).updateAppWidget(id, views(c, id, face, source, seen, tapped, most))
+                return
+            } catch (e: RuntimeException) {
+                if (most < 20) throw e   // too much for one message to the home screen: send fewer rows
+                most /= 2
+            }
+        }
+    }
+
+    fun views(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean, most: Int = MOST_ROWS): RemoteViews {
+        val dp = c.resources.displayMetrics.density
+        val size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, face.size.toFloat(), c.resources.displayMetrics)
+        val v = RemoteViews(c.packageName, if (face.shadow) R.layout.widget_shadow else R.layout.widget)
+        val picked = face.uri.isNotEmpty()
+
+        v.setInt(R.id.root, "setBackgroundColor", Tone.alpha(face.ground, 1f - face.clear / 100f))
+        v.setViewOutlinePreferredRadius(R.id.root, face.radius.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+        val pad = (face.pad * dp).roundToInt()
+        v.setViewPadding(R.id.root, pad, pad, pad, pad)
+
+        v.setViewVisibility(R.id.head, if (picked && (face.showTitle || face.showTime)) View.VISIBLE else View.GONE)
+        v.setTextViewText(R.id.title, if (face.showTitle) styled(face, title(face.name), emptyList(), bold = true) else "")
+        v.setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_PX, size * 1.35f)
+        v.setTextColor(R.id.title, face.text)
+        v.setInt(R.id.title, "setGravity", gravity(face))
+        v.setViewVisibility(R.id.time, if (face.showTime || seen.trouble != Trouble.NONE) View.VISIBLE else View.GONE)
+        v.setTextViewText(R.id.time, styled(face, stamp(c, seen, tapped), emptyList()))
+        v.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_PX, size * .78f)
+        v.setTextColor(R.id.time, face.text)
+
+        val tap = if (picked && seen.trouble != Trouble.NO_ACCESS) Inbox.widget(c, id) else settings(c, id)
+        v.setOnClickPendingIntent(R.id.root, tap)
+        v.setPendingIntentTemplate(R.id.list, tap)
+
+        val rows = if (picked) Md.parse(source, hideDone = !face.showDone) else emptyList()
+        v.setViewVisibility(R.id.list, if (rows.isEmpty()) View.GONE else View.VISIBLE)
+        v.setViewVisibility(R.id.empty, if (rows.isEmpty()) View.VISIBLE else View.GONE)
+        if (rows.isEmpty()) {
+            v.setTextViewText(R.id.empty, styled(face, when {
+                !picked -> "Tap to choose a note"
+                seen.trouble == Trouble.NO_ACCESS -> "Tap to choose this note again"
+                seen.trouble == Trouble.MISSING -> "This note was moved or deleted"
+                source.isBlank() -> "This note is empty"
+                else -> "Everything is done"
+            }, emptyList()))
+            v.setTextViewTextSize(R.id.empty, TypedValue.COMPLEX_UNIT_PX, size)
+            v.setTextColor(R.id.empty, face.text)
+        }
+
+        val list = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(2)
+        rows.take(most).forEachIndexed { i, r -> list.addItem(i.toLong(), row(c, face, r, size, dp)) }
+        if (rows.size > most) list.addItem(most.toLong(), row(c, face, Row(Kind.TEXT, "${rows.size - most} more lines in the note"), size, dp))
+        v.setRemoteAdapter(R.id.list, list.build())
+        return v
+    }
+
+    private fun row(c: Context, face: Face, r: Row, size: Float, dp: Float): RemoteViews {
+        val scale = if (r.kind == Kind.HEADING) when (r.level) { 1 -> 1.3f; 2 -> 1.15f; 3 -> 1.05f; else -> 1f } else if (r.kind == Kind.CODE) .92f else 1f
+        val px = size * scale
+        val height = px * 1.18f * face.lead / 100f                    // distance between two lines of text
+        val air = (px * 1.18f * (face.lead - 100) / 200f)             // half of the extra space, above and below a row
+        if (r.kind == Kind.GAP || r.kind == Kind.RULE) return RemoteViews(c.packageName, R.layout.rule).also {
+            val half = (size * if (r.kind == Kind.GAP) .28f else .45f).roundToInt()
+            it.setViewPadding(R.id.row, 0, half, 0, half)
+            it.setInt(R.id.bar, "setBackgroundColor", if (r.kind == Kind.GAP) Color.TRANSPARENT else Tone.alpha(face.text, .35f))
+            it.setOnClickFillInIntent(R.id.row, Intent())
+        }
+
+        val v = RemoteViews(c.packageName, if (face.shadow) R.layout.row_shadow else R.layout.row)
+        val list = r.kind == Kind.TASK || r.kind == Kind.BULLET || r.kind == Kind.NUMBER
+        val top = maxOf(0f, air).roundToInt()
+        val inset = if (list || r.level > 0 && r.kind == Kind.TEXT) (r.level * size * 1.45f).roundToInt() else 0
+        v.setViewPadding(R.id.row, inset, top + if (r.kind == Kind.HEADING) (size * .15f).roundToInt() else 0, 0, top)
+        v.setInt(R.id.row, "setGravity", Gravity.TOP or (gravity(face) and Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK))
+
+        v.setViewVisibility(R.id.bar, if (r.quote > 0) View.VISIBLE else View.GONE)
+        v.setInt(R.id.bar, "setBackgroundColor", Tone.alpha(face.head, .8f))
+
+        val ink = if (r.done) Tone.alpha(face.text, .62f) else face.text
+        v.setViewVisibility(R.id.box, if (r.kind == Kind.TASK) View.VISIBLE else View.GONE)
+        if (r.kind == Kind.TASK) {
+            val side = px * 1.02f
+            v.setImageViewResource(R.id.box, if (r.done) R.drawable.box_done else R.drawable.box_open)
+            v.setInt(R.id.box, "setColorFilter", if (r.done) Tone.alpha(face.head, .85f) else ink)
+            v.setViewLayoutWidth(R.id.box, side, TypedValue.COMPLEX_UNIT_PX)
+            v.setViewLayoutHeight(R.id.box, side, TypedValue.COMPLEX_UNIT_PX)
+            v.setViewLayoutMargin(R.id.box, RemoteViews.MARGIN_END, px * .55f, TypedValue.COMPLEX_UNIT_PX)
+            v.setViewLayoutMargin(R.id.box, RemoteViews.MARGIN_TOP, px * .1f, TypedValue.COMPLEX_UNIT_PX)
+        }
+
+        val mark = when (r.kind) { Kind.BULLET -> "•"; Kind.NUMBER -> r.mark; else -> "" }
+        v.setViewVisibility(R.id.mark, if (mark.isEmpty()) View.GONE else View.VISIBLE)
+        v.setTextViewText(R.id.mark, styled(face, mark, emptyList()))
+        v.setTextViewTextSize(R.id.mark, TypedValue.COMPLEX_UNIT_PX, px)
+        v.setTextColor(R.id.mark, ink)
+        v.setViewPadding(R.id.mark, 0, 0, (px * .55f).roundToInt(), 0)
+
+        v.setTextViewText(R.id.text, styled(face, r.text.ifEmpty { " " }, r.bits, bold = r.kind == Kind.HEADING, code = r.kind == Kind.CODE, strike = r.done))
+        v.setTextViewTextSize(R.id.text, TypedValue.COMPLEX_UNIT_PX, px)
+        v.setTextColor(R.id.text, if (r.kind == Kind.HEADING) face.head else ink)
+        v.setInt(R.id.text, "setLineHeight", height.roundToInt().coerceAtLeast(1))
+        v.setInt(R.id.text, "setGravity", gravity(face))
+        if (r.kind == Kind.TASK) v.setContentDescription(R.id.row, (if (r.done) "Done: " else "To do: ") + r.text)
+        else v.setContentDescription(R.id.row, null)
+        v.setOnClickFillInIntent(R.id.row, Intent())
+        return v
+    }
+
+    private fun gravity(face: Face) = when (face.align) { 1 -> Gravity.CENTER_HORIZONTAL; 2 -> Gravity.END; else -> Gravity.START }
+
+    private fun styled(face: Face, text: String, bits: List<Bit>, bold: Boolean = false, code: Boolean = false, strike: Boolean = false): CharSequence {
+        val s = SpannableString(text)
+        fun put(span: Any, from: Int = 0, to: Int = text.length) { if (to > from) s.setSpan(span, from, to, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        if (code) put(TypefaceSpan("monospace")) else if (face.font.isNotEmpty()) put(TypefaceSpan(face.font))
+        if (bold) put(StyleSpan(Typeface.BOLD))
+        if (strike) put(StrikethroughSpan())
+        for (b in bits) put(when (b.look) {
+            Look.BOLD -> StyleSpan(Typeface.BOLD)
+            Look.ITALIC -> StyleSpan(Typeface.ITALIC)
+            Look.STRIKE -> StrikethroughSpan()
+            Look.CODE -> TypefaceSpan("monospace")
+            Look.LINK -> ForegroundColorSpan(face.head)
+            Look.MARK -> BackgroundColorSpan(Tone.alpha(face.head, .35f))
+        }, b.from, b.to)
+        return s
+    }
+
+    fun title(file: String) = file.removeSuffix(".md").removeSuffix(".markdown").removeSuffix(".txt")
+
+    fun stamp(c: Context, seen: Seen, tapped: Boolean): String {
+        fun clock(t: Long) = DateFormat.getTimeFormat(c).format(Date(t))
+        return when {
+            seen.trouble == Trouble.NO_ACCESS -> "No access"
+            seen.trouble == Trouble.MISSING -> "Not found"
+            tapped -> "Checked " + clock(System.currentTimeMillis())
+            seen.modified <= 0 -> ""
+            DateUtils.isToday(seen.modified) -> clock(seen.modified)
+            else -> DateUtils.formatDateTime(c, seen.modified, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR)
+        }
+    }
+
+    fun settings(c: Context, id: Int): PendingIntent = PendingIntent.getActivity(
+        c, id, Intent(c, WidgetPage::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id).setData(Uri.parse("widget:$id")),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    /** "Documents/Vault/To-do.md", when the note is on the phone itself. */
+    fun path(uri: String): String? = runCatching {
+        android.provider.DocumentsContract.getDocumentId(Uri.parse(uri)).takeIf { ':' in it && "externalstorage" in uri }?.substringAfter(':')
+    }.getOrNull()
+
+    /** Opens the note in Obsidian, or in any app that reads text if Obsidian is not here. */
+    fun open(c: Context, face: Face): Intent {
+        val path = path(face.uri)
+        val volume = face.uri.let { runCatching { android.provider.DocumentsContract.getDocumentId(Uri.parse(it)).substringBefore(':') }.getOrDefault("primary") }
+        if (path != null) {
+            val root = if (volume == "primary") "/storage/emulated/0/" else "/storage/$volume/"
+            val go = Intent(Intent.ACTION_VIEW, Uri.parse("obsidian://open?path=" + Uri.encode(root + path)))
+            if (go.resolveActivity(c.packageManager) != null) return go
+        }
+        return Intent.createChooser(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(face.uri), "text/markdown").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Open with")
+    }
+}
+
+/**
+ * Notices when a note changes.
+ *
+ * 1. Android keeps a list of the phone's files and sends a signal when an entry changes. Syncthing
+ *    updates that list after every file it writes. A job waits for the signal, even while the app is closed.
+ * 2. An app that writes into a file directly may send no signal, so there is also a look at the file's
+ *    date about once a minute. That timer never wakes the phone: it only runs while it is already awake,
+ *    and straight after it wakes up.
+ */
+object Watch {
+    private const val JOB = 1
+    private const val MINUTE = 60_000L
+
+    fun arm(c: Context) {
+        if (Notes.widgets(c).isEmpty()) return stop(c)
+        val jobs = c.getSystemService(JobScheduler::class.java)
+        if (jobs.getPendingJob(JOB) == null) listen(c)
+        tick(c)
+    }
+
+    /** Waits for the next change to the list of files. Calling this from the job itself renews it without a gap. */
+    fun listen(c: Context) {
+        val job = JobInfo.Builder(JOB, ComponentName(c, WatchJob::class.java))
+            .setTriggerContentUpdateDelay(500).setTriggerContentMaxDelay(1500)
+        for (volume in listOf("external_primary", "external"))
+            job.addTriggerContentUri(JobInfo.TriggerContentUri(MediaStore.Files.getContentUri(volume), JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS))
+        c.getSystemService(JobScheduler::class.java).schedule(job.build())
+    }
+
+    fun tick(c: Context) {
+        val awake = c.getSystemService(PowerManager::class.java).isInteractive
+        val hurry = System.currentTimeMillis() < Store.time(c, "hurry")
+        val wait = if (hurry) 12_000L else if (awake) MINUTE else 5 * MINUTE
+        c.getSystemService(AlarmManager::class.java).set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + wait, Inbox.look(c))
+    }
+
+    /** Looks more often for ten minutes, for when the note has just been opened for editing. */
+    fun hurry(c: Context) { Store.set(c, "hurry", System.currentTimeMillis() + 10 * MINUTE); tick(c) }
+
+    fun stop(c: Context) {
+        c.getSystemService(JobScheduler::class.java).cancel(JOB)
+        c.getSystemService(AlarmManager::class.java).cancel(Inbox.look(c))
+    }
+}
+
+class WatchJob : JobService() {
+    override fun onStartJob(p: JobParameters): Boolean {
+        Work.run {
+            try { Notes.check(this) } finally { if (Notes.widgets(this).isEmpty()) jobFinished(p, false) else Watch.listen(this) }
+        }
+        return true
+    }
+
+    override fun onStopJob(p: JobParameters) = p.stopReason != JobParameters.STOP_REASON_CANCELLED_BY_APP
+}

@@ -1,0 +1,282 @@
+package com.littlecrabby.notifier
+
+import android.Manifest
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
+import android.text.format.DateFormat
+import android.text.format.DateUtils
+import android.view.Gravity
+import android.view.View
+import android.view.WindowInsets
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import java.time.DayOfWeek
+import java.time.format.TextStyle
+import java.util.Date
+import java.util.Locale
+
+/** The app's front page: notifications, widgets and settings. */
+class MainPage : Page() {
+    private var tab = 0
+    private var find: String? = null
+    private var list: ScrollView? = null
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        tab = state?.getInt("tab") ?: 0
+        Work.run { Images.tidy(this); Watch.arm(this) }
+        if (!Store.asked(this) && Build.VERSION.SDK_INT >= 33) {
+            Store.set(this, "asked", true)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+    }
+
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putInt("tab", tab) }
+    override fun onResume() { super.onResume(); draw() }
+    override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) = draw()
+
+    private fun open(t: Int) { tab = t; find = null; list = null; draw() }
+
+    private fun draw() {
+        val at = list?.scrollY ?: 0
+        val content = when (tab) { 0 -> notifications(); 1 -> widgets(); else -> settings() }
+        val page = scroll(content, if (tab == 0) 176 else 108)
+        list = page
+        val root = FrameLayout(this)
+        root.addView(page)
+        val over = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END; clipChildren = false; clipToPadding = false }
+        if (tab == 0) over.addView(ui.line(ui.icon(R.drawable.ui_plus, s.ink, 24), ui.text("New", 17, s.ink, 700), gap = 6).apply {
+            setPadding(ui.dp(20), 0, ui.dp(26), 0); background = ui.touch(ui.round(s.fill, 30), 30, s.ink); elevation = ui.dp(4).toFloat()
+            contentDescription = "New notification"; setOnClickListener { startActivity(Intent(this@MainPage, EditPage::class.java)) }
+        }.sized(WRAP, ui.dp(60), b = ui.dp(14)))
+        over.addView(tabs())
+        root.addView(over, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
+        over.setOnApplyWindowInsetsListener { v, i -> val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); v.setPadding(b.left + ui.dp(16), 0, b.right + ui.dp(16), b.bottom + ui.dp(14)); i }
+        setContentView(root)
+        if (at > 0) page.post { page.scrollTo(0, at) }
+    }
+
+    private fun tabs() = LinearLayout(this).apply {
+        background = ui.round(if (s.dark) Tone.mix(s.card, 0xFFFFFFFF.toInt(), .05f) else s.card, 36); elevation = ui.dp(4).toFloat()
+        setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6))
+        listOf("Notifications" to R.drawable.ic_bell, "Widgets" to R.drawable.ui_notes, "Settings" to R.drawable.ui_tune).forEachIndexed { i, (name, pic) ->
+            val on = i == tab
+            addView(ui.column(ui.icon(pic, if (on) s.accent else s.text, 22).sized(ui.dp(22), ui.dp(22)), ui.text(name, 13, if (on) s.accent else s.text, if (on) 700 else 600).sized(WRAP, t = ui.dp(4))).apply {
+                gravity = Gravity.CENTER; background = ui.touch(if (on) ui.round(s.chip, 30) else null, 30); isSelected = on
+                contentDescription = name; setOnClickListener { if (!on) open(i) }
+            }.sized(0, ui.dp(60), 1f))
+        }
+        sized(FILL)
+    }
+
+    // Notifications
+
+    private fun notifications(): View {
+        val all = Store.items(this).filter { val f = find; f.isNullOrBlank() || it.title.contains(f, true) || it.text.contains(f, true) }
+        val page = ui.column(ui.line(ui.title("Notifications").sized(0, WRAP, 1f, l = ui.dp(12), t = ui.dp(36), b = ui.dp(14)),
+            ui.tap(R.drawable.ui_find, "Search") { find = if (find == null) "" else null; draw() }.sized(ui.dp(48), ui.dp(48), t = ui.dp(22))))
+        if (find != null) page.addView(ui.field("Search", find!!) { find = it; page.post { refill(page) } }.apply { tag = "find"; requestFocus() }.sized(b = ui.dp(4)))
+        fill(page, all)
+        return page
+    }
+
+    /** Shows the search results without losing the keyboard. */
+    private fun refill(page: LinearLayout) {
+        while (page.childCount > 2) page.removeViewAt(2)
+        val f = find ?: return
+        fill(page, Store.items(this).filter { f.isBlank() || it.title.contains(f, true) || it.text.contains(f, true) })
+    }
+
+    private fun fill(page: LinearLayout, all: List<Item>) {
+        if (!Poster.allowed(this)) page.addView(ui.rows(ui.next("Notifications are turned off", "Tap to allow them, so this app can show them") { allow() }))
+        val live = all.filter { it.live != null }
+        val planned = all.filter { it.plan?.on == true }.sortedBy { it.due }
+        val saved = all.filter { it.plan?.on != true }
+        if (live.isNotEmpty()) {
+            page.addView(ui.section("Showing now"))
+            page.addView(ui.rows(*live.map { i ->
+                val l = i.live!!
+                val state = if (!l.showing) "Snoozed until ${clock(l.snoozedUntil)}" else if (i.pin && Poster.canPin(this)) "Pinned to the Now Bar" else "Since ${clock(l.since)}"
+                ui.row(name(i), state, ui.small("Done", color = s.text) { Poster.done(this, i.id); draw() }, ui.badge(i), 600) { edit(i.id) }
+            }.toTypedArray()))
+        }
+        if (planned.isNotEmpty()) {
+            page.addView(ui.section("Upcoming"))
+            page.addView(ui.rows(*planned.map { i ->
+                val time = ui.column(ui.text(clock(i.due), 19, s.accent, 700), ui.text(day(i.due), 14, s.sub).sized(t = ui.dp(3))).sized(ui.dp(82))
+                ui.row(name(i), repeats(i.plan!!), ui.switch(true) { Store.change(this, i.id) { x -> x.copy(plan = x.plan?.copy(on = false)) }; Alarms.arm(this, i.id); draw(); say("Schedule turned off") }.apply { contentDescription = "Schedule for ${name(i)}" }, time, 600) { edit(i.id) }
+            }.toTypedArray()))
+        }
+        if (saved.isNotEmpty()) {
+            page.addView(ui.section("Saved"))
+            page.addView(ui.rows(*saved.map { i ->
+                val below = when { i.plan != null -> "Schedule off"; i.title.isBlank() -> ""; else -> i.text.replace('\n', ' ') }
+                ui.row(name(i), below, ui.small("Send", true) { send(i.id) }, ui.badge(i), 600) { edit(i.id) }
+            }.toTypedArray()))
+        }
+        if (all.isEmpty()) page.addView(ui.card(ui.head(if (find.isNullOrBlank()) "Nothing here yet" else "No matches"), ui.text(if (find.isNullOrBlank()) "Tap New to write a notification to yourself. Everything you write is kept here, so you can send it again." else "Try fewer letters.", 16, s.sub), gap = 8).apply { (layoutParams as LinearLayout.LayoutParams).topMargin = ui.dp(12) })
+    }
+
+    private fun name(i: Item) = i.title.ifBlank { i.text.substringBefore('\n') }.ifBlank { "Untitled" }
+    private fun edit(id: Int) = startActivity(Intent(this, EditPage::class.java).putExtra("id", id))
+    private fun send(id: Int) { if (Poster.allowed(this)) { Poster.send(this, id); draw() } else allow() }
+
+    private fun allow() {
+        if (Build.VERSION.SDK_INT >= 33 && shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        else go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+    }
+
+    private fun clock(t: Long): String = DateFormat.getTimeFormat(this).format(Date(t))
+    private fun day(t: Long): String = when {
+        DateUtils.isToday(t) -> "Today"
+        DateUtils.isToday(t - DateUtils.DAY_IN_MILLIS) -> "Tomorrow"
+        t - System.currentTimeMillis() < 6 * DateUtils.DAY_IN_MILLIS -> DateFormat.format("EEE", t).toString()
+        else -> DateFormat.format("d MMM", t).toString()
+    }
+
+    // Widgets
+
+    private fun widgets(): View {
+        val page = ui.column(ui.title("Widgets"))
+        val ids = Notes.widgets(this)
+        if (ids.isNotEmpty()) page.addView(ui.rows(*ids.map { id ->
+            val f = Store.face(this, id)
+            val seen = Store.seen(this, id)
+            val below = if (f.uri.isEmpty()) "Tap to choose one" else listOf(Notes.path(f.uri)?.substringBeforeLast('/', "") ?: "", Notes.stamp(this, seen, false)).filter { it.isNotEmpty() }.joinToString("  ·  ")
+            ui.next(if (f.uri.isEmpty()) "No note yet" else Notes.title(f.name), below) { startActivity(Intent(this, WidgetPage::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)) }
+        }.toTypedArray()))
+        else page.addView(ui.card(ui.head("Put a note on your home screen"), ui.text("Pick any Markdown file on this phone, such as your Obsidian to-do list. Each widget has its own note, colours and size.", 16, s.sub), gap = 8))
+        page.addView(ui.button("Add a widget", true) {
+            val m = AppWidgetManager.getInstance(this)
+            if (!m.isRequestPinAppWidgetSupported || !m.requestPinAppWidget(ComponentName(this, NoteWidget::class.java), null, null)) say("Hold an empty spot on your home screen, then choose Widgets")
+        }.sized(FILL, ui.dp(56)))
+        if (ids.isNotEmpty()) page.addView(ui.text("Tap a widget to refresh it. Hold it and choose Settings to change how it looks.", 15, s.sub).sized(l = ui.dp(12), t = ui.dp(16), r = ui.dp(12)))
+        return page
+    }
+
+    // Settings
+
+    private fun settings(): View {
+        fun again() { dress(); draw() }
+        val page = ui.column(ui.title("Settings"))
+        page.addView(ui.card(
+            ui.head("Theme"),
+            ui.text("Background", 15, s.sub),
+            ui.choose(Skin.grounds, Skin.grounds.indexOf(Store.ground(this))) { Store.set(this, "ground", Skin.grounds[it]); again() },
+            ui.text("Accent", 15, s.sub),
+            ui.choose(Skin.accents, Skin.accents.indexOf(Store.accent(this))) { i ->
+                if (i == 3) ui.colour("Accent colour", Store.custom(this)) { Store.set(this, "custom", it); Store.set(this, "accent", "Custom"); again() }.setOnCancelListener { draw() }
+                else { Store.set(this, "accent", Skin.accents[i]); again() }
+            },
+        ))
+
+        page.addView(ui.section("Permissions"))
+        val me = Uri.parse("package:$packageName")
+        val allowed = Poster.allowed(this)
+        val exact = Alarms.exact(this)
+        val free = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        page.addView(ui.rows(
+            permission("Notifications", "Needed to show anything at all", if (allowed) "Allowed" else "Off") { if (allowed) go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) else allow() },
+            permission("Alarms & reminders", if (exact) "Schedules arrive on the minute" else "Schedules can arrive late", if (exact) "On" else "Off") { go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, me), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me)) },
+            if (Build.VERSION.SDK_INT >= 36) permission("Now Bar", "Lets you pin one to the lock screen", if (Poster.canPin(this)) "On" else "Off") { go(Intent("android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS").putExtra(Settings.EXTRA_APP_PACKAGE, packageName), Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
+            else ui.row("Now Bar", "Needs Android 16", ui.text("Not here", 15, s.sub, 600)),
+            ui.row("Run at startup", "Brings everything back after a restart", ui.text("Automatic", 15, s.sub, 600)),
+            permission("Battery", if (free) "Android won't put the app to sleep" else "Choose Unrestricted so updates aren't delayed", if (free) "Unrestricted" else "Change") {
+                steps("Keep updates on time", listOf("Tap Open settings", "Tap Battery", "Choose Unrestricted"), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me))
+            },
+        ))
+
+        page.addView(ui.card(ui.line(ui.icon(R.drawable.ui_shield, s.accent, 26), ui.column(ui.text("This app can’t go online", 17, weight = 600), ui.text("It never asks for internet access, so Android blocks it. It can only open the notes you pick.", 15, s.sub).sized(t = ui.dp(5))).sized(0, WRAP, 1f), gap = 14)))
+
+        val notes = contentResolver.persistedUriPermissions
+        page.addView(ui.rows(
+            ui.next("Notes it can read", if (notes.isEmpty()) "None yet" else "${notes.size} ${if (notes.size == 1) "note" else "notes"}. View or remove access") { access() },
+            ui.next("Show my icon, not the app’s", "Samsung hides your icons until you change this") {
+                steps("Show your own icons", listOf("Tap Open settings", "Tap Advanced settings", "Turn off “Show app icon in notifications”"), Intent("android.settings.NOTIFICATION_SETTINGS"), "This changes the icons of every app’s notifications.")
+            },
+            ui.next("Show full text on the lock screen", "Samsung shows small icons by default") {
+                steps("Show full text on the lock screen", listOf("Tap Open settings", "Tap Lock screen notifications", "Choose Cards"), Intent("android.settings.NOTIFICATION_SETTINGS"))
+            },
+        ))
+
+        page.addView(ui.section("New notifications start with"))
+        val acts = Store.acts(this)
+        val alerts = listOf("Pop-up", "Sound only", "Silent")
+        page.addView(ui.rows(
+            ui.value("Buttons", acts.joinToString { EditPage.names[it]!! }.ifEmpty { "None" }) {
+                ui.sheet("Buttons to start with") { d ->
+                    var now = acts
+                    listOf(ui.chips(Act.entries.map { EditPage.names[it]!! }, lit = { Act.entries[it] in now }) { i -> val a = Act.entries[i]; now = if (a in now) now - a else if (now.size < 3) now + a else now },
+                        ui.button("Save", true) { Store.set(this, "acts", now.joinToString(",") { it.name }); d.dismiss(); draw() })
+                }
+            },
+            ui.value("When swiped", if (Store.back(this)) "Comes back" else "Goes away") { ui.pick("When swiped", listOf("Goes away", "Comes back"), if (Store.back(this)) 1 else 0) { Store.set(this, "back", it == 1); draw() } },
+            ui.value("Alert", alerts[Store.alert(this).ordinal]) { ui.pick("Alert", alerts, Store.alert(this).ordinal) { Store.set(this, "alert", Alert.entries[it].name); draw() } },
+            ui.value("Snooze for", Poster.span(Store.snooze(this))) { ui.minutes("Snooze for", listOf(10, 15, 30, 60, 120), Store.snooze(this)) { Store.set(this, "snooze", it); draw() } },
+        ))
+
+        page.addView(ui.section("Backup"))
+        page.addView(ui.line(
+            ui.button("Export") { startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, "custom-notifier-backup.json"), EXPORT) }.sized(0, ui.dp(56), 1f),
+            ui.button("Import") { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), IMPORT) }.sized(0, ui.dp(56), 1f), gap = 10,
+        ))
+        page.addView(ui.text("Your notifications stay on this phone. Export a file to keep a copy or move them.", 15, s.sub).sized(l = ui.dp(12), t = ui.dp(12), r = ui.dp(12), b = ui.dp(20)))
+        page.addView(ui.text("Custom Notifier " + packageManager.getPackageInfo(packageName, 0).versionName, 14, s.sub).apply { gravity = Gravity.CENTER }.sized(b = ui.dp(8)))
+        return page
+    }
+
+    private fun permission(name: String, why: String, state: String, press: () -> Unit) = ui.row(name, why, ui.small(state) { press() }.apply { contentDescription = "$name: $state. Change" }, weight = 600)
+
+    /** Shows what to tap, then opens the phone's settings. */
+    private fun steps(title: String, list: List<String>, open: Intent, note: String? = null) = ui.sheet(title) { d ->
+        listOfNotNull(
+            ui.column(*list.mapIndexed { i, t -> ui.line(ui.text("${i + 1}", 16, s.accent, 700).sized(ui.dp(26)), ui.text(t, 17).sized(0, WRAP, 1f)) }.toTypedArray(), gap = 12),
+            note?.let { ui.text(it, 15, s.sub) },
+            ui.button("Open settings", true) { d.dismiss(); go(open, Intent(Settings.ACTION_SETTINGS)) },
+        )
+    }
+
+    private fun access() {
+        val list = contentResolver.persistedUriPermissions.map { it.uri }
+        if (list.isEmpty()) { say("Add a widget to choose a note"); return }
+        ui.sheet("Notes it can read") { d ->
+            listOf(ui.column(*list.map { uri ->
+                val path = Notes.path(uri.toString()) ?: uri.lastPathSegment ?: uri.toString()
+                ui.row(path.substringAfterLast('/'), path.substringBeforeLast('/', ""), ui.small("Remove", color = s.text) {
+                    contentResolver.releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION); d.dismiss(); Work.run { Notes.check(this) }; draw()
+                }).apply { setPadding(0, ui.dp(8), 0, ui.dp(8)) }
+            }.toTypedArray()), ui.text("A widget keeps the last copy it read until you pick the note again.", 15, s.sub))
+        }
+    }
+
+    @Deprecated("The simple way is enough here")
+    override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        val uri = data?.data ?: return
+        if (result != RESULT_OK) return
+        runCatching {
+            if (code == EXPORT) { contentResolver.openOutputStream(uri, "wt")!!.use { it.write(Store.export(this).toByteArray()) }; say("Backup saved") }
+            else { val n = Store.import(this, contentResolver.openInputStream(uri)!!.use { String(it.readBytes()) }); Alarms.armAll(this, late = false); say("Added $n ${if (n == 1) "notification" else "notifications"}"); draw() }
+        }.onFailure { say(if (code == EXPORT) "Couldn't save the backup" else "That file isn't a backup from this app") }
+    }
+
+    companion object {
+        private const val EXPORT = 2
+        private const val IMPORT = 3
+
+        fun repeats(p: Plan): String = when (p.repeat) {
+            Repeat.ONCE -> "Once"
+            Repeat.DAILY -> "Every day"
+            Repeat.WEEKDAYS -> "Weekdays"
+            Repeat.WEEKLY -> if (p.days.size == 1) "Every " + p.days.first().getDisplayName(TextStyle.FULL, Locale.ENGLISH) else DayOfWeek.entries.filter { it in p.days }.joinToString { it.getDisplayName(TextStyle.SHORT, Locale.ENGLISH) }
+            Repeat.MONTHLY -> "Every month"
+            Repeat.EVERY -> "Every " + (if (p.every == 1) "" else "${p.every} ") + when (p.step) { Step.MINUTES -> "minute"; Step.HOURS -> "hour"; Step.DAYS -> "day" } + if (p.every == 1) "" else "s"
+        }
+    }
+}

@@ -1,0 +1,389 @@
+package com.littlecrabby.notifier
+
+import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.RemoteInput
+import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Icon
+import android.media.AudioAttributes
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.service.quicksettings.TileService
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.StrikethroughSpan
+import android.util.TypedValue
+import android.view.View
+import android.widget.RemoteViews
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+/** Which buttons a notification shows: its own, or the ones for editing or snoozing it. */
+enum class Mode { NORMAL, EDIT, SNOOZE }
+
+/** Puts notifications on screen, and takes them away. */
+object Poster {
+    private fun manager(c: Context) = c.getSystemService(NotificationManager::class.java)
+
+    fun allowed(c: Context) = manager(c).areNotificationsEnabled()
+
+    fun canPin(c: Context) = Build.VERSION.SDK_INT >= 36 && runCatching { manager(c).canPostPromotedNotifications() }.getOrDefault(false)
+
+    /** Sends the notification now, with its sound. */
+    fun send(c: Context, id: Int) {
+        val now = System.currentTimeMillis()
+        val item = Store.change(c, id) {
+            it.copy(live = Live(
+                now,
+                removeAt = if (it.removeAfter > 0) now + it.removeAfter * 60_000L else 0,
+                timerAt = when (it.timer) { Timer.COUNTDOWN -> now + it.timerMinutes * 60_000L; Timer.STOPWATCH -> now; Timer.OFF -> 0 },
+            ))
+        } ?: return
+        manager(c).cancel(id)
+        show(c, item, quiet = false)
+        if (item.timer == Timer.COUNTDOWN) Alarms.set(c, item.live!!.timerAt, Inbox.of(c, Inbox.TIME_UP, id))
+    }
+
+    /** Takes it off the screen for good. */
+    fun done(c: Context, id: Int) {
+        Store.change(c, id) { it.copy(live = null) }
+        manager(c).cancel(id)
+        Alarms.clear(c, Inbox.of(c, Inbox.TIME_UP, id))
+        Alarms.clear(c, Inbox.of(c, Inbox.WAKE, id))
+    }
+
+    fun snooze(c: Context, id: Int, until: Long) {
+        Store.change(c, id) { it.copy(live = (it.live ?: Live(System.currentTimeMillis())).copy(snoozedUntil = until)) } ?: return
+        manager(c).cancel(id)
+        Alarms.set(c, until, Inbox.of(c, Inbox.WAKE, id))
+    }
+
+    /** Puts back everything that should be on screen, without a sound. Used after a restart. */
+    fun restore(c: Context) {
+        val now = System.currentTimeMillis()
+        val shown = manager(c).activeNotifications.map { it.id }.toSet()
+        for (item in Store.items(c)) {
+            val live = item.live ?: continue
+            when {
+                live.removeAt in 1..now -> Store.change(c, item.id) { it.copy(live = null) }
+                !live.showing && live.snoozedUntil <= now -> { Store.change(c, item.id) { it.copy(live = live.copy(snoozedUntil = 0)) }?.let { show(c, it, quiet = false) } }
+                !live.showing -> Alarms.set(c, live.snoozedUntil, Inbox.of(c, Inbox.WAKE, item.id))
+                item.id !in shown -> show(c, item, quiet = true)
+            }
+        }
+    }
+
+    fun show(c: Context, item: Item, mode: Mode = Mode.NORMAL, quiet: Boolean = true, again: Boolean = false) {
+        if (!allowed(c)) return
+        val live = item.live ?: return
+        val now = System.currentTimeMillis()
+        val title = item.title.ifBlank { item.text.substringBefore('\n') }.ifBlank { "Notification" }
+        val body: CharSequence = when {
+            item.checklist -> checklist(item)
+            item.title.isBlank() -> item.text.substringAfter('\n', "")
+            else -> item.text
+        }
+        val short: CharSequence = if (item.checklist) progress(item) else body.toString().substringBefore('\n')
+        val pinned = item.pin && canPin(c)
+
+        val b = Notification.Builder(c, channel(c, item))
+            .setSmallIcon(Images.icon(c, item.icon))
+            .setColor(if (item.ground != 0) item.ground else 0xFFFF9500.toInt())
+            .setContentTitle(title).setContentText(short)
+            .setStyle(Notification.BigTextStyle().bigText(body))
+            .setContentIntent(edit(c, item.id))
+            .setDeleteIntent(Inbox.of(c, Inbox.GONE, item.id))
+            .setVisibility(if (item.lock) Notification.VISIBILITY_PUBLIC else Notification.VISIBILITY_SECRET)
+            .setOngoing(item.pin || item.back)
+            .setOnlyAlertOnce(!again)
+            .setShowWhen(true).setWhen(live.since)
+            .setLocalOnly(false)
+        if (quiet) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+        if (live.removeAt > 0) b.setTimeoutAfter((live.removeAt - now).coerceAtLeast(1000))
+
+        if (item.timer == Timer.STOPWATCH) b.setUsesChronometer(true).setWhen(live.timerAt)
+        if (item.timer == Timer.COUNTDOWN) {
+            if (live.timerAt > now) b.setUsesChronometer(true).setChronometerCountDown(true).setWhen(live.timerAt)
+            else b.setSubText("Time is up").setWhen(live.timerAt)
+        }
+
+        Images.load(c, item.picture)?.let { picture ->
+            b.setLargeIcon(Icon.createWithBitmap(Images.fit(picture, 256)))
+            if (item.bigPicture) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
+        }
+
+        if (pinned) {
+            b.addExtras(Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
+            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(12))
+        } else if (item.ink != 0 || item.ground != 0) {
+            b.setStyle(Notification.DecoratedCustomViewStyle())
+            b.setCustomContentView(card(c, item, title, short, 1))
+            if (body.isNotEmpty()) b.setCustomBigContentView(card(c, item, title, body, 9))
+        }
+
+        when (mode) {
+            Mode.NORMAL -> item.acts.forEach { act -> button(c, item, act)?.let(b::addAction) }
+            Mode.EDIT -> {
+                b.addAction(typed(c, item.id, Inbox.SET_TEXT, "Text", item.text))
+                b.addAction(typed(c, item.id, Inbox.SET_TITLE, "Title", item.title))
+                b.addAction(action(c, "Cancel", Inbox.of(c, Inbox.BACK, item.id)))
+            }
+            Mode.SNOOZE -> snoozes(c).forEach { (name, minutes) -> b.addAction(action(c, name, Inbox.of(c, Inbox.SNOOZE_FOR, item.id, minutes))) }
+        }
+        manager(c).notify(item.id, b.build())
+    }
+
+    /** "30 min", "1 hour", and the evening, or tomorrow morning when it is already late. */
+    private fun snoozes(c: Context): List<Pair<String, Int>> {
+        val now = ZonedDateTime.now()
+        val evening = now.with(LocalTime.of(20, 0))
+        val late = Duration.between(now, evening).toMinutes() < 90
+        val then = if (late) now.plusDays(if (now.hour < 5) 0 else 1).with(LocalTime.of(8, 0)) else evening
+        val first = Store.snooze(c)
+        val second = if (first == 60) 180 else 60
+        return listOf(span(first) to first, span(second) to second, (if (late) "Morning" else "Tonight") to Duration.between(now, then).toMinutes().toInt() + 1)
+    }
+
+    fun span(minutes: Int): String = when {
+        minutes == 0 -> "Never"
+        minutes % 1440 == 0 -> if (minutes == 1440) "1 day" else "${minutes / 1440} days"
+        minutes % 60 == 0 -> if (minutes == 60) "1 hour" else "${minutes / 60} hours"
+        minutes > 60 -> "${minutes / 60} h ${minutes % 60} min"
+        else -> "$minutes min"
+    }
+
+    private fun button(c: Context, item: Item, act: Act): Notification.Action? = when (act) {
+        Act.EDIT -> action(c, "Edit", Inbox.of(c, Inbox.EDIT, item.id))
+        Act.SNOOZE -> action(c, "Snooze", Inbox.of(c, Inbox.SNOOZE, item.id))
+        Act.DONE -> action(c, "Done", Inbox.of(c, Inbox.DONE, item.id))
+        Act.COPY -> action(c, "Copy text", Inbox.of(c, Inbox.COPY, item.id))
+        Act.TICK -> if (item.lines.isEmpty() || (item.live?.ticks?.size ?: 0) >= item.lines.size) null else action(c, "Tick next", Inbox.of(c, Inbox.TICK, item.id))
+        Act.OPEN -> target(c, item.link)?.let { go ->
+            action(c, "Open", PendingIntent.getActivity(c, item.id, go, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+        }
+    }
+
+    /** What the Open button starts. */
+    fun target(c: Context, link: String): Intent? = when {
+        link.isBlank() -> null
+        link.startsWith("app:") -> c.packageManager.getLaunchIntentForPackage(link.removePrefix("app:"))
+        else -> Intent(Intent.ACTION_VIEW, Uri.parse(if (Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:").containsMatchIn(link)) link else "https://$link")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    private fun action(c: Context, name: String, go: PendingIntent) = Notification.Action.Builder(Icon.createWithResource(c, R.drawable.mark), name, go).build()
+
+    /** A button that opens a text box inside the notification, offering the current words as a starting point. */
+    private fun typed(c: Context, id: Int, what: String, name: String, now: String): Notification.Action {
+        val input = RemoteInput.Builder("words").setLabel(now.replace('\n', ' ').ifBlank { "New ${name.lowercase()}" })
+        if (now.isNotBlank()) input.setChoices(arrayOf(now)).setEditChoicesBeforeSending(RemoteInput.EDIT_CHOICES_BEFORE_SENDING_ENABLED)
+        return Notification.Action.Builder(Icon.createWithResource(c, R.drawable.mark), name, Inbox.of(c, what, id, typed = true))
+            .addRemoteInput(input.build()).setAllowGeneratedReplies(false).build()
+    }
+
+    fun edit(c: Context, id: Int): PendingIntent = PendingIntent.getActivity(
+        c, id, Intent(c, EditPage::class.java).setData(Uri.parse("item:$id")).putExtra("id", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    fun checklist(item: Item): CharSequence {
+        val out = SpannableStringBuilder()
+        item.lines.forEachIndexed { i, line ->
+            if (i > 0) out.append('\n')
+            val done = i in (item.live?.ticks ?: emptySet())
+            val from = out.length
+            out.append(if (done) "☑  " else "☐  ").append(line)
+            if (done) out.setSpan(StrikethroughSpan(), from + 3, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return out
+    }
+
+    private fun progress(item: Item): String {
+        val ticks = item.live?.ticks ?: emptySet()
+        val next = item.lines.indices.firstOrNull { it !in ticks }?.let { item.lines[it] }
+        return "${ticks.size} of ${item.lines.size}" + if (next == null) ", all done" else ". Next: $next"
+    }
+
+    private fun card(c: Context, item: Item, title: CharSequence, text: CharSequence, most: Int): RemoteViews {
+        val v = RemoteViews(c.packageName, R.layout.note_card)
+        v.setTextViewText(R.id.title, title)
+        v.setTextViewText(R.id.text, text)
+        v.setInt(R.id.text, "setMaxLines", most)
+        v.setViewVisibility(R.id.text, if (text.isEmpty()) View.GONE else View.VISIBLE)
+        val ink = if (item.ink != 0) item.ink else if (item.ground != 0) Tone.on(item.ground) else 0
+        if (item.ground != 0) {
+            v.setInt(R.id.root, "setBackgroundColor", item.ground)
+            v.setViewOutlinePreferredRadius(R.id.root, 14f, TypedValue.COMPLEX_UNIT_DIP)
+        } else v.setViewPadding(R.id.root, 0, 0, 0, 0)
+        if (ink != 0) { v.setTextColor(R.id.title, ink); v.setTextColor(R.id.text, ink) }
+        return v
+    }
+
+    /**
+     * Android ties sound, vibration and pop-ups to a "category" instead of to each notification.
+     * So there is one category for each combination that is in use, made when it is first needed.
+     */
+    private fun channel(c: Context, item: Item): String {
+        val sound = if (item.alert == Alert.SILENT) "none" else item.sound
+        val buzz = if (item.alert == Alert.SILENT) Buzz.OFF else item.buzz
+        val id = "v2_${item.alert}_${buzz}_${if (sound.isEmpty()) "default" else if (sound == "none") "none" else Integer.toHexString(sound.hashCode())}"
+        val m = manager(c)
+        if (m.getNotificationChannel(id) != null) return id
+        val name = buildList {
+            add(when (item.alert) { Alert.POPUP -> "Pop-up"; Alert.SOUND -> "Sound only"; Alert.SILENT -> "Silent" })
+            if (item.alert != Alert.SILENT) {
+                add(when (sound) { "" -> "phone sound"; "none" -> "no sound"; else -> item.soundName.ifBlank { "own sound" } })
+                add(when (buzz) { Buzz.OFF -> "no vibration"; Buzz.SHORT -> "short vibration"; Buzz.LONG -> "long vibration"; Buzz.DOUBLE -> "double vibration" })
+            }
+        }.joinToString(", ")
+        val channel = NotificationChannel(id, name, when (item.alert) { Alert.POPUP -> NotificationManager.IMPORTANCE_HIGH; Alert.SOUND -> NotificationManager.IMPORTANCE_DEFAULT; Alert.SILENT -> NotificationManager.IMPORTANCE_LOW })
+        if (sound == "none") channel.setSound(null, null)
+        else if (sound.isNotEmpty()) channel.setSound(Uri.parse(sound), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+        channel.enableVibration(buzz != Buzz.OFF)
+        if (buzz != Buzz.OFF) channel.vibrationPattern = when (buzz) { Buzz.LONG -> longArrayOf(0, 900); Buzz.DOUBLE -> longArrayOf(0, 200, 150, 200); else -> longArrayOf(0, 220) }
+        channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        m.createNotificationChannel(channel)
+        return id
+    }
+}
+
+/** Planned times, handed to Android's alarm clock. */
+object Alarms {
+    fun exact(c: Context) = c.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+
+    fun set(c: Context, at: Long, go: PendingIntent) {
+        val m = c.getSystemService(AlarmManager::class.java)
+        if (m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, go) else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, go)
+    }
+
+    fun clear(c: Context, go: PendingIntent) = c.getSystemService(AlarmManager::class.java).cancel(go)
+
+    /** Plans the next time for one notification, or cancels it when there is none. */
+    fun arm(c: Context, id: Int, after: Instant = Instant.now()): Long {
+        val plan = Store.item(c, id)?.plan
+        val next = plan?.takeIf { it.on }?.next(after, ZoneId.systemDefault())?.toEpochMilli() ?: 0
+        Store.change(c, id) { it.copy(due = next, plan = if (next == 0L && it.plan?.on == true) it.plan.copy(on = false) else it.plan) }
+        val go = Inbox.of(c, Inbox.DUE, id)
+        if (next > 0) set(c, next, go) else clear(c, go)
+        return next
+    }
+
+    /** After a restart or a clock change. A time that passed while the phone was off is sent now, once. */
+    fun armAll(c: Context, late: Boolean) {
+        val now = System.currentTimeMillis()
+        for (item in Store.items(c)) {
+            if (item.plan?.on != true) continue
+            if (late && item.due in 1..now) Poster.send(c, item.id)
+            arm(c, item.id)
+        }
+    }
+}
+
+/** Receives button presses, planned times and widget taps. */
+class Inbox : BroadcastReceiver() {
+    override fun onReceive(c: Context, i: Intent) {
+        val id = i.getIntExtra("id", 0)
+        when (i.action) {
+            TAP -> later { Notes.check(c, intArrayOf(id), tapped = true); Watch.arm(c) }
+            LOOK -> later { Notes.check(c); Watch.arm(c) }
+            DUE -> {
+                // The alarm can be old news: the plan may have been changed or removed since.
+                val item = Store.item(c, id) ?: return
+                if (item.plan?.on != true) return
+                Poster.send(c, id)
+                Alarms.arm(c, id, Instant.ofEpochMilli(maxOf(System.currentTimeMillis(), item.due)))
+            }
+            WAKE -> Store.change(c, id) { it.copy(live = it.live?.copy(snoozedUntil = 0)) }?.let { Poster.show(c, it, quiet = false, again = true) }
+            TIME_UP -> Store.item(c, id)?.takeIf { it.live?.showing == true }?.let { Poster.show(c, it, quiet = false, again = true) }
+            EDIT -> show(c, id, Mode.EDIT)
+            SNOOZE -> show(c, id, Mode.SNOOZE)
+            BACK -> show(c, id, Mode.NORMAL)
+            SNOOZE_FOR -> Poster.snooze(c, id, System.currentTimeMillis() + i.getIntExtra("minutes", 30) * 60_000L)
+            DONE -> Poster.done(c, id)
+            COPY -> Store.item(c, id)?.let { c.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(it.title, it.text.ifBlank { it.title })) }
+            TICK -> Store.change(c, id) { item ->
+                val ticks = item.live?.ticks ?: emptySet()
+                val next = item.lines.indices.firstOrNull { it !in ticks }
+                if (next == null) item else item.copy(live = (item.live ?: Live(System.currentTimeMillis())).copy(ticks = ticks + next))
+            }?.let { Poster.show(c, it) }
+            SET_TITLE, SET_TEXT -> {
+                val words = RemoteInput.getResultsFromIntent(i)?.getCharSequence("words")?.toString()?.trim()
+                if (!words.isNullOrEmpty()) Store.change(c, id) { if (i.action == SET_TITLE) it.copy(title = words) else it.copy(text = words, live = it.live?.copy(ticks = emptySet())) }
+                show(c, id, Mode.NORMAL)
+            }
+            GONE -> {
+                val item = Store.item(c, id) ?: return
+                val live = item.live ?: return
+                val expired = live.removeAt > 0 && System.currentTimeMillis() >= live.removeAt - 1500
+                if (item.back && !expired && live.showing) Poster.show(c, item) else if (live.showing) Poster.done(c, id)
+            }
+        }
+    }
+
+    private fun show(c: Context, id: Int, mode: Mode) { Store.item(c, id)?.let { Poster.show(c, it, mode) } }
+
+    private fun later(job: () -> Unit) {
+        val pending = goAsync()
+        Work.run { try { job() } finally { pending.finish() } }
+    }
+
+    companion object {
+        const val TAP = "tap"; const val LOOK = "look"; const val DUE = "due"; const val WAKE = "wake"; const val TIME_UP = "time_up"
+        const val EDIT = "edit"; const val SNOOZE = "snooze"; const val BACK = "back"; const val SNOOZE_FOR = "snooze_for"; const val DONE = "done"
+        const val COPY = "copy"; const val TICK = "tick"; const val SET_TITLE = "set_title"; const val SET_TEXT = "set_text"; const val GONE = "gone"
+
+        /** Each notification and button gets an address of its own, so one can never act on another. */
+        fun of(c: Context, what: String, id: Int, minutes: Int = 0, typed: Boolean = false): PendingIntent = PendingIntent.getBroadcast(
+            c, 0, Intent(c, Inbox::class.java).setAction(what).setData(Uri.parse("item:$id/$minutes")).putExtra("id", id).putExtra("minutes", minutes),
+            PendingIntent.FLAG_UPDATE_CURRENT or if (typed) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        fun widget(c: Context, id: Int): PendingIntent = PendingIntent.getBroadcast(
+            c, 0, Intent(c, Inbox::class.java).setAction(TAP).setData(Uri.parse("widget:$id")).putExtra("id", id), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        fun look(c: Context): PendingIntent = PendingIntent.getBroadcast(c, 0, Intent(c, Inbox::class.java).setAction(LOOK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
+}
+
+/** Hears from Android after a restart, an app update or a clock change. */
+class Wake : BroadcastReceiver() {
+    override fun onReceive(c: Context, i: Intent) {
+        val pending = goAsync()
+        Work.run {
+            try {
+                when (i.action) {
+                    Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> {
+                        Alarms.armAll(c, late = true)
+                        Poster.restore(c)
+                        Notes.check(c, redraw = true)
+                        Watch.arm(c)
+                    }
+                    Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> Alarms.armAll(c, late = false)
+                }
+            } finally { pending.finish() }
+        }
+    }
+}
+
+/** The "New notification" button in the Quick Settings panel. */
+class NewTile : TileService() {
+    override fun onStartListening() { qsTile?.apply { state = android.service.quicksettings.Tile.STATE_INACTIVE; updateTile() } }
+
+    @Suppress("DEPRECATION", "StartActivityAndCollapseDeprecated")
+    override fun onClick() {
+        val go = Intent(this, EditPage::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        if (Build.VERSION.SDK_INT >= 34) startActivityAndCollapse(PendingIntent.getActivity(this, 0, go, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+        else startActivityAndCollapse(go)
+    }
+}

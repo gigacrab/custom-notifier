@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Custom Notifier</string>
+    <string name="widget_name">Note</string>
+    <string name="widget_about">Shows a Markdown file, such as an Obsidian to-do list</string>
+    <string name="preview_title">To-do</string>
+    <string name="preview_text">☐  Finish lab report\n☑  Reply to Mei\n☐  Pick up parcel</string>
+    <string name="tile_name">New notification</string>
+    <string name="share_name">New notification</string>
+</resources>
