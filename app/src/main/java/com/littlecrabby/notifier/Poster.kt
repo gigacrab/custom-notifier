@@ -203,7 +203,7 @@ object Poster {
         val words = SpannableStringBuilder()
         lines.forEach { if (words.isNotEmpty()) words.append('\n'); words.append(it) }
         // Folded, only the first line shows, and Android cuts its end off when more lines follow. These spaces are there to be cut instead of letters.
-        words.indexOf('\n').let { if (it > 0) words.insert(it, "\u00A0\u00A0") }
+        words.indexOf('\n').let { if (it > 0) words.insert(it, "\u00A0\u00A0\u00A0") }
         val key = "item_${item.id}"
         val face = Icon.createWithAdaptiveBitmap(Images.face(c, item))
         val from = Person.Builder().setKey(key).setName(title).setIcon(face).build()

@@ -65,28 +65,77 @@ def editor():
     note("it has Edit, Snooze and Done", all(find(text=t, wait=3) for t in ("Edit", "Snooze", "Done")))
 
 
+def keyboard(limit=4):
+    """Waits for the keyboard on the screen. If it stays away, taps the text box, as a person would."""
+    for k in range(2):
+        end = time.time() + limit
+        while time.time() < end:
+            if "mInputShown=true" in sh("dumpsys input_method"):
+                time.sleep(.8); return k == 0
+            time.sleep(.3)
+        n = find(cls="EditText", wait=1)
+        if n: x, y = middle(n); sh(f"input tap {x} {y}")
+    return None
+
+
+def interface():
+    return sh("pidof com.android.systemui").strip()
+
+
+def edit_once(old, new, by_touch=True, pictures=False):
+    """Changes the text of the notification in the bar from [old] to [new], which is [old] and a few more words."""
+    pid = interface(); out = {}
+    shade(); tap(text="Edit"); time.sleep(1.3)
+    if pictures: shot("bar-edit-mode")
+    n = find(text=old, cls="Button", wait=3); out["offered"] = n is not None
+    x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1); out["keyboard"] = keyboard()
+    if pictures: shot("bar-edit-chip")
+    more = new[len(old):]
+    touch(more) if by_touch else sh("input keyevent 123; input text '" + more.replace(" ", "%s") + "'"); time.sleep(.8)
+    out["typed"] = find(text=new, cls="EditText", wait=2) is not None
+    if pictures: shot("bar-edit-typing")
+    x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3.5)
+    out["crashed"] = interface() != pid
+    if out["crashed"]: time.sleep(6); shade()
+    seen = [n.get("text", "") for n in nodes()]
+    out["shown"] = new in seen and "Edit" in seen and "Cancel" not in seen and not any(t == "Me" or t.startswith("Me:") for t in seen)
+    out["saved"] = f"({new})" in " ".join(records().values())
+    return out
+
+
 def edit_in_bar():
     """Edits the notification inside the notification bar"""
-    good = []
-    for k in range(5):   # several times, because the phone and the app both write to the notification at that moment
-        shade(); tap(text="Edit"); time.sleep(1.5)
-        if k == 0: shot("bar-edit-mode")
-        old = "Locker 14 before 20:00" + " again" * k
-        n = find(text=old, cls="Button", wait=3)
-        if k == 0: note("the current text is offered as a starting point", n is not None)
-        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1.5)
-        if k == 0: shot("bar-edit-chip")
-        touch(" again")
-        if k == 0: shot("bar-edit-typing")
-        x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3.5); shot(f"bar-edited-{k + 1}")
-        seen = [n.get("text", "") for n in nodes()]
-        good.append(old + " again" in seen and "Edit" in seen and "Cancel" not in seen and not any(t == "Me" or t.startswith("Me:") for t in seen) and f'({old} again)' in " ".join(records().values()))
-    note("text edited in the bar, five times", all(good), good)
-    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5); touch("fetch parcel")
+    now = "Locker 14 before 20:00"; all_ = []
+    for k in range(4):   # several times, because the phone and the app both write to the notification at that moment
+        r = edit_once(now, now + " again", pictures=k == 0); all_.append(r); print("  ", r, flush=True)
+        if k == 0: shot("bar-edited")
+        now = re.search(r"\((Locker 14 before 20:00[^)]*)\)", titled("Locker 14") or "")[1]
+    note("the current text is offered as a starting point", all(r["offered"] for r in all_))
+    note("text edited in the bar, four times", all(r["shown"] and r["saved"] and r["typed"] for r in all_), all_)
+    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1); keyboard(); touch("fetch parcel")
     x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3)
     note("title edited in the bar", titled("(Fetch parcel)") is not None and find(text="Fetch parcel", wait=2) is not None)
     note("its own buttons come back", find(text="Snooze", wait=4) is not None and find(text="Cancel", wait=1) is None); shot("bar-after-edit")
     shade(False)
+
+
+def edit_many():
+    """Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong"""
+    for by_touch in (True, False, True):
+        rows = []
+        for k in range(8):
+            now = re.search(r"\((Locker 14 before 20:00[^)]*)\)", titled("Locker 14") or "")
+            now = now[1] if now else "Locker 14 before 20:00"
+            if len(now) > 60:   # start again with a short text
+                make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
+                front(); n = find(text="Pick up parcel", wait=3, last=True); time.sleep(1)
+            try:
+                r = edit_once(now, now + " again", by_touch)
+            except Exception as e:
+                r = {"stopped": repr(e)[:80], "shown": False, "saved": False, "crashed": None}; shot("many-stopped")
+            rows.append(r); print("  ", "touch" if by_touch else "keys", k + 1, r, flush=True)
+        note(f"edits {'by touch' if by_touch else 'with a hardware keyboard'}", all(r["shown"] and r["saved"] for r in rows),
+             f"{sum(bool(r['shown'] and r['saved']) for r in rows)} of {len(rows)} right, {sum(bool(r['crashed']) for r in rows)} crashes of the phone's own bar")
 
 
 def snooze_and_done():
@@ -354,3 +403,4 @@ def access_lost():
 
 
 MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
+EXTRA = [edit_many]   # only when asked for by name
