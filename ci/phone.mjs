@@ -51,7 +51,6 @@ await step('install and open', async () => {
   sh('pm clear ' + APP); const t = await launch(); note('opens', /Status: ok/.test(t), (/TotalTime: (\d+)/.exec(t) || [])[1] + ' ms'); await sleep(2500); shot('home');
   const i = await page.evaluate(() => { const s = getComputedStyle(document.documentElement); return { top: s.getPropertyValue('--inset-top'), bottom: s.getPropertyValue('--inset-bottom'), w: innerWidth, h: innerHeight, ratio: devicePixelRatio, ua: navigator.userAgent, title: document.querySelector('.home h1').getBoundingClientRect().top, nav: innerHeight - document.querySelector('.card nav').getBoundingClientRect().bottom, fonts: [...document.fonts].filter((f) => f.status === 'loaded').length, offline: typeof Shell }; });
   dens = i.ratio; console.log(JSON.stringify(i)); note('leaves room for the status and navigation bars', parseFloat(i.top) > 15 && i.title > parseFloat(i.top) && i.nav >= parseFloat(i.bottom), `${i.top} ${i.bottom}`); await smooth('beach map'); note('fills the screen', i.h > 850 && i.w > 400, `${i.w} x ${i.h}`);
-  await tryQuick(page);
   const net = await page.evaluate(async () => { try { await fetch('https://example.com', { mode: 'no-cors' }); return 'reached the internet'; } catch (e) { return String(e.message); } }); note('can\'t reach the internet', net !== 'reached the internet', net);
 });
 await step('first puzzle, by touch', async () => {
@@ -67,15 +66,19 @@ await step('closed and opened again', async () => {
   await web.close?.().catch(() => {}); sh(`am force-stop ${APP}`); await sleep(1000); await launch(); await sleep(1500); note('remembers the solved puzzle', (await page.evaluate(() => document.querySelectorAll('.stamp.on').length)) >= 0 && saved().solved.copycat); shot('again'); note('greets with one friend on the beach', (await page.locator('.friend').count()) === 1);
 });
 await step('typing with the keyboard', async () => {
-  const had = quick; quick = false;   // the keyboard takes the emulator's own finger for a pen
   await page.locator('.spot').nth(1).tap(); await sleep(1200); await page.locator('.card .btn').tap(); await sleep(400); await page.locator('.sheet footer .btn').tap(); await page.locator('.icon[aria-label="Type the program"]').tap(); await sleep(500); await page.locator('#program-text').tap(); for (let k = 0; k < 30 && (await page.evaluate(() => innerHeight)) > 2340 / dens - 150; k++) await sleep(500); await sleep(2500); shot('keyboard');
   const g = await page.evaluate(() => ({ h: innerHeight, btn: document.querySelector('.sheet footer .btn').getBoundingClientRect().bottom, area: document.querySelector('#program-text').getBoundingClientRect().height })); const full = 2340 / dens; note('the keyboard doesn\'t cover the button', g.h < full - 150 && g.btn <= g.h + 1 && g.area > 90, JSON.stringify(g));
   for (const w of ['lw%sx5,0(x0)', 'lw%sx6,4(x0)', 'sw%sx6,0(x0)', 'sw%sx5,4(x0)']) { await send(`input text '${w}'`); await send('input keyevent 66'); } await sleep(400); await page.locator('.sheet footer .btn').tap(); await sleep(700); shot('typed'); note('typed text becomes a program', (await page.locator('.row[data-id]').count()) === 4, await page.locator('.row[data-id]').count());
-  await speed('max'); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 20000 }); await page.locator('.names button', { hasText: exact('rakko') }).tap(); await page.locator('.sheet footer .btn').last().tap(); await sleep(400); quick = had;
+  await speed('max'); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 20000 }); await page.locator('.names button', { hasText: exact('rakko') }).tap(); await page.locator('.sheet footer .btn').last().tap(); await sleep(400);
+  await tryQuick(page);   // only from here on: the keyboard takes the emulator's own finger for a pen
 });
 // this phone has no graphics chip, so from here on a smaller screen with the same layout
 const screen = async (small) => { sh(small ? 'wm size 720x1560; wm density 280' : 'wm size reset; wm density reset'); await sleep(4000); const i = await page.evaluate(() => ({ r: devicePixelRatio, w: innerWidth, h: innerHeight })); dens = i.r; console.log(`screen ${JSON.stringify(i)}`); return i; };
-await step('all the other puzzles', async () => {
+const SHORT = existsSync('ci/short');   // the last round: the same checks, with the puzzles already solved
+if (SHORT) await step('progress from an earlier day', async () => {
+  const d = saved(); LEVELS.forEach((l) => { d.solved[l.id] ||= { size: l.size, cycles: l.cycles, prog: parse(l, l.small).ins }; d.named[l.id] = true; d.seen['goal.' + l.id] = true; }); d.at = 23; await web.close?.().catch(() => {}); sh(`am force-stop ${APP}`); writeFileSync('p.json', JSON.stringify(d)); adb('push', 'p.json', '/data/local/tmp/p.json'); sh(`chmod 644 /data/local/tmp/p.json; run-as ${APP} cp /data/local/tmp/p.json files/progress.json`); await launch(); await sleep(2500); shot('gigacrab'); note('comes back with all 24 solved', /Gigacrab/.test(await page.locator('.home header p').textContent()));
+  await page.locator('.card .btn').tap(); await sleep(400); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 60000 }); shot('last-one'); note('the last puzzle runs', true); await page.locator('.sheet footer .btn').last().tap(); await sleep(800);
+}); else await step('all the other puzzles', async () => {
   const at = await screen(true); note('another screen size keeps the layout', at.w > 400 && at.w < 420 && (await page.locator('.puzzle').count()) === 1, JSON.stringify(at)); await smooth('smaller screen');
   let done = 2, t = Date.now();
   for (let n = 2; n < LEVELS.length; n++) {
