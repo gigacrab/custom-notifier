@@ -9,57 +9,38 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a210 media_rw  54 2026-12-24 14:20 Shopping.md
--rw-rw---- 1 u0_a210 media_rw 398 2026-12-24 14:20 To-do.md]
+-rw-rw---- 1 u0_a203 media_rw  54 2026-12-24 14:47 Shopping.md
+-rw-rw---- 1 u0_a203 media_rw 398 2026-12-24 14:47 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
+== first_look: Opens the app for the first time
+PASS  front page opens
+
 == editor: Writes a notification and sends it
-FAIL  editor ran to the end  [RuntimeError('not on screen: Notifications')]
+PASS  a notification is sent
+PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
+PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
+PASS  it has Edit, Snooze and Done
+
+== edit_many: Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong
+   touch 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  edit_many ran to the end  [RuntimeError('not on screen: Send now')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 54, in editor
-    front()
-    ~~~~~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 49, in front
-    tap(desc="Notifications", wait=6)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 131, in edit_many
+    make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
+                                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Notifications
+RuntimeError: not on screen: Send now
 
-== edit_many: Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong
-   touch 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits by touch  [0 of 8 right, 0 crashes of the phone's own bar]
-   keys 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits with a hardware keyboard  [0 of 8 right, 0 crashes of the phone's own bar]
-   touch 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits by touch  [0 of 8 right, 0 crashes of the phone's own bar]
-
-2 of 6 checks passed
- - editor ran to the end RuntimeError('not on screen: Notifications')
- - edits by touch 0 of 8 right, 0 crashes of the phone's own bar
- - edits with a hardware keyboard 0 of 8 right, 0 crashes of the phone's own bar
- - edits by touch 0 of 8 right, 0 crashes of the phone's own bar
+7 of 8 checks passed
+ - edit_many ran to the end RuntimeError('not on screen: Send now')
