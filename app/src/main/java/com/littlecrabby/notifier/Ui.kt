@@ -249,9 +249,9 @@ class Ui(val c: Activity, val s: Skin) {
 
     val colours = listOf("White" to 0xFFFFFFFF, "Sand" to 0xFFFFC178, "Orange" to 0xFFFF9500, "Sky" to 0xFF9BD1FF, "Mint" to 0xFFA8E0B4, "Navy" to 0xFF1B2F45, "Black" to 0xFF000000).map { it.first to it.second.toInt() }
 
-    /** Round colour buttons, ending with one that opens every colour. [none] adds a "phone default" choice. */
-    fun swatches(name: String, now: Int, none: Boolean = false, pick: (Int) -> Unit): View {
-        val list = (if (none) listOf("Phone default" to 0) else emptyList()) + (if (none) colours.filter { it.first != "Sand" } else colours)
+    /** Round colour buttons, ending with one that opens every colour. [none] adds a ✕ in front, and says what it stands for. */
+    fun swatches(name: String, now: Int, none: String? = null, pick: (Int) -> Unit): View {
+        val list = if (none == null) colours else listOf(none to 0) + colours.filter { it.first != "Sand" }
         val box = LinearLayout(c)
         var picked = now
         fun paint() {

@@ -90,6 +90,10 @@ data class Face(
     val align: Int = 0,
     val radius: Int = 26,
     val pad: Int = 14,
+    /** The colour of links, or 0 to match the headings. */
+    val link: Int = 0,
+    /** The colour of done tasks, or 0 for faded text. */
+    val done: Int = 0,
 )
 
 object Json {
@@ -138,7 +142,7 @@ object Json {
     fun write(f: Face): JSONObject = JSONObject()
         .put("uri", f.uri).put("name", f.name).put("showTitle", f.showTitle).put("showTime", f.showTime).put("showDone", f.showDone).put("shadow", f.shadow)
         .put("text", f.text).put("head", f.head).put("ground", f.ground).put("clear", f.clear).put("font", f.font).put("size", f.size)
-        .put("lead", f.lead).put("align", f.align).put("radius", f.radius).put("pad", f.pad)
+        .put("lead", f.lead).put("align", f.align).put("radius", f.radius).put("pad", f.pad).put("link", f.link).put("done", f.done)
 
     fun face(o: JSONObject): Face {
         val d = Face()
@@ -147,6 +151,7 @@ object Json {
             o.optBoolean("shadow", d.shadow), o.optInt("text", d.text), o.optInt("head", d.head), o.optInt("ground", d.ground), o.optInt("clear", d.clear).coerceIn(0, 100),
             o.optString("font"), o.optInt("size", d.size).coerceIn(8, 40), o.optInt("lead", d.lead).coerceIn(80, 260),
             o.optInt("align", d.align).coerceIn(0, 2), o.optInt("radius", d.radius).coerceIn(0, 60), o.optInt("pad", d.pad).coerceIn(0, 48),
+            o.optInt("link"), o.optInt("done"),
         )
     }
 

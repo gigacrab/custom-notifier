@@ -419,5 +419,41 @@ def access_lost():
     sh("mv /storage/emulated/0/Documents/Vault/Gone.md /storage/emulated/0/Documents/Vault/Shopping.md")
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
+def duplicate():
+    """Makes a copy of a saved notification"""
+    make("Weekly review", "Check the calendar"); tap(text="Save", cls="Button"); time.sleep(1)
+    front(); seek(text="Weekly review"); tap(text="Weekly review"); time.sleep(1.2); shot("editor-saved")
+    tap(desc="Duplicate"); time.sleep(1); shot("editor-duplicate")
+    note("a copy opens as a new one with the same contents", find(text="New notification", wait=4) is not None and all(find(text=t, cls="EditText", wait=3) for t in ("Weekly review", "Check the calendar")))
+    tap(text="Weekly review", cls="EditText"); sh("input keyevent 123; input text %scopy"); hide_keys()
+    tap(text="Save", cls="Button"); time.sleep(1.5); shot("front-duplicate")
+    front(); note("the copy is saved next to the first one", seek(text="Weekly review copy") is not None and find(text="Weekly review", wait=3) is not None)
+
+
+def painted(n, colour, near=40):
+    """Counts the points of about this colour inside something on the screen."""
+    raw = adb("exec-out", "screencap", binary=True)
+    w, h = (int.from_bytes(raw[k:k + 4], "little") for k in (0, 4))
+    x0, y0, x1, y1 = map(int, re.findall(r"\d+", n["bounds"]))
+    start, hits = len(raw) - w * h * 4, 0
+    for y in range(y0, y1):
+        line = raw[start + (y * w + x0) * 4:start + (y * w + x1) * 4]
+        hits += sum(all(abs(line[i + k] - colour[k]) < near for k in range(3)) for i in range(0, len(line), 4))
+    return hits
+
+
+def note_colours():
+    """Gives links and done tasks their own colours in a widget"""
+    write(NOTE.replace("To-do", "Links"), "- [ ] Open the [plan](https://example.com)\\n- [x] Old task\\n- [ ] New task\\n"); time.sleep(2)
+    sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3); pick("Links.md"); time.sleep(1); shot("note-colours-before")
+    sky, mint, sand = (155, 209, 255), (168, 224, 180), (255, 193, 120)
+    def count(): return {"link": [painted(find(text="Open the plan"), c) for c in (sand, sky)], "done": painted(find(text="Old task"), mint)}
+    before = count()
+    seek(desc="Link colour: Sky"); tap(desc="Link colour: Sky"); seek(desc="Done task colour: Mint"); tap(desc="Done task colour: Mint"); time.sleep(1); shot("note-colours")
+    after = count()
+    note("links and done tasks get their own colours", before["link"][0] > 40 and before["link"][1] < 5 and before["done"] < 5 and after["link"][1] > 40 and after["link"][0] < 5 and after["done"] > 40, f"{before} then {after}")
+    sh("input keyevent 4"); time.sleep(1)
+
+
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, note_colours, themes, schedule, restart]
 EXTRA = [edit_kinds]   # only when asked for by name

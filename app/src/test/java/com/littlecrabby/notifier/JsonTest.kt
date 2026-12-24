@@ -23,7 +23,7 @@ class JsonTest {
     }
 
     @Test fun faceSurvivesSaving() {
-        val f = Face("content://n", "To-do.md", false, false, false, false, 1, 2, 3, 40, "serif", 22, 180, 2, 0, 30)
+        val f = Face("content://n", "To-do.md", false, false, false, false, 1, 2, 3, 40, "serif", 22, 180, 2, 0, 30, 4, 5)
         assertEquals(f, Json.face(JSONObject(Json.write(f).toString())))
         assertEquals(Face(), Json.face(JSONObject("{}")))
     }

@@ -106,8 +106,8 @@ class EditPage : Page() {
     private fun draw() {
         preview = FrameLayout(this)
         form = ui.column()
-        val bin = if (item.id != 0) arrayOf<View>(ui.tap(R.drawable.ic_bin, "Delete", s.sub) { delete() }) else emptyArray()
-        val page = ui.column(top(if (item.id == 0) "New notification" else "Edit notification", *bin), preview.sized(b = ui.dp(12)), form)
+        val more = if (item.id == 0) emptyArray() else arrayOf<View>(ui.tap(R.drawable.ui_copy, "Duplicate", s.sub) { duplicate() }, ui.tap(R.drawable.ic_bin, "Delete", s.sub) { delete() })
+        val page = ui.column(top(if (item.id == 0) "New notification" else "Edit notification", *more), preview.sized(b = ui.dp(12)), form)
         val foot = ui.line(
             ui.button("Save") { save() }.sized(0, ui.dp(56), 1f),
             ui.button("Schedule") { plan() }.sized(0, ui.dp(56), 1.25f),
@@ -161,9 +161,9 @@ class EditPage : Page() {
         ))
         form.addView(icons())
         form.addView(ui.card(ui.head("Colours"),
-            ui.column(ui.text("Icon", 15, s.sub), ui.swatches("Icon colour", item.tint, true) { c -> edit { it.copy(tint = c) } }, gap = 4),
-            ui.column(ui.text("Text", 15, s.sub), ui.swatches("Text colour", item.ink, true) { c -> edit { it.copy(ink = c) } }, gap = 4),
-            ui.column(ui.text("Background", 15, s.sub), ui.swatches("Background colour", item.ground, true) { c -> edit { it.copy(ground = c) } }, gap = 4), pad = 16))
+            ui.column(ui.text("Icon", 15, s.sub), ui.swatches("Icon colour", item.tint, "Phone default") { c -> edit { it.copy(tint = c) } }, gap = 4),
+            ui.column(ui.text("Text", 15, s.sub), ui.swatches("Text colour", item.ink, "Phone default") { c -> edit { it.copy(ink = c) } }, gap = 4),
+            ui.column(ui.text("Background", 15, s.sub), ui.swatches("Background colour", item.ground, "Phone default") { c -> edit { it.copy(ground = c) } }, gap = 4), pad = 16))
 
         val count = ui.text("", 15, s.sub)
         fun counted() { count.text = "${item.acts.size} of 3 chosen" }
@@ -333,6 +333,14 @@ class EditPage : Page() {
         sendAfterAsking = false
         if (Poster.allowed(this)) { Poster.send(this, item.id); finish() }
         else ui.ask("Notifications are off", "It's saved, but Android won't show it until you allow notifications.", "Open settings") { go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
+    }
+
+    /** Turns this page into a new notification with the same contents. A schedule stays with the first one. */
+    private fun duplicate() {
+        item = item.copy(id = 0, plan = null, due = 0, live = null)
+        start = Store.fresh(this)
+        draw()
+        say("This is a copy. Save or send it")
     }
 
     private fun delete() = ui.ask("Delete this notification?", "It will be removed from your saved list, along with its schedule.", "Delete") {

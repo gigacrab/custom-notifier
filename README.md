@@ -2,8 +2,8 @@
 
 An Android app with two jobs:
 
-- **Notes on the home screen.** Shows any Markdown file, such as an Obsidian to-do list, as a widget. Each widget has its own note, colours, transparency, font, size and spacing. It only reads the file and never changes it.
-- **Notifications to yourself.** Write, save, send, schedule and reuse your own notifications. Edit, snooze or finish them inside the notification bar.
+- **Notes on the home screen.** Shows any Markdown file, such as an Obsidian to-do list, as a widget. Each widget has its own note, colours (text, headings, links, done tasks and background), transparency, font, size and spacing. It only reads the file and never changes it.
+- **Notifications to yourself.** Write, save, send, schedule, copy and reuse your own notifications. Edit, snooze or finish them inside the notification bar.
 
 Version 1 is on the `main` branch. This branch (`v2`) is a full rewrite. It needs Android 12 or later.
 

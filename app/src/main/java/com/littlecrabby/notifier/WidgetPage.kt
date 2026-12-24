@@ -111,6 +111,8 @@ class WidgetPage : Page() {
             ui.head("Text"),
             ui.column(ui.text("Text colour", 15, s.sub), ui.swatches("Text colour", face.text) { c -> edit { it.copy(text = c) } }, gap = 4),
             ui.column(ui.text("Heading colour", 15, s.sub), ui.swatches("Heading colour", face.head) { c -> edit { it.copy(head = c) } }, gap = 4),
+            ui.column(ui.text("Link colour (✕ matches headings)", 15, s.sub), ui.swatches("Link colour", face.link, "Same as headings") { c -> edit { it.copy(link = c) } }, gap = 4),
+            ui.column(ui.text("Done task colour (✕ fades the text)", 15, s.sub), ui.swatches("Done task colour", face.done, "Faded text") { c -> edit { it.copy(done = c) } }, gap = 4),
             ui.choose(fonts.map { it.first }, fonts.indexOfFirst { it.second == face.font }.coerceAtLeast(0), fonts.map { Typeface.create(it.second.ifEmpty { "sans-serif" }, Typeface.BOLD) }) { i -> edit { it.copy(font = fonts[i].second) } },
             ui.slider("Text size", 8, 36, face.size, { "$it" }) { v -> edit { it.copy(size = v) } },
             ui.slider("Line spacing", 9, 24, face.lead / 10, { "${it / 10}.${it % 10}×" }) { v -> edit { it.copy(lead = v * 10) } },

@@ -208,12 +208,13 @@ object Notes {
         v.setViewVisibility(R.id.bar, if (r.quote > 0) View.VISIBLE else View.GONE)
         v.setInt(R.id.bar, "setBackgroundColor", Tone.alpha(face.head, .8f))
 
-        val ink = if (r.done) Tone.alpha(face.text, .62f) else face.text
+        val own = r.done && face.done != 0
+        val ink = if (own) face.done else if (r.done) Tone.alpha(face.text, .62f) else face.text
         v.setViewVisibility(R.id.box, if (r.kind == Kind.TASK) View.VISIBLE else View.GONE)
         if (r.kind == Kind.TASK) {
             val side = px * 1.02f
             v.setImageViewResource(R.id.box, if (r.done) R.drawable.box_done else R.drawable.box_open)
-            v.setInt(R.id.box, "setColorFilter", if (r.done) Tone.alpha(face.head, .85f) else ink)
+            v.setInt(R.id.box, "setColorFilter", if (r.done && !own) Tone.alpha(face.head, .85f) else ink)
             v.setViewLayoutWidth(R.id.box, side, TypedValue.COMPLEX_UNIT_PX)
             v.setViewLayoutHeight(R.id.box, side, TypedValue.COMPLEX_UNIT_PX)
             v.setViewLayoutMargin(R.id.box, RemoteViews.MARGIN_END, px * .55f, TypedValue.COMPLEX_UNIT_PX)
@@ -227,7 +228,7 @@ object Notes {
         v.setTextColor(R.id.mark, ink)
         v.setViewPadding(R.id.mark, 0, 0, (px * .55f).roundToInt(), 0)
 
-        v.setTextViewText(R.id.text, styled(face, r.text.ifEmpty { " " }, r.bits, bold = r.kind == Kind.HEADING, code = r.kind == Kind.CODE, strike = r.done))
+        v.setTextViewText(R.id.text, styled(face, r.text.ifEmpty { " " }, r.bits, bold = r.kind == Kind.HEADING, code = r.kind == Kind.CODE, strike = r.done, link = if (own) face.done else if (face.link != 0) face.link else face.head))
         v.setTextViewTextSize(R.id.text, TypedValue.COMPLEX_UNIT_PX, px)
         v.setTextColor(R.id.text, if (r.kind == Kind.HEADING) face.head else ink)
         v.setInt(R.id.text, "setLineHeight", height.roundToInt().coerceAtLeast(1))
@@ -240,7 +241,7 @@ object Notes {
 
     private fun gravity(face: Face) = when (face.align) { 1 -> Gravity.CENTER_HORIZONTAL; 2 -> Gravity.END; else -> Gravity.START }
 
-    private fun styled(face: Face, text: String, bits: List<Bit>, bold: Boolean = false, code: Boolean = false, strike: Boolean = false): CharSequence {
+    private fun styled(face: Face, text: String, bits: List<Bit>, bold: Boolean = false, code: Boolean = false, strike: Boolean = false, link: Int = face.head): CharSequence {
         val s = SpannableString(text)
         fun put(span: Any, from: Int = 0, to: Int = text.length) { if (to > from) s.setSpan(span, from, to, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
         if (code) put(TypefaceSpan("monospace")) else if (face.font.isNotEmpty()) put(TypefaceSpan(face.font))
@@ -251,7 +252,7 @@ object Notes {
             Look.ITALIC -> StyleSpan(Typeface.ITALIC)
             Look.STRIKE -> StrikethroughSpan()
             Look.CODE -> TypefaceSpan("monospace")
-            Look.LINK -> ForegroundColorSpan(face.head)
+            Look.LINK -> ForegroundColorSpan(link)
             Look.MARK -> BackgroundColorSpan(Tone.alpha(face.head, .35f))
         }, b.from, b.to)
         return s
