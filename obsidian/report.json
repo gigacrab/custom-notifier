@@ -2,17 +2,12 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a205 media_rw  54 2026-12-24 12:31 Shopping.md\n-rw-rw---- 1 u0_a205 media_rw 398 2026-12-24 12:31 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 12:56 Shopping.md\n-rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 12:56 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
   "ok": true,
   "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
- },
- {
-  "check": "begin ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Vault')"
  },
  {
   "check": "widget settings show the note",
@@ -25,58 +20,38 @@
   "detail": ""
  },
  {
-  "check": "link path",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FProjects%2FDeep%20plan.md"
+  "check": "it asks which folder is the vault",
+  "ok": true,
+  "detail": ""
  },
  {
-  "check": "link path-plain",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?path=/storage/emulated/0/Documents/Vault/Projects/Deep%20plan.md"
+  "check": "the button opens the note in Obsidian, from closed",
+  "ok": true,
+  "detail": ""
  },
  {
-  "check": "link path-relative",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?path=Documents%2FVault%2FProjects%2FDeep%20plan.md"
- },
- {
-  "check": "link path-short",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian:///storage/emulated/0/Documents/Vault/Projects/Deep%20plan"
- },
- {
-  "check": "link vault-and-file",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Projects%2FDeep%20plan"
- },
- {
-  "check": "link vault-and-name",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?vault=Vault&file=Deep%20plan"
- },
- {
-  "check": "link file-only",
-  "ok": false,
-  "detail": "{'running': False, 'closed': False} obsidian://open?file=Projects%2FDeep%20plan"
+  "check": "and it does so again without asking",
+  "ok": true,
+  "detail": ""
  },
  {
   "check": "edit in Obsidian 1",
-  "ok": false,
-  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
+  "ok": true,
+  "detail": "note saved 12:59:30.352, widget updated 12:59:30.868, noticed after 0.0 s"
  },
  {
   "check": "edit in Obsidian 2",
-  "ok": false,
-  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
+  "ok": true,
+  "detail": "note saved 12:59:40.556, widget updated 12:59:41.072, noticed after 0.5 s"
  },
  {
   "check": "edit in Obsidian 3",
-  "ok": false,
-  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.0 s"
+  "ok": true,
+  "detail": "note saved 12:59:49.816, widget updated 12:59:50.332, noticed after 0.5 s"
  },
  {
   "check": "edit in Obsidian 4",
-  "ok": false,
-  "detail": "note saved 12:31:38.884, widget updated 12:33:02.688, noticed after 100.1 s"
+  "ok": true,
+  "detail": "note saved 12:59:59.064, widget updated 12:59:59.576, noticed after 0.5 s"
  }
 ]
