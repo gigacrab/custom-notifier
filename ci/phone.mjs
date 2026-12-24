@@ -13,11 +13,17 @@ const input = spawn('adb', ['shell'], { stdio: ['pipe', 'pipe', 'inherit'] }); l
 const send = (c) => new Promise((r) => { waiting.push(r); input.stdin.write(`${c}; echo DONE\n`); });
 const back = async () => { await send('input keyevent 4'); await sleep(450); };
 
-let page, web, device, dens = 2.625;
+let page, web, device, dens = 2.625, quick = false;
+/** One touch on the glass. `input tap` starts a whole Java program each time, so the emulator's own finger is used once it's been checked. */
+const finger = async (x, y) => { if (!quick) return send(`input tap ${Math.round(x * dens)} ${Math.round(y * dens)}`); const k = 1080 / 411.43, at = [Math.round(x * k), Math.round(y * k)]; adb('emu', 'event', 'mouse', ...at, 0, 1); await sleep(30); adb('emu', 'event', 'mouse', ...at, 0, 0); };
+async function tryQuick(p) {
+  await p.evaluate(() => { window.felt = []; addEventListener('pointerdown', (e) => window.felt.push([Math.round(e.clientX), Math.round(e.clientY), e.pointerType]), true); });
+  quick = true; let felt = []; try { await finger(200, 66); await sleep(700); felt = await p.evaluate(() => window.felt); } catch (e) { console.log(String(e).slice(0, 200)); } quick = felt.length === 1 && Math.abs(felt[0][0] - 200) < 3 && Math.abs(felt[0][1] - 66) < 3 && felt[0][2] === 'touch'; console.log(`the emulator's own finger: ${quick ? 'good' : 'not usable'} ${JSON.stringify(felt)}`);
+}
 /** The same page, but every tap is a real touch on the screen. */
 function touch(p) {
   const wrap = (l) => new Proxy(l, { get(t, k) {
-    if (k === 'tap') return async (o = {}) => { await t.waitFor({ state: 'visible', timeout: 15000 }); await t.evaluate((e) => e.scrollIntoView({ block: 'nearest', inline: 'nearest' })); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); const b = await t.boundingBox(); const x = b.x + (o.position ? o.position.x : b.width / 2), y = b.y + (o.position ? o.position.y : b.height / 2); await send(`input tap ${Math.round(x * dens)} ${Math.round(y * dens)}`); await p.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 45))); };
+    if (k === 'tap') return async (o = {}) => { await t.waitFor({ state: 'visible', timeout: 15000 }); await t.evaluate((e) => e.scrollIntoView({ block: 'nearest', inline: 'nearest' })); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); const b = await t.boundingBox(); const x = b.x + (o.position ? o.position.x : b.width / 2), y = b.y + (o.position ? o.position.y : b.height / 2); await finger(x, y); await p.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 45))); };
     const v = t[k]; if (typeof v !== 'function') return v; return (...a) => { const r = v.apply(t, a); return r && typeof r === 'object' && typeof r.nth === 'function' && typeof r.tap === 'function' ? wrap(r) : r; };
   } });
   return new Proxy(p, { get(t, k) { if (k === 'locator') return (...a) => wrap(t.locator(...a)); const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
@@ -62,7 +68,7 @@ await step('typing with the keyboard', async () => {
 // this phone has no graphics chip, so from here on a smaller screen with the same layout
 const screen = async (small) => { sh(small ? 'wm size 720x1560; wm density 280' : 'wm size reset; wm density reset'); await sleep(4000); const i = await page.evaluate(() => ({ r: devicePixelRatio, w: innerWidth, h: innerHeight })); dens = i.r; console.log(`screen ${JSON.stringify(i)}`); return i; };
 await step('all the other puzzles', async () => {
-  const at = await screen(true); note('another screen size keeps the layout', at.w > 400 && at.w < 420 && (await page.locator('.puzzle').count()) === 1, JSON.stringify(at)); await smooth('smaller screen');
+  const at = await screen(true); note('another screen size keeps the layout', at.w > 400 && at.w < 420 && (await page.locator('.puzzle').count()) === 1, JSON.stringify(at)); await smooth('smaller screen'); await tryQuick(page);
   let done = 2, t = Date.now();
   for (let n = 2; n < LEVELS.length; n++) {
     const l = LEVELS[n]; await page.waitForSelector('.sheet footer .btn'); await page.locator('.sheet footer .btn').last().tap(); await sleep(150);
@@ -76,7 +82,7 @@ await step('saving the test pack', async () => {
   await page.locator('.card nav button').nth(3).tap(); await sleep(500); shot('crabrv'); await page.locator('.scroll > .btn').tap(); await sleep(3500); shot('save-dialog');
   const ui = () => { sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); return sh('cat /sdcard/u.xml'); }; let x = ui(), m = /text="(SAVE|Save)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(x); note('Android asks where to save it', !!m && x.includes('crabrv-tests'), m ? '' : x.slice(0, 300)); if (!m) return;
   await send(`input tap ${(+m[2] + +m[4]) / 2} ${(+m[3] + +m[5]) / 2}`); await sleep(2500); shot('saved'); const f = sh('ls /sdcard/Download/ /sdcard/Documents 2>/dev/null'); note('the page says it was saved', /Saved 61 tests/.test(await page.locator('.scroll').textContent()), f.replace(/\s+/g, ' '));
-  const where = sh('find /sdcard -name "crabrv-tests*.zip" 2>/dev/null').split('\n')[0]; adb('pull', where, 'pack.zip'); execFileSync('unzip', ['-q', '-o', 'pack.zip', '-d', 'pack']); let v = ''; try { v = execFileSync('bash', ['-c', 'cd pack/crabrv-tests && iverilog -o sim crabrv_tb.v ../../ci/pico.v ../../ci/picorv32.v && vvp sim | tail -2'], { timeout: 200000 }).toString(); } catch (e) { v = String(e.message).slice(0, 300); } note('the saved tests pass on PicoRV32', /All 61 tests passed/.test(v), v.trim().split('\n')[0]);
+  adb('pull', '/sdcard/Download/crabrv-tests.zip', 'pack.zip'); execFileSync('unzip', ['-q', '-o', 'pack.zip', '-d', 'pack']); let v = ''; try { v = execFileSync('bash', ['-c', 'cd pack/crabrv-tests && iverilog -o sim crabrv_tb.v ../../ci/pico.v ../../ci/picorv32.v && vvp sim | tail -2'], { timeout: 200000 }).toString(); } catch (e) { v = String(e.message).slice(0, 300); } note('the saved tests pass on PicoRV32', /All 61 tests passed/.test(v), v.trim().split('\n')[0]);
   await page.locator('.scroll > .btn').tap(); await sleep(2500); await back(); await sleep(1500); if (!(await page.locator('.scroll').count())) note('cancelling keeps you on the page', false); else note('cancelling the dialog is fine', !/couldn't be saved/.test(await page.locator('.scroll').textContent())); await back(); await sleep(400);
 });
 await step('turned sideways, big text, day colours', async () => {
@@ -96,10 +102,10 @@ await step('five thousand random touches', async () => {
     sh(`rm -f /data/local/tmp/m.txt; monkey -p ${APP} --throttle 12 --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --pct-flip 0 -s ${seed} -v 1250 > /data/local/tmp/m.txt 2>&1 < /dev/null &`); let o = ''; for (let k = 0; k < 90 && !/Events injected|crashed at event|aborted/.test(o); k++) { await sleep(2000); o = sh('tail -n 12 /data/local/tmp/m.txt'); }
     const all = sh('cat /data/local/tmp/m.txt'); writeFileSync(`${OUT}/monkey-${seed}.txt`, all); const n = +(/Events injected: (\d+)/.exec(o) || [])[1] || 0, bad = /CRASH: com.littlecrabby|NOT RESPONDING: com.littlecrabby/.test(all); done += n; runs.push(`${seed}: ${n}${bad ? ' BROKE' : ''} ${(/\*\* .*/.exec(all) || [''])[0]}`.trim()); sh('cmd statusbar collapse'); await back(); if (sh('dumpsys activity activities | grep -m1 -i topResumedActivity').includes(APP) === false) sh(`am start -W -n ${APP}/.MainActivity`); await sleep(1500);
   }
-  shot('after-monkey'); note('nothing breaks', pid && sh(`pidof ${APP}`) === pid && !runs.some((r) => /BROKE/.test(r)), `${done} events. ${runs.join(' | ')}`.slice(0, 500)); note('no errors on the page', (page.errors || []).length === errors, (page.errors || []).slice(errors, errors + 3).join(' | ').slice(0, 500)); note('the page still answers', (await page.evaluate(() => !!document.querySelector('.home, .puzzle, .page'))) === true);
+  shot('after-monkey'); note('nothing breaks', pid && sh(`pidof ${APP}`) === pid && !runs.some((r) => /BROKE/.test(r)), `${done} events. ${runs.join(' | ')}`.slice(0, 500)); note('no errors on the page', (page.errors || []).length === errors, (page.errors || []).slice(errors, errors + 3).join(' | ').slice(0, 500)); const zoom = await page.evaluate(() => visualViewport.scale); note('nothing can zoom the page', zoom === 1, zoom); note('the page still answers', (await page.evaluate(() => !!document.querySelector('.home, .puzzle, .page'))) === true);
 });
 await step('the real app, as it will be installed', async () => {
-  sh('wm size reset; wm density reset'); await sleep(3000); const mad = angry(); note('never stopped answering', !mad.length, mad.join(' | ').slice(0, 400));
+  sh('wm size reset; wm density reset'); await sleep(3000); const mad = angry(); if (mad.length) { try { adb('root'); await sleep(6000); const l = sh('ls /data/anr').split('\n').filter(Boolean); for (const f of l.slice(-3)) writeFileSync(`${OUT}/${f}.txt`, adb('shell', `cat /data/anr/${f}`).toString().slice(0, 60000)); } catch (e) { console.log(String(e).slice(0, 300)); } } note('never stopped answering', !mad.length, mad.join(' | ').slice(0, 400));
   await web.close?.().catch(() => {}); sh(`pm uninstall ${APP}`); console.log(adb('install', 'Sidestep.apk').toString().trim()); sh('cmd statusbar collapse'); const t = sh(`am start -W -n ${APP}/.MainActivity`); await sleep(12000); shot('real-app'); note('opens', /Status: ok/.test(t)); await send('input tap 540 2050'); await sleep(1800); shot('real-app-puzzle'); const x = sh('dumpsys activity activities | grep -m1 -i topResumedActivity'); note('stays open', x.includes(APP), x.slice(0, 100)); note('can\'t be debugged', !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(sh(`dumpsys package ${APP}`)));
   await send('input keyevent 3'); await sleep(1500); sh('input swipe 540 1900 540 500 300'); await sleep(2000); shot('app-drawer');
 });
