@@ -281,14 +281,26 @@ object Notes {
         android.provider.DocumentsContract.getDocumentId(Uri.parse(uri)).takeIf { ':' in it && "externalstorage" in uri }?.substringAfter(':')
     }.getOrNull()
 
-    /** Opens the note in Obsidian, or in any app that reads text if Obsidian is not here. */
+    fun obsidian(c: Context) = Intent(Intent.ACTION_VIEW, Uri.parse("obsidian://open")).resolveActivity(c.packageManager) != null
+
+    /** The folders above a note, such as "Documents", "Vault". */
+    fun folders(uri: String): List<String> = path(uri)?.split('/')?.dropLast(1).orEmpty()
+
+    /** The folder that is the note's vault, such as "Documents/Vault", or null when that is not known yet. */
+    fun vault(c: Context, uri: String): String? {
+        val path = path(uri) ?: return null
+        return Store.vaults(c).filter { path.startsWith("$it/") }.maxByOrNull { it.length } ?: folders(uri).singleOrNull()
+    }
+
+    /**
+     * Opens the note in Obsidian, or in any app that reads text when there is no Obsidian or no vault.
+     * On a phone, Obsidian only understands the name of the vault and the note's place inside it.
+     */
     fun open(c: Context, face: Face): Intent {
-        val path = path(face.uri)
-        val volume = face.uri.let { runCatching { android.provider.DocumentsContract.getDocumentId(Uri.parse(it)).substringBefore(':') }.getOrDefault("primary") }
-        if (path != null) {
-            val root = if (volume == "primary") "/storage/emulated/0/" else "/storage/$volume/"
-            val go = Intent(Intent.ACTION_VIEW, Uri.parse("obsidian://open?path=" + Uri.encode(root + path)))
-            if (go.resolveActivity(c.packageManager) != null) return go
+        val root = vault(c, face.uri)
+        if (root != null && obsidian(c)) {
+            val file = path(face.uri)!!.removePrefix("$root/").removeSuffix(".md")
+            return Intent(Intent.ACTION_VIEW, Uri.parse("obsidian://open?vault=" + Uri.encode(root.substringAfterLast('/')) + "&file=" + Uri.encode(file)))
         }
         return Intent.createChooser(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(face.uri), "text/markdown").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Open with")
     }

@@ -76,6 +76,10 @@ object Store {
 
     fun time(c: Context, key: String) = prefs(c).getLong(key, 0)
 
+    /** The folders that are Obsidian vaults, such as "Documents/Vault". */
+    fun vaults(c: Context): List<String> = prefs(c).getString("vaults", "")!!.split('\n').filter { it.isNotEmpty() }
+    fun setVault(c: Context, folder: String, instead: String?) = set(c, "vaults", (vaults(c) - instead.orEmpty() - folder + folder).filter { it.isNotEmpty() }.joinToString("\n"))
+
     // Widgets
 
     fun face(c: Context, widget: Int): Face = prefs(c).getString("face_$widget", null)?.let { runCatching { Json.face(JSONObject(it)) }.getOrNull() } ?: Face()

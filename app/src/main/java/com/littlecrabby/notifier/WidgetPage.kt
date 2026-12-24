@@ -92,16 +92,18 @@ class WidgetPage : Page() {
     private fun fields() {
         form.removeAllViews()
         form.addView(ui.line(
-            ui.button("Open in Obsidian", true) { if (face.uri.isEmpty()) choose() else { Watch.hurry(this); go(Notes.open(this, face)) } }.sized(0, ui.dp(54), 1f),
+            ui.button("Open in Obsidian", true) { open() }.sized(0, ui.dp(54), 1f),
             ui.button("Refresh now") { Work.run { Notes.check(applicationContext, intArrayOf(id), redraw = true); val t = Store.note(this, id).takeIf { it.exists() }?.readText().orEmpty(); runOnUiThread { sample = t; show(); info(); say("Up to date") } } }.sized(0, ui.dp(54), 1f), gap = 10,
         ).sized(b = ui.dp(12)))
         about = FrameLayout(this)
-        form.addView(ui.rows(
+        val vault = Notes.vault(this, face.uri).takeIf { Notes.obsidian(this) && Notes.folders(face.uri).size > 1 }
+        form.addView(ui.rows(*listOfNotNull(
             about,
+            vault?.let { v -> ui.value("Obsidian vault", v.substringAfterLast('/')) { askVault { fields() } } },
             ui.toggle("Show title", on = face.showTitle) { v -> edit { it.copy(showTitle = v) } },
             ui.toggle("Show update time", on = face.showTime) { v -> edit { it.copy(showTime = v) } },
             ui.toggle("Show done tasks", on = face.showDone) { v -> edit { it.copy(showDone = v) } },
-        ))
+        ).toTypedArray()))
         info()
 
         val fonts = listOf("Default" to "", "Serif" to "serif", "Mono" to "monospace", "Narrow" to "sans-serif-condensed")
@@ -133,6 +135,21 @@ class WidgetPage : Page() {
         ).toTypedArray(), gap = 10))
     }
 
+    private fun open() {
+        if (face.uri.isEmpty()) return choose()
+        if (Notes.obsidian(this) && Notes.vault(this, face.uri) == null && Notes.folders(face.uri).size > 1) return askVault { fields(); open() }
+        Watch.hurry(this); go(Notes.open(this, face))
+    }
+
+    /** Obsidian needs to be told the vault, and the app cannot see which of the folders it is. */
+    private fun askVault(done: () -> Unit) {
+        val folders = Notes.folders(face.uri)
+        val now = Notes.vault(this, face.uri)
+        ui.pick("Which folder is your Obsidian vault?", folders, now?.let { it.count { c -> c == '/' } } ?: -1) { i ->
+            Store.setVault(this, folders.take(i + 1).joinToString("/"), now); done()
+        }
+    }
+
     private fun choose() {
         // Start next to the last note that was chosen, or in Documents, where Obsidian keeps its vaults.
         val near = (listOf(face) + Notes.widgets(this).map { Store.face(this, it) }).firstOrNull { it.uri.isNotEmpty() }?.uri?.let(Uri::parse)
@@ -156,7 +173,7 @@ class WidgetPage : Page() {
             Notes.check(applicationContext, intArrayOf(id), redraw = true)
             Watch.arm(applicationContext)
             val t = Store.note(this, id).takeIf { it.exists() }?.readText().orEmpty()
-            runOnUiThread { sample = t; show(); info() }
+            runOnUiThread { sample = t; show(); fields() }
         }
     }
 }
