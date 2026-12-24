@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a227 media_rw  54 2026-12-24 14:59 Shopping.md
--rw-rw---- 1 u0_a227 media_rw 398 2026-12-24 14:59 To-do.md]
+-rw-rw---- 1 u0_a220 media_rw  54 2026-12-24 15:19 Shopping.md
+-rw-rw---- 1 u0_a220 media_rw 398 2026-12-24 15:19 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -22,79 +22,41 @@ PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 
 PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
-== edit_many: Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong
-   touch 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
-   touch 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  edits by touch  [8 of 8 right, 1 crashes of the phone's own bar]
-   keys 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
-   keys 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   keys 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
-PASS  edits with a hardware keyboard  [8 of 8 right, 2 crashes of the phone's own bar]
-   touch 1 {'stopped': 'TypeError("\'NoneType\' object is not subscriptable")', 'shown': False, 'saved': False, 'crashed': None}
-   touch 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits by touch  [0 of 8 right, 0 crashes of the phone's own bar]
-FAIL  the phone's own screens keep running  [: main
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: Process: com.android.systemui, PID: 1064
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
-12-24 15:02:09.427  1064  106]
-FAIL  the phone's own screens keep running  [: main
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: Process: com.android.systemui, PID: 5981
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
-12-24 15:05:41.931  5981  598]
-FAIL  the phone's own screens keep running  [: main
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: Process: com.android.systemui, PID: 7595
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
-12-24 15:09:07.847  7595  759]
+== edit_table: Tries different texts and different ways of answering, and counts crashes of the phone's own bar
+   way 0, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 0, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  way 0  [7 of 7 right, 0 crashes of the phone's own bar]
+   way 1, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 9 letters, 'Read more': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 1, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+FAIL  way 1  [6 of 7 right, 0 crashes of the phone's own bar]
+   way 2, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   way 2, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, 14 letters, 'Call home home': {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, 9 letters, 'Read more': {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 2, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  way 2  [6 of 7 right, 0 crashes of the phone's own bar]
+   way 3, 34 letters, 'Locker 14 before 20:00 again again': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, 34 letters, 'Locker 14 before 20:00 again today': {'offered': True, 'keyboard': False, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   way 3, 34 letters, 'Take the blue bag to the lab today': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, 17 letters, 'Buy milk and eggs': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, 14 letters, 'Call home home': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, 9 letters, 'Read more': {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   way 3, 36 letters, 'Take the blue bag to the lab at nine': {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  way 3  [6 of 7 right, 0 crashes of the phone's own bar]
 
-9 of 13 checks passed
- - edits by touch 0 of 8 right, 0 crashes of the phone's own bar
- - the phone's own screens keep running : main
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: Process: com.android.systemui, PID: 1064
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at and
- - the phone's own screens keep running : main
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: Process: com.android.systemui, PID: 5981
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at and
- - the phone's own screens keep running : main
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: Process: com.android.systemui, PID: 7595
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
-12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at and
+8 of 11 checks passed
+ - way 1 6 of 7 right, 0 crashes of the phone's own bar
+ - way 2 6 of 7 right, 0 crashes of the phone's own bar
+ - way 3 6 of 7 right, 0 crashes of the phone's own bar
