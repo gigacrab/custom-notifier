@@ -8,7 +8,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.view.WindowInsets
 import android.widget.FrameLayout
@@ -132,7 +134,10 @@ class WidgetPage : Page() {
     }
 
     private fun choose() {
-        val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+        // Start next to the last note that was chosen, or in Documents, where Obsidian keeps its vaults.
+        val near = (listOf(face) + Notes.widgets(this).map { Store.face(this, it) }).firstOrNull { it.uri.isNotEmpty() }?.uri?.let(Uri::parse)
+            ?: DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents")
+        val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(DocumentsContract.EXTRA_INITIAL_URI, near)
         runCatching { startActivityForResult(pick, 1) }.onFailure { say("This phone has no file picker") }
     }
 

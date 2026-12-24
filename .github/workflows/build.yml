@@ -3,22 +3,80 @@ name: Build and test
 on:
   push:
     branches: [v2]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  tools:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: What this machine offers
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Test the logic and build the app
         run: |
-          nproc; free -g | head -2; ls -la /dev/kvm || true
-          echo "SDK=$ANDROID_HOME"; ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools || true
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E "system-images;android-(3[5-9]|4)" | grep x86_64 || true
+          chmod +x gradlew
+          ./gradlew --console=plain :app:testReleaseUnitTest :app:assembleRelease :probe:assembleDebug :app:lintRelease
+          mkdir apks
+          cp app/build/outputs/apk/release/app-release-unsigned.apk apks/unsigned.apk
+          cp probe/build/outputs/apk/debug/probe-debug.apk apks/probe.apk
+          cp app/build/reports/lint-results-release.txt apks/ || true
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore test.jks -storepass testing -keypass testing -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
+          $BT/apksigner sign --ks test.jks --ks-pass pass:testing --out apks/app.apk apks/unsigned.apk
+          ls -la apks; $BT/aapt2 dump permissions apks/unsigned.apk
+          grep -E "(error|warning):" apks/lint-results-release.txt | head -40 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: apks
+
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        android: ['36.1', '37.0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apks
+          path: .
+      - name: Start a simulated phone with Android ${{ matrix.android }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.android }};google_apis;x86_64"
+          yes | $T/sdkmanager --licenses > /dev/null 2>&1 || true
+          $T/sdkmanager "$I" emulator platform-tools > /dev/null
+          echo no | $T/avdmanager create avd -n phone -k "$I" -d pixel_7_pro
+          D=$(find ~ -name 'phone.avd' -maxdepth 5 | head -1)
+          sed -i '/hw.lcd/d; /hw.ramSize/d; /hw.keyboard/d; /disk.dataPartition/d' $D/config.ini
+          printf 'hw.lcd.width=1080\nhw.lcd.height=2340\nhw.lcd.density=420\nhw.ramSize=4096\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> $D/config.ini
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none > emulator.log 2>&1 &
+          timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done; sleep 15; getprop ro.build.version.release'
+      - name: Try the app on it
+        run: |
+          export PATH=$ANDROID_HOME/platform-tools:$PATH
+          adb root; sleep 4; adb wait-for-device
+          python3 ci/phone.py || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phone-${{ matrix.android }}
+          path: |
+            out
+            emulator.log
