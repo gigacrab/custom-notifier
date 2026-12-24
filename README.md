@@ -22,8 +22,8 @@ There is no storage permission. You pick each note in Android's own file picker,
 
 ## How a widget notices a change
 
-1. Android keeps a list of the files on the phone, and tells the app when that list changes. Syncthing updates it after every file it writes, so a change from another device shows within about a second, even when the app is closed.
-2. An app that writes straight into a file may send no signal. So while the screen is on, the widget also checks the file's date about every half minute.
+1. Android keeps a list of the files on the phone, and tells the app when that list changes. Files that Syncthing receives and notes that you edit in Obsidian on the phone both do that, so they show within about a second, even when the app is closed.
+2. Some other apps write straight into a file without any signal. So while the screen is on, the widget also checks the file's date about every half minute.
 3. Tapping the widget checks straight away.
 
 ## Building
