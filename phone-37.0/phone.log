@@ -9,12 +9,66 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a231 media_rw  54 2026-12-24 16:29 Shopping.md
--rw-rw---- 1 u0_a231 media_rw 398 2026-12-24 16:29 To-do.md]
+-rw-rw---- 1 u0_a206 media_rw  54 2026-12-24 16:47 Shopping.md
+-rw-rw---- 1 u0_a206 media_rw 398 2026-12-24 16:47 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
 PASS  front page opens
+
+== add_widget: Adds a widget, chooses the note and looks at the settings
+PASS  widget settings show the note
+PASS  widget shows the formatted note
+
+== refresh: Changes the note from another app while this app is closed, and times the widget
+jobs:   JOB #u0a234/1: ffe0ea com.littlecrabby.notifier/.WatchJob
+    u0a234 tag=*job*r/com.littlecrabby.notifier/.WatchJob
+    Source: uid=u0a234 user=0 pkg=com.littlecrabby.notifier
+    JobInfo:
+      Service: com.littlecrabby.notifier/.WatchJob
+      Priority: 300 [DEFAULT]
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Trigger content URIs:
+        1 content://media/external_primary/file
+        1 content://media/external/file
+      Trigger update delay: +500ms
+      Trigger max delay: +1s500ms
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: FLEXIBILITY CONTENT_TRIGGER [0x4200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: CONTENT_TRIGGER [0x4000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -49s859ms = FLEXIBILITY [0x200000]
+      -49s859ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -49s858ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -49s858ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Uid: active
+    Tracking: CONTENT QUOTA
+    Implicit constraints:
+
+PASS  refresh, sync 1  [586 ms, app was closed]
+PASS  refresh, sync 2  [575 ms, app was closed]
+PASS  refresh, sync 3  [568 ms, app was closed]
+PASS  refresh, sync 4  [571 ms, app was closed]
+PASS  refresh, sync 5  [605 ms, app was closed]
+PASS  refresh, sync 6  [564 ms, app was closed]
+PASS  refresh, noscan 1  [569 ms, app was closed]
+PASS  refresh, noscan 2  [561 ms, app was closed]
+PASS  refresh, noscan 3  [624 ms, app was closed]
+PASS  refresh, edit 1  [34384 ms, app was closed]
+PASS  refresh, edit 2  [45307 ms, app was closed]
+PASS  refresh, hidden 1  [589 ms, app was closed]
+PASS  refresh, hidden 2  [571 ms, app was closed]
+PASS  refresh, hidden 3  [576 ms, app was closed]
+refresh times: {'sync': [586, 575, 568, 571, 605, 564], 'noscan': [569, 561, 624], 'edit': [34384, 45307], 'hidden': [589, 571, 576]}
+
+== asleep: Changes the note while the phone sleeps, then wakes it
+PASS  refresh after waking  [375 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
@@ -22,22 +76,84 @@ PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 
 PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
-== edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
-   Chat one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Chat one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Chat one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Chat one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-   Pinned one 1 {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Pinned one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Pinned one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Pinned one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Coloured one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-   Logo one 1 {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Logo one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Logo one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+== edit_in_bar: Edits the notification inside the notification bar
+   {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  the current text is offered as a starting point
+PASS  text edited in the bar, four times  [[{'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]]
+PASS  title edited in the bar
+PASS  its own buttons come back
 
-11 of 11 checks passed
+== snooze_and_done: Snoozes, comes back, and is finished with Done
+PASS  snooze hides it
+PASS  the app says when it returns
+PASS  it comes back after the snooze, without the exact alarm permission  [about 0.1 s late]
+PASS  Done removes it
+PASS  the front page keeps up with the bar
+PASS  nothing is left planned
+
+== leaving: Leaves the editor with changes that are not saved
+PASS  it asks before throwing words away
+PASS  Save keeps them
+PASS  it doesn't ask when nothing changed
+
+== share: Shares text from another app into a notification
+PASS  shared words are filled in
+PASS  a shared link gets an Open button
+
+== looks: Colours, pictures, checklists, pinning and coming back
+PASS  Tick next ticks two items
+PASS  it comes back after a swipe
+PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
+
+== short_and_long: A title alone, and a long text
+PASS  both arrive
+
+== countdown: Sends a notification with a countdown
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+PASS  the notification counts down
+PASS  it says when time is up  [about 0.1 s late]
+PASS  Done in the app removes it
+
+== own_icon: Uses a picture from the phone as the icon
+PASS  the own icon is used
+
+== backup: Exports everything and imports it again
+PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
+PASS  it holds the notifications and the own icon  [11627]
+PASS  importing adds them
+
+== tile: Uses the Quick Settings button
+PASS  the Quick Settings button opens a new notification
+
+== sizes: Widgets in several sizes and styles
+PASS  four widgets at once
+
+== launcher: Adds a widget from the app to the phone's real home screen
+PASS  the widget lands on the real home screen
+PASS  it shows the note there
+
+== access_lost: Takes away access to the note, and deletes a note
+PASS  a missing note keeps its last copy and says so
+
+== themes: Looks at every screen in other themes
+
+== schedule: Schedules a notification and moves the clock to that time
+PASS  the next times are shown
+PASS  an exact alarm is set  [    RTC_WAKEUP #13: Alarm{16c8b6e type 0 origWhen 1798135200000 whenElapsed 2316853 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 18:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+16m]
+PASS  the app knows the next time  [[1798135200000]]
+PASS  it arrives at the planned time, with the app closed  [1015 ms after the minute]
+PASS  the next day is planned  [[1798221600000]]
+
+== restart: Restarts the phone
+PASS  notifications come back after a restart  [[3, 4, 5, 6, 10, 21] -> [3, 4, 5, 6, 10, 21]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #9: Alarm{ad29fa5 type 0 origWhen 1798135200000 whenElapsed 3036348 com.littlecrabby.notifier}]
+PASS  the note is watched again after a restart
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+
+63 of 63 checks passed
