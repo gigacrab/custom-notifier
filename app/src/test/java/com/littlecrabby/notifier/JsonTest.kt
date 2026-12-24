@@ -14,7 +14,7 @@ class JsonTest {
         7, "Title “quoted”", "- [ ] Keys\n- Wallet\n\n 📦 ", "file:a.png", "b.png", true, 0xFFAA0000.toInt(), 0xFF010203.toInt(), 0xFFFFFFFF.toInt(), listOf(Act.TICK, Act.OPEN), "https://a.b/?q=1&r=2",
         Alert.SILENT, "content://x/1", "Chime", Buzz.DOUBLE, true, true, false, 90, Timer.COUNTDOWN, 45,
         Plan(LocalDate.of(2026, 12, 25), LocalTime.of(8, 30), Repeat.WEEKLY, setOf(DayOfWeek.MONDAY, DayOfWeek.SUNDAY), 3, Step.DAYS, LocalDate.of(2027, 2, 1), false),
-        123456789012L, Live(1, setOf(0, 2), 5, 9, 11),
+        123456789012L, Live(1, setOf(0, 2), 5, 9, 11, true),
     )
 
     @Test fun everythingSurvivesSaving() {

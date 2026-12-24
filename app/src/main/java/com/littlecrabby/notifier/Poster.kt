@@ -57,17 +57,26 @@ object Poster {
     fun send(c: Context, id: Int) {
         val now = System.currentTimeMillis()
         val item = Store.change(c, id) {
-            it.copy(live = Live(
-                now,
-                removeAt = if (it.removeAfter > 0) now + it.removeAfter * 60_000L else 0,
-                timerAt = when (it.timer) { Timer.COUNTDOWN -> now + it.timerMinutes * 60_000L; Timer.STOPWATCH -> now; Timer.OFF -> 0 },
-            ))
+            it.copy(live = Live(now, removeAt = goes(it, now), timerAt = timer(it, now)))
         } ?: return
         manager(c).cancel(id)
         forget(c, id)
         show(c, item, quiet = false)
         ring(c, item)
     }
+
+    /** When it should remove itself, and the time that its timer runs to or from. 0 for neither. */
+    fun goes(item: Item, now: Long) = if (item.removeAfter > 0) now + item.removeAfter * 60_000L else 0
+    fun timer(item: Item, now: Long) = when (item.timer) { Timer.COUNTDOWN -> now + item.timerMinutes * 60_000L; Timer.STOPWATCH -> now; Timer.OFF -> 0 }
+
+    /** Its snooze is over: shows it again, with its sound. */
+    fun wake(c: Context, id: Int) {
+        val now = System.currentTimeMillis()
+        Store.change(c, id) { it.copy(live = it.live?.copy(snoozedUntil = 0, over = it.live.over || it.live.timerAt in 1..now)) }?.let { show(c, it, quiet = false, again = true) }
+    }
+
+    /** Its countdown is over: says so, with its sound. */
+    fun timeUp(c: Context, id: Int) { Store.change(c, id) { it.copy(live = it.live?.copy(over = true)) }?.let { show(c, it, quiet = false, again = true) } }
 
     /** Takes it off the screen for good. */
     fun done(c: Context, id: Int) {
@@ -87,7 +96,7 @@ object Poster {
     fun ring(c: Context, item: Item) {
         val live = item.live ?: return
         if (!live.showing) Alarms.set(c, live.snoozedUntil, Inbox.WAKE, item.id)
-        if (item.timer == Timer.COUNTDOWN && live.timerAt > System.currentTimeMillis()) Alarms.set(c, live.timerAt, Inbox.TIME_UP, item.id)
+        if (item.timer == Timer.COUNTDOWN && live.timerAt > 0 && !live.over) Alarms.set(c, live.timerAt, Inbox.TIME_UP, item.id) else Alarms.clear(c, Inbox.TIME_UP, item.id)
     }
 
     fun snooze(c: Context, id: Int, until: Long) {
@@ -117,10 +126,8 @@ object Poster {
             val live = item.live ?: continue
             when {
                 live.removeAt in 1..now -> Store.change(c, item.id) { it.copy(live = null) }
-                !live.showing && live.snoozedUntil <= now -> { Store.change(c, item.id) { it.copy(live = live.copy(snoozedUntil = 0)) }?.let { show(c, it, quiet = false) } }
                 live.showing && item.id !in shown && !fresh(item.id) -> show(c, item, quiet = true)
             }
-            Store.item(c, item.id)?.let { ring(c, it) }
         }
     }
 
@@ -154,13 +161,14 @@ object Poster {
         if (quiet && (posted == null || posted.group != null)) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
         if (live.removeAt > 0) b.setTimeoutAfter((live.removeAt - now).coerceAtLeast(1000))
 
-        if (item.timer == Timer.STOPWATCH) b.setUsesChronometer(true).setWhen(live.timerAt)
-        if (item.timer == Timer.COUNTDOWN) {
+        val over = item.timer == Timer.COUNTDOWN && live.timerAt in 1..now
+        if (item.timer == Timer.STOPWATCH && live.timerAt > 0) b.setUsesChronometer(true).setWhen(live.timerAt)
+        if (item.timer == Timer.COUNTDOWN && live.timerAt > 0) {
             if (live.timerAt > now) b.setUsesChronometer(true).setChronometerCountDown(true).setWhen(live.timerAt)
             else b.setSubText("Time is up").setWhen(live.timerAt)
         }
 
-        val lines = listOfNotNull(if (item.timer == Timer.COUNTDOWN && live.timerAt <= now) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
+        val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
         if (chat(c, item) && talk(c, b, item, title, lines, live.since)) {
             // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
@@ -352,15 +360,30 @@ object Alarms {
         return next
     }
 
-    /** After a restart or a clock change. A time that passed while the phone was off is sent now, once. */
-    fun armAll(c: Context, late: Boolean) {
-        val now = System.currentTimeMillis()
+    /**
+     * Does everything whose time has come: schedules, and the ends of snoozes and countdowns. Alarms lead
+     * here, and so does the widget's timer, because Android can hold an alarm back. Whichever is first
+     * does the work, and leaves nothing for the next. A schedule from longer than [back] ago is skipped.
+     */
+    @Synchronized fun catchUp(c: Context, back: Long = Long.MAX_VALUE) {
+        val now = System.currentTimeMillis() + 500
+        val from = maxOf(1, now - back)
         for (item in Store.items(c)) {
-            Poster.ring(c, item)
-            if (item.plan?.on != true) continue
-            if (late && item.due in 1..now) Poster.send(c, item.id)
-            arm(c, item.id)
+            val live = item.live
+            if (item.plan?.on == true && item.due in from..now) { Poster.send(c, item.id); arm(c, item.id, Instant.ofEpochMilli(maxOf(now, item.due))) }
+            else if (live == null) continue
+            else if (!live.showing) { if (live.snoozedUntil <= now) Poster.wake(c, item.id) }
+            else if (item.timer == Timer.COUNTDOWN && live.timerAt in 1..now && !live.over) Poster.timeUp(c, item.id)
         }
+    }
+
+    /**
+     * After a restart, or when the clock or the time zone changed. With [late], a time that passed while the
+     * phone was off is sent now, once. After a clock change only the last few minutes count as missed.
+     */
+    fun armAll(c: Context, late: Boolean) {
+        if (late) catchUp(c) else catchUp(c, back = 600_000)
+        for (item in Store.items(c)) { Poster.ring(c, item); if (item.plan?.on == true) arm(c, item.id) }
     }
 }
 
@@ -368,19 +391,10 @@ object Alarms {
 class Inbox : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         val id = i.getIntExtra("id", 0)
-        if (i.action == DUE || i.action == WAKE || i.action == TIME_UP) Alarms.clear(c, i.action!!, id)
         when (i.action) {
             TAP -> later { Notes.check(c, intArrayOf(id), tapped = true); Watch.arm(c) }
-            LOOK -> later { Notes.check(c); Watch.arm(c) }
-            DUE -> {
-                // The alarm can be old news: the plan may have been changed or removed since.
-                val item = Store.item(c, id) ?: return
-                if (item.plan?.on != true || item.due > System.currentTimeMillis() + 2000) return
-                Poster.send(c, id)
-                Alarms.arm(c, id, Instant.ofEpochMilli(maxOf(System.currentTimeMillis(), item.due)))
-            }
-            WAKE -> if (Store.item(c, id)?.live?.showing == false) Store.change(c, id) { it.copy(live = it.live?.copy(snoozedUntil = 0)) }?.let { Poster.show(c, it, quiet = false, again = true) }
-            TIME_UP -> Store.item(c, id)?.takeIf { it.timer == Timer.COUNTDOWN && it.live?.showing == true }?.let { Poster.show(c, it, quiet = false, again = true) }
+            LOOK -> later { Alarms.catchUp(c); Notes.check(c); Watch.arm(c) }
+            DUE, WAKE, TIME_UP -> Alarms.catchUp(c)
             EDIT -> show(c, id, Mode.EDIT)
             SNOOZE -> show(c, id, Mode.SNOOZE)
             BACK -> show(c, id, Mode.NORMAL)

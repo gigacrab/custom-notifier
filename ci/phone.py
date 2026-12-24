@@ -118,9 +118,13 @@ seen_crashes = set()
 def crashes():
     text = sh("logcat -d -b crash")
     for part in text.split("FATAL EXCEPTION")[1:]:
-        if APP in part and part[:900] not in seen_crashes:
-            seen_crashes.add(part[:900])
+        if part[:900] in seen_crashes:
+            continue
+        seen_crashes.add(part[:900])
+        if APP in part:
             note("no crash", False, part[:1800])
+        elif "com.android.systemui" in part:
+            note("the phone's own screens keep running", False, part[:900])
 
 
 NOTE = "/storage/emulated/0/Documents/Vault/To-do.md"

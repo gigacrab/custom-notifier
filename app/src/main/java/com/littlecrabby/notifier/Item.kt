@@ -25,6 +25,8 @@ data class Live(
     val removeAt: Long = 0,
     /** When a countdown ends, or when a stopwatch began. */
     val timerAt: Long = 0,
+    /** Whether the end of the countdown has been announced. */
+    val over: Boolean = false,
 ) {
     val showing get() = snoozedUntil == 0L
 }
@@ -112,7 +114,7 @@ object Json {
         .put("timer", i.timer.name).put("timerMinutes", i.timerMinutes).put("due", i.due)
         .apply {
             i.plan?.let { put("plan", write(it)) }
-            i.live?.let { put("live", JSONObject().put("since", it.since).put("ticks", JSONArray(it.ticks.sorted())).put("snoozedUntil", it.snoozedUntil).put("removeAt", it.removeAt).put("timerAt", it.timerAt)) }
+            i.live?.let { put("live", JSONObject().put("since", it.since).put("ticks", JSONArray(it.ticks.sorted())).put("snoozedUntil", it.snoozedUntil).put("removeAt", it.removeAt).put("timerAt", it.timerAt).put("over", it.over)) }
         }
 
     fun item(o: JSONObject): Item {
@@ -125,7 +127,7 @@ object Json {
             o.optString("link"), pick(o, "alert", d.alert), o.optString("sound"), o.optString("soundName"), pick(o, "buzz", d.buzz),
             o.optBoolean("pin"), o.optBoolean("back"), o.optBoolean("lock", true), o.optInt("removeAfter"),
             pick(o, "timer", d.timer), o.optInt("timerMinutes", d.timerMinutes), o.optJSONObject("plan")?.let(::plan), o.optLong("due"),
-            live?.let { l -> Live(l.optLong("since"), l.optJSONArray("ticks")?.let { a -> (0 until a.length()).map(a::getInt).toSet() } ?: emptySet(), l.optLong("snoozedUntil"), l.optLong("removeAt"), l.optLong("timerAt")) },
+            live?.let { l -> Live(l.optLong("since"), l.optJSONArray("ticks")?.let { a -> (0 until a.length()).map(a::getInt).toSet() } ?: emptySet(), l.optLong("snoozedUntil"), l.optLong("removeAt"), l.optLong("timerAt"), l.optBoolean("over")) },
         )
     }
 

@@ -27,6 +27,18 @@ def typed(field, words):
     sh("input text '" + words.replace(" ", "%s") + "'"); time.sleep(.6)
 
 
+KEYS = {" ": (540, 2120)}
+for row, x0, step, y in (("qwertyuiop", 57, 103.3, 1652), ("asdfghjkl", 112, 102.2, 1807), ("zxcvbnm", 220, 100, 1965)):
+    KEYS.update({k: (round(x0 + i * step), y) for i, k in enumerate(row)})
+
+
+def touch(words):
+    """Types on the keyboard on the screen, the way a person does."""
+    for k in words:
+        x, y = KEYS[k]; sh(f"input tap {x} {y}"); time.sleep(.12)
+    time.sleep(.6)
+
+
 def hide_keys():
     if "mInputShown=true" in sh("dumpsys input_method"):
         sh("input keyevent 4"); time.sleep(.8)
@@ -55,23 +67,22 @@ def editor():
 
 def edit_in_bar():
     """Edits the notification inside the notification bar"""
-    shade(); good = []
+    good = []
     for k in range(5):   # several times, because the phone and the app both write to the notification at that moment
-        tap(text="Edit"); time.sleep(1.5)
+        shade(); tap(text="Edit"); time.sleep(1.5)
         if k == 0: shot("bar-edit-mode")
         old = "Locker 14 before 20:00" + " again" * k
         n = find(text=old, cls="Button", wait=3)
         if k == 0: note("the current text is offered as a starting point", n is not None)
         x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1.5)
         if k == 0: shot("bar-edit-chip")
-        sh("input keyevent 123; input text '%sagain'"); time.sleep(.8)
+        touch(" again")
         if k == 0: shot("bar-edit-typing")
         x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3.5); shot(f"bar-edited-{k + 1}")
         seen = [n.get("text", "") for n in nodes()]
         good.append(old + " again" in seen and "Edit" in seen and "Cancel" not in seen and not any(t == "Me" or t.startswith("Me:") for t in seen) and f'({old} again)' in " ".join(records().values()))
     note("text edited in the bar, five times", all(good), good)
-    tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5)
-    sh("input text 'Fetch%sparcel'"); time.sleep(.8)
+    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5); touch("fetch parcel")
     x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3)
     note("title edited in the bar", titled("(Fetch parcel)") is not None and find(text="Fetch parcel", wait=2) is not None)
     note("its own buttons come back", find(text="Snooze", wait=4) is not None and find(text="Cancel", wait=1) is None); shot("bar-after-edit")

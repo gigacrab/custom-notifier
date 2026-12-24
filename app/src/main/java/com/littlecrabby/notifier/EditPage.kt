@@ -300,10 +300,16 @@ class EditPage : Page() {
 
     /** Saves the notification, and updates it if it is on screen now. */
     private fun keep() {
-        val live = Store.item(this, item.id)?.live
-        val same = Store.item(this, item.id)?.text == item.text
-        item = Store.put(this, item.copy(title = item.title.trim(), text = item.text.trimEnd(), live = if (same) live else live?.copy(ticks = emptySet())))
+        val old = Store.item(this, item.id)
+        val now = System.currentTimeMillis()
+        // What is on screen keeps running as it was, except for the parts that were changed.
+        var live = old?.live
+        if (old?.text != item.text) live = live?.copy(ticks = emptySet())
+        if (old?.timer != item.timer || old.timerMinutes != item.timerMinutes) live = live?.copy(timerAt = Poster.timer(item, now), over = false)
+        if (old?.removeAfter != item.removeAfter) live = live?.copy(removeAt = Poster.goes(item, now))
+        item = Store.put(this, item.copy(title = item.title.trim(), text = item.text.trimEnd(), live = live))
         Alarms.arm(this, item.id)
+        Poster.ring(this, item)
         start = item
         if (live?.showing == true) Store.item(this, item.id)?.let { Poster.show(this, it) }
     }
