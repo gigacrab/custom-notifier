@@ -1,8 +1,8 @@
 [
  {
   "check": "test note written",
-  "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a223 media_rw  54 2026-12-24 15:50 Shopping.md\n-rw-rw---- 1 u0_a223 media_rw 398 2026-12-24 15:50 To-do.md"
+  "ok": false,
+  "detail": "total 16\n-rw-rw---- 1 u0_a231 media_rw  54 2026-12-24 16:12 .syncthing.Shopping.md.tmp\n-rw-rw---- 1 u0_a231 media_rw 398 2026-12-24 16:12 .syncthing.To-do.md.tmp"
  },
  {
   "check": "only the four agreed permissions",
@@ -35,63 +35,23 @@
   "detail": ""
  },
  {
-  "check": "way 0",
+  "check": "Chat one: edited four times in a row",
   "ok": false,
-  "detail": "3 of 4 right, 2 crashes of the phone's own bar"
+  "detail": "RuntimeError('not on screen: Cancel')"
  },
  {
-  "check": "way 1",
+  "check": "Pinned one: edited four times in a row",
   "ok": false,
-  "detail": "2 of 4 right, 1 crashes of the phone's own bar"
+  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
  },
  {
-  "check": "way 2",
+  "check": "Coloured one: edited four times in a row",
   "ok": false,
-  "detail": "2 of 4 right, 2 crashes of the phone's own bar"
+  "detail": "0 of 3 texts right, 0 crashes of the phone's own bar"
  },
  {
-  "check": "way 3",
-  "ok": false,
-  "detail": "2 of 4 right, 2 crashes of the phone's own bar"
- },
- {
-  "check": "way 4",
-  "ok": false,
-  "detail": "3 of 4 right, 0 crashes of the phone's own bar"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: Process: com.android.systemui, PID: 1050\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 15:52:20.494  1050  1050 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 15:52:20.494  1050  105"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: Process: com.android.systemui, PID: 5878\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 40 must be in 0, 0\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 15:54:10.237  5878  5878 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 15:54:10.237  5878  587"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: Process: com.android.systemui, PID: 6772\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 15:55:31.655  6772  6772 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 15:55:31.655  6772  677"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: Process: com.android.systemui, PID: 7458\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 15:57:00.020  7458  7458 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 15:57:00.020  7458  745"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: Process: com.android.systemui, PID: 8172\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 16:00:06.368  8172  8172 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 16:00:06.368  8172  817"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: Process: com.android.systemui, PID: 9589\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 16:02:31.034  9589  9589 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 16:02:31.034  9589  958"
- },
- {
-  "check": "the phone's own screens keep running",
-  "ok": false,
-  "detail": ": main\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: Process: com.android.systemui, PID: 10707\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.text.TextLine.getRunAdvance(TextLine.java:1275)\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.text.TextLine.handleText(TextLine.java:1365)\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.text.TextLine.handleRun(TextLine.java:1644)\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.text.TextLine.measureRun(TextLine.java:883)\n12-24 16:04:00.372 10707 10707 E AndroidRuntime: \tat android.text.TextLine.measure(TextLine.java:605)\n12-24 16:04:00.372 10707 107"
+  "check": "Logo one: edited four times in a row",
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
  }
 ]
