@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2487 ms"
+  "more": "1322 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{233075959 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{126355608 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
@@ -78,20 +78,5 @@
   "what": "another screen size keeps the layout",
   "ok": true,
   "more": "{\"r\":1.75,\"w\":411,\"h\":891}"
- },
- {
-  "what": "all the other puzzles: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:80:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1"
- },
- {
-  "what": "saving the test pack: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:88:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:87:7"
- },
- {
-  "what": "turning the phone keeps everything",
-  "ok": true,
-  "more": ""
  }
 ]
