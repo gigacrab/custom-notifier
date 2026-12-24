@@ -169,7 +169,7 @@ class ColourBoard(c: Context, now: Int, private val change: (Int) -> Unit) : Vie
 /home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/Ui.kt:401: Warning: Custom view Fade is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 class Fade(c: Context, private val ground: Int) : ScrollView(c) {
       ~~~~
-/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/WidgetPage.kt:182: Warning: Custom view Hole is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+/home/runner/work/custom-notifier/custom-notifier/app/src/main/java/com/littlecrabby/notifier/WidgetPage.kt:184: Warning: Custom view Hole is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
 private class Hole(c: Context, private val color: Int, private val side: Float, private val radius: Float) : FrameLayout(c) {
               ~~~~
 
