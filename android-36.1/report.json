@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2730 ms"
+  "more": "1500 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{136815058 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{195880047 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -66,13 +66,18 @@
  },
  {
   "what": "the keyboard doesn't cover the button",
-  "ok": true,
-  "more": "{\"h\":555,\"btn\":540.0476379394531,\"area\":226.61904907226562}"
+  "ok": false,
+  "more": "{\"h\":891,\"btn\":852.4285888671875,\"area\":539}"
  },
  {
   "what": "typed text becomes a program",
-  "ok": true,
-  "more": "4"
+  "ok": false,
+  "more": "0"
+ },
+ {
+  "what": "typing with the keyboard: ran to the end",
+  "ok": false,
+  "more": "page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.sheet .result') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:73:75\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:1"
  },
  {
   "what": "another screen size keeps the layout",
@@ -82,16 +87,61 @@
  {
   "what": "all the other puzzles: ran to the end",
   "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:80:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1"
+  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1"
  },
  {
   "what": "saving the test pack: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:88:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:87:7"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:89:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:88:7"
  },
  {
   "what": "turning the phone keeps everything",
   "ok": true,
   "more": ""
+ },
+ {
+  "what": "turned sideways, big text, day colours: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.row .arg').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:95:1"
+ },
+ {
+  "what": "the Mandelbrot set is drawn",
+  "ok": true,
+  "more": "907,200 instructions in 984 ms"
+ },
+ {
+  "what": "the program hears the phone's keyboard",
+  "ok": true,
+  "more": "HELLO"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": false,
+  "more": "4303 events. 7: 1250 | 8: 1250 | 9: 553 BROKE ** Monkey aborted due to error. | 10: 1250"
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "five thousand random touches: ran to the end",
+  "ok": false,
+  "more": "page.evaluate: Target page, context or browser has been closed\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:342\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:106:1"
+ },
+ {
+  "what": "never stopped answering",
+  "ok": false,
+  "more": "12-24 18:11:17.085   737 10775 I am_anr  : [0,9619,com.littlecrabby.sidestep,816332358,Input dispatching timed out (72d8197 com.littlecrabby.sidestep/com.littlecrabby.sidestep.MainActivity is not responding. Waited 5000ms for KeyEvent(deviceId=-1, eventTime=690764000000ns, source=KEYBOARD, displayId=-1, action=DOWN, flags=0x00000008, keyCode=DPAD_UP(19), scanCode=0, metaState=0x00000000, repeatCou"
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the real app, as it will be installed: ran to the end",
+  "ok": false,
+  "more": "Error: the real app, as it will be installed took longer than 300 s\n    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
  }
 ]

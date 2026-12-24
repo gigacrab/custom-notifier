@@ -1,12 +1,13 @@
 
-== install and open
-load 28.48
-load 28.17
-load 20.55
-load 13.6
-load 9.11
-load 6
-load 3.95
+== install and open  (at 0 s)
+load 30.48
+load 37.39
+load 30.31
+load 20.62
+load 13.59
+load 8.95
+load 6.48
+load 4.35
 16
 36
 Current WebView Update Service state
@@ -14,57 +15,102 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-am start came back after 2754 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 2730 WaitTime: 2734 Complete
-PASS  opens  [2730 ms]
+am start came back after 1586 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1500 WaitTime: 1519 Complete
+PASS  opens  [1500 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
-beach map: 8 pictures a second, 10 frame callbacks, longest gap 283 ms
+beach map: 7 pictures a second, 7 frame callbacks, longest gap 350 ms
 PASS  fills the screen  [411 x 891]
+the emulator's own finger: good [[200,300,"touch"]]
 PASS  can't reach the internet  [Failed to fetch]
 
-== first puzzle, by touch
-puzzle: 14 pictures a second, 16 frame callbacks, longest gap 133 ms
+== first puzzle, by touch  (at 215 s)
+puzzle: 12 pictures a second, 13 frame callbacks, longest gap 217 ms
 PASS  progress is written to the app's own file  [copycat]
 
-== the back gesture
+== the back gesture  (at 278 s)
 PASS  closes the sheet
 PASS  leaves the puzzle
 PASS  leaves settings
-PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{136815058 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+Failed to write while dumping service activity: Broken pipe
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{195880047 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  comes back to the same place
 
-== closed and opened again
-am start came back after 2783 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 2572 WaitTime: 2575 Complete
+== closed and opened again  (at 289 s)
+am start came back after 1639 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1449 WaitTime: 1482 Complete
 PASS  remembers the solved puzzle
 PASS  greets with one friend on the beach
 
-== typing with the keyboard
-PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
-PASS  typed text becomes a program  [4]
+== typing with the keyboard  (at 304 s)
+FAIL  the keyboard doesn't cover the button  [{"h":891,"btn":852.4285888671875,"area":539}]
+FAIL  typed text becomes a program  [0]
+FAIL  typing with the keyboard: ran to the end  [page.waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('.sheet .result') to be visible
 
-== all the other puzzles
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:73:75
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:1]
+
+== all the other puzzles  (at 408 s)
 screen {"r":1.75,"w":411,"h":891}
 PASS  another screen size keeps the layout  [{"r":1.75,"w":411,"h":891}]
-smaller screen: 14 pictures a second, 18 frame callbacks, longest gap 367 ms
-the emulator's own finger: good [[200,66,"touch"]]
+smaller screen: 14 pictures a second, 28 frame callbacks, longest gap 100 ms
 FAIL  all the other puzzles: ran to the end  [page.waitForSelector: Timeout 30000ms exceeded.
 Call log:
   - waiting for locator('.sheet footer .btn') to be visible
 
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:80:37
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1]
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:37
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1]
 
-== saving the test pack
+== saving the test pack  (at 447 s)
 FAIL  saving the test pack: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
 Call log:
   - waiting for locator('.card nav button').nth(3) to be visible
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:88:49
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:87:7]
+    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:89:49
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:88:7]
 
-== turned sideways, big text, day colours
+== turned sideways, big text, day colours  (at 463 s)
 screen {"r":2.625,"w":411,"h":891}
 PASS  turning the phone keeps everything
+am start came back after 1452 ms: Starting: Intent { cmp=com.littlecrabby.sidestep/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.sidestep/.MainActivity TotalTime: 1414 WaitTime: 1418 Complete
+FAIL  turned sideways, big text, day colours: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('.row .arg').first() to be visible
+
+    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:299
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:95:1]
+
+== free play  (at 536 s)
+PASS  the Mandelbrot set is drawn  [907,200 instructions in 984 ms]
+PASS  the program hears the phone's keyboard  [HELLO]
+
+== five thousand random touches  (at 559 s)
+screen {"r":1.75,"w":411,"h":891}
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+FAIL  nothing breaks  [4303 events. 7: 1250 | 8: 1250 | 9: 553 BROKE ** Monkey aborted due to error. | 10: 1250]
+PASS  no errors on the page
+FAIL  five thousand random touches: ran to the end  [page.evaluate: Target page, context or browser has been closed
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:342
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:106:1]
+
+== the real app, as it will be installed  (at 685 s)
+FAIL  never stopped answering  [12-24 18:11:17.085   737 10775 I am_anr  : [0,9619,com.littlecrabby.sidestep,816332358,Input dispatching timed out (72d8197 com.littlecrabby.sidestep/com.littlecrabby.sidestep.MainActivity is not responding. Waited 5000ms for KeyEvent(deviceId=-1, eventTime=690764000000ns, source=KEYBOARD, displayId=-1, action=DOWN, flags=0x00000008, keyCode=DPAD_UP(19), scanCode=0, metaState=0x00000000, repeatCou]
+Performing Streamed Install
+Success
+PASS  opens
+FAIL  the real app, as it will be installed: ran to the end  [Error: the real app, as it will be installed took longer than 300 s
+    at Timeout.<anonymous> (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:115)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)]
+
+19 of 29 checks passed
