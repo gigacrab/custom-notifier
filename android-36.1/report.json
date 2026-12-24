@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1826 ms"
+  "more": "1865 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -47,7 +47,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{117859326 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{218707059 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -66,18 +66,13 @@
  },
  {
   "what": "the keyboard doesn't cover the button",
-  "ok": false,
-  "more": "{\"h\":891,\"btn\":852.4285888671875,\"area\":539}"
+  "ok": true,
+  "more": "{\"h\":555,\"btn\":540.0476379394531,\"area\":226.61904907226562}"
  },
  {
   "what": "typed text becomes a program",
-  "ok": false,
-  "more": "0"
- },
- {
-  "what": "typing with the keyboard: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.sheet .result') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:75\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:1"
+  "ok": true,
+  "more": "4"
  },
  {
   "what": "another screen size keeps the layout",
@@ -87,12 +82,12 @@
  {
   "what": "all the other puzzles: ran to the end",
   "ok": false,
-  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:1"
+  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:37\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:10"
  },
  {
   "what": "saving the test pack: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:90:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:89:7"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.card nav button').nth(3) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:93:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:7"
  },
  {
   "what": "turning the phone keeps everything",
@@ -102,17 +97,17 @@
  {
   "what": "turned sideways, big text, day colours: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.row .arg').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:100:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:96:1"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.row .arg').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:99:1"
  },
  {
   "what": "the Mandelbrot set is drawn",
   "ok": true,
-  "more": "907,200 instructions in 1147 ms"
+  "more": "907,200 instructions in 1362 ms"
  },
  {
   "what": "the program hears the phone's keyboard",
-  "ok": true,
-  "more": "HELLO"
+  "ok": false,
+  "more": "Terminal"
  },
  {
   "what": "nothing breaks",
@@ -147,7 +142,7 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{226740573 u0 com.littlecrabby.sidestep/.MainActivity t11}"
+  "more": "topResumedActivity=ActivityRecord{182833352 u0 com.littlecrabby.sidestep/.MainActivity t11}"
  },
  {
   "what": "can't be debugged",

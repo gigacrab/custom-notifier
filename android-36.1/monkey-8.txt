@@ -66,19 +66,19 @@ data="8"
 :Sending Trackball (ACTION_MOVE): 0:(2.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,4.0)
-    //[calendar_time:2026-12-24 18:33:35.837  system_uptime:693582]
+    //[calendar_time:2026-12-24 18:49:53.929  system_uptime:682860]
     // Sending event #100
 :Sending Trackball (ACTION_MOVE): 0:(2.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,-3.0)
-    //[calendar_time:2026-12-24 18:33:39.154  system_uptime:696896]
+    //[calendar_time:2026-12-24 18:49:57.928  system_uptime:686843]
     // Sending event #200
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-2.0)
-    //[calendar_time:2026-12-24 18:33:43.343  system_uptime:701085]
+    //[calendar_time:2026-12-24 18:50:01.486  system_uptime:690401]
     // Sending event #300
-    //[calendar_time:2026-12-24 18:33:43.356  system_uptime:701097]
+    //[calendar_time:2026-12-24 18:50:01.498  system_uptime:690414]
     // Sending event #300
 :Sending Trackball (ACTION_MOVE): 0:(0.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-1.0,0.0)
@@ -87,45 +87,43 @@ data="8"
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,2.0)
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
-    //[calendar_time:2026-12-24 18:33:46.934  system_uptime:704675]
+    //[calendar_time:2026-12-24 18:50:04.906  system_uptime:693822]
     // Sending event #400
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-4.0)
 :Sending Trackball (ACTION_UP): 0:(0.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
-    //[calendar_time:2026-12-24 18:33:49.614  system_uptime:707356]
+    //[calendar_time:2026-12-24 18:50:07.672  system_uptime:696587]
     // Sending event #500
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,-2.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
-    //[calendar_time:2026-12-24 18:33:51.624  system_uptime:709366]
+    //[calendar_time:2026-12-24 18:50:09.164  system_uptime:698079]
     // Sending event #600
-    //[calendar_time:2026-12-24 18:33:51.636  system_uptime:709378]
+    //[calendar_time:2026-12-24 18:50:09.177  system_uptime:698093]
     // Sending event #600
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-1.0)
-    //[calendar_time:2026-12-24 18:33:54.706  system_uptime:712448]
+    //[calendar_time:2026-12-24 18:50:11.783  system_uptime:700698]
     // Sending event #700
 :Sending Trackball (ACTION_MOVE): 0:(2.0,-5.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,3.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-4.0)
-    //[calendar_time:2026-12-24 18:33:59.024  system_uptime:716766]
+    //[calendar_time:2026-12-24 18:50:15.312  system_uptime:704227]
     // Sending event #800
 :Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
 :Sending Trackball (ACTION_MOVE): 0:(1.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(4.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,-5.0)
-    //[calendar_time:2026-12-24 18:34:00.937  system_uptime:718679]
+    //[calendar_time:2026-12-24 18:50:17.097  system_uptime:706012]
     // Sending event #900
-    // Rejecting start of Intent { act=android.intent.action.SHOW_ALARMS cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls } in package com.google.android.deskclock
-    // Rejecting start of Intent { act=android.intent.action.SHOW_ALARMS cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls } in package com.google.android.deskclock
 :Sending Trackball (ACTION_MOVE): 0:(3.0,0.0)
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
-    //[calendar_time:2026-12-24 18:34:06.988  system_uptime:724730]
+    //[calendar_time:2026-12-24 18:50:21.015  system_uptime:709930]
     // Sending event #1000
 :Sending Trackball (ACTION_MOVE): 0:(-5.0,1.0)
 :Sending Trackball (ACTION_UP): 0:(0.0,0.0)
@@ -136,20 +134,20 @@ data="8"
 :Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(3.0,-3.0)
-    //[calendar_time:2026-12-24 18:34:09.731  system_uptime:727472]
+    //[calendar_time:2026-12-24 18:50:24.334  system_uptime:713249]
     // Sending event #1100
-    //[calendar_time:2026-12-24 18:34:09.743  system_uptime:727485]
+    //[calendar_time:2026-12-24 18:50:24.349  system_uptime:713269]
     // Sending event #1100
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-3.0)
 :Sending Trackball (ACTION_MOVE): 0:(-2.0,4.0)
 :Sending Trackball (ACTION_MOVE): 0:(0.0,-4.0)
 :Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
-    //[calendar_time:2026-12-24 18:34:13.973  system_uptime:731715]
+    //[calendar_time:2026-12-24 18:50:28.080  system_uptime:716995]
     // Sending event #1200
 :Sending Trackball (ACTION_MOVE): 0:(4.0,4.0)
 :Sending Trackball (ACTION_MOVE): 0:(-3.0,-5.0)
 Events injected: 1250
 :Sending rotation degree=0, persist=false
 :Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
-## Network stats: elapsed time=42722ms (0ms mobile, 0ms wifi, 42722ms not connected)
+## Network stats: elapsed time=40170ms (0ms mobile, 0ms wifi, 40170ms not connected)
 // Monkey finished
