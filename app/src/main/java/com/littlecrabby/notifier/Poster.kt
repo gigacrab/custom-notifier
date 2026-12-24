@@ -5,12 +5,15 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.Person
 import android.app.RemoteInput
 import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ShortcutInfo
+import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.net.Uri
@@ -41,6 +44,13 @@ object Poster {
 
     fun canPin(c: Context) = Build.VERSION.SDK_INT >= 36 && runCatching { manager(c).canPostPromotedNotifications() }.getOrDefault(false)
 
+    /**
+     * Whether the icon can stand where the app's logo would be. Android does that only for chats, where the
+     * icon is somebody's profile picture. A chat cannot be pinned, have a background or carry a picture.
+     */
+    fun chat(c: Context, item: Item) = Store.swap(c) && plain(c, item)
+    fun plain(c: Context, item: Item) = !(item.pin && canPin(c)) && item.ink == 0 && item.ground == 0 && item.picture.isEmpty()
+
     /** Sends the notification now, with its sound. */
     fun send(c: Context, id: Int) {
         val now = System.currentTimeMillis()
@@ -61,6 +71,7 @@ object Poster {
     fun done(c: Context, id: Int) {
         Store.change(c, id) { it.copy(live = null) }
         manager(c).cancel(id)
+        runCatching { c.getSystemService(ShortcutManager::class.java).removeLongLivedShortcuts(listOf("item_$id")) }
         forget(c, id)
     }
 
@@ -117,7 +128,7 @@ object Poster {
 
         val b = Notification.Builder(c, channel(c, item))
             .setSmallIcon(Images.icon(c, item.icon))
-            .setColor(if (item.ground != 0) item.ground else Skin.mark(c))
+            .setColor(Images.tone(c, item))
             .setContentTitle(title).setContentText(short)
             .setStyle(Notification.BigTextStyle().bigText(body))
             .setContentIntent(edit(c, item.id))
@@ -138,9 +149,11 @@ object Poster {
             else b.setSubText("Time is up").setWhen(live.timerAt)
         }
 
-        Images.right(c, item)?.let { picture ->
-            b.setLargeIcon(Icon.createWithBitmap(Images.fit(picture, 256)))
-            if (item.bigPicture && item.picture.isNotEmpty() && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
+        if (chat(c, item) && talk(c, b, item, title, if (item.checklist) SpannableStringBuilder(short).append('\n').append(body) else body, live.since)) {
+            // The icon is on the left.
+        } else Images.load(c, item.picture).let { picture ->
+            b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
+            if (item.bigPicture && picture != null && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
         }
 
         if (pinned) {
@@ -164,6 +177,18 @@ object Poster {
         times[item.id] = SystemClock.elapsedRealtime()
         manager(c).notify(item.id, b.build())
     }
+
+    /** Turns it into a chat with one message, from somebody whose name is the title and whose picture is the icon. */
+    private fun talk(c: Context, b: Notification.Builder, item: Item, title: String, words: CharSequence, at: Long): Boolean = runCatching {
+        val key = "item_${item.id}"
+        val face = Icon.createWithAdaptiveBitmap(Images.face(c, item))
+        val from = Person.Builder().setKey(key).setName(title).setIcon(face).build()
+        c.getSystemService(ShortcutManager::class.java).pushDynamicShortcut(
+            ShortcutInfo.Builder(c, key).setShortLabel(title.take(60)).setLongLived(true).setPerson(from).setIcon(face)
+                .setIntent(Intent(c, EditPage::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse("item:${item.id}")).putExtra("id", item.id)).build(),
+        )
+        b.setShortcutId(key).setStyle(Notification.MessagingStyle(Person.Builder().setName("Me").build()).addMessage(words, at, from))
+    }.onFailure { android.util.Log.w("Notifier", it) }.isSuccess
 
     /** "30 min", "1 hour", and the evening, or tomorrow morning when it is already late. */
     private fun snoozes(c: Context): List<Pair<String, Int>> {

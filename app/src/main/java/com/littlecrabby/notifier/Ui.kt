@@ -188,12 +188,12 @@ class Ui(val c: Activity, val s: Skin) {
     }
 
     /** The round icon in front of a notification. */
-    fun badge(item: Item, size: Int = 42): View = FrameLayout(c).apply {
-        val color = if (item.ground != 0) item.ground else s.fill
-        background = ring(color, 0, 0)
-        addView(ImageView(c).apply { setImageIcon(Images.icon(c, item.icon)); setColorFilter(if (item.ground != 0) Tone.on(color) else s.ink, PorterDuff.Mode.SRC_IN) }, FrameLayout.LayoutParams(dp(size * .55f), dp(size * .55f), Gravity.CENTER))
-        sized(dp(size), dp(size))
+    fun badge(item: Item, size: Int = 42): View = ImageView(c).apply {
+        setImageDrawable(android.graphics.drawable.Icon.createWithAdaptiveBitmap(Images.face(c, item)).loadDrawable(c)); sized(dp(size), dp(size))
     }
+
+    /** The app's own logo, as notifications show it. */
+    fun logo(size: Int): View = ImageView(c).apply { setImageDrawable(c.packageManager.getApplicationIcon(c.packageName)); sized(dp(size), dp(size)) }
 
     fun button(t: String, strong: Boolean = false, height: Int = 54, onCard: Boolean = false, press: () -> Unit) = Press(c).apply {
         style(16, if (strong) s.ink else s.text, if (strong) 700 else 600)

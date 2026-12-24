@@ -47,6 +47,7 @@ def editor():
     tap(text="Send now", cls="Button"); time.sleep(2)
     r = titled("Pick up parcel")
     note("a notification is sent", r is not None)
+    note("it counts as a chat, so the icon takes the logo's place", "found valid? true" in (r or ""), re.search(r"shortcut=[^\n]*", r or "") and re.search(r"shortcut=[^\n]*", r)[0])
     note("it makes a sound and pops up", r is not None and "v2_POPUP_SHORT_default" in r, re.search(r"channel=\S+", r or "") and re.search(r"channel=\S+", r)[0])
     shade(); shot("bar-first")
     note("it has Edit, Snooze and Done", all(find(text=t, wait=3) for t in ("Edit", "Snooze", "Done")))

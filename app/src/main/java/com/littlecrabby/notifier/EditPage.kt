@@ -135,13 +135,20 @@ class EditPage : Page() {
         val card = ui.column().apply { background = ui.round(ground, 26); setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(12)) }
         val main = ui.column(ui.text(item.title.ifBlank { "Title" }, 17, if (item.title.isBlank()) Tone.alpha(ink, .55f) else ink, 700))
         if (words.isNotEmpty() || item.title.isBlank()) main.addView(ui.text(words.ifEmpty { "Text" }, 16, if (words.isEmpty()) Tone.alpha(ink, .55f) else ink).apply { maxLines = 8 }.sized(t = ui.dp(3)))
-        val line = LinearLayout(this).apply { addView(ui.badge(item, 40).sized(ui.dp(40), ui.dp(40), r = ui.dp(14))); addView(main.sized(0, WRAP, 1f)) }
-        Images.right(this, item)?.let { p ->
+        val chat = Poster.chat(this, item)
+        val left = if (!chat) ui.logo(40) else FrameLayout(this).apply {   // the icon, with the app's logo as a small mark on its corner
+            addView(ui.badge(item, 40), FrameLayout.LayoutParams(ui.dp(40), ui.dp(40)))
+            addView(ui.logo(16), FrameLayout.LayoutParams(ui.dp(16), ui.dp(16), Gravity.BOTTOM or Gravity.END))
+        }
+        val line = LinearLayout(this).apply { addView(left.sized(ui.dp(43), ui.dp(43), r = ui.dp(12))); addView(main.sized(0, WRAP, 1f)) }
+        if (!chat) (Images.load(this, item.picture) ?: Images.face(this, item, spare = false)).let { p ->
             line.addView(ImageView(this).apply { setImageBitmap(p); scaleType = ImageView.ScaleType.CENTER_CROP; background = ui.round(0, 12); outlineProvider = object : android.view.ViewOutlineProvider() { override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, ui.dp(12).toFloat()) }; clipToOutline = true }.sized(ui.dp(48), ui.dp(48), l = ui.dp(12)))
         }
         card.addView(line)
         if (item.acts.isNotEmpty()) card.addView(LinearLayout(this).apply { setPadding(ui.dp(54), ui.dp(12), 0, ui.dp(4)); item.acts.forEach { addView(ui.text(names[it]!!, 16, ink, 700).sized(WRAP, r = ui.dp(22))) } })
-        preview.removeAllViews(); preview.addView(card, FrameLayout.LayoutParams(FILL, WRAP))
+        val all = ui.column(card)
+        if (Store.swap(this) && !chat) all.addView(ui.text("The app’s logo is on the left when a notification is pinned, coloured or has a picture.", 14, s.sub).sized(l = ui.dp(12), t = ui.dp(8), r = ui.dp(12)))
+        preview.removeAllViews(); preview.addView(all, FrameLayout.LayoutParams(FILL, WRAP))
         preview.contentDescription = "Preview"
         guard()
     }
@@ -154,6 +161,7 @@ class EditPage : Page() {
         ))
         form.addView(icons())
         form.addView(ui.card(ui.head("Colours"),
+            ui.column(ui.text("Icon", 15, s.sub), ui.swatches("Icon colour", item.tint, true) { c -> edit { it.copy(tint = c) } }, gap = 4),
             ui.column(ui.text("Text", 15, s.sub), ui.swatches("Text colour", item.ink, true) { c -> edit { it.copy(ink = c) } }, gap = 4),
             ui.column(ui.text("Background", 15, s.sub), ui.swatches("Background colour", item.ground, true) { c -> edit { it.copy(ground = c) } }, gap = 4), pad = 16))
 
@@ -215,10 +223,9 @@ class EditPage : Page() {
         val own = item.icon.startsWith("file:")
         return ui.card(ui.head("Icon"), grid,
             ui.value("My own icon", if (own) "Change" else "Choose image") { image(ICON) }.apply { setPadding(0, 0, 0, 0) },
-            ui.value("Picture on the right", if (item.picture.isNotEmpty()) "My picture" else if (item.iconRight) "Same icon" else "None") {
-                ui.pick("Picture on the right", listOf("Same icon", "My own picture", "None"), if (item.picture.isNotEmpty()) 1 else if (item.iconRight) 0 else 2) { i ->
-                    if (i == 1) image(PICTURE) else { edit { it.copy(picture = "", iconRight = i == 0) }; fields() }
-                }
+            ui.value("Picture on the right", if (item.picture.isEmpty()) "Add" else "Change") {
+                if (item.picture.isEmpty()) image(PICTURE)
+                else ui.pick("Picture on the right", listOf("Choose another", "Remove"), -1) { if (it == 0) image(PICTURE) else { edit { x -> x.copy(picture = "") }; fields() } }
             }.apply { setPadding(0, 0, 0, 0) },
             pad = 16, gap = 8).apply {
             if (item.picture.isNotEmpty()) addView(ui.toggle("Show it large when opened", on = item.bigPicture) { v -> edit { it.copy(bigPicture = v) } }.apply { setPadding(0, 0, 0, 0) })

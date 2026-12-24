@@ -6,6 +6,9 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.Icon
 import android.net.Uri
 import java.io.File
@@ -72,17 +75,39 @@ object Images {
         return Icon.createWithResource(c, icons[name] ?: R.drawable.ic_bell)
     }
 
-    /** What goes on the right of a notification: its picture, or else its icon on a coloured square. */
-    fun right(c: Context, item: Item): Bitmap? {
-        load(c, item.picture)?.let { return it }
-        if (!item.iconRight) return null
-        if (item.icon.startsWith("file:")) load(c, full(item.icon.removePrefix("file:")))?.let { return it }
-        val side = 192
-        val color = if (item.ground != 0) item.ground else Skin.mark(c)
-        val image = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+    /** The colour behind an icon. */
+    fun tone(c: Context, item: Item) = if (item.tint != 0) item.tint else if (item.ground != 0) item.ground else Skin.mark(c)
+
+    /**
+     * The icon on its colour. With [spare] it has extra colour around it, because Android cuts the
+     * outer sixth of each side away to make a circle or a rounded square.
+     */
+    fun face(c: Context, item: Item, spare: Boolean = true): Bitmap {
+        val side = 216f
+        val image = Bitmap.createBitmap(side.toInt(), side.toInt(), Bitmap.Config.ARGB_8888)
         val g = Canvas(image)
-        g.drawRoundRect(0f, 0f, side.toFloat(), side.toFloat(), 48f, 48f, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
-        icon(c, item.icon).loadDrawable(c)?.apply { setTint(Tone.on(color)); setBounds(44, 44, side - 44, side - 44); draw(g) }
+        val own = if (item.icon.startsWith("file:")) load(c, full(item.icon.removePrefix("file:"))) else null
+        val clear = own != null && listOf(0 to 0, own.width - 1 to 0, 0 to own.height - 1, own.width - 1 to own.height - 1).any { (x, y) -> Color.alpha(own.getPixel(x, y)) < 40 }
+        val color = if (own == null) tone(c, item) else if (clear) 0xFFF4F4F6.toInt() else own.getPixel(0, 0)
+        val edge = if (spare) side / 6 else 0f
+        if (spare) g.drawColor(color) else {
+            val r = side / 4
+            g.drawRoundRect(0f, 0f, side, side, r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
+            g.clipPath(Path().apply { addRoundRect(0f, 0f, side, side, r, r, Path.Direction.CW) })
+        }
+        if (own == null) {
+            val gap = (edge + (side - 2 * edge) * .23f).roundToInt()
+            icon(c, item.icon).loadDrawable(c)?.mutate()?.apply { setTint(Tone.on(color)); setBounds(gap, gap, side.toInt() - gap, side.toInt() - gap); draw(g) }
+        } else {
+            // A photo fills the shape. A logo with a see-through background gets some air, so that its corners are not cut off.
+            val gap = edge + if (clear) (side - 2 * edge) * .16f else 0f
+            val part = minOf(own.width, own.height)
+            val from = if (clear) Rect(0, 0, own.width, own.height) else Rect((own.width - part) / 2, (own.height - part) / 2, (own.width + part) / 2, (own.height + part) / 2)
+            val room = side - 2 * gap
+            val scale = room / maxOf(from.width(), from.height())
+            val w = from.width() * scale; val h = from.height() * scale
+            g.drawBitmap(own, from, RectF((side - w) / 2, (side - h) / 2, (side + w) / 2, (side + h) / 2), Paint(Paint.FILTER_BITMAP_FLAG))
+        }
         return image
     }
 

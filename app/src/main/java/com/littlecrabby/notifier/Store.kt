@@ -55,7 +55,7 @@ object Store {
     @Synchronized fun remove(c: Context, id: Int) = save(c, items(c).filter { it.id != id })
 
     /** An empty notification that starts with the choices made in Settings. */
-    fun fresh(c: Context) = Item(acts = acts(c), back = back(c), alert = alert(c), iconRight = right(c))
+    fun fresh(c: Context) = Item(acts = acts(c), back = back(c), alert = alert(c))
 
     // Settings
 
@@ -64,7 +64,8 @@ object Store {
     fun custom(c: Context) = prefs(c).getInt("custom", 0xFFC7B4F5.toInt())
     fun acts(c: Context) = prefs(c).getString("acts", "EDIT,SNOOZE,DONE")!!.split(',').mapNotNull { n -> Act.entries.firstOrNull { it.name == n } }
     fun back(c: Context) = prefs(c).getBoolean("back", false)
-    fun right(c: Context) = prefs(c).getBoolean("right", true)
+    /** Whether a notification's icon takes the place of the app's logo. */
+    fun swap(c: Context) = prefs(c).getBoolean("swap", true)
     fun alert(c: Context) = Alert.entries.firstOrNull { it.name == prefs(c).getString("alert", "") } ?: Alert.POPUP
     fun snooze(c: Context) = prefs(c).getInt("snooze", 30)
     fun asked(c: Context) = prefs(c).getBoolean("asked", false)
