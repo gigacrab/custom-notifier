@@ -32,7 +32,9 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
+import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
+import java.io.InputStream
 import java.util.Date
 import kotlin.math.roundToInt
 
@@ -98,12 +100,20 @@ object Notes {
     private fun read(c: Context, uri: String, size: Long): String? {
         repeat(4) { round ->
             val bytes = try {
-                c.contentResolver.openInputStream(Uri.parse(uri))?.use { it.readNBytes(MOST_BYTES) }
+                c.contentResolver.openInputStream(Uri.parse(uri))?.use(::start)
             } catch (e: FileNotFoundException) { null } catch (e: Exception) { null }
             if (bytes != null && (bytes.isNotEmpty() || size == 0L || round == 3) && (size < 0 || bytes.size >= minOf(size, MOST_BYTES.toLong()) || round == 3)) return String(bytes, Charsets.UTF_8)
             SystemClock.sleep(300)
         }
         return null
+    }
+
+    /** The first part of a file, so that a huge one cannot fill the phone's memory. */
+    private fun start(file: InputStream): ByteArray {
+        val out = ByteArrayOutputStream()
+        val part = ByteArray(16_384)
+        while (out.size() < MOST_BYTES) { val n = file.read(part, 0, minOf(part.size, MOST_BYTES - out.size())); if (n < 0) break; out.write(part, 0, n) }
+        return out.toByteArray()
     }
 
     fun draw(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean) {
