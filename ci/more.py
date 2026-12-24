@@ -121,6 +121,7 @@ def edit_in_bar():
 
 def edit_many():
     """Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong"""
+    # Android 17's own bar can crash while its text box empties itself. This shows how often, and when.
     for by_touch in (True, False, True):
         rows = []
         for k in range(8):
