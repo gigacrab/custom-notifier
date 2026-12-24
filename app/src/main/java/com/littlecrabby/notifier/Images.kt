@@ -78,7 +78,7 @@ object Images {
         if (!item.iconRight) return null
         if (item.icon.startsWith("file:")) load(c, full(item.icon.removePrefix("file:")))?.let { return it }
         val side = 192
-        val color = if (item.ground != 0) Tone.on(item.ground) else Skin.mark(c)
+        val color = if (item.ground != 0) item.ground else Skin.mark(c)
         val image = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
         val g = Canvas(image)
         g.drawRoundRect(0f, 0f, side.toFloat(), side.toFloat(), 48f, 48f, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })

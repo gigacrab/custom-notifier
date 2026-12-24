@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.text.format.DateUtils
@@ -32,14 +33,18 @@ class MainPage : Page() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         tab = state?.getInt("tab") ?: 0
-        // Android forgets an app's plans and notifications when the app is force-stopped, so check them here too.
-        Work.run {
-            Alarms.armAll(applicationContext, late = true); Poster.restore(applicationContext); Watch.arm(applicationContext); Images.tidy(applicationContext)
-            runOnUiThread { if (!isDestroyed) draw() }
-        }
         if (!Store.asked(this) && Build.VERSION.SDK_INT >= 33) {
             Store.set(this, "asked", true)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+    }
+
+    /** Android forgets an app's plans and notifications when the app is force-stopped, so opening it puts them right. */
+    override fun onStart() {
+        super.onStart()
+        Work.run {
+            Alarms.armAll(applicationContext, late = true); Poster.restore(applicationContext); Watch.arm(applicationContext); Notes.check(applicationContext); Images.tidy(applicationContext)
+            runOnUiThread { if (!isDestroyed && (tab == 1 || Store.items(this) != drawn)) draw() }
         }
     }
 
@@ -107,7 +112,9 @@ class MainPage : Page() {
         if (!Poster.allowed(this)) page.addView(ui.rows(ui.next("Notifications are turned off", "Tap to allow them, so this app can show them") { allow() }))
         val live = all.filter { it.live != null }
         val planned = all.filter { it.plan?.on == true }.sortedBy { it.due }
-        val saved = all.filter { it.plan?.on != true }
+        val saved = all.filter { it.plan?.on != true && it.live == null }
+        val waiting = planned.isNotEmpty() || live.any { !it.live!!.showing || it.timer == Timer.COUNTDOWN }
+        if (waiting && !Alarms.exact(this)) page.addView(ui.rows(ui.next("Schedules and snoozes can be late", "Tap to allow exact alarms, so they arrive on the minute") { exact() }))
         if (live.isNotEmpty()) {
             page.addView(ui.section("Showing now"))
             page.addView(ui.rows(*live.map { i ->
@@ -141,6 +148,8 @@ class MainPage : Page() {
         if (Build.VERSION.SDK_INT >= 33 && shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         else go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
     }
+
+    private fun exact() = Uri.parse("package:$packageName").let { go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, it), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, it)) }
 
     private fun clock(t: Long): String = DateFormat.getTimeFormat(this).format(Date(t))
     private fun day(t: Long): String = when {
@@ -193,7 +202,7 @@ class MainPage : Page() {
         val free = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         page.addView(ui.rows(
             permission("Notifications", "Needed to show anything at all", if (allowed) "Allowed" else "Off") { if (allowed) go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) else allow() },
-            permission("Alarms & reminders", if (exact) "Schedules arrive on the minute" else "Schedules can arrive late", if (exact) "On" else "Off") { go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, me), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me)) },
+            permission("Alarms & reminders", if (exact) "Schedules arrive on the minute" else "Schedules can arrive late", if (exact) "On" else "Off") { exact() },
             if (Build.VERSION.SDK_INT >= 36) permission("Now Bar", "Lets you pin one to the lock screen", if (Poster.canPin(this)) "On" else "Off") { go(Intent("android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS").putExtra(Settings.EXTRA_APP_PACKAGE, packageName), Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
             else ui.row("Now Bar", "Needs Android 16", ui.text("Not here", 15, s.sub, 600)),
             ui.row("Run at startup", "Brings everything back after a restart", ui.text("Automatic", 15, s.sub, 600)),
@@ -234,8 +243,8 @@ class MainPage : Page() {
 
         page.addView(ui.section("Backup"))
         page.addView(ui.line(
-            ui.button("Export") { startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, "custom-notifier-backup.json"), EXPORT) }.sized(0, ui.dp(56), 1f),
-            ui.button("Import") { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), IMPORT) }.sized(0, ui.dp(56), 1f), gap = 10,
+            ui.button("Export") { startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, "custom-notifier-backup.json").putExtra(DocumentsContract.EXTRA_INITIAL_URI, downloads), EXPORT) }.sized(0, ui.dp(56), 1f),
+            ui.button("Import") { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(DocumentsContract.EXTRA_INITIAL_URI, downloads), IMPORT) }.sized(0, ui.dp(56), 1f), gap = 10,
         ))
         page.addView(ui.text("Your notifications stay on this phone. Export a file to keep a copy or move them.", 15, s.sub).sized(l = ui.dp(12), t = ui.dp(12), r = ui.dp(12), b = ui.dp(20)))
         page.addView(ui.text("Custom Notifier " + packageManager.getPackageInfo(packageName, 0).versionName, 14, s.sub).apply { gravity = Gravity.CENTER }.sized(b = ui.dp(8)))
@@ -279,6 +288,7 @@ class MainPage : Page() {
     companion object {
         private const val EXPORT = 2
         private const val IMPORT = 3
+        private val downloads = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download")
 
         fun repeats(p: Plan): String = when (p.repeat) {
             Repeat.ONCE -> "Once"

@@ -16,6 +16,7 @@ import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.service.quicksettings.TileService
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -65,23 +66,28 @@ object Poster {
 
     /** Cancels what was planned for the last time it was on screen: the end of a snooze or of a countdown. */
     private fun forget(c: Context, id: Int) {
-        Alarms.clear(c, Inbox.of(c, Inbox.TIME_UP, id))
-        Alarms.clear(c, Inbox.of(c, Inbox.WAKE, id))
+        Alarms.clear(c, Inbox.TIME_UP, id)
+        Alarms.clear(c, Inbox.WAKE, id)
     }
 
-    /** Plans the sound at the end of a countdown. */
-    private fun ring(c: Context, item: Item) {
-        val end = item.live?.timerAt ?: return
-        if (item.timer == Timer.COUNTDOWN && end > System.currentTimeMillis()) Alarms.set(c, end, Inbox.of(c, Inbox.TIME_UP, item.id))
+    /** Plans the end of a snooze and the end of a countdown. */
+    fun ring(c: Context, item: Item) {
+        val live = item.live ?: return
+        if (!live.showing) Alarms.set(c, live.snoozedUntil, Inbox.WAKE, item.id)
+        if (item.timer == Timer.COUNTDOWN && live.timerAt > System.currentTimeMillis()) Alarms.set(c, live.timerAt, Inbox.TIME_UP, item.id)
     }
 
     fun snooze(c: Context, id: Int, until: Long) {
         Store.change(c, id) { it.copy(live = (it.live ?: Live(System.currentTimeMillis())).copy(snoozedUntil = until)) } ?: return
         manager(c).cancel(id)
-        Alarms.set(c, until, Inbox.of(c, Inbox.WAKE, id))
+        Alarms.set(c, until, Inbox.WAKE, id)
     }
 
-    /** Puts back everything that should be on screen, without a sound. Used after a restart. */
+    /** Android needs a moment to list a new notification as shown. Posting it again in that moment would cut off its sound. */
+    private val times = java.util.concurrent.ConcurrentHashMap<Int, Long>()
+    private fun fresh(id: Int): Boolean = times[id]?.let { SystemClock.elapsedRealtime() - it < 10_000 } ?: false
+
+    /** Puts back everything that should be on screen, without a sound. Used after a restart, and whenever the app is opened. */
     fun restore(c: Context) {
         val now = System.currentTimeMillis()
         val shown = manager(c).activeNotifications.map { it.id }.toSet()
@@ -90,10 +96,9 @@ object Poster {
             when {
                 live.removeAt in 1..now -> Store.change(c, item.id) { it.copy(live = null) }
                 !live.showing && live.snoozedUntil <= now -> { Store.change(c, item.id) { it.copy(live = live.copy(snoozedUntil = 0)) }?.let { show(c, it, quiet = false) } }
-                !live.showing -> Alarms.set(c, live.snoozedUntil, Inbox.of(c, Inbox.WAKE, item.id))
-                item.id !in shown -> show(c, item, quiet = true)
+                live.showing && item.id !in shown && !fresh(item.id) -> show(c, item, quiet = true)
             }
-            ring(c, item)
+            Store.item(c, item.id)?.let { ring(c, it) }
         }
     }
 
@@ -156,6 +161,7 @@ object Poster {
             }
             Mode.SNOOZE -> snoozes(c).forEach { (name, minutes) -> b.addAction(action(c, name, Inbox.of(c, Inbox.SNOOZE_FOR, item.id, minutes))) }
         }
+        times[item.id] = SystemClock.elapsedRealtime()
         manager(c).notify(item.id, b.build())
     }
 
@@ -276,20 +282,28 @@ object Poster {
 object Alarms {
     fun exact(c: Context) = c.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
-    fun set(c: Context, at: Long, go: PendingIntent) {
+    private const val TWIN = -1
+
+    /**
+     * Without the exact alarm permission, Android may hold an alarm back for up to an hour. So there is
+     * a second one with the shortest wait it allows, ten minutes. The first of the two to come does the work.
+     */
+    fun set(c: Context, at: Long, what: String, id: Int) {
         val m = c.getSystemService(AlarmManager::class.java)
-        if (m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, go) else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, go)
+        clear(c, what, id)
+        if (m.canScheduleExactAlarms()) return m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, Inbox.of(c, what, id))
+        m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, Inbox.of(c, what, id))
+        m.setWindow(AlarmManager.RTC_WAKEUP, at, 600_000, Inbox.of(c, what, id, TWIN))
     }
 
-    fun clear(c: Context, go: PendingIntent) = c.getSystemService(AlarmManager::class.java).cancel(go)
+    fun clear(c: Context, what: String, id: Int) = c.getSystemService(AlarmManager::class.java).run { cancel(Inbox.of(c, what, id)); cancel(Inbox.of(c, what, id, TWIN)) }
 
     /** Plans the next time for one notification, or cancels it when there is none. */
     fun arm(c: Context, id: Int, after: Instant = Instant.now()): Long {
         val plan = Store.item(c, id)?.plan
         val next = plan?.takeIf { it.on }?.next(after, ZoneId.systemDefault())?.toEpochMilli() ?: 0
         Store.change(c, id) { it.copy(due = next, plan = if (next == 0L && it.plan?.on == true) it.plan.copy(on = false) else it.plan) }
-        val go = Inbox.of(c, Inbox.DUE, id)
-        if (next > 0) set(c, next, go) else clear(c, go)
+        if (next > 0) set(c, next, Inbox.DUE, id) else clear(c, Inbox.DUE, id)
         return next
     }
 
@@ -297,6 +311,7 @@ object Alarms {
     fun armAll(c: Context, late: Boolean) {
         val now = System.currentTimeMillis()
         for (item in Store.items(c)) {
+            Poster.ring(c, item)
             if (item.plan?.on != true) continue
             if (late && item.due in 1..now) Poster.send(c, item.id)
             arm(c, item.id)
@@ -308,6 +323,7 @@ object Alarms {
 class Inbox : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         val id = i.getIntExtra("id", 0)
+        if (i.action == DUE || i.action == WAKE || i.action == TIME_UP) Alarms.clear(c, i.action!!, id)
         when (i.action) {
             TAP -> later { Notes.check(c, intArrayOf(id), tapped = true); Watch.arm(c) }
             LOOK -> later { Notes.check(c); Watch.arm(c) }

@@ -86,8 +86,9 @@ def snooze_and_done():
     note("snooze hides it", titled("Fetch parcel") is None)
     shade(False); front(); time.sleep(1); shot("front-snoozed")
     note("the app says when it returns", find(has="Snoozed until") is not None)
-    jump(31 * 60)
-    note("it comes back after the snooze", titled("Fetch parcel") is not None)
+    jump(30 * 60 + 5)
+    late = until(lambda: titled("Fetch parcel") is not None)
+    note("it comes back after the snooze, without the exact alarm permission", late is not None, f"about {late} s late")
     shade(); tap(text="Done"); time.sleep(1.5)
     note("Done removes it", titled("Fetch parcel") is None)
     shade(False); time.sleep(1); shot("front-saved")
@@ -114,7 +115,8 @@ def countdown():
     r = titled("Take out the bag") or ""
     note("the notification counts down", "chronometerCountDown=true" in r.replace(" ", "") or "Chronometer" in r)
     jump(5 * 60 + 5)
-    note("it says when time is up", "Time is up" in (titled("Take out the bag") or "")); shade(); shot("bar-time-is-up")
+    late = until(lambda: "Time is up" in (titled("Take out the bag") or ""))
+    note("it says when time is up", late is not None, f"about {late} s late"); shade(); shot("bar-time-is-up")
     tap(text="Done", last=True); shade(False)
 
 
@@ -127,8 +129,8 @@ def own_icon():
     n = find(has="Photo taken", wait=5) or find(has="icon.png", wait=1)
     if n:
         x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2)
-    if find(text="Done", cls="Button", wait=1) and not find(text="Send now", wait=1):
-        tap(text="Done")
+    if not find(text="Send now", wait=1):
+        tap(text="Done", last=True); time.sleep(2)
     shot("editor-own-icon")
     note("the own icon is used", find(text="Change", wait=4) is not None)
     tap(text="Send now", cls="Button"); time.sleep(1.5); shade(); shot("bar-own-icon"); shade(False)
@@ -146,9 +148,19 @@ def backup():
         text = sh(f"cat '{where[0]}'")
         note("it holds the notifications and the own icon", '"Own icon"' in text and "-full.png" in text, len(text))
         seek(text="Import"); tap(text="Import"); time.sleep(2)
-        tap(has="custom-notifier-backup", wait=6); time.sleep(2.5); shot("imported")
+        tap(has="custom-notifier", wait=6); time.sleep(2.5); shot("imported")
         tap(desc="Notifications"); time.sleep(1); shot("front-imported")
         note("importing adds them", len([n for n in nodes() if n.get("text") == "Own icon"]) >= 1)
+
+
+def until(test, limit=75):
+    """Waits for something that Android may do a little later. Returns how long it took."""
+    start = time.time()
+    while time.time() - start < limit:
+        if test():
+            return round(time.time() - start, 1)
+        time.sleep(2)
+    return None
 
 
 def jump(seconds):

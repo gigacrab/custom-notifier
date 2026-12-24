@@ -76,7 +76,10 @@ class EditPage : Page() {
     // Leaving with changes that are not saved
 
     private var guarded = false
-    private val ask by lazy { OnBackInvokedCallback { leave() } }
+    private val ask by lazy { OnBackInvokedCallback {
+        val keys = WindowInsets.Type.ime()
+        if (window.decorView.rootWindowInsets?.isVisible(keys) == true) window.insetsController?.hide(keys) else leave()   // the first Back closes the keyboard
+    } }
 
     /** Android decides beforehand what the Back gesture will do, so it needs to know whenever there is something to save. */
     private fun guard() {
@@ -321,7 +324,7 @@ class EditPage : Page() {
 
     private fun delete() = ui.ask("Delete this notification?", "It will be removed from your saved list, along with its schedule.", "Delete") {
         Poster.done(this, item.id)
-        Alarms.clear(this, Inbox.of(this, Inbox.DUE, item.id))
+        Alarms.clear(this, Inbox.DUE, item.id)
         Store.remove(this, item.id)
         finish()
     }
@@ -400,7 +403,7 @@ class PlanPage : Page() {
         val next = ui.card(ui.head("It will arrive"), pad = 16, gap = 8)
         arrive = next
         page.addView(next)
-        if (!Alarms.exact(this)) page.addView(ui.rows(ui.next("This could arrive a few minutes late", "Tap to allow exact alarms, then it arrives on the minute") {
+        if (!Alarms.exact(this)) page.addView(ui.rows(ui.next("This could arrive late", "Tap to allow exact alarms, so it arrives on the minute") {
             go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
         }))
         val foot = ui.line(*listOfNotNull(

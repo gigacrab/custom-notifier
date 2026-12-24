@@ -118,9 +118,11 @@ object Notes {
 
     fun draw(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean) {
         var most = MOST_ROWS
+        val size = AppWidgetManager.getInstance(c).getAppWidgetOptions(id)   // in dp, or 0 when the home screen has not said
+        val wide = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH); val tall = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
         while (true) {
             try {
-                AppWidgetManager.getInstance(c).updateAppWidget(id, views(c, id, face, source, seen, tapped, most))
+                AppWidgetManager.getInstance(c).updateAppWidget(id, views(c, id, face, source, seen, tapped, most, wide, tall))
                 return
             } catch (e: RuntimeException) {
                 if (most < 20) throw e   // too much for one message to the home screen: send fewer rows
@@ -129,23 +131,28 @@ object Notes {
         }
     }
 
-    fun views(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean, most: Int = MOST_ROWS): RemoteViews {
+    fun views(c: Context, id: Int, face: Face, source: String, seen: Seen, tapped: Boolean, most: Int = MOST_ROWS, wide: Int = 0, tall: Int = 0): RemoteViews {
         val dp = c.resources.displayMetrics.density
         val size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, face.size.toFloat(), c.resources.displayMetrics)
         val v = RemoteViews(c.packageName, if (face.shadow) R.layout.widget_shadow else R.layout.widget)
         val picked = face.uri.isNotEmpty()
+        val bad = seen.trouble != Trouble.NONE
+        // In a small widget the note matters most: a narrow one drops the time, and a flat one drops the whole title line.
+        val narrow = wide in 1..219
+        val flat = tall in 1..104
+        val head = picked && if (flat) bad else face.showTitle || face.showTime
 
         v.setInt(R.id.root, "setBackgroundColor", if (picked) Tone.alpha(face.ground, 1f - face.clear / 100f) else 0xA6000000.toInt())   // dark until a note is chosen, so it can be seen on any wallpaper
         v.setViewOutlinePreferredRadius(R.id.root, face.radius.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
-        val pad = (face.pad * dp).roundToInt()
+        val pad = ((if (flat) minOf(face.pad, 8) else face.pad) * dp).roundToInt()
         v.setViewPadding(R.id.root, pad, pad, pad, pad)
 
-        v.setViewVisibility(R.id.head, if (picked && (face.showTitle || face.showTime)) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.head, if (head) View.VISIBLE else View.GONE)
         v.setTextViewText(R.id.title, if (face.showTitle) styled(face, title(face.name), emptyList(), bold = true) else "")
         v.setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_PX, size * 1.35f)
         v.setTextColor(R.id.title, face.text)
         v.setInt(R.id.title, "setGravity", gravity(face))
-        v.setViewVisibility(R.id.time, if (face.showTime || seen.trouble != Trouble.NONE) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.time, if (bad || tapped || face.showTime && !narrow) View.VISIBLE else View.GONE)
         v.setTextViewText(R.id.time, styled(face, stamp(c, seen, tapped), emptyList()))
         v.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_PX, size * .78f)
         v.setTextColor(R.id.time, face.text)
@@ -154,7 +161,10 @@ object Notes {
         v.setOnClickPendingIntent(R.id.root, tap)
         v.setPendingIntentTemplate(R.id.list, tap)
 
-        val rows = if (picked) Md.parse(source, hideDone = !face.showDone) else emptyList()
+        val all = if (picked) Md.parse(source, hideDone = !face.showDone) else emptyList()
+        // Many notes begin with their own name. The title line already shows it.
+        val twice = head && face.showTitle && all.firstOrNull()?.let { it.kind == Kind.HEADING && it.text.equals(title(face.name), true) } == true
+        val rows = if (twice) all.drop(1).dropWhile { it.kind == Kind.GAP } else all
         v.setViewVisibility(R.id.list, if (rows.isEmpty()) View.GONE else View.VISIBLE)
         v.setViewVisibility(R.id.empty, if (rows.isEmpty()) View.VISIBLE else View.GONE)
         if (rows.isEmpty()) {
@@ -290,8 +300,8 @@ object Notes {
  * 1. Android keeps a list of the phone's files and sends a signal when an entry changes. Syncthing
  *    updates that list after every file it writes. A job waits for the signal, even while the app is closed.
  * 2. An app that writes into a file directly may send no signal, so there is also a look at the file's
- *    date about once a minute. That timer never wakes the phone: it only runs while it is already awake,
- *    and straight after it wakes up.
+ *    date every half minute or so while the screen is on. That timer never wakes the phone: it waits
+ *    until the phone is awake.
  */
 object Watch {
     private const val JOB = 1
@@ -316,7 +326,7 @@ object Watch {
     fun tick(c: Context) {
         val awake = c.getSystemService(PowerManager::class.java).isInteractive
         val hurry = System.currentTimeMillis() < Store.time(c, "hurry")
-        val wait = if (hurry) 12_000L else if (awake) MINUTE else 5 * MINUTE
+        val wait = if (hurry) 12_000L else if (awake) MINUTE / 2 else 5 * MINUTE
         c.getSystemService(AlarmManager::class.java).set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + wait, Inbox.look(c))
     }
 
