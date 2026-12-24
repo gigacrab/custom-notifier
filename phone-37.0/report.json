@@ -1,0 +1,272 @@
+[
+ {
+  "check": "test note written",
+  "ok": true,
+  "detail": "total 16\n-rw-rw---- 1 u0_a208 media_rw  54 2026-12-24 11:41 Shopping.md\n-rw-rw---- 1 u0_a208 media_rw 398 2026-12-24 11:41 To-do.md"
+ },
+ {
+  "check": "only the four agreed permissions",
+  "ok": true,
+  "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
+ },
+ {
+  "check": "front page opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "widget settings show the note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "widget shows the formatted note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "refresh, sync 1",
+  "ok": true,
+  "detail": "597 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 2",
+  "ok": true,
+  "detail": "554 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 3",
+  "ok": true,
+  "detail": "556 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 4",
+  "ok": true,
+  "detail": "561 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 5",
+  "ok": true,
+  "detail": "556 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 6",
+  "ok": true,
+  "detail": "558 ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 1",
+  "ok": true,
+  "detail": "566 ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 2",
+  "ok": true,
+  "detail": "581 ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 3",
+  "ok": true,
+  "detail": "555 ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 1",
+  "ok": true,
+  "detail": "91765 ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 2",
+  "ok": true,
+  "detail": "71594 ms, app was closed"
+ },
+ {
+  "check": "refresh after waking",
+  "ok": true,
+  "detail": "3007 ms after waking"
+ },
+ {
+  "check": "a notification is sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it makes a sound and pops up",
+  "ok": true,
+  "detail": "channel=v2_POPUP_SHORT_default"
+ },
+ {
+  "check": "it has Edit, Snooze and Done",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the current text is offered as a starting point",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "text edited in the bar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "title edited in the bar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "its own buttons come back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "snooze hides it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the app says when it returns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it comes back after the snooze",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "snooze_and_done ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Done')"
+ },
+ {
+  "check": "it asks before throwing words away",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "Save keeps them",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it doesn't ask when nothing changed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "shared words are filled in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a shared link gets an Open button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Tick next ticks two items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it comes back after a swipe",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Android accepts it as pinned",
+  "ok": true,
+  "detail": "flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING"
+ },
+ {
+  "check": "the notification counts down",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it says when time is up",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "the own icon is used",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "own_icon ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Send now')"
+ },
+ {
+  "check": "a backup file is made",
+  "ok": true,
+  "detail": "['/storage/emulated/0/Documents/Vault/custom-notifier-backup.json']"
+ },
+ {
+  "check": "it holds the notifications and the own icon",
+  "ok": false,
+  "detail": "3398"
+ },
+ {
+  "check": "backup ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Notifications')"
+ },
+ {
+  "check": "the Quick Settings button opens a new notification",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "four widgets at once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a missing note keeps its last copy and says so",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the next times are shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "an exact alarm is set",
+  "ok": true,
+  "detail": "    RTC_WAKEUP #13: Alarm{bfed56 type 0 origWhen 1798117200000 whenElapsed 2624231 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 13:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+26m9"
+ },
+ {
+  "check": "the app knows the next time",
+  "ok": true,
+  "detail": "[1798117200000]"
+ },
+ {
+  "check": "it arrives at the planned time, with the app closed",
+  "ok": true,
+  "detail": "1010 ms after the minute"
+ },
+ {
+  "check": "the next day is planned",
+  "ok": true,
+  "detail": "[1798203600000]"
+ },
+ {
+  "check": "notifications come back after a restart",
+  "ok": true,
+  "detail": "[0, 1, 3, 4, 5, 7, 8] -> [0, 1, 3, 4, 5, 7, 8]"
+ },
+ {
+  "check": "schedules come back after a restart",
+  "ok": true,
+  "detail": "RTC_WAKEUP #11: Alarm{7ae6592 type 0 origWhen 1798115288860 whenElapsed 1797575 com.littlecrabby.notifier}\n    RTC_WAKEUP #17: Alarm{c175742 type 0 origWhen 1798117200000 whenElapsed 3708715 com.l"
+ },
+ {
+  "check": "the note is watched again after a restart",
+  "ok": true,
+  "detail": ""
+ }
+]
