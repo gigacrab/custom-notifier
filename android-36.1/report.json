@@ -1,0 +1,122 @@
+[
+ {
+  "what": "asks for no permissions",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": "2999 ms"
+ },
+ {
+  "what": "leaves room for the status and navigation bars",
+  "ok": true,
+  "more": "55px 24px"
+ },
+ {
+  "what": "fills the screen",
+  "ok": true,
+  "more": "411 x 891"
+ },
+ {
+  "what": "can't reach the internet",
+  "ok": true,
+  "more": "Failed to fetch"
+ },
+ {
+  "what": "progress is written to the app's own file",
+  "ok": true,
+  "more": "copycat"
+ },
+ {
+  "what": "closes the sheet",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "leaves the puzzle",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "leaves settings",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then goes to the home screen",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{95154118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+ },
+ {
+  "what": "comes back to the same place",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "remembers the solved puzzle",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "greets with one friend on the beach",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "typing with the keyboard: ran to the end",
+  "ok": false,
+  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:38\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:7"
+ },
+ {
+  "what": "all the other puzzles: ran to the end",
+  "ok": false,
+  "more": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.sheet footer .btn') to be visible\n\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:62:37\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:7"
+ },
+ {
+  "what": "saving the test pack: ran to the end",
+  "ok": false,
+  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:49\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:7"
+ },
+ {
+  "what": "turning the phone keeps everything",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "turned sideways, big text, day colours: ran to the end",
+  "ok": false,
+  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:299\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1"
+ },
+ {
+  "what": "free play: ran to the end",
+  "ok": false,
+  "more": "locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:110\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:81:1"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": false,
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed time=87550ms (0ms mobile, 0ms wifi, 87550ms not connected) ** System appears to have crashed at event 2777 of 50"
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "stays open",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{53876497 u0 com.littlecrabby.sidestep/.MainActivity t11}"
+ },
+ {
+  "what": "can't be debugged",
+  "ok": true,
+  "more": ""
+ }
+]
