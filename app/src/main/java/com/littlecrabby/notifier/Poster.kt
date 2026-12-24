@@ -120,12 +120,12 @@ object Poster {
 
         Images.load(c, item.picture)?.let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(Images.fit(picture, 256)))
-            if (item.bigPicture) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
+            if (item.bigPicture && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
         }
 
         if (pinned) {
             b.addExtras(Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
-            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(12))
+            if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(title.take(10).trim())
         } else if (item.ink != 0 || item.ground != 0) {
             b.setStyle(Notification.DecoratedCustomViewStyle())
             b.setCustomContentView(card(c, item, title, short, 1))

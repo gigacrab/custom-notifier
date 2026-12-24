@@ -31,7 +31,11 @@ class MainPage : Page() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         tab = state?.getInt("tab") ?: 0
-        Work.run { Images.tidy(this); Watch.arm(this) }
+        // Android forgets an app's plans and notifications when the app is force-stopped, so check them here too.
+        Work.run {
+            Alarms.armAll(applicationContext, late = true); Poster.restore(applicationContext); Watch.arm(applicationContext); Images.tidy(applicationContext)
+            runOnUiThread { if (!isDestroyed) draw() }
+        }
         if (!Store.asked(this) && Build.VERSION.SDK_INT >= 33) {
             Store.set(this, "asked", true)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
