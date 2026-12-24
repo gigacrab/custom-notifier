@@ -14,6 +14,7 @@ const input = spawn('adb', ['shell'], { stdio: ['pipe', 'pipe', 'inherit'] }); l
 const send = (c) => new Promise((r) => { waiting.push(r); input.stdin.write(`${c}; echo DONE\n`); });
 const back = async () => { await send('input keyevent 4'); await sleep(450); };
 
+const SHORT = existsSync('ci/short');   // the last round: the same checks, with the puzzles already solved
 let page, web, device, dens = 2.625, quick = false;
 /** One touch on the glass. `input tap` starts a whole Java program each time, so the emulator's own finger is used once it's been checked. */
 const finger = async (x, y) => { if (!quick) return send(`input tap ${Math.round(x * dens)} ${Math.round(y * dens)}`); const k = 1080 / 411.43, at = [Math.round(x * k), Math.round(y * k)]; adb('emu', 'event', 'mouse', ...at, 0, 1); await sleep(30); adb('emu', 'event', 'mouse', ...at, 0, 0); };
@@ -24,7 +25,7 @@ async function tryQuick(p) {
 /** The same page, but every tap is a real touch on the screen. */
 function touch(p) {
   const wrap = (l) => new Proxy(l, { get(t, k) {
-    if (k === 'tap') return async (o = {}) => { await t.waitFor({ state: 'visible', timeout: 15000 }); await t.evaluate((e) => e.scrollIntoView({ block: 'nearest', inline: 'nearest' })); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); const b = await t.boundingBox(); const x = b.x + (o.position ? o.position.x : b.width / 2), y = b.y + (o.position ? o.position.y : b.height / 2); await finger(x, y); await p.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 45))); };
+    if (k === 'tap') return async (o = {}) => { await t.waitFor({ state: 'visible', timeout: 15000 }); await t.evaluate((e) => e.scrollIntoView({ block: 'nearest', inline: 'nearest' })); await p.evaluate(() => new Promise((r) => { setTimeout(r, 1200); requestAnimationFrame(() => requestAnimationFrame(r)); })); const b = await t.boundingBox(); const x = b.x + (o.position ? o.position.x : b.width / 2), y = b.y + (o.position ? o.position.y : b.height / 2); await finger(x, y); await within(4000, 'settling', p.evaluate(() => new Promise((r) => { setTimeout(r, 1200); setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 45); }))).catch(() => {}); /* a page behind another app draws nothing */ };
     const v = t[k]; if (typeof v !== 'function') return v; return (...a) => { const r = v.apply(t, a); return r && typeof r === 'object' && typeof r.nth === 'function' && typeof r.tap === 'function' ? wrap(r) : r; };
   } });
   return new Proxy(p, { get(t, k) { if (k === 'locator') return (...a) => wrap(t.locator(...a)); const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
@@ -70,11 +71,10 @@ await step('typing with the keyboard', async () => {
   const g = await page.evaluate(() => ({ h: innerHeight, btn: document.querySelector('.sheet footer .btn').getBoundingClientRect().bottom, area: document.querySelector('#program-text').getBoundingClientRect().height })); const full = 2340 / dens; note('the keyboard doesn\'t cover the button', g.h < full - 150 && g.btn <= g.h + 1 && g.area > 90, JSON.stringify(g));
   for (const w of ['lw%sx5,0(x0)', 'lw%sx6,4(x0)', 'sw%sx6,0(x0)', 'sw%sx5,4(x0)']) { await send(`input text '${w}'`); await send('input keyevent 66'); } await sleep(400); await page.locator('.sheet footer .btn').tap(); await sleep(700); shot('typed'); note('typed text becomes a program', (await page.locator('.row[data-id]').count()) === 4, await page.locator('.row[data-id]').count());
   await speed('max'); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 20000 }); await page.locator('.names button', { hasText: exact('rakko') }).tap(); await page.locator('.sheet footer .btn').last().tap(); await sleep(400);
-  await tryQuick(page);   // only from here on: the keyboard takes the emulator's own finger for a pen
+  if (!SHORT) await tryQuick(page);   // only from here on: the keyboard takes the emulator's own finger for a pen
 });
 // this phone has no graphics chip, so from here on a smaller screen with the same layout
 const screen = async (small) => { sh(small ? 'wm size 720x1560; wm density 280' : 'wm size reset; wm density reset'); await sleep(4000); const i = await page.evaluate(() => ({ r: devicePixelRatio, w: innerWidth, h: innerHeight })); dens = i.r; console.log(`screen ${JSON.stringify(i)}`); return i; };
-const SHORT = existsSync('ci/short');   // the last round: the same checks, with the puzzles already solved
 if (SHORT) await step('progress from an earlier day', async () => {
   const d = saved(); LEVELS.forEach((l) => { d.solved[l.id] ||= { size: l.size, cycles: l.cycles, prog: parse(l, l.small).ins }; d.named[l.id] = true; d.seen['goal.' + l.id] = true; }); d.at = 23; await web.close?.().catch(() => {}); sh(`am force-stop ${APP}`); writeFileSync('p.json', JSON.stringify(d)); adb('push', 'p.json', '/data/local/tmp/p.json'); sh(`chmod 644 /data/local/tmp/p.json; run-as ${APP} cp /data/local/tmp/p.json files/progress.json`); await launch(); await sleep(2500); shot('gigacrab'); note('comes back with all 24 solved', /Gigacrab/.test(await page.locator('.home header p').textContent()));
   await page.locator('.card .btn').tap(); await sleep(400); await page.locator('button.moon').tap(); await page.waitForSelector('.sheet .result', { timeout: 60000 }); shot('last-one'); note('the last puzzle runs', true); await page.locator('.sheet footer .btn').last().tap(); await sleep(800);
