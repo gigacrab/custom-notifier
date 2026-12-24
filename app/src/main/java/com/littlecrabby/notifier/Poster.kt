@@ -109,7 +109,9 @@ object Poster {
             .setOnlyAlertOnce(!again)
             .setShowWhen(true).setWhen(live.since)
             .setLocalOnly(false)
-        if (quiet) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+        // A "quiet" group keeps Android from playing a sound. One that is already on screen keeps the group it has, so it does not fold shut.
+        val posted = manager(c).activeNotifications.firstOrNull { it.id == item.id }?.notification
+        if (quiet && (posted == null || posted.group != null)) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
         if (live.removeAt > 0) b.setTimeoutAfter((live.removeAt - now).coerceAtLeast(1000))
 
         if (item.timer == Timer.STOPWATCH) b.setUsesChronometer(true).setWhen(live.timerAt)

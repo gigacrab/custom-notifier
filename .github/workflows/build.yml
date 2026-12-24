@@ -74,7 +74,8 @@ jobs:
       - name: Try the app on it
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
-          adb root; sleep 4; adb wait-for-device
+          for i in 1 2 3 4 5 6; do adb root && break; sleep 6; done
+          sleep 4; adb wait-for-device
           cd ci && ln -s ../app.apk ../probe.apk . && OUT=../out python3 phone.py || true
       - if: always()
         uses: actions/upload-artifact@v4
