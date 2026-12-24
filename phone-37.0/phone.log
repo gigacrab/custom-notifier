@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a233 media_rw  54 2026-12-24 14:47 Shopping.md
--rw-rw---- 1 u0_a233 media_rw 398 2026-12-24 14:47 To-do.md]
+-rw-rw---- 1 u0_a227 media_rw  54 2026-12-24 14:59 Shopping.md
+-rw-rw---- 1 u0_a227 media_rw 398 2026-12-24 14:59 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -23,7 +23,25 @@ PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
 == edit_many: Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong
-   touch 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
+   touch 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
+   touch 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  edits by touch  [8 of 8 right, 1 crashes of the phone's own bar]
+   keys 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
+   keys 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': True, 'shown': True, 'saved': True}
+PASS  edits with a hardware keyboard  [8 of 8 right, 2 crashes of the phone's own bar]
+   touch 1 {'stopped': 'TypeError("\'NoneType\' object is not subscriptable")', 'shown': False, 'saved': False, 'crashed': None}
    touch 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
    touch 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
    touch 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
@@ -32,26 +50,51 @@ PASS  it has Edit, Snooze and Done
    touch 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
    touch 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
 FAIL  edits by touch  [0 of 8 right, 0 crashes of the phone's own bar]
-   keys 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   keys 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits with a hardware keyboard  [0 of 8 right, 0 crashes of the phone's own bar]
-   touch 1 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 2 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 3 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 4 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 5 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 6 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 7 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-   touch 8 {'stopped': "RuntimeError('not on screen: Edit')", 'shown': False, 'saved': False, 'crashed': None}
-FAIL  edits by touch  [0 of 8 right, 0 crashes of the phone's own bar]
+FAIL  the phone's own screens keep running  [: main
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: Process: com.android.systemui, PID: 1064
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
+12-24 15:02:09.427  1064  106]
+FAIL  the phone's own screens keep running  [: main
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: Process: com.android.systemui, PID: 5981
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
+12-24 15:05:41.931  5981  598]
+FAIL  the phone's own screens keep running  [: main
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: Process: com.android.systemui, PID: 7595
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.getRunAdvance(TextLine.java:1275)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.handleText(TextLine.java:1365)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.handleRun(TextLine.java:1644)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.measureRun(TextLine.java:883)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.text.TextLine.measure(TextLine.java:605)
+12-24 15:09:07.847  7595  759]
 
-7 of 10 checks passed
+9 of 13 checks passed
  - edits by touch 0 of 8 right, 0 crashes of the phone's own bar
- - edits with a hardware keyboard 0 of 8 right, 0 crashes of the phone's own bar
- - edits by touch 0 of 8 right, 0 crashes of the phone's own bar
+ - the phone's own screens keep running : main
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: Process: com.android.systemui, PID: 1064
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:02:09.427  1064  1064 E AndroidRuntime: 	at and
+ - the phone's own screens keep running : main
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: Process: com.android.systemui, PID: 5981
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:05:41.931  5981  5981 E AndroidRuntime: 	at and
+ - the phone's own screens keep running : main
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: Process: com.android.systemui, PID: 7595
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Invalid Context Range: 0, 34 must be in 0, 0
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at android.graphics.Paint.getRunCharacterAdvance(Paint.java:3695)
+12-24 15:09:07.847  7595  7595 E AndroidRuntime: 	at and
