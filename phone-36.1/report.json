@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 14:59 Shopping.md\n-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 14:59 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 15:19 Shopping.md\n-rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 15:19 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -35,18 +35,23 @@
   "detail": ""
  },
  {
-  "check": "edits by touch",
+  "check": "way 0",
   "ok": false,
-  "detail": "7 of 8 right, 0 crashes of the phone's own bar"
+  "detail": "6 of 7 right, 0 crashes of the phone's own bar"
  },
  {
-  "check": "edits with a hardware keyboard",
+  "check": "way 1",
   "ok": true,
-  "detail": "8 of 8 right, 0 crashes of the phone's own bar"
+  "detail": "7 of 7 right, 0 crashes of the phone's own bar"
  },
  {
-  "check": "edits by touch",
+  "check": "way 2",
+  "ok": true,
+  "detail": "7 of 7 right, 0 crashes of the phone's own bar"
+ },
+ {
+  "check": "way 3",
   "ok": false,
-  "detail": "7 of 8 right, 0 crashes of the phone's own bar"
+  "detail": "6 of 7 right, 0 crashes of the phone's own bar"
  }
 ]
