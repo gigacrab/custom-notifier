@@ -143,12 +143,15 @@ object Poster {
         }
         val short: CharSequence = if (item.checklist) progress(item) else body.toString().substringBefore('\n')
         val pinned = item.pin && canPin(c)
+        // Android 17's own notification bar crashes when one text box is used a second time. While editing, the
+        // notification has a different layout, so that Android has to make a new text box for every edit.
+        val renew = mode == Mode.EDIT && Build.VERSION.SDK_INT >= 37
 
         val b = Notification.Builder(c, channel(c, item))
             .setSmallIcon(Images.icon(c, item.icon))
             .setColor(Images.tone(c, item))
             .setContentTitle(title).setContentText(short)
-            .setStyle(Notification.BigTextStyle().bigText(body))
+            .setStyle(if (renew) null else Notification.BigTextStyle().bigText(body))
             .setContentIntent(edit(c, item.id))
             .setDeleteIntent(Inbox.of(c, Inbox.GONE, item.id))
             .setVisibility(if (item.lock) Notification.VISIBILITY_PUBLIC else Notification.VISIBILITY_SECRET)
@@ -169,12 +172,15 @@ object Poster {
         }
 
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
-        val trial = mode == Mode.EDIT && android.provider.Settings.Global.getInt(c.contentResolver, "cn_try", 0) == 4   // EXPERIMENT, to be removed
-        if (!trial && chat(c, item) && talk(c, b, item, title, lines, live.since)) {
-            // The icon is on the left.
+        if (chat(c, item) && talk(c, b, item, title, lines, live.since)) {
+            // The icon is on the left, except while editing on Android 17.
+            if (renew) {
+                b.setLargeIcon(Icon.createWithBitmap(Images.face(c, item, spare = false)))
+                b.setCustomContentView(card(c, item, title, short, 1)).setCustomHeadsUpContentView(card(c, item, title, short, 1)).setCustomBigContentView(card(c, item, title, body, 9))
+            }
         } else Images.load(c, item.picture).let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
-            if (item.bigPicture && picture != null && !pinned) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
+            if (item.bigPicture && picture != null && !pinned && !renew) b.setStyle(Notification.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Icon?).setSummaryText(body))
         }
 
         if (pinned) {
@@ -301,6 +307,7 @@ object Poster {
             if (most == 1) { val dp = c.resources.displayMetrics.density; v.setViewPadding(R.id.root, (12 * dp).toInt(), dp.toInt(), (12 * dp).toInt(), dp.toInt()) }   // folded, there is only just room for two lines
         } else v.setViewPadding(R.id.root, 0, 0, 0, 0)
         if (ink != 0) { v.setTextColor(R.id.title, ink); v.setTextColor(R.id.text, ink) }
+        else { v.setColorInt(R.id.title, "setTextColor", 0xFF1A1A1C.toInt(), 0xFFF4F4F6.toInt()); v.setColorInt(R.id.text, "setTextColor", 0xFF48484E.toInt(), 0xFFC6C6CC.toInt()) }   // by day, by night
         return v
     }
 
@@ -410,14 +417,9 @@ class Inbox : BroadcastReceiver() {
             SET_TITLE, SET_TEXT -> {
                 val words = RemoteInput.getResultsFromIntent(i)?.getCharSequence("words")?.toString()?.trim()
                 if (!words.isNullOrEmpty()) Store.change(c, id) { if (i.action == SET_TITLE) it.copy(title = words) else it.copy(text = words, live = it.live?.copy(ticks = emptySet())) }
+                show(c, id, Mode.NORMAL)
                 val pending = goAsync()
-                val hand = Handler(Looper.getMainLooper())
-                when (android.provider.Settings.Global.getInt(c.contentResolver, "cn_try", 0)) {   // EXPERIMENT, to be removed
-                    0, 4 -> { show(c, id, Mode.NORMAL); Poster.repeat(c, id) { pending.finish() } }
-                    1 -> { show(c, id, Mode.EDIT); hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1500) }
-                    2 -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 1000)
-                    else -> hand.postDelayed({ show(c, id, Mode.NORMAL); pending.finish() }, 2500)
-                }
+                Poster.repeat(c, id) { pending.finish() }
             }
             GONE -> {
                 val item = Store.item(c, id) ?: return

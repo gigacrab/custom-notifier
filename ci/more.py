@@ -81,7 +81,7 @@ def keyboard(limit=4):
                 time.sleep(.8); return k == 0
             time.sleep(.3)
         n = find(cls="EditText", wait=1)
-        if n: x, y = middle(n); sh(f"input tap {x} {y}")
+        if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.6); sh("input keyevent 123")   # and moves to the end of the text
     return None
 
 
@@ -126,26 +126,33 @@ def edit_in_bar():
     shade(False)
 
 
-def edit_rows():
-    """Edits the same notification three times in a row, with different ways of answering, and counts crashes of the phone's own bar"""
-    totals = {}
-    for turn in range(2):
-        for how in (0, 1, 2, 3, 4):
-            sh(f"settings put global cn_try {how}")
-            now = "Locker 14 before 20:00"
-            try:
-                shade(False); make(f"Try {how}{turn}", now); tap(text="Send now", cls="Button"); time.sleep(2.5)
-                for k in range(3):
-                    r = edit_once(now, now + " again")
-                    totals.setdefault(how, []).append(r); print(f"   way {how}, edit {k + 1}:", r, flush=True)
-                    if r["saved"]: now += " again"
-                shade(False); front(); n = find(text="Done", cls="Button", wait=3)
-                if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.8)
-            except Exception as e:
-                print(f"   way {how} stopped:", repr(e)[:200], flush=True); shot("rows-stopped")
-    for how, rows in totals.items():
-        note(f"way {how}", all(r["shown"] and r["saved"] and not r["crashed"] for r in rows),
-             f"{sum(bool(r['shown'] and r['saved']) for r in rows)} of {len(rows)} right, {sum(bool(r['crashed']) for r in rows)} crashes of the phone's own bar")
+def edit_kinds():
+    """Edits each kind of notification several times in a row, which used to crash Android 17's own bar"""
+    def kind(name, prepare):
+        now = "Locker 14 before 20:00"; rows = []
+        shade(False); make(name, now); prepare(); tap(text="Send now", cls="Button"); time.sleep(2.5)
+        for k in range(3):
+            r = edit_once(now, now + " again"); rows.append(r); print("  ", name, k + 1, r, flush=True)
+            if k == 0: shade(); tap(text="Edit"); time.sleep(1.5); shot("edit-look-" + name.split()[0].lower()); tap(text="Cancel"); time.sleep(1.2)
+            if r["saved"]: now += " again"
+        shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1); keyboard(); touch("new title"); pid = interface()
+        x, y = middle(find(desc="Send", wait=4)); sh(f"input tap {x} {y}"); time.sleep(3.5)
+        note(f"{name}: edited four times in a row", all(r["shown"] and r["saved"] and not r["crashed"] for r in rows) and interface() == pid and "(New title)" in " ".join(records().values()),
+             f"{sum(bool(r['shown'] and r['saved']) for r in rows)} of 3 texts right, {sum(bool(r['crashed']) for r in rows) + (interface() != pid)} crashes of the phone's own bar")
+        shade(False); front(); n = find(text="Done", cls="Button", wait=3)
+        if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(.8)
+
+    def colour(): seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint")
+    def pin(): seek(text="Pin to the Now Bar"); tap(text="Pin to the Now Bar")
+    for name, prepare in (("Chat one", lambda: None), ("Pinned one", pin), ("Coloured one", colour)):
+        try: kind(name, prepare)
+        except Exception as e: shot("kind-stopped"); note(f"{name}: edited four times in a row", False, repr(e)[:200])
+    front(); tap(desc="Settings"); seek(text="My icon instead of the app’s logo"); tap(text="My icon instead of the app’s logo"); tap(desc="Notifications")
+    try: kind("Logo one", lambda: None)
+    except Exception as e: shot("kind-stopped"); note("Logo one: edited four times in a row", False, repr(e)[:200])
+    front(); tap(desc="Settings"); seek(text="My icon instead of the app’s logo"); tap(text="My icon instead of the app’s logo"); tap(desc="Notifications")
+    sh("cmd uimode night yes"); time.sleep(2); make("Dark one", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2.5); shade(); shot("dark-normal"); tap(text="Edit"); time.sleep(1.5); shot("dark-edit")
+    sh("cmd uimode night no"); shade(False)
 
 
 def snooze_and_done():
@@ -413,4 +420,4 @@ def access_lost():
 
 
 MORE = [editor, edit_in_bar, snooze_and_done, leaving, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, themes, schedule, restart]
-EXTRA = [edit_rows]   # only when asked for by name
+EXTRA = [edit_kinds]   # only when asked for by name
