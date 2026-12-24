@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 16:12 Shopping.md\n-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 16:12 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a209 media_rw  54 2026-12-24 16:29 Shopping.md\n-rw-rw---- 1 u0_a209 media_rw 398 2026-12-24 16:29 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -36,18 +36,18 @@
  },
  {
   "check": "Chat one: edited four times in a row",
-  "ok": false,
-  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
  },
  {
   "check": "Pinned one: edited four times in a row",
-  "ok": false,
-  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
  },
  {
   "check": "Coloured one: edited four times in a row",
-  "ok": false,
-  "detail": "0 of 3 texts right, 0 crashes of the phone's own bar"
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
  },
  {
   "check": "Logo one: edited four times in a row",
