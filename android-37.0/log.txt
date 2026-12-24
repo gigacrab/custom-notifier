@@ -1,5 +1,13 @@
 
 == install and open
+load 39.19
+load 44.93
+load 34.06
+load 22.72
+load 14.97
+load 9.86
+load 6.72
+load 4.49
 17
 37
 Current WebView Update Service state
@@ -7,107 +15,3 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-PASS  opens  [5587 ms]
-{"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE2A.260420.051.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.218 Mobile Safari/537.36","title":69,"nav":31.5714111328125,"fonts":6,"offline":"object"}
-PASS  leaves room for the status and navigation bars  [55px 24px]
-beach map: 5 pictures a second, 5 frame callbacks, longest gap 450 ms
-PASS  fills the screen  [411 x 891]
-PASS  can't reach the internet  [Failed to fetch]
-
-== first puzzle, by touch
-FAIL  first puzzle, by touch: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.sheet footer .btn') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:43:116
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:1]
-
-== the back gesture
-FAIL  closes the sheet
-PASS  leaves the puzzle
-PASS  leaves settings
-Failed to write while dumping service activity: Broken pipe
-FAIL  then goes to the home screen  [topResumedActivity=ActivityRecord{83015232 u0 com.littlecrabby.sidestep/.MainActivity t9}]
-PASS  comes back to the same place
-
-== closed and opened again
-cat: files/progress.json: No such file or directory
-FAIL  closed and opened again: ran to the end  [TypeError: Cannot read properties of null (reading 'solved')
-    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:52:248
-    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:51:1]
-
-== typing with the keyboard
-PASS  the keyboard doesn't cover the button  [{"h":555,"btn":540.0476379394531,"area":226.61904907226562}]
-PASS  typed text becomes a program  [4]
-FAIL  typing with the keyboard: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.names button').filter({ hasText: /^rakko$/ }) to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:58:195
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:1]
-
-== all the other puzzles
-FAIL  all the other puzzles: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.opkey b').filter({ hasText: /^addi$/ }) to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at add (/home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:1462:57)
-    at async enter (/home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:1483:44)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:388
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:60:1]
-
-== saving the test pack
-FAIL  saving the test pack: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.card nav button').nth(3) to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:71:49
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:76)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:7]
-
-== turned sideways, big text, day colours
-PASS  turning the phone keeps everything
-FAIL  turned sideways, big text, day colours: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.card .btn') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:78:367
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1]
-
-== free play
-FAIL  free play: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.icon[aria-label="Programs"]') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:20:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:186
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:70)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1]
-
-== five thousand random touches
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-PASS  nothing breaks  [5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250]
-PASS  no errors on the page
-PASS  the page still answers
-
-== the real app, as it will be installed
-Performing Streamed Install
-Success
-PASS  opens
-Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{115851365 u0 com.littlecrabby.sidestep/.MainActivity t11}]
-PASS  can't be debugged
-
-17 of 26 checks passed
