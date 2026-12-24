@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 11:41 Shopping.md\n-rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 11:41 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 12:08 Shopping.md\n-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 12:08 To-do.md"
  },
  {
   "check": "only the four agreed permissions",

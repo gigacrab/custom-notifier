@@ -7,8 +7,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a207 media_rw  54 2026-12-24 11:41 Shopping.md
--rw-rw---- 1 u0_a207 media_rw 398 2026-12-24 11:41 To-do.md]
+-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 12:08 Shopping.md
+-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 12:08 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 Performing Streamed Install
 Success
@@ -19,31 +19,32 @@ Success
 --- obsidian-start: []
 pressed Use my existing vault
 --- obsidian-1: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+pressed On this device
+--- obsidian-2: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[84,708][997,840]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Choose folder', '[84,1249][997,1367]')]
+pressed On this device
+--- obsidian-3: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[84,708][997,840]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Choose folder', '[84,1249][997,1367]')]
+pressed Choose folder
+--- obsidian-4: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
+pressed Documents
+--- obsidian-5: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
 pressed Vault
---- obsidian-2: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-3: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-4: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-5: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-6: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-7: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-8: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
-pressed Vault
---- obsidian-9: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+--- obsidian-6: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][758,396]'), ('Vault', '[821,270][970,396]'), ('Files in Vault', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Vault', '[42,171][165,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Preview the file Other.md', '[403,565][529,691]'), ('Other.md', '[196,1051][347,1102]'), ('13 B', '[196,1102][260,1145]'), ('12:08\u202fPM', '[271,1102][407,1145]'), ('Preview the file Shopping.md', '[890,565][1016,691]'), ('Shopping.md', '[683,1051][901,1102]'), ('54 B', '[683,1102][747,1145]'), ('12:08\u202fPM', '[758,1102][894,1145]'), ('Preview the file To-do.md', '[403,1188][529,1314]'), ('To-do.md', '[196,1674][353,1725]'), ('398 B', '[196,1725][278,1768]'), ('12:08\u202fPM', '[289,1725][425,1768]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
+pressed Documents
+--- obsidian-7: [('sdk_gphone64_x86_64', '[0,270][464,396]'), ('Documents', '[527,270][779,396]'), ('Files in Documents', '[63,396][890,554]'), ('List view', '[890,412][1017,538]'), ('Documents', '[42,171][313,242]'), ('New folder', '[700,144][827,270]'), ('Sort by...', '[827,144][954,270]'), ('More options', '[954,144][1080,270]'), ('Vault', '[188,603][273,654]'), ('USE THIS FOLDER', '[37,2151][1043,2277]')]
+pressed USE THIS FOLDER
+--- obsidian-8: [('Allow Obsidian to access files in Documents?', '[154,1033][926,1151]'), ('This will let Obsidian access current and future content sto', '[91,1172][989,1266]'), ('CANCEL', '[570,1303][769,1429]'), ('ALLOW', '[790,1303][968,1429]')]
+pressed ALLOW
+--- obsidian-9: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
+--- obsidian-10: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
 Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
 Status: ok
 LaunchState: UNKNOWN (0)
 Activity: md.obsidian/.MainActivity
 TotalTime: 0
-WaitTime: 5
+WaitTime: 6
 Complete
---- path-open: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+--- path-open: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
 FAIL  path-open  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
 Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
@@ -51,25 +52,25 @@ Status: ok
 LaunchState: UNKNOWN (0)
 Activity: md.obsidian/.MainActivity
 TotalTime: 0
-WaitTime: 5
+WaitTime: 4
 Complete
---- path-switch: [('Obsidian', '[0,0][1080,2340]'), ('Back', '[42,189][160,307]'), ('Where is your vault located?', '[84,393][997,480]'), ('Obsidian Sync', '[191,577][462,630]'), ('On this device', '[191,745][462,798]'), ('iCloud', '[191,916][315,968]'), ('Other', '[191,1086][299,1139]'), ('1.16.2', '[105,2189][976,2236]'), ('Connect to Obsidian Sync', '[84,1249][997,1367]')]
+--- path-switch: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]'), ('New tab - Obsidian', '[0,0][1080,2340]'), ('New tab', '[147,194][304,262]'), ('New note', '[294,981][787,1102]'), ('New base', '[294,1120][787,1239]'), ('New canvas', '[294,1257][787,1378]'), ('Go to file', '[294,1393][787,1514]')]
 FAIL  path-switch  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FTo-do.md]
 Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
 Status: ok
 LaunchState: COLD
 Activity: md.obsidian/.MainActivity
-TotalTime: 2014
-WaitTime: 2021
+TotalTime: 1322
+WaitTime: 1346
 Complete
---- path-closed: []
+--- path-closed: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]')]
 FAIL  path-closed  [obsidian://open?path=%2Fstorage%2Femulated%2F0%2FDocuments%2FVault%2FOther.md]
 Starting: Intent { act=android.intent.action.VIEW dat=obsidian://open/... }
 Status: ok
 LaunchState: COLD
 Activity: md.obsidian/.MainActivity
-TotalTime: 973
-WaitTime: 1001
+TotalTime: 1743
+WaitTime: 1795
 Complete
---- name-closed: []
+--- name-closed: [('Expand left sidebar', '[11,165][137,291]'), ('More options', '[817,165][943,291]'), ('Expand right sidebar', '[943,165][1069,291]'), ('Show tab overview', '[63,2088][189,2214]'), ('1', '[117,2133][135,2170]'), ('Open quick switcher', '[189,2088][315,2214]'), ('New note', '[891,2078][1038,2225]')]
 FAIL  name-closed  [obsidian://open?vault=Vault&file=To-do]
