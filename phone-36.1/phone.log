@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a203 media_rw  54 2026-12-24 14:47 Shopping.md
--rw-rw---- 1 u0_a203 media_rw 398 2026-12-24 14:47 To-do.md]
+-rw-rw---- 1 u0_a199 media_rw  54 2026-12-24 14:59 Shopping.md
+-rw-rw---- 1 u0_a199 media_rw 398 2026-12-24 14:59 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -23,24 +23,35 @@ PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
 == edit_many: Edits it many times, by touch and with a hardware keyboard, and counts what goes wrong
+   the bar is not being read, try 1
    touch 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    touch 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    touch 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    touch 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   touch 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 5 {'offered': True, 'keyboard': True, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
    touch 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    touch 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-FAIL  edit_many ran to the end  [RuntimeError('not on screen: Send now')]
-Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
-    f()
-    ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 131, in edit_many
-    make("Pick up parcel", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2); now = "Locker 14 before 20:00"
-                                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Send now
+   touch 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  edits by touch  [7 of 8 right, 0 crashes of the phone's own bar]
+   keys 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 5 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   keys 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  edits with a hardware keyboard  [8 of 8 right, 0 crashes of the phone's own bar]
+   touch 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 4 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 5 {'offered': True, 'keyboard': True, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   touch 6 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 7 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   touch 8 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  edits by touch  [7 of 8 right, 0 crashes of the phone's own bar]
 
-7 of 8 checks passed
- - edit_many ran to the end RuntimeError('not on screen: Send now')
+8 of 10 checks passed
+ - edits by touch 7 of 8 right, 0 crashes of the phone's own bar
+ - edits by touch 7 of 8 right, 0 crashes of the phone's own bar
