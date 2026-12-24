@@ -59,14 +59,16 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.android }};google_apis;x86_64"
           yes | $T/sdkmanager --licenses > /dev/null 2>&1 || true
           $T/sdkmanager "$I" emulator platform-tools > /dev/null
           echo no | $T/avdmanager create avd -n phone -k "$I" -d pixel_7_pro
-          D=$(find ~ -name 'phone.avd' -maxdepth 5 | head -1)
+          D=$ANDROID_AVD_HOME/phone.avd
           sed -i '/hw.lcd/d; /hw.ramSize/d; /hw.keyboard/d; /disk.dataPartition/d' $D/config.ini
           printf 'hw.lcd.width=1080\nhw.lcd.height=2340\nhw.lcd.density=420\nhw.ramSize=4096\nhw.keyboard=yes\ndisk.dataPartition.size=6G\n' >> $D/config.ini
           nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none > emulator.log 2>&1 &
+          sleep 10; grep -E "ERROR|FATAL" emulator.log && exit 1
           timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done; sleep 15; getprop ro.build.version.release'
       - name: Try the app on it
         run: |
