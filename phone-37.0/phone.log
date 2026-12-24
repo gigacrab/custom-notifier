@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a226 media_rw  54 2026-12-24 12:08 Shopping.md
--rw-rw---- 1 u0_a226 media_rw 398 2026-12-24 12:08 To-do.md]
+-rw-rw---- 1 u0_a216 media_rw  54 2026-12-24 12:31 Shopping.md
+-rw-rw---- 1 u0_a216 media_rw 398 2026-12-24 12:31 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -21,7 +21,7 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a234/1: 2cf7571 com.littlecrabby.notifier/.WatchJob
+jobs:   JOB #u0a234/1: 9b8ff3b com.littlecrabby.notifier/.WatchJob
     u0a234 tag=*job*r/com.littlecrabby.notifier/.WatchJob
     Source: uid=u0a234 user=0 pkg=com.littlecrabby.notifier
     JobInfo:
@@ -43,32 +43,33 @@ jobs:   JOB #u0a234/1: 2cf7571 com.littlecrabby.notifier/.WatchJob
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -44s42ms = FLEXIBILITY [0x200000]
-      -44s42ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -44s36ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -44s36ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -44s88ms = FLEXIBILITY [0x200000]
+      -44s88ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -44s88ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -44s88ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
     Uid: active
     Tracking: CONTENT QUOTA
     Implicit constraints:
 
-PASS  refresh, sync 1  [562 ms, app was closed]
-PASS  refresh, sync 2  [572 ms, app was closed]
-PASS  refresh, sync 3  [555 ms, app was closed]
-PASS  refresh, sync 4  [570 ms, app was closed]
-PASS  refresh, sync 5  [554 ms, app was closed]
-PASS  refresh, sync 6  [585 ms, app was closed]
-PASS  refresh, noscan 1  [561 ms, app was closed]
-PASS  refresh, noscan 2  [567 ms, app was closed]
-PASS  refresh, noscan 3  [563 ms, app was closed]
-PASS  refresh, edit 1  [9270 ms, app was closed]
-PASS  refresh, edit 2  [45327 ms, app was closed]
-refresh times: {'sync': [562, 572, 555, 570, 554, 585], 'noscan': [561, 567, 563], 'edit': [9270, 45327]}
+PASS  refresh, sync 1  [608 ms, app was closed]
+PASS  refresh, sync 2  [568 ms, app was closed]
+PASS  refresh, sync 3  [568 ms, app was closed]
+PASS  refresh, sync 4  [578 ms, app was closed]
+PASS  refresh, sync 5  [579 ms, app was closed]
+PASS  refresh, sync 6  [566 ms, app was closed]
+PASS  refresh, noscan 1  [557 ms, app was closed]
+PASS  refresh, noscan 2  [568 ms, app was closed]
+PASS  refresh, noscan 3  [571 ms, app was closed]
+PASS  refresh, edit 1  [17973 ms, app was closed]
+PASS  refresh, edit 2  [45035 ms, app was closed]
+refresh times: {'sync': [608, 568, 568, 578, 579, 566], 'noscan': [557, 568, 571], 'edit': [17973, 45035]}
 
 == asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [2982 ms after waking]
+PASS  refresh after waking  [3028 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
+PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
 PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
 PASS  it has Edit, Snooze and Done
 
@@ -102,20 +103,20 @@ PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTE
 
 == countdown: Sends a notification with a countdown
 PASS  the notification counts down
-PASS  it says when time is up  [about 56.6 s late]
+PASS  it says when time is up  [about 26.4 s late]
 
 == own_icon: Uses a picture from the phone as the icon
 PASS  the own icon is used
 
 == backup: Exports everything and imports it again
 PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
-PASS  it holds the notifications and the own icon  [10637]
+PASS  it holds the notifications and the own icon  [10573]
 FAIL  backup ran to the end  [RuntimeError('not on screen: Notifications')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 152, in backup
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 153, in backup
     tap(desc="Notifications"); time.sleep(1); shot("front-imported")
     ~~~^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
@@ -135,16 +136,17 @@ PASS  a missing note keeps its last copy and says so
 
 == schedule: Schedules a notification and moves the clock to that time
 PASS  the next times are shown
-PASS  an exact alarm is set  [    RTC_WAKEUP #6: Alarm{14c8d7b type 0 origWhen 1798117200000 whenElapsed 1038921 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 13:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+1m7s]
-PASS  the app knows the next time  [[1798117200000]]
-PASS  it arrives at the planned time, with the app closed  [1008 ms after the minute]
-PASS  the next day is planned  [[1798203600000]]
+PASS  an exact alarm is set  [    RTC_WAKEUP #14: Alarm{be3ee35 type 0 origWhen 1798120800000 whenElapsed 3272833 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 14:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+38m]
+PASS  the app knows the next time  [[1798120800000]]
+PASS  it arrives at the planned time, with the app closed  [1012 ms after the minute]
+PASS  the next day is planned  [[1798207200000]]
 
 == restart: Restarts the phone
-PASS  notifications come back after a restart  [[0, 3, 4, 5, 7, 8, 9] -> [0, 3, 4, 5, 7, 8, 9]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #12: Alarm{afd80f0 type 0 origWhen 1798116749837 whenElapsed 1700489 com.littlecrabby.notifier}
-    RTC_WAKEUP #16: Alarm{c2f72b4 type 0 origWhen 1798117200000 whenElapsed 2150651 com.l]
+FAIL  notifications come back after a restart  [[0, 3, 4, 5, 7, 8, 9] -> [3, 4, 5, 7, 8, 9]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #11: Alarm{330b45d type 0 origWhen 1798118143407 whenElapsed 1719260 com.littlecrabby.notifier}
+    RTC_WAKEUP #17: Alarm{d2c6ecd type 0 origWhen 1798120800000 whenElapsed 4375853 com.l]
 PASS  the note is watched again after a restart
 
-54 of 55 checks passed
+54 of 56 checks passed
  - backup ran to the end RuntimeError('not on screen: Notifications')
+ - notifications come back after a restart [0, 3, 4, 5, 7, 8, 9] -> [3, 4, 5, 7, 8, 9]
