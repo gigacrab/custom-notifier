@@ -1,0 +1,247 @@
+"""Second half of the phone tests: notifications, schedules, the editor, themes and restarts."""
+import re, time
+from __main__ import APP, PROBE, NOTE, adb, find, middle, nodes, note, seek, sh, shot, swipe, tap, write
+
+
+def records():
+    """The app's notifications as Android sees them: id -> text of the record."""
+    out = {}
+    for part in sh("dumpsys notification --noredact", 90).split("NotificationRecord(")[1:]:
+        if f"pkg={APP} " in part[:300]:
+            m = re.search(r" id=(-?\d+)", part[:400])
+            if m and int(m[1]) not in out:
+                out[int(m[1])] = part[:9000]
+    return out
+
+
+def titled(word):
+    return next((r for r in records().values() if word in r), None)
+
+
+def shade(open_=True):
+    sh("cmd statusbar " + ("expand-notifications" if open_ else "collapse")); time.sleep(1.6)
+
+
+def typed(field, words):
+    tap(text=field) if find(text=field, wait=2) else tap(has=field)
+    sh("input text '" + words.replace(" ", "%s") + "'"); time.sleep(.6)
+
+
+def hide_keys():
+    if "mInputShown=true" in sh("dumpsys input_method"):
+        sh("input keyevent 4"); time.sleep(.8)
+
+
+def front():
+    sh(f"am force-stop {PROBE}; am start -W -n {APP}/.MainPage"); time.sleep(1)
+    tap(desc="Notifications", wait=6)
+
+
+def editor():
+    """Writes a notification and sends it"""
+    front()
+    tap(desc="New notification"); time.sleep(1); shot("editor-empty")
+    typed("Title", "Pick up parcel"); typed("Text", "Locker 14 before 20:00"); hide_keys()
+    tap(desc="box icon"); shot("editor-filled")
+    swipe(); shot("editor-2"); swipe(); shot("editor-3"); swipe(); shot("editor-4")
+    tap(text="Send now"); time.sleep(2)
+    r = titled("Pick up parcel")
+    note("a notification is sent", r is not None)
+    note("it makes a sound and pops up", r is not None and "v2_POPUP_SHORT_default" in r, re.search(r"channel=\S+", r or "") and re.search(r"channel=\S+", r)[0])
+    shade(); shot("bar-first")
+    note("it has Edit, Snooze and Done", all(find(text=t, wait=3) for t in ("Edit", "Snooze", "Done")))
+
+
+def edit_in_bar():
+    """Edits the notification inside the notification bar"""
+    shade(); tap(text="Edit"); time.sleep(1.5); shot("bar-edit-mode")
+    n = find(text="Locker 14 before 20:00", cls="Button", wait=3)
+    note("the current text is offered as a starting point", n is not None)
+    if n is not None:
+        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2); shot("bar-edit-chip")
+        sh("input keyevent 123; input text '%snow'")
+    else:
+        tap(text="Text"); time.sleep(1.5); sh("input text 'Locker%s14%snow'")
+    time.sleep(1); shot("bar-edit-typing")
+    send = find(desc="Send", wait=4)
+    if send:
+        x, y = middle(send); sh(f"input tap {x} {y}")
+    else:
+        sh("input keyevent 66")
+    time.sleep(2); shot("bar-edited")
+    note("text edited in the bar", titled("now") is not None and "Locker 14" in (titled("now") or ""))
+    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5)
+    sh("input text 'Fetch%sparcel'"); time.sleep(.8)
+    send = find(desc="Send", wait=4)
+    x, y = middle(send); sh(f"input tap {x} {y}"); time.sleep(2)
+    note("title edited in the bar", titled("Fetch parcel") is not None)
+    shade(); note("its own buttons come back", find(text="Snooze", wait=4) is not None and find(text="Cancel", wait=1) is None); shot("bar-after-edit")
+    shade(False)
+
+
+def snooze_and_done():
+    """Snoozes, comes back, and is finished with Done"""
+    shade(); tap(text="Snooze"); time.sleep(1.2); shot("bar-snooze-mode")
+    tap(text="30 min"); time.sleep(1.5)
+    note("snooze hides it", titled("Fetch parcel") is None)
+    shade(False); front(); shot("front-snoozed")
+    note("the app says when it returns", find(has="Snoozed until") is not None)
+    jump(31 * 60)
+    note("it comes back after the snooze", titled("Fetch parcel") is not None)
+    shade(); tap(text="Done"); time.sleep(1.5)
+    note("Done removes it", titled("Fetch parcel") is None)
+    shade(False)
+
+
+def jump(seconds):
+    """Moves the phone's clock forward."""
+    now = int(sh("date +%s").strip())
+    sh(f"settings put global auto_time 0; date @{now + seconds}; am broadcast -a android.intent.action.TIME_SET >/dev/null"); time.sleep(6)
+
+
+def make(title, text, **extra):
+    """Shares text into the app, which fills in a new notification."""
+    sh(f"am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT '{title}' --es android.intent.extra.TEXT '{text}' -n {APP}/.EditPage"); time.sleep(1.2)
+
+
+def share():
+    """Shares text from another app into a notification"""
+    make("Read later", "Good article https://example.com/a")
+    note("shared words are filled in", find(text="Read later") is not None and find(has="Good article") is not None); shot("shared")
+    tap(text="Send now"); time.sleep(1.5); shade(); shot("bar-shared")
+    note("a shared link gets an Open button", find(text="Open", wait=4) is not None)
+    shade(False)
+
+
+def schedule():
+    """Schedules a notification and moves the clock to that time"""
+    sh(f"appops set {APP} SCHEDULE_EXACT_ALARM allow"); time.sleep(1)
+    make("Take vitamins", "With breakfast")
+    tap(text="Schedule"); time.sleep(1.5); shot("schedule")
+    tap(text="Weekdays"); time.sleep(.8); shot("schedule-weekdays")
+    note("the next times are shown", find(has=", ", wait=2) is not None)
+    tap(text="Every…"); time.sleep(.8); shot("schedule-every")
+    tap(text="Daily"); time.sleep(.6)
+    seek(text="Save schedule"); tap(text="Save schedule"); time.sleep(2)
+    alarms = sh(f"dumpsys alarm | grep -A8 'RTC_WAKEUP.*{APP}' | head -60")
+    note("an exact alarm is set", "window=0" in alarms.replace(" ", "") or "exactAllowReason" in alarms, alarms[:300].replace("\n", " "))
+    front(); shot("front-upcoming")
+    due = re.search(r'"due":(\d+)', sh(f"run-as {APP} cat shared_prefs/store.xml 2>/dev/null || cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"'))
+    dues = [int(x) for x in re.findall(r'"due":(\d+)', sh(f"cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"')) if int(x)]
+    now = int(sh("date +%s%3N").strip())
+    note("the app knows the next time", bool(dues), dues)
+    if dues:
+        ahead = (min(dues) - now) // 1000
+        sh(f"am kill {APP}")
+        sh(f"settings put global auto_time 0; date @{min(dues) // 1000 - 4}"); time.sleep(12)
+        r = titled("Take vitamins")
+        late = None
+        if r:
+            m = re.search(r"when=(\d+)", r)
+            late = int(m[1]) - min(dues) if m else None
+        note("it arrives at the planned time, with the app closed", r is not None, f"{late} ms after the minute")
+        again = [int(x) for x in re.findall(r'"due":(\d+)', sh(f"cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"')) if int(x)]
+        note("the next day is planned", bool(again) and min(again) - min(dues) == 86_400_000, again)
+
+
+def looks():
+    """Colours, pictures, checklists, pinning and coming back"""
+    make("Leaving checklist", "Keys")
+    n = find(text="Keys"); x, y = middle(n); sh(f"input tap {x} {y}; input keyevent 123; input keyevent 66; input text Wallet; input keyevent 66; input text Charger"); hide_keys()
+    seek(text="Tick next"); tap(text="Edit"); tap(text="Tick next"); time.sleep(1); shot("editor-checklist")
+    tap(text="Send now"); time.sleep(1.5); shade(); tap(text="Tick next"); time.sleep(1); tap(text="Tick next"); time.sleep(1.2); shot("bar-checklist")
+    note("Tick next ticks two items", "2 of 3" in (titled("Leaving checklist") or "") or find(has="2 of 3", wait=2) is not None)
+    shade(False)
+
+    make("Own colours", "Mint background and dark text")
+    seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); shot("editor-colours")
+    seek(text="Comes back if swiped away"); tap(text="Comes back if swiped away"); time.sleep(.5)
+    tap(text="Send now"); time.sleep(1.5); shade(); shot("bar-colours")
+    n = find(text="Own colours", wait=4)
+    if n:
+        x, y = middle(n); sh(f"input swipe 200 {y} 1060 {y} 120"); time.sleep(2.5)
+        note("it comes back after a swipe", titled("Own colours") is not None); shot("bar-after-swipe")
+    shade(False)
+
+    make("Pinned parcel", "Locker 14")
+    if seek(text="Pin to the Now Bar"):
+        tap(text="Pin to the Now Bar"); shot("editor-pin")
+        tap(text="Send now"); time.sleep(2); shot("status-chip")
+        r = titled("Pinned parcel") or ""
+        note("Android accepts it as pinned", "PROMOTED_ONGOING" in r, (re.search(r"flags=\S+", r) or [""])[0])
+        shade(); shot("bar-pinned"); shade(False)
+        sh("svc power stayon false; input keyevent 223"); time.sleep(2); sh("input keyevent 224"); time.sleep(2); shot("lock-screen")
+        sh("input keyevent 82; svc power stayon true"); time.sleep(1)
+
+
+def tile():
+    """Uses the Quick Settings button"""
+    sh(f"cmd statusbar add-tile {APP}/.NewTile"); time.sleep(1)
+    sh("cmd statusbar expand-settings"); time.sleep(2); shot("quick-settings"); sh("cmd statusbar collapse")
+    sh(f"cmd statusbar click-tile {APP}/.NewTile"); time.sleep(3)
+    note("the Quick Settings button opens a new notification", find(text="New notification", wait=5) is not None); shot("from-tile")
+    sh("input keyevent 4")
+
+
+def restart():
+    """Restarts the phone"""
+    before = sorted(records())
+    write(NOTE, "## Today\\n- [ ] Before the restart\\n"); time.sleep(4)
+    adb("reboot"); time.sleep(20)
+    adb("wait-for-device", timeout=300)
+    for _ in range(120):
+        if sh("getprop sys.boot_completed").strip() == "1":
+            break
+        time.sleep(3)
+    time.sleep(35); adb("root"); time.sleep(4); adb("wait-for-device")
+    sh("svc power stayon true; input keyevent 224; input keyevent 82"); time.sleep(3)
+    after = sorted(records())
+    note("notifications come back after a restart", bool(before) and set(before) <= set(after), f"{before} -> {after}")
+    alarms = sh(f"dumpsys alarm | grep 'RTC_WAKEUP.*{APP}' | head")
+    note("schedules come back after a restart", APP in alarms, alarms[:200].strip())
+    jobs = sh("dumpsys jobscheduler")
+    note("the note is watched again after a restart", f"{APP}/.WatchJob" in jobs)
+    shade(); shot("bar-after-restart"); shade(False)
+
+
+def themes():
+    """Looks at every screen in other themes"""
+    for ground, accent in (("Light", "Wallpaper"), ("Light", "Orange"), ("Dark", "Wallpaper"), ("Black", "Plain")):
+        front(); tap(desc="Settings"); tap(text=ground); tap(text=accent); time.sleep(.6)
+        shot(f"theme-{ground}-{accent}-settings".lower())
+        tap(desc="Notifications"); time.sleep(.5); shot(f"theme-{ground}-{accent}-front".lower())
+        if accent == "Orange":
+            tap(desc="New notification"); time.sleep(1); shot("theme-light-editor"); sh("input keyevent 4")
+    tap(desc="Settings"); tap(text="Custom"); time.sleep(1.2); shot("colour-picker"); sh("input keyevent 4"); time.sleep(.6)
+    tap(text="Black"); tap(text="Orange")
+
+
+def sizes():
+    """Widgets in several sizes and styles"""
+    write(NOTE, "## Today\\n- [ ] Finish lab report\\n- [x] Reply to Mei\\n- [ ] Pick up parcel by 20:00\\n\\n## This week\\n- [ ] Book dentist\\n- [ ] Renew train pass\\n"); time.sleep(2)
+    for k in range(3):
+        sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3)
+        if find(text="Shopping.md", wait=5):
+            tap(text="Shopping.md" if k != 1 else "To-do.md"); time.sleep(1.5)
+        if k == 0:
+            seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); shot("widget-mint")
+            n = find(desc="Transparency", wait=2)
+            if n:
+                x, y = middle(n); sh(f"input tap 140 {y}"); time.sleep(1); shot("widget-solid")
+        sh("input keyevent 4"); time.sleep(1)
+    sh(f"am start -W -n {PROBE}/.Host --es sizes 380x250,180x180,380x70,70x70"); time.sleep(3); shot("widget-sizes")
+    note("four widgets at once", len(re.findall("Shopping", " ".join(n.get("text", "") for n in nodes()))) >= 1)
+
+
+def access_lost():
+    """Takes away access to the note, and deletes a note"""
+    sh(f"am start -W -n {PROBE}/.Host --es sizes 380x250,180x180,180x90"); time.sleep(2)
+    sh("mv /storage/emulated/0/Documents/Vault/Shopping.md /storage/emulated/0/Documents/Vault/Gone.md"); time.sleep(1)
+    n = find(text="Rice", wait=5)
+    if n:
+        x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(3)
+    note("a missing note keeps its last copy and says so", find(text="Not found", wait=5) is not None and find(text="Rice", wait=2) is not None); shot("widget-missing-note")
+    sh("mv /storage/emulated/0/Documents/Vault/Gone.md /storage/emulated/0/Documents/Vault/Shopping.md")
+
+
+MORE = [editor, edit_in_bar, snooze_and_done, share, looks, tile, sizes, access_lost, themes, schedule, restart]

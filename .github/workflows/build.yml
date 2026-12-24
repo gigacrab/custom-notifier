@@ -72,7 +72,7 @@ jobs:
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           adb root; sleep 4; adb wait-for-device
-          python3 ci/phone.py || true
+          cd ci && ln -s ../app.apk ../probe.apk . && OUT=../out python3 phone.py || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -80,3 +80,20 @@ jobs:
           path: |
             out
             emulator.log
+
+  # Screenshots and the built app go to a temporary branch, where they are easy to look at.
+  results:
+    needs: [build, phone]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: r
+      - run: |
+          cd r && git init -q -b v2-results
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -q -m "Test results for ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v2-results
