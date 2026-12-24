@@ -19,7 +19,7 @@ let page, web, device, dens = 2.625, quick = false;
 const finger = async (x, y) => { if (!quick) return send(`input tap ${Math.round(x * dens)} ${Math.round(y * dens)}`); const k = 1080 / 411.43, at = [Math.round(x * k), Math.round(y * k)]; adb('emu', 'event', 'mouse', ...at, 0, 1); await sleep(30); adb('emu', 'event', 'mouse', ...at, 0, 0); };
 async function tryQuick(p) {
   await p.evaluate(() => { window.felt = []; addEventListener('pointerdown', (e) => window.felt.push([Math.round(e.clientX), Math.round(e.clientY), e.pointerType]), true); });
-  quick = true; let felt = []; try { await finger(200, 300); await sleep(700); felt = await p.evaluate(() => window.felt); } catch (e) { console.log(String(e).slice(0, 200)); } quick = felt.length === 1 && Math.abs(felt[0][0] - 200) < 3 && Math.abs(felt[0][1] - 300) < 3 && felt[0][2] === 'touch'; console.log(`the emulator's own finger: ${quick ? 'good' : 'not usable'} ${JSON.stringify(felt)}`);
+  quick = true; let felt = []; try { await finger(200, 600); await sleep(700); felt = await p.evaluate(() => window.felt); } catch (e) { console.log(String(e).slice(0, 200)); } quick = felt.length === 1 && Math.abs(felt[0][0] - 200) < 3 && Math.abs(felt[0][1] - 600) < 3 && felt[0][2] === 'touch'; console.log(`the emulator's own finger: ${quick ? 'good' : 'not usable'} ${JSON.stringify(felt)}`);
 }
 /** The same page, but every tap is a real touch on the screen. */
 function touch(p) {
@@ -82,7 +82,7 @@ if (SHORT) await step('progress from an earlier day', async () => {
   const at = await screen(true); note('another screen size keeps the layout', at.w > 400 && at.w < 420 && (await page.locator('.puzzle').count()) === 1, JSON.stringify(at)); await smooth('smaller screen');
   let done = 2, t = Date.now();
   for (let n = 2; n < LEVELS.length; n++) {
-    const l = LEVELS[n]; await page.waitForSelector('.sheet footer .btn'); await page.locator('.sheet footer .btn').last().tap(); await sleep(150);
+    const l = LEVELS[n]; if (!(await page.locator('.sheet').count())) await page.locator('.name').tap(); await page.waitForSelector('.sheet footer .btn'); await page.locator('.sheet footer .btn').last().tap(); await sleep(150);
     if (l.start) { await page.locator('.row[data-n="3"] .arg').last().tap(); await page.locator('.key', { hasText: exact('4') }).tap(); await page.locator('.tools .btn').tap(); await page.locator('.row[data-n="5"] .arg').first().tap(); await page.locator('.reg b', { hasText: exact('x7') }).tap(); await page.locator('.tools .btn').tap(); await page.locator('.tools .btn').tap(); } else await enter(page, l, l.small);
     await speed('max'); await page.locator('button.moon').tap(); if (n === 16 || n === 19) { await sleep(900); shot('puzzle-' + (n + 1)); }
     await page.waitForSelector('.sheet .result', { timeout: 30000 }); await page.locator('.names button', { hasText: exact(FRIENDS[l.friend].romaji) }).tap(); done++; console.log(`puzzle ${n + 1} after ${Math.round((Date.now() - t) / 1000)} s`); if (n < LEVELS.length - 1) { await page.locator('.sheet footer .btn').last().tap(); await sleep(250); }
@@ -103,9 +103,10 @@ await step('turned sideways, big text, day colours', async () => {
   await web.close?.().catch(() => {}); sh(`settings put system font_scale 1.3; am force-stop ${APP}`); await sleep(1500); await launch(); await sleep(1500); shot('big-text'); await page.locator('.card .btn').tap(); await sleep(900); shot('big-text-puzzle'); await page.locator('.row .arg').first().tap(); await sleep(500); shot('big-text-editing'); const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); note('big text still fits', over <= 1, over); sh('settings put system font_scale 1.0'); await back(); await back(); await sleep(400);
 });
 await step('free play', async () => {
+  const had = quick; quick = false;
   while (!(await page.locator('.home').count())) await back(); await page.locator('.card nav button').nth(2).tap(); await sleep(400); await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(500); await page.locator('.programs button', { hasText: 'Mandelbrot' }).tap(); const t = Date.now(); await page.locator('button.moon').tap(); await page.waitForFunction(() => /Finished after/.test(document.querySelector('.say')?.textContent || ''), null, { timeout: 60000 }); note('the Mandelbrot set is drawn', true, `907,200 instructions in ${Date.now() - t} ms`); await sleep(400); shot('mandelbrot');
   await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(400); await page.locator('.programs button', { hasText: 'Game of life' }).tap(); await page.locator('button.moon').tap(); await sleep(2500); shot('life'); await page.locator('button.moon').tap(); await sleep(500);
-  await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(500); await page.locator('.programs button', { hasText: 'Typewriter' }).tap(); await page.locator('button.moon').tap(); { const had = quick; quick = false; await page.locator('.typein').tap(); quick = had; } await sleep(2500); await send("input text 'hello'"); await sleep(2500); shot('typewriter'); const said = await page.locator('.term').textContent(); note('the program hears the phone\'s keyboard', /HELLO/.test(said), said.slice(0, 40)); await back(); await sleep(600); await back(); await sleep(300);
+  await page.locator('.icon[aria-label="Programs"]').tap(); await sleep(500); await page.locator('.programs button', { hasText: 'Typewriter' }).tap(); await page.locator('button.moon').tap(); await page.locator('.typein').tap(); await sleep(2500); await send("input text 'hello'"); await sleep(2500); shot('typewriter'); const said = await page.locator('.term').textContent(); note('the program hears the phone\'s keyboard', /HELLO/.test(said), said.slice(0, 40)); await back(); await sleep(600); await back(); await sleep(300); quick = had;
 });
 await step('five thousand random touches', async () => {
   await screen(true);
