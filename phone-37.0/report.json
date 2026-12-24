@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a224 media_rw  54 2026-12-24 14:20 Shopping.md\n-rw-rw---- 1 u0_a224 media_rw 398 2026-12-24 14:20 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a233 media_rw  54 2026-12-24 14:47 Shopping.md\n-rw-rw---- 1 u0_a233 media_rw 398 2026-12-24 14:47 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -10,9 +10,29 @@
   "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']"
  },
  {
-  "check": "editor ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Notifications')"
+  "check": "front page opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a notification is sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it counts as a chat, so the icon takes the logo's place",
+  "ok": true,
+  "detail": "shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))"
+ },
+ {
+  "check": "it makes a sound and pops up",
+  "ok": true,
+  "detail": "channel=v2_POPUP_SHORT_default"
+ },
+ {
+  "check": "it has Edit, Snooze and Done",
+  "ok": true,
+  "detail": ""
  },
  {
   "check": "edits by touch",
