@@ -446,12 +446,12 @@ def note_colours():
     """Gives links and done tasks their own colours in a widget"""
     write(NOTE.replace("To-do", "Links"), "- [ ] Open the [plan](https://example.com)\\n- [x] Old task\\n- [ ] New task\\n"); time.sleep(2)
     sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3); pick("Links.md"); time.sleep(1); shot("note-colours-before")
-    sky, mint, sand = (155, 209, 255), (168, 224, 180), (255, 193, 120)
-    def count(): return {"link": [painted(find(text="Open the plan"), c) for c in (sand, sky)], "done": painted(find(text="Old task"), mint)}
-    before = count()
-    seek(desc="Link colour: Sky"); tap(desc="Link colour: Sky"); seek(desc="Done task colour: Mint"); tap(desc="Done task colour: Mint"); time.sleep(1); shot("note-colours")
-    after = count()
-    note("links and done tasks get their own colours", before["link"][0] > 40 and before["link"][1] < 5 and before["done"] < 5 and after["link"][1] > 40 and after["link"][0] < 5 and after["done"] > 40, f"{before} then {after}")
+    def orange(): return [painted(find(text=t), (255, 149, 0)) for t in ("Open the plan", "Old task")]   # a colour that the wallpaper behind the text doesn't have
+    seen = [orange()]
+    for name in ("Link colour", "Done task colour"):
+        seek(desc=f"{name}: Orange"); tap(desc=f"{name}: Orange"); time.sleep(1); seen.append(orange())
+    shot("note-colours")
+    note("links and done tasks get their own colours", [[n > 40 for n in s] for s in seen] == [[False, False], [True, False], [True, True]], str(seen))
     sh("input keyevent 4"); time.sleep(1)
 
 
