@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a224 media_rw  54 2026-12-24 16:47 Shopping.md
--rw-rw---- 1 u0_a224 media_rw 398 2026-12-24 16:47 To-do.md]
+-rw-rw---- 1 u0_a210 media_rw  54 2026-12-24 17:28 Shopping.md
+-rw-rw---- 1 u0_a210 media_rw 398 2026-12-24 17:28 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == begin: Gives Obsidian the test vault
@@ -22,14 +22,13 @@ Success
       android.permission.MANAGE_EXTERNAL_STORAGE
       android.permission.READ_EXTERNAL_STORAGE
       android.permission.WRITE_EXTERNAL_STORAGE
-MANAGE_EXTERNAL_STORAGE: allow; time=+16s717ms ago
+MANAGE_EXTERNAL_STORAGE: allow; time=+15s536ms ago
       targetUserId=0 sourcePkg=com.android.externalstorage targetPkg=md.obsidian
-      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798130914125
+      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798133354939
       readOwners:
-        * ActivityRecord{222082226 u0 md.obsidian/.MainActivity t8}
+        * ActivityRecord{106856081 u0 md.obsidian/.MainActivity t8}
       writeOwners:
-        * ActivityRecord{222082226 u0 md.obsidian/.MainActivity t8}
-Failed to write while dumping service package: Broken pipe
+        * ActivityRecord{106856081 u0 md.obsidian/.MainActivity t8}
 
 
 == add_widget: Adds a widget, chooses the note and looks at the settings
@@ -46,8 +45,8 @@ PASS  and it does so again without asking
 
 == typing: Types into the note in Obsidian, and times the widget
 --- typing: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0', '1. Back up photos', '2.', 'Call', 'home', '\u200b']
-PASS  edit in Obsidian 1  [note saved 16:50:57.012, widget updated 16:50:57.692, noticed after 0.0 s]
-PASS  edit in Obsidian 2  [note saved 16:51:07.808, widget updated 16:51:08.324, noticed after 0.4 s]
-PASS  edit in Obsidian 3  [note saved 16:51:17.432, widget updated 16:51:17.952, noticed after 0.4 s]
-PASS  edit in Obsidian 4  [note saved 16:51:26.772, widget updated 16:51:27.288, noticed after 0.4 s]
+PASS  edit in Obsidian 1  [note saved 17:31:31.024, widget updated 17:31:31.748, noticed after 0.0 s]
+PASS  edit in Obsidian 2  [note saved 17:31:42.300, widget updated 17:31:42.836, noticed after 0.7 s]
+PASS  edit in Obsidian 3  [note saved 17:31:51.704, widget updated 17:31:52.232, noticed after 0.7 s]
+PASS  edit in Obsidian 4  [note saved 17:32:01.120, widget updated 17:32:01.640, noticed after 0.7 s]
 --- typed: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0x1x2x3', '1. Back up photos', '2.', 'Call', 'home', '\u200b']

@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a224 media_rw  54 2026-12-24 16:47 Shopping.md\n-rw-rw---- 1 u0_a224 media_rw 398 2026-12-24 16:47 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a210 media_rw  54 2026-12-24 17:28 Shopping.md\n-rw-rw---- 1 u0_a210 media_rw 398 2026-12-24 17:28 To-do.md"
  },
  {
   "check": "only the four agreed permissions",
@@ -37,21 +37,21 @@
  {
   "check": "edit in Obsidian 1",
   "ok": true,
-  "detail": "note saved 16:50:57.012, widget updated 16:50:57.692, noticed after 0.0 s"
+  "detail": "note saved 17:31:31.024, widget updated 17:31:31.748, noticed after 0.0 s"
  },
  {
   "check": "edit in Obsidian 2",
   "ok": true,
-  "detail": "note saved 16:51:07.808, widget updated 16:51:08.324, noticed after 0.4 s"
+  "detail": "note saved 17:31:42.300, widget updated 17:31:42.836, noticed after 0.7 s"
  },
  {
   "check": "edit in Obsidian 3",
   "ok": true,
-  "detail": "note saved 16:51:17.432, widget updated 16:51:17.952, noticed after 0.4 s"
+  "detail": "note saved 17:31:51.704, widget updated 17:31:52.232, noticed after 0.7 s"
  },
  {
   "check": "edit in Obsidian 4",
   "ok": true,
-  "detail": "note saved 16:51:26.772, widget updated 16:51:27.288, noticed after 0.4 s"
+  "detail": "note saved 17:32:01.120, widget updated 17:32:01.640, noticed after 0.7 s"
  }
 ]
