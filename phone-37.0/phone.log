@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a216 media_rw  54 2026-12-24 12:31 Shopping.md
--rw-rw---- 1 u0_a216 media_rw 398 2026-12-24 12:31 To-do.md]
+-rw-rw---- 1 u0_a220 media_rw  54 2026-12-24 12:56 Shopping.md
+-rw-rw---- 1 u0_a220 media_rw 398 2026-12-24 12:56 To-do.md]
 PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
 
 == first_look: Opens the app for the first time
@@ -21,7 +21,7 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a234/1: 9b8ff3b com.littlecrabby.notifier/.WatchJob
+jobs:   JOB #u0a234/1: 914b6b9 com.littlecrabby.notifier/.WatchJob
     u0a234 tag=*job*r/com.littlecrabby.notifier/.WatchJob
     Source: uid=u0a234 user=0 pkg=com.littlecrabby.notifier
     JobInfo:
@@ -43,29 +43,29 @@ jobs:   JOB #u0a234/1: 9b8ff3b com.littlecrabby.notifier/.WatchJob
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -44s88ms = FLEXIBILITY [0x200000]
-      -44s88ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -44s88ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -44s88ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -44s518ms = FLEXIBILITY [0x200000]
+      -44s518ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -44s518ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -44s518ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
     Uid: active
     Tracking: CONTENT QUOTA
     Implicit constraints:
 
-PASS  refresh, sync 1  [608 ms, app was closed]
-PASS  refresh, sync 2  [568 ms, app was closed]
-PASS  refresh, sync 3  [568 ms, app was closed]
-PASS  refresh, sync 4  [578 ms, app was closed]
-PASS  refresh, sync 5  [579 ms, app was closed]
-PASS  refresh, sync 6  [566 ms, app was closed]
-PASS  refresh, noscan 1  [557 ms, app was closed]
-PASS  refresh, noscan 2  [568 ms, app was closed]
-PASS  refresh, noscan 3  [571 ms, app was closed]
-PASS  refresh, edit 1  [17973 ms, app was closed]
-PASS  refresh, edit 2  [45035 ms, app was closed]
-refresh times: {'sync': [608, 568, 568, 578, 579, 566], 'noscan': [557, 568, 571], 'edit': [17973, 45035]}
+PASS  refresh, sync 1  [557 ms, app was closed]
+PASS  refresh, sync 2  [551 ms, app was closed]
+PASS  refresh, sync 3  [546 ms, app was closed]
+PASS  refresh, sync 4  [548 ms, app was closed]
+PASS  refresh, sync 5  [546 ms, app was closed]
+PASS  refresh, sync 6  [545 ms, app was closed]
+PASS  refresh, noscan 1  [553 ms, app was closed]
+PASS  refresh, noscan 2  [551 ms, app was closed]
+PASS  refresh, noscan 3  [553 ms, app was closed]
+PASS  refresh, edit 1  [50529 ms, app was running]
+PASS  refresh, edit 2  [45442 ms, app was closed]
+refresh times: {'sync': [557, 551, 546, 548, 546, 545], 'noscan': [553, 551, 553], 'edit': [50529, 45442]}
 
 == asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [3028 ms after waking]
+PASS  refresh after waking  [2998 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
@@ -76,16 +76,30 @@ PASS  it has Edit, Snooze and Done
 == edit_in_bar: Edits the notification inside the notification bar
 PASS  the current text is offered as a starting point
 PASS  text edited in the bar
-PASS  title edited in the bar
-PASS  its own buttons come back
+FAIL  edit_in_bar ran to the end  [RuntimeError('not on screen: Edit')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 74, in edit_in_bar
+    shade(); tap(text="Edit"); time.sleep(1); tap(text="Title"); time.sleep(1.5)
+             ~~~^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Edit
 
 == snooze_and_done: Snoozes, comes back, and is finished with Done
-PASS  snooze hides it
-PASS  the app says when it returns
-PASS  it comes back after the snooze, without the exact alarm permission  [about 0.0 s late]
-PASS  Done removes it
-PASS  the front page keeps up with the bar
-PASS  nothing is left planned
+FAIL  snooze_and_done ran to the end  [RuntimeError('not on screen: Snooze')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 85, in snooze_and_done
+    shade(); tap(text="Snooze"); time.sleep(1.2); shot("bar-snooze-mode")
+             ~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Snooze
 
 == leaving: Leaves the editor with changes that are not saved
 PASS  it asks before throwing words away
@@ -101,30 +115,44 @@ PASS  Tick next ticks two items
 PASS  it comes back after a swipe
 PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
 
+== short_and_long: A title alone, and a long text
+PASS  both arrive
+
 == countdown: Sends a notification with a countdown
 PASS  the notification counts down
-PASS  it says when time is up  [about 26.4 s late]
+FAIL  it says when time is up  [about None s late]
 
 == own_icon: Uses a picture from the phone as the icon
-PASS  the own icon is used
+FAIL  own_icon ran to the end  [RuntimeError('not on screen: My own icon')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 139, in own_icon
+    tap(text="My own icon"); time.sleep(3); shot("photo-picker")
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: My own icon
 
 == backup: Exports everything and imports it again
-PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
-PASS  it holds the notifications and the own icon  [10573]
 FAIL  backup ran to the end  [RuntimeError('not on screen: Notifications')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 153, in backup
-    tap(desc="Notifications"); time.sleep(1); shot("front-imported")
-    ~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 152, in backup
+    front(); tap(desc="Settings"); seek(text="Export"); tap(text="Export"); time.sleep(2.5); shot("export")
+    ~~~~~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 37, in front
+    tap(desc="Notifications", wait=6)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
 RuntimeError: not on screen: Notifications
 
 == tile: Uses the Quick Settings button
-PASS  the Quick Settings button opens a new notification
+FAIL  the Quick Settings button opens a new notification
 
 == sizes: Widgets in several sizes and styles
 PASS  four widgets at once
@@ -136,17 +164,20 @@ PASS  a missing note keeps its last copy and says so
 
 == schedule: Schedules a notification and moves the clock to that time
 PASS  the next times are shown
-PASS  an exact alarm is set  [    RTC_WAKEUP #14: Alarm{be3ee35 type 0 origWhen 1798120800000 whenElapsed 3272833 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 14:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+38m]
+PASS  an exact alarm is set  [    RTC_WAKEUP #14: Alarm{cfae20c type 0 origWhen 1798120800000 whenElapsed 3582276 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 14:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+42m]
 PASS  the app knows the next time  [[1798120800000]]
-PASS  it arrives at the planned time, with the app closed  [1012 ms after the minute]
+PASS  it arrives at the planned time, with the app closed  [1022 ms after the minute]
 PASS  the next day is planned  [[1798207200000]]
 
 == restart: Restarts the phone
-FAIL  notifications come back after a restart  [[0, 3, 4, 5, 7, 8, 9] -> [3, 4, 5, 7, 8, 9]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #11: Alarm{330b45d type 0 origWhen 1798118143407 whenElapsed 1719260 com.littlecrabby.notifier}
-    RTC_WAKEUP #17: Alarm{d2c6ecd type 0 origWhen 1798120800000 whenElapsed 4375853 com.l]
+PASS  notifications come back after a restart  [[1, 3, 4, 5, 6, 9, 10] -> [1, 3, 4, 5, 6, 9, 10]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #15: Alarm{893aa41 type 0 origWhen 1798120800000 whenElapsed 2845651 com.littlecrabby.notifier}]
 PASS  the note is watched again after a restart
 
-54 of 56 checks passed
+43 of 49 checks passed
+ - edit_in_bar ran to the end RuntimeError('not on screen: Edit')
+ - snooze_and_done ran to the end RuntimeError('not on screen: Snooze')
+ - it says when time is up about None s late
+ - own_icon ran to the end RuntimeError('not on screen: My own icon')
  - backup ran to the end RuntimeError('not on screen: Notifications')
- - notifications come back after a restart [0, 3, 4, 5, 7, 8, 9] -> [3, 4, 5, 7, 8, 9]
+ - the Quick Settings button opens a new notification 
