@@ -1,0 +1,58 @@
+name: Filter app test
+# A temporary branch that tests another app on simulated phones. It has nothing to do with Custom Notifier.
+# This repository is public, so the app and the results are encrypted: each run makes a one-time key,
+# publishes only its public half, and waits for the parcel's password to be sent back, locked with it.
+on:
+  push:
+    branches: [filter-test]
+permissions:
+  contents: write   # only for the temporary branch filter-results
+concurrency:
+  group: filter-test
+  cancel-in-progress: true
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        android: ['36.1', '37.0']
+    env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}', WHICH: 'android-${{ matrix.android }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Make a one-time key
+        run: |
+          umask 077; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out $RUNNER_TEMP/k.pem 2> /dev/null
+          mkdir hello; openssl pkey -in $RUNNER_TEMP/k.pem -pubout -out hello/key.pem; bash ci/keep.sh "hello-$WHICH" hello
+      - name: Start a simulated phone with Android ${{ matrix.android }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          T=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.android }};google_apis;x86_64"
+          yes | $T/sdkmanager --licenses > /dev/null 2>&1 || true
+          $T/sdkmanager "$I" emulator platform-tools > /dev/null
+          echo no | $T/avdmanager create avd -n phone -k "$I" -d pixel_7_pro
+          D=$ANDROID_AVD_HOME/phone.avd
+          sed -i '/hw.lcd/d; /hw.ramSize/d; /hw.keyboard/d; /disk.dataPartition/d; /hw.cpu.ncore/d' $D/config.ini
+          printf 'hw.lcd.width=1080\nhw.lcd.height=2340\nhw.lcd.density=450\nhw.ramSize=4096\nhw.keyboard=no\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> $D/config.ini
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none > emulator.log 2>&1 &
+          sleep 10; if grep -E "Unknown AVD|FATAL|PANIC" emulator.log; then exit 1; fi
+          timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done; sleep 15; getprop ro.build.version.release'
+      - name: Open the parcel and try the app
+        run: |
+          export PATH=$ANDROID_HOME/platform-tools:$PATH; umask 077; cd $RUNNER_TEMP
+          for i in $(seq 1 60); do git -C $GITHUB_WORKSPACE fetch -q origin +refs/heads/filter-keys:refs/remotes/origin/filter-keys 2> /dev/null && git -C $GITHUB_WORKSPACE show "origin/filter-keys:$SHA/$WHICH.key" > key.enc 2> /dev/null && break; sleep 10; done
+          openssl pkeyutl -decrypt -inkey k.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out pass
+          openssl enc -d -aes-256-cbc -pbkdf2 -in $GITHUB_WORKSPACE/parcel.enc -pass file:pass | tar -xz
+          cd parcel; npm i --no-audit --no-fund playwright@1.63.0 > /dev/null 2>&1; mkdir -p out
+          node phone.mjs > out/log.txt 2>&1 || true; tail -n 1 out/log.txt
+      - name: Lock the results and keep them
+        if: always()
+        run: |
+          mkdir -p sealed $RUNNER_TEMP/parcel/out; cp emulator.log $RUNNER_TEMP/parcel/out/ || true
+          tar -cz -C $RUNNER_TEMP/parcel out | openssl enc -aes-256-cbc -pbkdf2 -pass file:$RUNNER_TEMP/pass -out sealed/results.enc
+          bash ci/keep.sh "$WHICH" sealed
