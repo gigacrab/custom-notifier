@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1812 ms"
+  "more": "1754 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -42,47 +42,47 @@
  {
   "what": "Android's own picker opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{3108931 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t9}"
+  "more": "topResumedActivity=ActivityRecord{215091962 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t9}"
  },
  {
   "what": "it shows the photos",
   "ok": true,
-  "more": "Photo taken on Dec 25, 2026 2:20 AM"
+  "more": "Photo taken on Dec 25, 2026 5:56 AM"
  },
  {
   "what": "the photo arrives, upright and not too large",
   "ok": true,
-  "more": "{\"id\":\"p1-my2d2ido-my2d2qx3\",\"w\":2048,\"h\":1536}"
+  "more": "{\"id\":\"p1-my2l1yl0-my2l26kl\",\"w\":1536,\"h\":2048}"
  },
  {
   "what": "offers the photo's own day",
   "ok": true,
-  "more": "Use the photo's day?This photo was taken on Thursday 24 December. The page says Friday 25 December.Use 24 DecKeep 25 Dec"
+  "more": "Use the photo's day?This photo was taken on Tuesday 22 December. The page says Friday 25 December.Use 22 DecKeep 25 Dec"
  },
  {
   "what": "it's kept in the app's private folder",
   "ok": true,
-  "more": "-rw------- 1 u0_a234 u0_a234 103014 2026-12-25 02:18 p1-my2d2ido-my2d2qx3.jpg"
+  "more": "-rw------- 1 u0_a234 u0_a234 65495 2026-12-25 06:02 p1-my2l1yl0-my2l26kl.jpg"
  },
  {
   "what": "without its place or camera",
   "ok": true,
-  "more": "101 KB"
+  "more": "64 KB"
  },
  {
   "what": "another photo takes its place",
   "ok": true,
-  "more": "{\"id\":\"p1-my2d2ido-my2d377d\",\"w\":1536,\"h\":2048}"
+  "more": "{\"id\":\"p1-my2l1yl0-my2l2mx0\",\"w\":2048,\"h\":1536}"
  },
  {
   "what": "one of them was a sideways 50-megapixel photo",
   "ok": true,
-  "more": "2048x1536, 1536x2048"
+  "more": "1536x2048, 2048x1536"
  },
  {
   "what": "the old copy is gone",
   "ok": true,
-  "more": "p1-my2d2ido-my2d377d.jpg"
+  "more": "p1-my2l1yl0-my2l2mx0.jpg"
  },
  {
   "what": "leaving the picker changes nothing",
@@ -107,7 +107,7 @@
  {
   "what": "the stamp prints where the finger put it",
   "ok": true,
-  "more": "{\"x\":607.2123216780628,\"y\":916.5536324760274,\"rot\":-0.013708560215970955,\"force\":1,\"lean\":[0.5,0.35],\"seed\":975929,\"ink\":\"kaki\",\"t\":1798165175577}"
+  "more": "{\"x\":607.2123219254977,\"y\":916.5536335005268,\"rot\":-0.011336555973301424,\"force\":1,\"lean\":[0.5,0.35],\"seed\":799504,\"ink\":\"kaki\",\"t\":1798178588112}"
  },
  {
   "what": "takes the chosen ink, the force and the lean",
@@ -127,7 +127,7 @@
  {
   "what": "two places on an earlier day",
   "ok": true,
-  "more": "arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22"
+  "more": "arashiyama 2026-12-22, osaka 2026-12-22, universal 2026-12-22"
  },
  {
   "what": "all three are stamped",
@@ -142,17 +142,17 @@
  {
   "what": "says where the PDF went",
   "ok": true,
-  "more": "Saved to Downloads, in the Pettan folder. after 3821 ms"
+  "more": "Saved to Downloads, in the Pettan folder. after 4269 ms"
  },
  {
   "what": "the PDF is in Downloads",
   "ok": true,
-  "more": "total 1424 -rwxrwx--- 1 u0_a222 media_rw 1453861 2026-12-25 02:20 Our trip to Japan.pdf"
+  "more": "total 1452 -rwxrwx--- 1 u0_a207 media_rw 1480840 2026-12-25 06:04 Our trip to Japan.pdf"
  },
  {
   "what": "and is whole",
   "ok": true,
-  "more": "1420 KB"
+  "more": "1446 KB"
  },
  {
   "what": "six pictures in the gallery",
@@ -162,7 +162,7 @@
  {
   "what": "Android's share sheet opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{55029086 u0 com.android.intentresolver/.ChooserActivityLauncher t9}"
+  "more": "topResumedActivity=ActivityRecord{105752408 u0 com.android.intentresolver/.ChooserActivityLauncher t9}"
  },
  {
   "what": "it may read the pictures",
@@ -177,7 +177,7 @@
  {
   "what": "back in the app afterwards",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{233491689 u0 com.littlecrabby.pettan/.MainActivity t9}"
+  "more": "topResumedActivity=ActivityRecord{81363422 u0 com.littlecrabby.pettan/.MainActivity t9}"
  },
  {
   "what": "Back closes a page",
@@ -192,7 +192,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{73191549 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{261571405 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "and returns to the same place",
@@ -242,7 +242,7 @@
  {
   "what": "a backup in Downloads",
   "ok": true,
-  "more": "26-12-25 02:22 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a222 media_rw 1453861 2026-12-25 02:20 Our trip to Japan.pdf"
+  "more": "26-12-25 06:06 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a207 media_rw 1480840 2026-12-25 06:04 Our trip to Japan.pdf"
  },
  {
   "what": "a new phone starts empty",
@@ -262,7 +262,7 @@
  {
   "what": "with its photo",
   "ok": true,
-  "more": "1536x2048"
+  "more": "2048x1536"
  },
  {
   "what": "nothing breaks",
@@ -271,8 +271,8 @@
  },
  {
   "what": "no errors on the page",
-  "ok": false,
-  "more": "Failed to execute 'createConicGradient' on 'CanvasRenderingContext2D': The provided double value is non-finite. | Cannot set properties of null (setting 'width') | Cannot read properties of undefined (reading 'dab')"
+  "ok": true,
+  "more": ""
  },
  {
   "what": "nothing can zoom the page",
@@ -282,7 +282,7 @@
  {
   "what": "the page still answers",
   "ok": true,
-  "more": "3 pages before, 10 after"
+  "more": "3 pages before, 6 after"
  },
  {
   "what": "never stopped answering",
@@ -292,12 +292,17 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1171 ms"
+  "more": "1352 ms"
+ },
+ {
+  "what": "answers to a touch",
+  "ok": true,
+  "more": "Pettan | {Back} | Where are you? | Several | Osaka and Kyoto | 大阪 Osaka | 大阪城 Osaka Castle | 道頓堀 Dotonbori | 通天閣 Tsutenkaku Tower | ユニバーサルシティ Universal City | 海"
  },
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{224333414 u0 com.littlecrabby.pettan/.MainActivity t13}"
+  "more": "topResumedActivity=ActivityRecord{262764146 u0 com.littlecrabby.pettan/.MainActivity t13}"
  },
  {
   "what": "can't be debugged",
