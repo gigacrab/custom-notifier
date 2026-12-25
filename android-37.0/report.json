@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1310 ms"
+  "more": "1380 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -30,129 +30,59 @@
   "more": "mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37; noise:shop 14.20 s, loudest 0.82, true"
  },
  {
-  "what": "the check ends and is written to the app's own file",
-  "ok": true,
-  "more": "{\"hear\":10,\"num\":4,\"kana\":17} {\"ear\":0.9,\"hira\":0.7272727272727273,\"kata\":0.6666666666666666,\"num\":0.5}"
- },
- {
-  "what": "then shows the street",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "no permission asked so far",
-  "ok": true,
-  "more": "mCurrentFocus=Window{d64d02d u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
- },
- {
-  "what": "asks for the microphone only now, at the first speaking exercise",
-  "ok": true,
-  "more": "mCurrentFocus=Window{7d6c66c u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
- },
- {
-  "what": "\"Don't allow\" can be pressed",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "refusing is fine, and practice goes on without it",
-  "ok": true,
-  "more": "Say it aloud after the voice.The microphone is off for this app. You can turn it on in Android’s settings for Noren.Hear itNot yetI can say it"
- },
- {
-  "what": "asks once more at the next one",
-  "ok": true,
-  "more": "mCurrentFocus=Window{fc2dba5 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
- },
- {
-  "what": "\"While using the app\" can be pressed",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "then records",
-  "ok": true,
-  "more": "Listening to you.It stops by itself when you doNot now"
- },
- {
-  "what": "a silent microphone is told apart from a wrong answer",
-  "ok": true,
-  "more": "I didn't hear anything. Try closer to the phone.Tap, then speakBothAgainNext"
- },
- {
-  "what": "a session runs from start to finish",
-  "ok": true,
-  "more": "{\"hear\":13,\"meet\":5,\"pair\":4,\"trace\":2,\"num\":6,\"say\":2,\"kana\":5,\"dict\":1,\"write\":2}"
- },
- {
-  "what": "at least half of it was listening",
-  "ok": true,
-  "more": "67%, 716 s"
- },
- {
-  "what": "its cards are saved",
-  "ok": true,
-  "more": "44"
- },
- {
-  "what": "leaves a session that has only just begun",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "then goes to the home screen",
-  "ok": true,
-  "more": "topResumedActivity=ActivityRecord{222521475 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
- },
- {
-  "what": "comes back to the same place",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "remembers everything",
-  "ok": true,
-  "more": "{\"n\":44,\"s\":1,\"home\":true}"
- },
- {
   "what": "mixes five minutes",
   "ok": true,
-  "more": "2 s"
+  "more": "4 s"
  },
  {
   "what": "starts to speak",
   "ok": true,
-  "more": "{\"t\":5044,\"on\":1,\"over\":0}"
+  "more": "{\"t\":5648,\"on\":1,\"over\":0}"
  },
  {
   "what": "goes on with the screen off",
   "ok": true,
-  "more": "9082 to 34086 ms in 25 s"
+  "more": "9711 to 34715 ms in 25 s"
  },
  {
   "what": "and when the phone goes to sleep in a pocket",
   "ok": true,
-  "more": "34086 to 49110 ms"
+  "more": "34715 to 49741 ms"
  },
  {
-  "what": "the button on earphones pauses",
-  "ok": false,
-  "more": "{\"t\":60647,\"on\":1,\"over\":0}"
+  "what": "screen off: a Bluetooth button pauses",
+  "ok": true,
+  "more": "{\"on\":0,\"moved\":326,\"took\":1330}"
  },
  {
   "what": "and goes on",
   "ok": true,
-  "more": "{\"t\":72165,\"on\":1,\"over\":0}"
+  "more": "{\"on\":1,\"moved\":1030,\"took\":1322}"
  },
  {
   "what": "and skips to the next one",
   "ok": true,
-  "more": "72165 to 83683 ms"
+  "more": "{\"on\":1,\"moved\":9419,\"took\":1326}"
+ },
+ {
+  "what": "and back",
+  "ok": true,
+  "more": "{\"on\":1,\"moved\":-10082,\"took\":1327}"
+ },
+ {
+  "what": "screen on: the button of wired earphones pauses",
+  "ok": true,
+  "more": "{\"on\":0,\"moved\":233,\"took\":1804}"
+ },
+ {
+  "what": "and goes on again",
+  "ok": true,
+  "more": "{\"on\":1,\"moved\":1386,\"took\":1544}"
  },
  {
   "what": "shows its controls among the notifications, without asking for a permission",
   "ok": true,
-  "more": "Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=13033, ownerUid=10234, userId=0       package=com.littlecrabby.noren       launchIntent=nul"
+  "more": "Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=6369, ownerUid=10234, userId=0       package=com.littlecrabby.noren       launchIntent=null"
  },
  {
   "what": "ends with the list of what was asked",
@@ -163,65 +93,5 @@
   "what": "nothing keeps running afterwards",
   "ok": true,
   "more": "0"
- },
- {
-  "what": "Android asks where",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the copy is there",
-  "ok": true,
-  "more": "Noren progress.json"
- },
- {
-  "what": "turning the phone keeps everything",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "nothing sticks out",
-  "ok": true,
-  "more": "0"
- },
- {
-  "what": "turns dark with the phone",
-  "ok": true,
-  "more": "#131a2c"
- },
- {
-  "what": "and light again",
-  "ok": true,
-  "more": "#f3f5f2"
- },
- {
-  "what": "big text on a short screen still fits",
-  "ok": true,
-  "more": "{\"x\":0,\"y\":0}"
- },
- {
-  "what": "nothing breaks",
-  "ok": true,
-  "more": ":Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0) Events injected: 3000 :Sending rotation degree=0, persist=false :Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed t"
- },
- {
-  "what": "never stopped answering",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "opens",
-  "ok": true,
-  "more": "1760 ms"
- },
- {
-  "what": "can't be debugged",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "stays open",
-  "ok": true,
-  "more": "topResumedActivity=ActivityRecord{199347236 u0 com.littlecrabby.noren/.MainActivity t12}"
  }
 ]
