@@ -1,0 +1,18 @@
+01:05:17 Android 16 API 36 | WebView Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
+01:05:18 Success
+01:05:21 TotalTime: 2321 ms
+01:05:27 PASS the release app installs and starts (10 s)
+01:05:38 {"bridge":14,"info":"{\"sdk\":36,\"ips\":[\"10.0.2.15\",\"10.0.2.16\"]}","top":"54.9px","bottom":"24px","secure":true,"dpr":2.625,"w":411,"h":891,"rtc":"function","ua":"Chrome/134.0.6998.135"}
+01:05:38 PASS the test twin installs and its page can reach the phone (11 s)
+01:05:38 FAIL a whole solo game - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
+01:05:40 FAIL the back button opens the menu and does not quit - the app is no longer in front
+01:05:45 FAIL hosting on Wi-Fi: a browser with no app joins and plays a full game - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
+01:05:49 answer: 
+01:05:49 FAIL rooms are found nearby - no answer
+01:05:50 FAIL over the real internet: meet through public relays, then talk directly - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
+01:05:53 background service: false
+01:05:53 FAIL the hosting phone goes in a pocket: the game goes on - Cannot read properties of undefined (reading 'evaluate')
+01:07:06 FAIL the hosting phone quits: the far player takes over and the phone comes back as a guest - timed out waiting for the guest to notice
+01:07:10 FAIL landscape, the invite sheet and sending the app - page.evaluate: Target page, context or browser has been closed
+01:07:10 crashes in the log: 0
+01:07:10 8 step(s) failed
