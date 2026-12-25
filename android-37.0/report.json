@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "11108 ms until it could be tested"
+  "more": "11019 ms until it could be tested"
  },
  {
   "what": "knows where the camera and the gesture bar are",
@@ -82,7 +82,7 @@
  {
   "what": "six turns at normal speed",
   "ok": true,
-  "more": "8.3 s a turn here, 0 touches missed "
+  "more": "8.4 s a turn here, 0 touches missed "
  },
  {
   "what": "the screen stays on during a game",
@@ -92,7 +92,7 @@
  {
   "what": "after the home screen, the ticket asks for the right person again",
   "ok": true,
-  "more": "{\"where\":\"game\",\"phase\":\"ticket\",\"seat\":0,\"moves\":6,\"over\":false,\"score\":[1,-2],\"left\":17,\"sel\":null,\"ready\":false}"
+  "more": "{\"where\":\"game\",\"phase\":\"ticket\",\"seat\":0,\"moves\":6,\"over\":false,\"score\":[-2,1],\"left\":17,\"sel\":null,\"ready\":false}"
  },
  {
   "what": "it noticed being sent to the background",
@@ -107,17 +107,17 @@
  {
   "what": "the game can be finished by touch",
   "ok": true,
-  "more": "42 moves, 12,15, 0 touches missed "
+  "more": "39 moves, 20,18, 1 touches missed "
  },
  {
   "what": "touches land where they should",
   "ok": true,
-  "more": "0"
+  "more": "1"
  },
  {
   "what": "looking back works",
   "ok": true,
-  "more": "Mei walked 1 step, brought the wave and soaked Dad. Mei's chance went from 74% to 42%."
+  "more": "Dad turned on the spot. Dad's chance went from 71% to 40%."
  },
  {
   "what": "back returns to the result",
@@ -152,7 +152,7 @@
  {
   "what": "Gigacrab thinks for",
   "ok": true,
-  "more": "1975 ms on this slow phone"
+  "more": "1782 ms on this slow phone"
  },
  {
   "what": "a hint shows a move that can be played",
@@ -191,41 +191,6 @@
  },
  {
   "what": "large text still fits",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the S25 Ultra screen: ran to the end",
-  "ok": false,
-  "more": "locator.boundingBox: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:24:211)\n    at async game (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:41:788)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:277\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:1"
- },
- {
-  "what": "never stops responding",
-  "ok": false,
-  "more": "12-25 07:46:47.230   623 13190 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity) 12-25 07:47:12.425   623 13504 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)"
- },
- {
-  "what": "nothing crashes or hangs",
-  "ok": true,
-  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=51889ms (0ms mobile, 0ms wifi, 51889ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
- },
- {
-  "what": "and it still opens afterwards",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "its saved data is sound",
-  "ok": true,
-  "more": "1951 letters"
- },
- {
-  "what": "it is not a debug build",
-  "ok": true,
-  "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]"
- },
- {
-  "what": "still running",
   "ok": true,
   "more": ""
  }
