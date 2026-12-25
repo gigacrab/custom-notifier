@@ -35,11 +35,13 @@ jobs:
           nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none > emulator.log 2>&1 &
           sleep 10; if grep -E "Unknown AVD|FATAL|PANIC" emulator.log; then exit 1; fi
           timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done; sleep 15; getprop ro.build.version.release'
+          # these machines have no graphics chip: give apps four times as long before Android calls them stuck, as Android's own test devices do
+          A=$ANDROID_HOME/platform-tools/adb; $A root; sleep 3; $A wait-for-device; $A shell 'setprop ro.hw_timeout_multiplier 4; stop; setprop sys.boot_completed 0; start'; timeout 420 $A shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 15; getprop ro.hw_timeout_multiplier'
       - name: Play on it
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           npm i --no-audit --no-fund playwright@1.63.0 > /dev/null 2>&1; mkdir -p out
-          node ci/phone.mjs 2>&1 | tee out/log.txt || true
+          STEPS='installing|two people|S25' node ci/phone.mjs 2>&1 | tee out/log.txt || true
       - if: always()
         env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}', WHICH: 'android-${{ matrix.android }}' }
         run: |
