@@ -39,7 +39,7 @@ jobs:
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           npm i --no-audit --no-fund playwright@1.63.0 > /dev/null 2>&1; mkdir -p out
-          node ci/phone.mjs 2>&1 | tee out/log.txt || true
+          node ci/diag.mjs 2>&1 | tee out/log.txt || true
       - if: always()
         env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}', WHICH: 'android-${{ matrix.android }}' }
         run: |
