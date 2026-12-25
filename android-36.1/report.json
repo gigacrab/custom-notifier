@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "10396 ms until it could be tested"
+  "more": "13133 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -35,43 +35,18 @@
   "more": "55px 0px"
  },
  {
-  "what": "the story can be tapped through",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the words are for fingers",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the bulb lights the ground around it",
-  "ok": true,
-  "more": "[[41,46,85],[57,62,101],[56,62,100],[43,48,88],[14,19,53]]"
- },
- {
-  "what": "holding the stick walks",
+  "what": "the first rooms, by touch: ran to the end",
   "ok": false,
-  "more": "9.5 to 9.52, speed 1.3"
- },
- {
-  "what": "the jump button jumps",
-  "ok": true,
-  "more": "height 11.73"
- },
- {
-  "what": "dragging aims, letting go shoots the panel",
-  "ok": false,
-  "more": ""
+  "more": "Error: waited too long  {\"screen\":\"title\",\"panel\":null,\"busy\":0,\"playing\":false,\"room\":\"L1\",\"x\":9.5,\"y\":12,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:29\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:37:1"
  },
  {
   "what": "back opens the pause menu",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
   "what": "back closes it",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
@@ -81,8 +56,8 @@
  },
  {
   "what": "and waits, paused, when you return",
-  "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":60,\"shots\":0,\"coins\":0,\"fps\":43,\"q\":0.86}"
+  "ok": false,
+  "more": "{\"screen\":\"title\",\"panel\":null,\"busy\":0,\"playing\":false,\"room\":\"L1\",\"x\":9.5,\"y\":12,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"fps\":49,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -91,33 +66,13 @@
  },
  {
   "what": "after closing the app, it offers to continue",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
-  "what": "the coins and the lamp are kept",
-  "ok": true,
-  "more": "37 coins, room L2"
- },
- {
-  "what": "a second copy survives when the web storage is lost",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the recorded game reaches the lantern room",
-  "ok": true,
-  "more": "{\"done\":true,\"room\":\"H4\",\"pos\":59821,\"falls\":0,\"light\":87}"
- },
- {
-  "what": "drawing one picture takes",
-  "ok": true,
-  "more": "157.7 ms of work for 1994 pictures"
- },
- {
-  "what": "and it runs on afterwards",
-  "ok": true,
-  "more": ""
+  "what": "back, home, and coming back: ran to the end",
+  "ok": false,
+  "more": "Error: waited too long  {\"screen\":\"story\",\"panel\":null,\"busy\":0,\"playing\":false,\"x\":0,\"y\":0,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:46:313\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:1"
  },
  {
   "what": "map: nothing sticks out",
@@ -146,23 +101,13 @@
  },
  {
   "what": "back at the game",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
   "what": "fits 1440 by 3120",
   "ok": true,
   "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
- },
- {
-  "what": "nothing crashes or hangs",
-  "ok": true,
-  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=79498ms (0ms mobile, 0ms wifi, 79498ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
- },
- {
-  "what": "and it still opens afterwards",
-  "ok": true,
-  "more": ""
  },
  {
   "what": "it is not a debug build",
