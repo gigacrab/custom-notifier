@@ -1,0 +1,153 @@
+Android 17 Current WebView Update Service state
+
+== installing and opening
+PASS  asks for no permissions  [none]
+PASS  opens  [17876 ms until it could be tested]
+PASS  knows where the camera and the gesture bar are  [{"top":"55px","bottom":"24px","online":true,"w":411,"h":891}]
+PASS  cannot go online
+PASS  nothing can zoom the page
+   22 s
+
+== the lesson, by touch
+FAIL  the lesson, by touch: ran to the end  [Error: waited too long  {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:51:101
+    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:1]
+   29 s
+
+== two people, with names from the keyboard
+FAIL  two people, with names from the keyboard: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('#name-0') to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:45
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
+   29 s
+
+== leaving and coming back
+FAIL  leaving and coming back: ran to the end  [Error: waited too long  {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:11
+    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:58:1]
+   62 s
+
+== the back gesture
+PASS  leaves a page
+FAIL  the back gesture: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('radio', { name: /Gigacrab/ }) to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:65:141
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1]
+   31 s
+
+== against Gigacrab
+FAIL  against Gigacrab: ran to the end  [Error: waited too long for a turn {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async game (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:63)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:54
+    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:68:1]
+   91 s
+
+== four people, and one phone lying flat
+FAIL  four people, and one phone lying flat: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Person$/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:45
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:73:1]
+   26 s
+
+== silent phone, dark colours, big text
+PASS  a silent phone keeps the game quiet
+PASS  dark colours follow the phone
+FAIL  silent phone, dark colours, big text: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:172
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1]
+   41 s
+
+== the S25 Ultra screen
+FAIL  the S25 Ultra screen: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:137
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1]
+   41 s
+
+== thousands of random touches
+PASS  nothing crashes or hangs  [spawnSync adb ETIMEDOUT]
+FAIL  and it still opens afterwards
+PASS  its saved data is sound  [313 letters]
+   139 s
+
+== the real app, not open to the test robot
+PASS  it is not a debug build  [Command failed: adb shell dumpsys package com.littlecrabby.crabwise | grep -m1 -i "pkgFlags\|flags="]
+PASS  still running
+   21 s
+
+12 of 21 checks passed
+  failed: the lesson, by touch: ran to the end | Error: waited too long  {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:51:101
+    at async step (file:///home/runner/work/custom-notifier/cu
+  failed: two people, with names from the keyboard: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('#name-0') to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:45
+    at async step (/home/runner/work/cu
+  failed: leaving and coming back: ran to the end | Error: waited too long  {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:11
+    at async step (file:///home/runner/work/custom-notifier/cus
+  failed: the back gesture: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('radio', { name: /Gigacrab/ }) to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:65:141
+    at async ste
+  failed: against Gigacrab: ran to the end | Error: waited too long for a turn {"where":"front","poster":true}
+    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)
+    at async game (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:63)
+    at async file:///home/runner/work/custom-n
+  failed: four people, and one phone lying flat: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Person$/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:45
+    at a
+  failed: silent phone, dark colours, big text: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:172
+    
+  failed: the S25 Ultra screen: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:137
+    
+  failed: and it still opens afterwards | 
