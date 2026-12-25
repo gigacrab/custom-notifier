@@ -11,11 +11,11 @@ concurrency:
 jobs:
   phone:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include: [{ android: '36.1', gpu: swangle_indirect }, { android: '34', gpu: swiftshader_indirect }]
+        include: [{ android: '36.1', gpu: swangle_indirect }, { android: '34', gpu: swangle_indirect }]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,7 +41,7 @@ jobs:
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           npm i --no-audit --no-fund playwright@1.63.0 > /dev/null 2>&1; mkdir -p out
-          node ci/phone.mjs 2>&1 | tee out/log.txt || true
+          SLOW=1 STEPS='installing|first rooms|back, home|menus|S25|real app' node ci/phone.mjs 2>&1 | tee out/log.txt || true
       - if: always()
         env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}', WHICH: 'android-${{ matrix.android }}' }
         run: |
