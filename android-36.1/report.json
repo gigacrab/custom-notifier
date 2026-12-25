@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2122 ms"
+  "more": "1707 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -42,47 +42,47 @@
  {
   "what": "Android's own picker opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{162685054 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
+  "more": "topResumedActivity=ActivityRecord{249682939 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
  },
  {
   "what": "it shows the photos",
   "ok": true,
-  "more": "Photo taken on Dec 25, 2026 2:20 AM"
+  "more": "Photo taken on Dec 25, 2026 5:55 AM"
  },
  {
   "what": "the photo arrives, upright and not too large",
   "ok": true,
-  "more": "{\"id\":\"p1-my2d3m5v-my2d3vbi\",\"w\":2048,\"h\":1536}"
+  "more": "{\"id\":\"p1-my2l1t99-my2l22k5\",\"w\":1536,\"h\":2048}"
  },
  {
   "what": "offers the photo's own day",
   "ok": true,
-  "more": "Use the photo's day?This photo was taken on Thursday 24 December. The page says Friday 25 December.Use 24 DecKeep 25 Dec"
+  "more": "Use the photo's day?This photo was taken on Tuesday 22 December. The page says Friday 25 December.Use 22 DecKeep 25 Dec"
  },
  {
   "what": "it's kept in the app's private folder",
   "ok": true,
-  "more": "-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:19 p1-my2d3m5v-my2d3vbi.jpg"
+  "more": "-rw------- 1 u0_a226 u0_a226 65495 2026-12-25 06:02 p1-my2l1t99-my2l22k5.jpg"
  },
  {
   "what": "without its place or camera",
   "ok": true,
-  "more": "101 KB"
+  "more": "64 KB"
  },
  {
   "what": "another photo takes its place",
   "ok": true,
-  "more": "{\"id\":\"p1-my2d3m5v-my2d4coi\",\"w\":1536,\"h\":2048}"
+  "more": "{\"id\":\"p1-my2l1t99-my2l2k34\",\"w\":2048,\"h\":1536}"
  },
  {
   "what": "one of them was a sideways 50-megapixel photo",
   "ok": true,
-  "more": "2048x1536, 1536x2048"
+  "more": "1536x2048, 2048x1536"
  },
  {
   "what": "the old copy is gone",
   "ok": true,
-  "more": "p1-my2d3m5v-my2d4coi.jpg"
+  "more": "p1-my2l1t99-my2l2k34.jpg"
  },
  {
   "what": "leaving the picker changes nothing",
@@ -107,7 +107,7 @@
  {
   "what": "the stamp prints where the finger put it",
   "ok": true,
-  "more": "{\"x\":607.2123226515898,\"y\":916.5536365269693,\"rot\":0.004567824868389941,\"force\":1,\"lean\":[0.5,0.35],\"seed\":63777,\"ink\":\"kaki\",\"t\":1798165233734}"
+  "more": "{\"x\":607.2123220536963,\"y\":916.5536340473119,\"rot\":0.013685998207852488,\"force\":1,\"lean\":[0.5,0.35],\"seed\":911392,\"ink\":\"kaki\",\"t\":1798178586151}"
  },
  {
   "what": "takes the chosen ink, the force and the lean",
@@ -127,7 +127,7 @@
  {
   "what": "two places on an earlier day",
   "ok": true,
-  "more": "arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22"
+  "more": "arashiyama 2026-12-22, osaka 2026-12-22, universal 2026-12-22"
  },
  {
   "what": "all three are stamped",
@@ -142,17 +142,17 @@
  {
   "what": "says where the PDF went",
   "ok": true,
-  "more": "Saved to Downloads, in the Pettan folder. after 5010 ms"
+  "more": "Saved to Downloads, in the Pettan folder. after 4765 ms"
  },
  {
   "what": "the PDF is in Downloads",
   "ok": true,
-  "more": "total 1424 -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf"
+  "more": "total 1440 -rwxrwx--- 1 u0_a211 media_rw 1467001 2026-12-25 06:04 Our trip to Japan.pdf"
  },
  {
   "what": "and is whole",
   "ok": true,
-  "more": "1417 KB"
+  "more": "1433 KB"
  },
  {
   "what": "six pictures in the gallery",
@@ -162,7 +162,7 @@
  {
   "what": "Android's share sheet opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{44145444 u0 com.android.intentresolver/.ChooserActivityLauncher t8}"
+  "more": "topResumedActivity=ActivityRecord{211987284 u0 com.android.intentresolver/.ChooserActivityLauncher t8}"
  },
  {
   "what": "it may read the pictures",
@@ -177,7 +177,7 @@
  {
   "what": "back in the app afterwards",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{236247011 u0 com.littlecrabby.pettan/.MainActivity t8}"
+  "more": "topResumedActivity=ActivityRecord{150831778 u0 com.littlecrabby.pettan/.MainActivity t8}"
  },
  {
   "what": "Back closes a page",
@@ -192,7 +192,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{71304118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{212801122 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "and returns to the same place",
@@ -242,7 +242,7 @@
  {
   "what": "a backup in Downloads",
   "ok": true,
-  "more": "26-12-25 02:24 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf"
+  "more": "26-12-25 06:06 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a211 media_rw 1467001 2026-12-25 06:04 Our trip to Japan.pdf"
  },
  {
   "what": "a new phone starts empty",
@@ -262,7 +262,7 @@
  {
   "what": "with its photo",
   "ok": true,
-  "more": "1536x2048"
+  "more": "2048x1536"
  },
  {
   "what": "nothing breaks",
@@ -282,7 +282,7 @@
  {
   "what": "the page still answers",
   "ok": true,
-  "more": "3 pages before, 6 after"
+  "more": "3 pages before, 7 after"
  },
  {
   "what": "never stopped answering",
@@ -292,12 +292,17 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1521 ms"
+  "more": "1574 ms"
+ },
+ {
+  "what": "answers to a touch",
+  "ok": true,
+  "more": "Pettan | Back | Where are you? | Several | Osaka and Kyoto | 大阪 Osaka | 大阪城 Osaka Castle | 道頓堀 Dotonbori | 通天閣 Tsutenkaku Tower | ユニバーサルシティ Universal City | 海遊館"
  },
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{25322722 u0 com.littlecrabby.pettan/.MainActivity t12}"
+  "more": "topResumedActivity=ActivityRecord{250168562 u0 com.littlecrabby.pettan/.MainActivity t12}"
  },
  {
   "what": "can't be debugged",

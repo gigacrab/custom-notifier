@@ -1,24 +1,24 @@
-load 21.68
-load 32.66
-load 32.78
-load 27.12
-load 18.45
-load 12.15
-load 8.07
-load 5.32
+load 19.52
+load 31.47
+load 28.75
+load 20.58
+load 13.56
+load 9.73
+load 6.41
+load 4.22
 16 36 Current WebView Update Service state Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
-ci/wide.jpg: 1 file pushed, 0 skipped. 4.6 MB/s (356641 bytes in 0.075s)
-ci/big.jpg: 1 file pushed, 0 skipped. 547.1 MB/s (822611 bytes in 0.001s)
+ci/wide.jpg: 1 file pushed, 0 skipped. 3.8 MB/s (356641 bytes in 0.089s)
+ci/big.jpg: 1 file pushed, 0 skipped. 448.8 MB/s (822611 bytes in 0.002s)
 Result: Bundle[{}]
 Row: 0 _display_name=wide.jpg, width=4000, height=3000
 Row: 1 _display_name=big.jpg, width=8160, height=6120
 Performing Streamed Install
 Success
 
-== open  (at 210 s)
+== open  (at 199 s)
 PASS  asks for no permissions
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 2122 WaitTime: 2124 Complete
-PASS  opens  [2122 ms]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1707 WaitTime: 1709 Complete
+PASS  opens  [1707 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"title":65,"shell":"object","ua":"Chrome/134.0.6998.135","at":"https://appassets.androidplatform.net/index.html?test","secure":true,"fonts":"Klee Klee StampA StampA StampB StampB Round Round Round"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  fills the screen  [411 x 891]
@@ -29,49 +29,50 @@ PASS  can't reach the internet  [reached https://example.com 0 opaque, reached h
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== find a place by typing  (at 223 s)
+== find a place by typing  (at 213 s)
 PASS  typing finds the place above the keyboard  [{"h":555,"first":274.14286041259766,"what":"嵐山"}]
 PASS  opens its page
 PASS  the page, the inks and the navigation bar keep apart  [{"page":670,"tray":709,"foot":867,"screen":891,"bottom":"24px"}]
 Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
 
-== Android's photo picker  (at 245 s)
+== Android's photo picker  (at 236 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{162685054 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
+PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{249682939 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
 Failed to write while dumping service activity: Broken pipe
-PASS  it shows the photos  [Photo taken on Dec 25, 2026 2:20 AM]
-PASS  the photo arrives, upright and not too large  [{"id":"p1-my2d3m5v-my2d3vbi","w":2048,"h":1536}]
-PASS  offers the photo's own day  [Use the photo's day?This photo was taken on Thursday 24 December. The page says Friday 25 December.Use 24 DecKeep 25 Dec]
-PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:19 p1-my2d3m5v-my2d3vbi.jpg]
-/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 42.2 MB/s (103014 bytes in 0.002s)
-PASS  without its place or camera  [101 KB]
+PASS  it shows the photos  [Photo taken on Dec 25, 2026 5:55 AM]
+PASS  the photo arrives, upright and not too large  [{"id":"p1-my2l1t99-my2l22k5","w":1536,"h":2048}]
+PASS  offers the photo's own day  [Use the photo's day?This photo was taken on Tuesday 22 December. The page says Friday 25 December.Use 22 DecKeep 25 Dec]
+PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 65495 2026-12-25 06:02 p1-my2l1t99-my2l22k5.jpg]
+/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 35.2 MB/s (65495 bytes in 0.002s)
+PASS  without its place or camera  [64 KB]
 Failed to write while dumping service activity: Broken pipe
-PASS  another photo takes its place  [{"id":"p1-my2d3m5v-my2d4coi","w":1536,"h":2048}]
-PASS  one of them was a sideways 50-megapixel photo  [2048x1536, 1536x2048]
-PASS  the old copy is gone  [p1-my2d3m5v-my2d4coi.jpg]
+PASS  another photo takes its place  [{"id":"p1-my2l1t99-my2l2k34","w":2048,"h":1536}]
+PASS  one of them was a sideways 50-megapixel photo  [1536x2048, 2048x1536]
+PASS  the old copy is gone  [p1-my2l1t99-my2l2k34.jpg]
 Failed to write while dumping service activity: Broken pipe
 PASS  leaving the picker changes nothing
 the emulator's own finger: good [[206,75,"touch"]]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== write a line  (at 299 s)
+== write a line  (at 289 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 PASS  the keyboard comes by itself
 PASS  the keyboard doesn't cover the button  [{"h":555,"btn":531.0476379394531,"text":"Hello from a made-up phone"}]
 PASS  the line is on the page  [Hello from a made-up phone]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== stamping by touch  (at 315 s)
+== stamping by touch  (at 304 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  the stamp prints where the finger put it  [{"x":607.2123226515898,"y":916.5536365269693,"rot":0.004567824868389941,"force":1,"lean":[0.5,0.35],"seed":63777,"ink":"kaki","t":1798165233734}]
+PASS  the stamp prints where the finger put it  [{"x":607.2123220536963,"y":916.5536340473119,"rot":0.013685998207852488,"force":1,"lean":[0.5,0.35],"seed":911392,"ink":"kaki","t":1798178586151}]
 PASS  takes the chosen ink, the force and the lean  [kaki 1 0.5,0.35]
-while pressing: 26 pictures, 292 ms apart, drawing took 2.6 ms (this phone has no graphics chip)
+while pressing: 24 pictures, 284 ms apart, drawing took 2.4 ms (this phone has no graphics chip)
 PASS  then it teaches the name
 a voice to listen to: yes
 Failed to write while dumping service package: Broken pipe
@@ -80,50 +81,50 @@ PASS  and the page is in the book
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== several earlier days  (at 336 s)
-PASS  two places on an earlier day  [arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22]
+== several earlier days  (at 326 s)
+PASS  two places on an earlier day  [arashiyama 2026-12-22, osaka 2026-12-22, universal 2026-12-22]
 PASS  all three are stamped
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== map and check  (at 369 s)
+== map and check  (at 357 s)
 PASS  the quick check ends
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== PDF, pictures and sharing  (at 398 s)
-PASS  says where the PDF went  [Saved to Downloads, in the Pettan folder. after 5010 ms]
-PASS  the PDF is in Downloads  [total 1424 -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf]
-/sdcard/Download/Pettan/Our trip to Japan.pdf: 1 file pulled, 0 skipped. 100.6 MB/s (1450800 bytes in 0.014s)
-PASS  and is whole  [1417 KB]
+== PDF, pictures and sharing  (at 386 s)
+PASS  says where the PDF went  [Saved to Downloads, in the Pettan folder. after 4765 ms]
+PASS  the PDF is in Downloads  [total 1440 -rwxrwx--- 1 u0_a211 media_rw 1467001 2026-12-25 06:04 Our trip to Japan.pdf]
+/sdcard/Download/Pettan/Our trip to Japan.pdf: 1 file pulled, 0 skipped. 77.6 MB/s (1467001 bytes in 0.018s)
+PASS  and is whole  [1433 KB]
 PASS  six pictures in the gallery  [Row: 2 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 01.jpg, is_pending=0 Row: 3 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 02.jpg, is_pending=0]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  Android's share sheet opens  [topResumedActivity=ActivityRecord{44145444 u0 com.android.intentresolver/.ChooserActivityLauncher t8}]
-share sheet says: Sharing 6 images | {Image preview thumbnail} | {Image preview thumbnail} | No recommended people to share with | Quick Share | Messages | Gmail | Photos | Upload to Photos | Drive
+PASS  Android's share sheet opens  [topResumedActivity=ActivityRecord{211987284 u0 com.android.intentresolver/.ChooserActivityLauncher t8}]
+share sheet says: Sharing 6 images | {Image preview thumbnail} | {Image preview thumbnail} | No recommended people to share with | Quick Share | Drive | Maps | Add to Maps | Messages | Photos | Upload to Photos
 PASS  it may read the pictures
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 PASS  and for the PDF
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  back in the app afterwards  [topResumedActivity=ActivityRecord{236247011 u0 com.littlecrabby.pettan/.MainActivity t8}]
+PASS  back in the app afterwards  [topResumedActivity=ActivityRecord{150831778 u0 com.littlecrabby.pettan/.MainActivity t8}]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== back, home, and closed for real  (at 448 s)
+== back, home, and closed for real  (at 453 s)
 PASS  Back closes a page
 PASS  Back goes to the book first
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  then to the home screen  [topResumedActivity=ActivityRecord{71304118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  then to the home screen  [topResumedActivity=ActivityRecord{212801122 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  and returns to the same place
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1553 WaitTime: 1599 Complete
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1463 WaitTime: 1472 Complete
 PASS  the book is there after a restart
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== sideways, big text, another cover  (at 475 s)
+== sideways, big text, another cover  (at 480 s)
 PASS  turning the phone keeps everything  [891 411 2]
 PASS  sideways fits
 PASS  the page fits too
@@ -135,19 +136,18 @@ PASS  big text fits: Map
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== backup and back again  (at 534 s)
-PASS  a backup in Downloads  [26-12-25 02:24 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf]
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1424 WaitTime: 1426 Complete
+== backup and back again  (at 541 s)
+PASS  a backup in Downloads  [26-12-25 06:06 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a211 media_rw 1467001 2026-12-25 06:04 Our trip to Japan.pdf]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1358 WaitTime: 1361 Complete
 PASS  a new phone starts empty
-files say: sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} | Our trip to Japan backup.zip | 66.90 kB | 2:24 AM | Our trip to Japan.pdf | 1.45 MB | 2:21 AM
+files say: sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} | Our trip to Japan backup.zip | 104 kB | 6:06 AM | Our trip to Japan.pdf | 1.47 MB | 6:04 AM
 PASS  Android asks which file  [sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} ]
 PASS  the backup brings every page back
-PASS  with its photo  [1536x2048]
+PASS  with its photo  [2048x1536]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== five thousand random touches  (at 576 s)
-Failed to write while dumping service activity: Broken pipe
+== five thousand random touches  (at 583 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
@@ -158,17 +158,18 @@ Failed to write while dumping service activity: Broken pipe
 PASS  nothing breaks  [5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250]
 PASS  no errors on the page
 PASS  nothing can zoom the page
-PASS  the page still answers  [3 pages before, 6 after]
+PASS  the page still answers  [3 pages before, 7 after]
 
-== the real app, as it will be installed  (at 729 s)
+== the real app, as it will be installed  (at 718 s)
 PASS  never stopped answering
 Performing Streamed Install
 Success
-PASS  opens  [1521 ms]
+PASS  opens  [1574 ms]
+PASS  answers to a touch  [Pettan | Back | Where are you? | Several | Osaka and Kyoto | 大阪 Osaka | 大阪城 Osaka Castle | 道頓堀 Dotonbori | 通天閣 Tsutenkaku Tower | ユニバーサルシティ Universal City | 海遊館]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{25322722 u0 com.littlecrabby.pettan/.MainActivity t12}]
+PASS  stays open  [topResumedActivity=ActivityRecord{250168562 u0 com.littlecrabby.pettan/.MainActivity t12}]
 PASS  can't be debugged
 PASS  still no permissions
 
-62 of 62 checks passed
+63 of 63 checks passed
