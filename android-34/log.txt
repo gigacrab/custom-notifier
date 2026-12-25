@@ -1,0 +1,113 @@
+the phone settled, load 2.88 5.54 2.69 1/2427 8943
+Android 14 Current WebView Update Service state
+
+== installing and opening
+PASS  asks for no permissions  [none]
+PASS  opens  [7800 ms until it could be tested]
+PASS  lies on its side and fills the screen  [892 by 412 at 2.625]
+PASS  cannot go online
+PASS  sound starts without a touch  [running]
+PASS  all sounds unpack  [74 sounds, music: landing]
+PASS  safe edges  [55px 0px]
+   17 s
+
+== the first rooms, by touch
+PASS  the story can be tapped through
+PASS  the bulb lights the ground around it  [[[50,56,95],[131,142,204],[69,74,108],[51,57,95],[13,18,52]]]
+PASS  holding the stick walks  [9.5 to 11.7, speed 7.2]
+PASS  the jump button jumps  [height 10.57]
+PASS  dragging aims, letting go shoots the panel
+   37 s
+
+== back, home, and coming back
+PASS  back opens the pause menu
+PASS  back closes it
+PASS  it falls silent in the background  [suspended]
+PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":21,"q":0.5}]
+PASS  the sound is back
+PASS  after closing the app, it offers to continue
+PASS  the coins and the lamp are kept  [37 coins, room L2]
+PASS  a second copy survives when the web storage is lost
+   48 s
+
+== menus
+PASS  map: nothing sticks out
+error: closed
+   no picture yet: Command failed: adb exec-out screencap -p
+error: closed
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+FAIL  menus: ran to the end  [Error: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at snap (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:96)
+    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:62)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:45:507
+    at async step (file:///home/runner/work/custom-notifier/cus]
+- waiting for device -
+node:internal/child_process:1120
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync adb ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:10:444)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:1 {
+  errno: -110,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync adb',
+  path: 'adb',
+  spawnargs: [ 'logcat', '-d', '-b', 'crash' ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(23) [Uint8Array] [
+       45,  32, 119,  97, 105, 116,
+      105, 110, 103,  32, 102, 111,
+      114,  32, 100, 101, 118, 105,
+       99, 101,  32,  45,  10
+    ]
+  ],
+  pid: 3501,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(23) [Uint8Array] [
+     45,  32, 119,  97, 105, 116,
+    105, 110, 103,  32, 102, 111,
+    114,  32, 100, 101, 118, 105,
+     99, 101,  32,  45,  10
+  ]
+}
+
+Node.js v22.24.0
