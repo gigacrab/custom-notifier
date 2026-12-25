@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "7800 ms until it could be tested"
+  "more": "6881 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -40,9 +40,14 @@
   "more": ""
  },
  {
+  "what": "the words are for fingers",
+  "ok": true,
+  "more": ""
+ },
+ {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[50,56,95],[131,142,204],[69,74,108],[51,57,95],[13,18,52]]"
+  "more": "[[52,57,96],[134,143,204],[70,75,110],[51,57,97],[13,18,52]]"
  },
  {
   "what": "holding the stick walks",
@@ -100,13 +105,8 @@
   "more": ""
  },
  {
-  "what": "map: nothing sticks out",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "menus: ran to the end",
+  "what": "the whole game, replayed on the phone: ran to the end",
   "ok": false,
-  "more": "Error: Command failed: adb exec-out screencap -p\nerror: no devices/emulators found\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)\n    at snap (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:96)\n    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:62)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:45:507\n    at async step (file:///home/runner/work/custom-notifier/cus"
+  "more": "page.evaluate: Target page, context or browser has been closed\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:47\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:10:115)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:45:1"
  }
 ]
