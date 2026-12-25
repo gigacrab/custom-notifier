@@ -1,15 +1,101 @@
-the phone settled, load 2.76 7.84 4.08 1/2466 5019
+the phone settled, load 2.77 6.49 3.21 11/2522 5049
 Android 16 Current WebView Update Service state
 
 == installing and opening
 PASS  asks for no permissions  [none]
-FAIL  installing and opening: ran to the end  [androidDevice.webView: Timeout 8000ms exceeded while waiting for event "webview"
-    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:16:119)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:49:309
+   not there yet, opening it again: the page never came
+PASS  opens  [34299 ms until it could be tested]
+PASS  knows where the camera and the gesture bar are  [{"top":"55px","bottom":"24px","online":true,"w":411,"h":891}]
+PASS  cannot go online
+PASS  nothing can zoom the page
+PASS  adapts to a slow phone  [quality step 2]
+FAIL  never stops responding  [12-25 09:03:30.771   711  5325 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)]
+   why: Subject: Input dispatching timed out (ef75b5a com.littlecrabby.crabwise/com.littlecrabby.crabwise.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+   main thread: "main" prio=5 tid=1 Native < | group="main" sCount=1 ucsCount=0 flags=1 obj=0x734f0b50 self=0x7fb595e067b0 < | sysTid=5152 nice=-10 cgrp=top-app sched=0/0 handle=0x7fb73491c050 < | state=S schedstat=( 260542527 559730717 1147 ) utm=16 stm=9 core=0 HZ=100 < | stack=0x7ffff7610000-0x7ffff7612000 stackSize=8188KB < | held mutexes= < native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f38 < native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd < native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8af < native: #03 pc 000a7aca  /system/lib64/libc++.so (std::__1::__assoc_sub_state::copy+58) (BuildId: c12cf3b74224 < native: #04 pc 000a7e18  /system/lib64/libc++.so (std::__1::future<void>::get+24) (BuildId: c12cf3b742247f2e6b < native: #05 pc 00369811  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderProxy::setStopped+ < native: #06 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId < native: #07 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 44 < native: #08 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619 < native: #09 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (Bu < native: #10 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<fa < native: #11 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760a < native: #12 pc 0048d6d8  /system/framework/framework.jar (offset 6000) (android.graphics.HardwareRenderer.setS < native: #13 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d < native: #14 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterB < native: #15 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (Bu < native: #16 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<fa < native: #17 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760a < native: #18 pc 0029a118  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl.performDr < native: #19 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d
+   39 s
+
+== the lesson, by touch
+PASS  dragging from the very edge is not taken for the back gesture
+PASS  first walk  [Every patch you step on is yours, and a shell counts 3. Now tap an arrow to point the crab up the beach.]
+PASS  Blue answers
+PASS  the first wave scores  [4,3]
+PASS  shoving Blue into the sea  [4,1]
+PASS  the lesson ends
+PASS  it is not offered as the first thing any more
+   26 s
+
+== two people, with names from the keyboard
+PASS  the name field stays above the keyboard  [{"h":555,"input":217.15476989746094}]
+PASS  the names are in
+PASS  touching the beach does nothing while the ticket is up
+PASS  six turns at normal speed  [8.2 s a turn here, 0 touches missed ]
+PASS  the screen stays on during a game
+   68 s
+
+== leaving and coming back
+PASS  after the home screen, the ticket asks for the right person again  [{"where":"game","phase":"ticket","seat":0,"moves":6,"over":false,"score":[0,0],"left":16,"sel":null,"ready":false}]
+PASS  it noticed being sent to the background
+PASS  after closing the app, the game is where it was  [6 then 6]
+PASS  the game can be finished by touch  [42 moves, 18,16, 0 touches missed ]
+PASS  touches land where they should  [0]
+PASS  looking back works  [Dad turned on the spot. Dad's chance went from 47% to 16%.]
+PASS  back returns to the result
+   401 s
+
+== the back gesture
+PASS  leaves a page
+PASS  opens the pause card in a game
+PASS  closes it again
+PASS  undoes a walk that is not finished
+   16 s
+
+== against Gigacrab
+PASS  five turns against Gigacrab  [0 missed ]
+PASS  Gigacrab thinks for  [2290 ms on this slow phone]
+PASS  a hint shows a move that can be played
+   45 s
+
+== four people, and one phone lying flat
+PASS  eighteen turns with four people  [0 missed ]
+PASS  the picture turns to face the second player
+PASS  playing upside down works  [0 missed ]
+   194 s
+
+== silent phone, dark colours, big text
+PASS  a silent phone keeps the game quiet
+PASS  dark colours follow the phone
+PASS  and back again
+PASS  large text still fits
+   44 s
+
+== the S25 Ultra screen
+FAIL  the S25 Ultra screen: ran to the end  [locator.boundingBox: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:24:211)
+    at async game (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:41:863)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:277
     at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1]
-FAIL  never stops responding  [12-25 08:43:54.486   705  5294 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)]
-   why: Subject: Input dispatching timed out (c67ae25 com.littlecrabby.crabwise/com.littlecrabby.crabwise.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
-   main thread: "main" prio=5 tid=1 Native < | group="main" sCount=1 ucsCount=0 flags=1 obj=0x732a6ea0 self=0x73a9e2002010 < | sysTid=5121 nice=-10 cgrp=top-app sched=0/0 handle=0x73ac2e32a050 < | state=S schedstat=( 273102423 610371481 1214 ) utm=15 stm=11 core=1 HZ=100 < | stack=0x7ffc11468000-0x7ffc1146a000 stackSize=8188KB < | held mutexes= < native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f38 < native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd < native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8af < native: #03 pc 000a7aca  /system/lib64/libc++.so (std::__1::__assoc_sub_state::copy+58) (BuildId: c12cf3b74224 < native: #04 pc 000a7e18  /system/lib64/libc++.so (std::__1::future<void>::get+24) (BuildId: c12cf3b742247f2e6b < native: #05 pc 00369811  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderProxy::setStopped+ < native: #06 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId < native: #07 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 44 < native: #08 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619 < native: #09 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (Bu < native: #10 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<fa < native: #11 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760a < native: #12 pc 0048d6d8  /system/framework/framework.jar (offset 6000) (android.graphics.HardwareRenderer.setS < native: #13 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d < native: #14 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterB < native: #15 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (Bu < native: #16 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<fa < native: #17 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760a < native: #18 pc 0029a118  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl.performDr < native: #19 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d
-   112 s
-it does not open, so there is nothing more to test
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:1]
+FAIL  never stops responding  [12-25 09:17:42.514   711 13997 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)]
+   why: Subject: Input dispatching timed out (503adeb com.littlecrabby.crabwise/com.littlecrabby.crabwise.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+   main thread: "main" prio=5 tid=1 Native < | group="main" sCount=1 ucsCount=0 flags=1 obj=0x734f0b50 self=0x7fb595e067b0 < | sysTid=13859 nice=-10 cgrp=top-app sched=0/0 handle=0x7fb73491c050 < | state=D schedstat=( 228139090 565010515 568 ) utm=17 stm=5 core=0 HZ=100 < | stack=0x7ffff7610000-0x7ffff7612000 stackSize=8188KB < | held mutexes= < native: #00 pc 07860fd0  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #01 pc 03d7a405  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #02 pc 03d7a2e8  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #03 pc 06543821  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #04 pc 03d7a053  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #05 pc 03d7b4e0  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #06 pc 02e24a0e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #07 pc 03bae0de  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #08 pc 02f99ead  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #09 pc 02f9d392  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #10 pc 04c067ab  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #11 pc 02ebed3b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #12 pc 032074ff  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #13 pc 0771b5a5  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #14 pc 0771ba2f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #15 pc 04a54043  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rc < native: #16 pc 0001b967  /system/lib64/libutils.so (android::Looper::pollOnce+1927) (BuildId: b2be58561f9e5798 < native: #17 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+ < native: #18 pc 00473dfe  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (art_jni_trampoline+158) < native: #19 pc 00058bcb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLega
+   30 s
+
+== thousands of random touches
+   not there yet, opening it again: page.waitForFunction: Target page, context or browser has been closed
+PASS  nothing crashes or hangs  [// Injection Failed Events injected: 1200 ## Network stats: elapsed time=40853ms (0ms mobile, 0ms wifi, 40853ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time=]
+PASS  and it still opens afterwards
+PASS  its saved data is sound  [1917 letters]
+   160 s
+
+== the real app, not open to the test robot
+PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]]
+PASS  still running
+   17 s
+
+44 of 47 checks passed
+  failed: never stops responding | 12-25 09:03:30.771   711  5325 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)
+  failed: the S25 Ultra screen: ran to the end | locator.boundingBox: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:24:211)
+    at async game (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:41:863)
+    at async file:///home/runner/work/custom-notifier/cust
+  failed: never stops responding | 12-25 09:17:42.514   711 13997 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)

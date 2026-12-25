@@ -1,0 +1,1529 @@
+  3% 1575/com.google.android.inputmethod.latin: 2.4% user + 0.6% kernel / faults: 60809 minor 97 major
+  2.3% 542/android.hardware.graphics.composer3-service.ranchu: 0% user + 2.3% kernel / faults: 9 minor
+  1.8% 1097/com.android.systemui: 0.6% user + 1.2% kernel / faults: 26306 minor 16 major
+  1.8% 1693/com.google.android.as: 1.3% user + 0.4% kernel / faults: 32744 minor 132 major
+44% TOTAL: 22% user + 20% kernel + 0.2% iowait + 0.7% irq + 0.8% softirq
+Data File: /data/anr/anr_2026-12-25-09-03-30-466
+Subject: Input dispatching timed out (ef75b5a com.littlecrabby.crabwise/com.littlecrabby.crabwise.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+RssHwmKb: 259100
+RssKb: 254516
+RssAnonKb: 82420
+RssShmemKb: 14248
+VmSwapKb: 0
+
+
+--- CriticalEventLog ---
+capacity: 20
+events <
+  timestamp_ms: 1798189166786
+  system_server_started <
+  >
+>
+events <
+  timestamp_ms: 1798189400545
+  install_packages <
+  >
+>
+timestamp_ms: 1798189410462
+window_ms: 300000
+
+----- dumping pid: 5152 at 280052
+
+----- pid 5152 at 2026-12-25 09:03:30.466166871+0000 -----
+Cmd line: com.littlecrabby.crabwise
+Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:16/BE4B.251210.005/14574095:userdebug/dev-keys'
+ABI: 'x86_64'
+Build type: optimized
+Debug Store: 3,3,280069::ID:1,C:E,T:272324||ID:1,C:S,T:272190,N:BindApp||ID:0,C:P,T:272189,N:SchBindApp;;
+suspend all histogram:	Sum: 8.166ms 99% C.I. 0.436us-3658us Avg: 544.400us Max: 3658us
+DALVIK THREADS (42):
+"main" prio=5 tid=1 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x734f0b50 self=0x7fb595e067b0
+  | sysTid=5152 nice=-10 cgrp=top-app sched=0/0 handle=0x7fb73491c050
+  | state=S schedstat=( 260542527 559730717 1147 ) utm=16 stm=9 core=0 HZ=100
+  | stack=0x7ffff7610000-0x7ffff7612000 stackSize=8188KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 000a7aca  /system/lib64/libc++.so (std::__1::__assoc_sub_state::copy+58) (BuildId: c12cf3b742247f2e6b5aad0ac3fd30b54f62a2aa)
+  native: #04 pc 000a7e18  /system/lib64/libc++.so (std::__1::future<void>::get+24) (BuildId: c12cf3b742247f2e6b5aad0ac3fd30b54f62a2aa)
+  native: #05 pc 00369811  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderProxy::setStopped+417) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #06 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #07 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #08 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 0048d6d8  /system/framework/framework.jar (offset 6000) (android.graphics.HardwareRenderer.setStopped)
+  native: #13 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #14 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 0029a118  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl.performDraw)
+  native: #19 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #22 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #23 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #24 pc 002a1bcc  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl.performTraversals)
+  native: #25 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #26 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #27 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #28 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #29 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #30 pc 0029eb1c  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl.doTraversal)
+  native: #31 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #32 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #33 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #34 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #35 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #36 pc 00295be0  /system/framework/framework.jar (offset 1be7000) (android.view.ViewRootImpl$TraversalRunnable.run)
+  native: #37 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #38 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #39 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #40 pc 00234c36  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+15302) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #41 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #42 pc 00226ad0  /system/framework/framework.jar (offset 1be7000) (android.view.Choreographer$CallbackRecord.run)
+  native: #43 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #44 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #45 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #46 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #47 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #48 pc 00226a80  /system/framework/framework.jar (offset 1be7000) (android.view.Choreographer$CallbackRecord.run)
+  native: #49 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #50 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #51 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #52 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #53 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #54 pc 0022798c  /system/framework/framework.jar (offset 1be7000) (android.view.Choreographer.doCallbacks)
+  native: #55 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #56 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #57 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #58 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #59 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #60 pc 00227b2c  /system/framework/framework.jar (offset 1be7000) (android.view.Choreographer.doFrame)
+  native: #61 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #62 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #63 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #64 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #65 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #66 pc 00226ebc  /system/framework/framework.jar (offset 1be7000) (android.view.Choreographer$FrameDisplayEventReceiver.run)
+  native: #67 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #68 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #69 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #70 pc 00291cfc  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Handler.handleCallback+156)
+  native: #71 pc 0007342f  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Handler.dispatchMessage+159)
+  native: #72 pc 000732c9  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.dispatchMessage+153)
+  native: #73 pc 0004e74f  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+1535)
+  native: #74 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #75 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #76 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #77 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #78 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #79 pc 00287780  /system/framework/framework.jar (offset 12c2000) (android.os.Looper.loop)
+  native: #80 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #81 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #82 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #83 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #84 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #85 pc 001f60ac  /system/framework/framework.jar (offset 6000) (android.app.ActivityThread.main)
+  native: #86 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #87 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #88 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #89 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #90 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #91 pc 008bbaf9  /apex/com.android.art/lib64/libart.so (_jobject* art::InvokeMethod<8>+2121) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #92 pc 0080631a  /apex/com.android.art/lib64/libart.so (art::Method_invoke +42) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #93 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #94 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #95 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #96 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #97 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #98 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #99 pc 002f9734  /system/framework/framework.jar (offset 24a9000) (com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run)
+  native: #100 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #101 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #102 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  at android.graphics.HardwareRenderer.nSetStopped(Native method)
+  at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:596)
+  at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:5618)
+  at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4557)
+  at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:3127)
+  at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:10807)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1630)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1639)
+  at android.view.Choreographer.doCallbacks(Choreographer.java:1235)
+  at android.view.Choreographer.doFrame(Choreographer.java:1164)
+  at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1613)
+  at android.os.Handler.handleCallback(Handler.java:1070)
+  at android.os.Handler.dispatchMessage(Handler.java:125)
+  at android.os.Looper.dispatchMessage(Looper.java:333)
+  at android.os.Looper.loopOnce(Looper.java:263)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.app.ActivityThread.main(ActivityThread.java:9287)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:566)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+DumpLatencyMs: 0.625786
+
+"ReferenceQueueDaemon" daemon prio=5 tid=9 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2094e60 self=0x7fb595e09f50
+  | sysTid=5159 nice=4 cgrp=top-app sched=0/0 handle=0x7fb3da8e8420
+  | state=S schedstat=( 82151 6253358 2 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da7e5000-0x7fb3da7e7000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x01adc5e6> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.Object.wait(Object.java:543)
+  at java.lang.Daemons$ReferenceQueueDaemon.runInternal(Daemons.java:262)
+  - locked <0x01adc5e6> (a java.lang.Class<java.lang.ref.ReferenceQueue>)
+  at java.lang.Daemons$Daemon.run(Daemons.java:135)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 149.536
+
+"FinalizerDaemon" daemon prio=5 tid=10 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2094f00 self=0x7fb595e0f2c0
+  | sysTid=5160 nice=4 cgrp=top-app sched=0/0 handle=0x7fb3da7d8420
+  | state=S schedstat=( 53800 6151305 2 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da6d5000-0x7fb3da6d7000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0f2d8727> (a java.lang.Object)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:207)
+  - locked <0x0f2d8727> (a java.lang.Object)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:228)
+  at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:350)
+  at java.lang.Daemons$Daemon.run(Daemons.java:135)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 149.69
+
+"FinalizerWatchdogDaemon" daemon prio=5 tid=11 Waiting
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2094fa0 self=0x7fb595e08380
+  | sysTid=5161 nice=4 cgrp=top-app sched=0/0 handle=0x7fb3da6c8420
+  | state=S schedstat=( 150594 11052850 4 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da5c5000-0x7fb3da5c7000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x04ba9dd4> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.Object.wait(Object.java:543)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.sleepUntilNeeded(Daemons.java:483)
+  - locked <0x04ba9dd4> (a java.lang.Daemons$FinalizerWatchdogDaemon)
+  at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:463)
+  at java.lang.Daemons$Daemon.run(Daemons.java:135)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 149.785
+
+"CleanupReference" daemon prio=5 tid=30 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2221a90 self=0x7fb595e66160
+  | sysTid=5224 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d44b0420
+  | state=S schedstat=( 58227 9174836 2 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d43ad000-0x7fb3d43af000 stackSize=1037KB
+  | held mutexes=
+  at java.lang.Object.wait(Native method)
+  - waiting on <0x0583fb7d> (a java.lang.Object)
+  at java.lang.Object.wait(Object.java:405)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:207)
+  - locked <0x0583fb7d> (a java.lang.Object)
+  at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:228)
+  at WV.ne.run(chromium-TrichromeWebViewGoogle6432.aab-stable-699813538:3)
+DumpLatencyMs: 181.345
+
+"Signal Catcher" daemon prio=10 tid=2 Runnable
+  | group="system" sCount=0 ucsCount=0 flags=0 obj=0x20b0020 self=0x7fb595e04be0
+  | sysTid=5154 nice=-20 cgrp=top-app sched=0/0 handle=0x7fb429609420
+  | state=R schedstat=( 69627470 22361853 243 ) utm=4 stm=2 core=0 HZ=100
+  | stack=0x7fb429512000-0x7fb429514000 stackSize=989KB
+  | held mutexes= "mutator lock"(shared held)
+  native: #00 pc 00811810  /apex/com.android.art/lib64/libart.so (art::DumpNativeStack+192) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #01 pc 0091de1b  /apex/com.android.art/lib64/libart.so (art::Thread::DumpStack const+395) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #02 pc 0094293c  /apex/com.android.art/lib64/libart.so (art::DumpCheckpoint::Run+636) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #03 pc 0093b11e  /apex/com.android.art/lib64/libart.so (art::ThreadList::RunCheckpoint+2654) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 00939c9a  /apex/com.android.art/lib64/libart.so (art::ThreadList::Dump+1018) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #05 pc 009397aa  /apex/com.android.art/lib64/libart.so (art::ThreadList::DumpForSigQuit+2282) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #06 pc 008db15f  /apex/com.android.art/lib64/libart.so (art::Runtime::DumpForSigQuit+47) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #07 pc 00900c91  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::Run+6017) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 187.753
+
+"perfetto_hprof_listener" prio=10 tid=3 Native (still starting up)
+  | group="" sCount=1 ucsCount=0 flags=1 obj=0x0 self=0x7fb595e224b0
+  | sysTid=5155 nice=-20 cgrp=top-app sched=0/0 handle=0x7fb429505420
+  | state=S schedstat=( 172316 4177631 2 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb42940e000-0x7fb429410000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df395  /apex/com.android.runtime/lib64/bionic/libc.so (read+5) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0002a0dd  /apex/com.android.art/lib64/libperfetto_hprof.so (void* std::__1::__thread_proxy[abi:nn210000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, ArtPlugin_Initialize::$_7>>+333) (BuildId: 4f73c1b30de3cea81327004b2863590f)
+  native: #02 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 136.789
+
+"ADB-JDWP Connection Control Thread" daemon prio=5 tid=4 WaitingInMainDebuggerLoop
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2094cf8 self=0x7fb595e2afc0
+  | sysTid=5156 nice=-20 cgrp=top-app sched=0/0 handle=0x7fb429401420
+  | state=S schedstat=( 378861 17032911 10 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb42930a000-0x7fb42930c000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000e07fa  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007e9cf  /apex/com.android.runtime/lib64/bionic/libc.so (poll+79) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0000e421  /apex/com.android.art/lib64/libadbconnection.so (adbconnection::AdbConnectionState::RunPollLoop+961) (BuildId: 11bae20c98511d2cd037eb58dc5d3e03)
+  native: #03 pc 0000c6cb  /apex/com.android.art/lib64/libadbconnection.so (adbconnection::CallbackFunction+1499) (BuildId: 11bae20c98511d2cd037eb58dc5d3e03)
+  native: #04 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #05 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 138.527
+
+"binder:5152_1" prio=5 tid=5 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20c0020 self=0x7fb595e27820
+  | sysTid=5162 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3da4ba420
+  | state=S schedstat=( 4755751 136792342 17 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da3c3000-0x7fb3da3c5000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 138.942
+
+"binder:5152_2" prio=5 tid=6 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20c8020 self=0x7fb595e293f0
+  | sysTid=5163 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3da3b6420
+  | state=S schedstat=( 484187 19231881 5 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da2bf000-0x7fb3da2c1000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 142.681
+
+"Jit thread pool worker thread 0" daemon prio=4 tid=7 Native
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x20d0030 self=0x7fb595e25c50
+  | sysTid=5157 nice=9 cgrp=top-app sched=0/0 handle=0x7fb41ddf8420
+  | state=S schedstat=( 752577401 1442309778 1145 ) utm=61 stm=14 core=0 HZ=100
+  | stack=0x7fb41dcf9000-0x7fb41dcfb000 stackSize=1021KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0047234f  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+111) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #02 pc 009434da  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Run+170) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #03 pc 00942f3c  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Callback+172) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #05 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 142.869
+
+"HeapTaskDaemon" daemon prio=5 tid=8 WaitingForTaskProcessor
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x2094dc0 self=0x7fb595e0d6f0
+  | sysTid=5158 nice=4 cgrp=top-app sched=0/0 handle=0x7fb3da9f8420
+  | state=S schedstat=( 330300 12179119 5 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da8f5000-0x7fb3da8f7000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 00472787  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::TimedWait+151) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #02 pc 005e19ba  /apex/com.android.art/lib64/libart.so (art::gc::TaskProcessor::RunAllTasks+970) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #05 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #06 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #07 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #08 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00030bd8  /apex/com.android.art/javalib/core-libart.jar (java.lang.Daemons$HeapTaskDaemon.runInternal)
+  native: #10 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 00233b49  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+10969) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #14 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 0002fdf8  /apex/com.android.art/javalib/core-libart.jar (java.lang.Daemons$Daemon.run)
+  native: #16 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 0060d276  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge+102) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 0060dff1  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2369) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00234c36  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+15302) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 0011c100  /apex/com.android.art/javalib/core-oj.jar (java.lang.Thread.run)
+  native: #22 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #23 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #24 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #25 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #26 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #27 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #28 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #29 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #30 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at dalvik.system.VMRuntime.runHeapTasks(Native method)
+  at java.lang.Daemons$HeapTaskDaemon.runInternal(Daemons.java:766)
+  at java.lang.Daemons$Daemon.run(Daemons.java:135)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 143.605
+
+"binder:5152_3" prio=5 tid=12 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20d8020 self=0x7fb595e2cb90
+  | sysTid=5164 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3da2b2420
+  | state=S schedstat=( 1531669 25424125 11 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7fb3da1bb000-0x7fb3da1bd000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 149.853
+
+"binder:5152_4" prio=5 tid=13 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x20e0020 self=0x7fb595e31f00
+  | sysTid=5165 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3da1ae420
+  | state=S schedstat=( 131925 2083848 2 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3da0b7000-0x7fb3da0b9000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 150.175
+
+"Profile Saver" daemon prio=4 tid=14 Native
+  | group="system" sCount=1 ucsCount=0 flags=1 obj=0x20f0020 self=0x7fb595e2e760
+  | sysTid=5166 nice=9 cgrp=top-app sched=0/0 handle=0x7fb3da0aa420
+  | state=S schedstat=( 3929601 512424049 249 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d9fb3000-0x7fb3d9fb5000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0047234f  /apex/com.android.art/lib64/libart.so (art::ConditionVariable::WaitHoldingLocks+111) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #02 pc 00663a56  /apex/com.android.art/lib64/libart.so (art::ProfileSaver::RunProfileSaverThread+2614) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #03 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #04 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 150.4
+
+"RenderThread" daemon prio=7 tid=15 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2108020 self=0x7fb595e37270
+  | sysTid=5167 nice=-4 cgrp=top-app sched=0/0 handle=0x7fb45e288420
+  | state=S schedstat=( 304573702 289043298 213 ) utm=3 stm=27 core=0 HZ=100
+  | stack=0x7fb45e191000-0x7fb45e193000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 085ff09f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 085fed06  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 054a2481  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 054a30de  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 0548eef8  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 0549af0a  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 054805d7  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #13 pc 000044b2  /system/lib64/libwebviewchromium_plat_support.so (android::::draw_gl+386) (BuildId: 536eeca0d1c4e5921e816320f69f3104)
+  native: #14 pc 003ce345  /system/lib64/libhwui.so (android::uirenderer::WebViewFunctor::drawGl+213) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #15 pc 003b1dc5  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::GLFunctorDrawable::onDraw+2389) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #16 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #17 pc 0068cac2  /system/lib64/libhwui.so (skgpu::ganesh::Device::drawDrawable+370) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #18 pc 003972b5  /system/lib64/libhwui.so (android::uirenderer::$_38::__invoke +133) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #19 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #20 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #21 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #22 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #23 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #24 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #25 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #26 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #27 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #28 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #29 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #30 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #31 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #32 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #33 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #34 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #35 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #36 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #37 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #38 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #39 pc 00392377  /system/lib64/libhwui.so (android::uirenderer::DisplayListData::draw const+183) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #40 pc 0035dc27  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::drawContent const+1031) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #41 pc 0035e49f  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::RenderNodeDrawable::forceDraw const+223) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #42 pc 0045524e  /system/lib64/libhwui.so (SkDrawable::draw+110) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #43 pc 00357956  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaPipeline::renderFrameImpl+438) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #44 pc 0035750c  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaPipeline::renderFrame+652) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #45 pc 003b8453  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::draw+899) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #46 pc 0036415b  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::draw+955) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #47 pc 003679ad  /system/lib64/libhwui.so (std::__1::__function::__func<android::uirenderer::renderthread::DrawFrameTask::postAndWait::$_0, std::__1::allocator<android::uirenderer::renderthread::DrawFrameTask::postAndWait::$_0>, void >::operator +1485) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #48 pc 003738ae  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process+670) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #49 pc 003c39fb  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop+459) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #50 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #51 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #52 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #53 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 150.552
+
+"binder:5152_5" prio=5 tid=16 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2110020 self=0x7fb595e33ad0
+  | sysTid=5169 nice=0 cgrp=top-app sched=0/0 handle=0x7fb45e184420
+  | state=S schedstat=( 324234 21788118 6 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb45e08d000-0x7fb45e08f000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 173.51
+
+"binder:5152_6" prio=5 tid=17 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2118020 self=0x7fb595e356a0
+  | sysTid=5170 nice=0 cgrp=top-app sched=0/0 handle=0x7fb45e080420
+  | state=S schedstat=( 1515289 36755564 19 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb45df89000-0x7fb45df8b000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df6b7  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007bf85  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+181) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0005107a  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver+298) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #03 pc 00092490  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool+160) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #04 pc 000923dc  /system/lib64/libbinder.so (android::PoolThread::threadLoop+28) (BuildId: 0d85ade305da613a86d672922250fbf7)
+  native: #05 pc 0001825e  /system/lib64/libutils.so (android::Thread::_threadLoop+558) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #06 pc 00129f6e  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell+142) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #07 pc 0001a1ff  /system/lib64/libutils.so (libutil_thread_trampoline +15) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 173.738
+
+"SharedPreferences" prio=5 tid=18 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2145a50 self=0x7fb595e43520
+  | sysTid=5171 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d6dcc420
+  | state=S schedstat=( 527968 4021414 3 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d6cc9000-0x7fb3d6ccb000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+  at java.util.concurrent.LinkedBlockingQueue.poll(LinkedBlockingQueue.java:460)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1079)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1140)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 173.895
+
+"CrAsyncTask #1" prio=5 tid=19 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2160240 self=0x7fb595e4dc00
+  | sysTid=5173 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d6cbc420
+  | state=S schedstat=( 2556328 11780757 15 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d6bb9000-0x7fb3d6bbb000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+  at java.util.concurrent.ArrayBlockingQueue.poll(ArrayBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1079)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1140)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 173.997
+
+"queued-work-looper" prio=6 tid=20 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x217d390 self=0x7fb595e4c030
+  | sysTid=5174 nice=-2 cgrp=top-app sched=0/0 handle=0x7fb3d6bac420
+  | state=S schedstat=( 1442654 5796059 11 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d6aa9000-0x7fb3d6aab000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 174.061
+
+"CrAsyncTask #2" prio=5 tid=21 TimedWaiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x217ff50 self=0x7fb595e48890
+  | sysTid=5175 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d6a9c420
+  | state=S schedstat=( 2720902 15406776 38 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d6999000-0x7fb3d699b000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+  at java.util.concurrent.ArrayBlockingQueue.poll(ArrayBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1079)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1140)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 177.171
+
+"Chrome_ProcessLauncherThread" prio=5 tid=22 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x216abf8 self=0x7fb595e4f7d0
+  | sysTid=5176 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d698c420
+  | state=S schedstat=( 6240972 19164511 37 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7fb3d6889000-0x7fb3d688b000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 177.27
+
+"GoogleApiHandler" prio=4 tid=23 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x216d078 self=0x7fb595e513a0
+  | sysTid=5177 nice=9 cgrp=top-app sched=0/0 handle=0x7fb3d687c420
+  | state=S schedstat=( 13440017 294853880 74 ) utm=1 stm=0 core=0 HZ=100
+  | stack=0x7fb3d6779000-0x7fb3d677b000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 177.694
+
+"ThreadPoolForeg" prio=5 tid=24 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x21fa020 self=0x7fb595e56710
+  | sysTid=5203 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d52f4420
+  | state=S schedstat=( 5081173 95362389 70 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d51fd000-0x7fb3d51ff000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 178.031
+
+"Chrome_IOThread" prio=7 tid=25 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2202020 self=0x7fb595e59eb0
+  | sysTid=5206 nice=-4 cgrp=top-app sched=0/0 handle=0x7fb3d4fe8420
+  | state=S schedstat=( 55241019 260971028 326 ) utm=5 stm=0 core=0 HZ=100
+  | stack=0x7fb3d4ef1000-0x7fb3d4ef3000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 07746b2c  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #02 pc 02f59b36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #03 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 03ac1761  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #10 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 178.719
+
+"ThreadPoolForeg" prio=5 tid=26 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2212020 self=0x7fb595e629c0
+  | sysTid=5204 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d51f0420
+  | state=S schedstat=( 22775095 222648420 160 ) utm=1 stm=0 core=0 HZ=100
+  | stack=0x7fb3d50f9000-0x7fb3d50fb000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 180.445
+
+"ThreadPoolForeg" prio=5 tid=27 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x221a020 self=0x7fb595e60df0
+  | sysTid=5216 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d49d0420
+  | state=S schedstat=( 4121524 56831980 20 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d48d9000-0x7fb3d48db000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 180.593
+
+"PlatformServiceBridgeHandlerThread" prio=5 tid=28 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x21f95e0 self=0x7fb595e5f220
+  | sysTid=5218 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d47c8420
+  | state=S schedstat=( 970605 21190357 12 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d46c5000-0x7fb3d46c7000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 180.773
+
+"ThreadPoolSingl" prio=5 tid=29 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2232020 self=0x7fb595e5d650
+  | sysTid=5217 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d48cc420
+  | state=S schedstat=( 41689717 123304337 268 ) utm=4 stm=0 core=0 HZ=100
+  | stack=0x7fb3d47d5000-0x7fb3d47d7000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02c6eb25  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c95  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 181.159
+
+"Chrome_InProcGpuThread" prio=7 tid=31 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2294028 self=0x7fb595e69900
+  | sysTid=5235 nice=-4 cgrp=top-app sched=0/0 handle=0x7fb3d43a0420
+  | state=R schedstat=( 5394502400 1304400487 1423 ) utm=5 stm=533 core=1 HZ=100
+  | stack=0x7fb3d42a9000-0x7fb3d42ab000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 000df397  /apex/com.android.runtime/lib64/bionic/libc.so (read+7) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001f4e2  /vendor/lib64/egl/libEGL_emulation.so (qemu_pipe_read+18) (BuildId: 42b8df70a73827be0c0a98bd5637ea76)
+  native: #02 pc 000123b2  /vendor/lib64/libOpenglSystemCommon.so (QemuPipeStream::commitBufferAndReadFully+418) (BuildId: c2889c13114534eff057f0f10246e4b6)
+  native: #03 pc 0000fc91  /vendor/lib64/lib_renderControl_enc.so ((anonymous namespace)::rcCreateSyncKHR_enc+353) (BuildId: b5a4a9cd076ead6fb6ed7f675168587f)
+  native: #04 pc 00019a98  /vendor/lib64/egl/libEGL_emulation.so (createNativeSync+120) (BuildId: 42b8df70a73827be0c0a98bd5637ea76)
+  native: #05 pc 00019792  /vendor/lib64/egl/libEGL_emulation.so (eglCreateSyncKHR+914) (BuildId: 42b8df70a73827be0c0a98bd5637ea76)
+  native: #06 pc 04757cfe  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 08e5cea9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 0440304d  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 045e7c0b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 045e7b99  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 0459c01e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 0459bc95  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #13 pc 0440f95e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #14 pc 0440f1af  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #15 pc 0440e507  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #16 pc 0440e147  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #17 pc 0440dfe8  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #18 pc 040c21f7  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #19 pc 04432d0e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #20 pc 032074ff  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #21 pc 0771b5a5  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #22 pc 0771ba2f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #23 pc 02fe0d7e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #24 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #25 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #26 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #27 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #28 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #29 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #30 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 181.489
+
+"AudioThread" prio=5 tid=32 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x229c020 self=0x7fb595e64590
+  | sysTid=5211 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d4cdc420
+  | state=S schedstat=( 2210433 10670558 22 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7fb3d4be5000-0x7fb3d4be7000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 183.979
+
+"JavaBridge" prio=5 tid=33 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22a4450 self=0x7fb595e67d30
+  | sysTid=5237 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d4198420
+  | state=S schedstat=( 2251318 6806288 24 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d4095000-0x7fb3d4097000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 0022cbeb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 184.151
+
+"pool-4-thread-1" prio=5 tid=34 Waiting
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22b7708 self=0x7fb595e6b4d0
+  | sysTid=5246 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d3c3f420
+  | state=S schedstat=( 276971 1323731 3 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d3b3c000-0x7fb3d3b3e000 stackSize=1037KB
+  | held mutexes=
+  at jdk.internal.misc.Unsafe.park(Native method)
+  - waiting on an unknown object
+  at java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+  at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1712)
+  at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+  at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1080)
+  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1140)
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+  at java.lang.Thread.run(Thread.java:1563)
+DumpLatencyMs: 184.541
+
+"hwuiTask0" daemon prio=6 tid=35 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22c4020 self=0x7fb595e6d0a0
+  | sysTid=5247 nice=-2 cgrp=top-app sched=0/0 handle=0x7fb3d3b2f420
+  | state=S schedstat=( 4995141 44600175 20 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d3a38000-0x7fb3d3a3a000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 000a6e91  /system/lib64/libc++.so (std::__1::condition_variable::wait+17) (BuildId: c12cf3b742247f2e6b5aad0ac3fd30b54f62a2aa)
+  native: #04 pc 0037cde2  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop+98) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #05 pc 0037cf9b  /system/lib64/libhwui.so (void* std::__1::__thread_proxy[abi:nn210000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::uirenderer::CommonPool::CommonPool::$_0>> +59) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #06 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #07 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 184.626
+
+"hwuiTask1" daemon prio=6 tid=36 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22cc020 self=0x7fb595e70840
+  | sysTid=5248 nice=-2 cgrp=top-app sched=0/0 handle=0x7fb3d34bd420
+  | state=S schedstat=( 244884 4461241 3 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d33c6000-0x7fb3d33c8000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 000a6e91  /system/lib64/libc++.so (std::__1::condition_variable::wait+17) (BuildId: c12cf3b742247f2e6b5aad0ac3fd30b54f62a2aa)
+  native: #04 pc 0037cde2  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop+98) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #05 pc 0037cf9b  /system/lib64/libhwui.so (void* std::__1::__thread_proxy[abi:nn210000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::uirenderer::CommonPool::CommonPool::$_0>> +59) (BuildId: 3f4944b886c7833ad02a2df6f48c6fde)
+  native: #06 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #07 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 185.815
+
+"ThreadPoolForeg" prio=5 tid=37 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22d4020 self=0x7fb595e77780
+  | sysTid=5202 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d53f8420
+  | state=S schedstat=( 19536846 280791259 160 ) utm=0 stm=1 core=0 HZ=100
+  | stack=0x7fb3d5301000-0x7fb3d5303000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 185.947
+
+"ThreadPoolSingl" prio=5 tid=38 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22f4020 self=0x7fb595e73fe0
+  | sysTid=5251 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d32b5420
+  | state=S schedstat=( 1766140 27694977 16 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d31be000-0x7fb3d31c0000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 03ab7b95  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c8b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 186.086
+
+"CameraAvailabilityObserver_ObservationThread" prio=5 tid=39 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x22f4540 self=0x7fb595e72410
+  | sysTid=5253 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d30ad420
+  | state=S schedstat=( 216637 1624747 3 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d2faa000-0x7fb3d2fac000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 004668fe  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (art_jni_trampoline+158)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00212516  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+806) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #09 pc 00466505  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+261) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 0060e00c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>+2396) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 0023506f  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>+16383) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00210c35  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 0025e04c  /system/framework/framework.jar (offset 12c2000) (android.os.HandlerThread.run)
+  native: #14 pc 0060520e  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute +478) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #15 pc 009d1834  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+772) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #16 pc 0022cd7c  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+140) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #17 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #18 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #19 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #20 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #21 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #22 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 186.263
+
+"ThreadPoolForeg" prio=5 tid=40 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x233e020 self=0x7fb595e7caf0
+  | sysTid=5205 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d50ec420
+  | state=S schedstat=( 4476757 77451020 53 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d4ff5000-0x7fb3d4ff7000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 187.075
+
+"ThreadPoolForeg" prio=5 tid=41 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x2346020 self=0x7fb595e79350
+  | sysTid=5210 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3d4de0420
+  | state=S schedstat=( 2069926 39433919 25 ) utm=0 stm=0 core=0 HZ=100
+  | stack=0x7fb3d4ce9000-0x7fb3d4ceb000 stackSize=989KB
+  | held mutexes=
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02ec2d15  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c9f  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  (no managed stack frames)
+DumpLatencyMs: 187.258
+
+"SurfaceSyncGroupTimer" prio=5 tid=42 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x23de000 self=0x7fb595e7af20
+  | sysTid=5280 nice=0 cgrp=top-app sched=0/0 handle=0x7fb3ce2f8420
+  | state=S schedstat=( 733936 9710235 6 ) utm=0 stm=0 core=1 HZ=100
+  | stack=0x7fb3ce1f5000-0x7fb3ce1f7000 stackSize=1037KB
+  | held mutexes=
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0001b353  /system/lib64/libutils.so (android::Looper::pollOnce+371) (BuildId: b2be58561f9e57987c9cc36d40a54c15)
+  native: #02 pc 001bf296  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+38) (BuildId: 14e015f8c02f7488e89f9924409b56fb)
+  native: #03 pc 004668fe  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (art_jni_trampoline+158)
+  native: #04 pc 0004f1cb  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.nextLegacy+395)
+  native: #05 pc 0004eecd  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.MessageQueue.next+157)
+  native: #06 pc 0004e214  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loopOnce+196)
+  native: #07 pc 0004d04e  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.Looper.loop+254)
+  native: #08 pc 00249336  [anon_shmem:dalvik-jit-code-cache] (offset 2000000) (android.os.HandlerThread.run+326)
+  native: #09 pc 002121b4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #10 pc 004664be  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke+190) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #11 pc 00914f63  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback+1603) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #12 pc 00914918  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc+8) (BuildId: 443d8619760adcc9570ec4eb148f8292)
+  native: #13 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #14 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.nextLegacy(MessageQueue.java:985)
+  at android.os.MessageQueue.next(MessageQueue.java:1094)
+  at android.os.Looper.loopOnce(Looper.java:197)
+  at android.os.Looper.loop(Looper.java:367)
+  at android.os.HandlerThread.run(HandlerThread.java:139)
+DumpLatencyMs: 187.403
+
+"ThreadPoolServi" prio=5 (not attached)
+  | sysTid=5201 nice=0 cgrp=top-app
+  | state=S schedstat=( 616383 3986624 21 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 07746b2c  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #02 pc 02f59b36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #03 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 02f61544  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"MemoryInfra" prio=5 (not attached)
+  | sysTid=5207 nice=0 cgrp=top-app
+  | state=S schedstat=( 708024 15073829 17 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"VideoCaptureThr" prio=5 (not attached)
+  | sysTid=5212 nice=0 cgrp=top-app
+  | state=S schedstat=( 50215 50825 1 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"NetworkService" prio=5 (not attached)
+  | sysTid=5213 nice=0 cgrp=top-app
+  | state=S schedstat=( 4171701 54702145 73 ) utm=0 stm=0 core=1 HZ=100
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 07746b2c  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #02 pc 02f59b36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #03 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"CookieMonsterCl" prio=5 (not attached)
+  | sysTid=5214 nice=0 cgrp=top-app
+  | state=S schedstat=( 83203 190522 2 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"CookieMonsterBa" prio=5 (not attached)
+  | sysTid=5215 nice=0 cgrp=top-app
+  | state=S schedstat=( 27020 159977 1 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"Chrome_DevTools" prio=5 (not attached)
+  | sysTid=5219 nice=0 cgrp=top-app
+  | state=S schedstat=( 482285 2035677 6 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 07746b2c  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #02 pc 02f59b36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #03 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"VizWebView" prio=7 (not attached)
+  | sysTid=5223 nice=-4 cgrp=top-app
+  | state=S schedstat=( 1635000 6133822 28 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 00096476  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 0007ffd8  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+56) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 030ef8ae  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 0303fd63  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 030ef6ef  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fe0e57  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fe0ad4  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #11 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #12 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #13 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"Chrome_ChildIOT" prio=7 (not attached)
+  | sysTid=5236 nice=-4 cgrp=top-app
+  | state=S schedstat=( 1733332 11773513 58 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 000e06da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 07746b2c  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #02 pc 02f59b36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #03 pc 02fcdf2e  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 02fcda36  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 02e135af  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02fcd6a2  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #09 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"TracingMuxer" prio=10 (not attached)
+  | sysTid=5242 nice=-10 cgrp=top-app
+  | state=S schedstat=( 793149 4154601 11 ) utm=0 stm=0 core=0 HZ=100
+  native: #00 pc 000e07fa  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007e9cf  /apex/com.android.runtime/lib64/bionic/libc.so (poll+79) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 000554d6  /system/lib64/libperfetto_c.so (perfetto::base::UnixTaskRunner::Run+566) (BuildId: 6d818f939e8248f69d0b29d67c555068)
+  native: #03 pc 00054570  /system/lib64/libperfetto_c.so (perfetto::base::ThreadTaskRunner::RunTaskThread+736) (BuildId: 6d818f939e8248f69d0b29d67c555068)
+  native: #04 pc 000548f9  /system/lib64/libperfetto_c.so (void* std::__1::__thread_proxy[abi:nn210000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void , perfetto::base::ThreadTaskRunner*, std::__1::function<void >>>+153) (BuildId: 6d818f939e8248f69d0b29d67c555068)
+  native: #05 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #06 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"TracingMuxer" prio=7 (not attached)
+  | sysTid=5250 nice=-4 cgrp=top-app
+  | state=S schedstat=( 313616 2079490 9 ) utm=0 stm=0 core=1 HZ=100
+  native: #00 pc 000e07fa  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+10) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007e9cf  /apex/com.android.runtime/lib64/bionic/libc.so (poll+79) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 001980c6  /vendor/lib64/hw/vulkan.ranchu.so (perfetto::base::UnixTaskRunner::Run+566) (BuildId: 0422ce88257255a4c74341ca8e2bf5f7)
+  native: #03 pc 00197500  /vendor/lib64/hw/vulkan.ranchu.so (perfetto::base::ThreadTaskRunner::RunTaskThread+736) (BuildId: 0422ce88257255a4c74341ca8e2bf5f7)
+  native: #04 pc 00197889  /vendor/lib64/hw/vulkan.ranchu.so (void* std::__1::__thread_proxy[abi:nn210000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void , perfetto::base::ThreadTaskRunner*, std::__1::function<void >>>+153) (BuildId: 0422ce88257255a4c74341ca8e2bf5f7)
+  native: #05 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #06 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+"ThreadPoolSingl" prio=5 (not attached)
+  | sysTid=5252 nice=0 cgrp=top-app
+  | state=S schedstat=( 62363 336043 1 ) utm=0 stm=0 core=1 HZ=100
+  native: #00 pc 00096478  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #01 pc 0007227b  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+155) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #02 pc 00080063  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_timedwait+99) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #03 pc 047e888b  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #04 pc 022913e9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #05 pc 047e87c9  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #06 pc 02ec32d1  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #07 pc 02c6eb25  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #08 pc 02ec2c95  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #09 pc 02fcbc19  /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk (offset 898000) (???) (BuildId: 798375bcbf72ef2e237a1dc695feece7a5852d1e)
+  native: #10 pc 00080daf  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start +63) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+  native: #11 pc 000734fd  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: 3f8afd2a8485f380e843af6d787a9af4)
+
+Zygote loaded classes=30808 post zygote classes=881
+Dumping registered class loaders
+#0 dalvik.system.PathClassLoader: [], parent #1
+#1 java.lang.BootClassLoader: [], no parent
+#2 dalvik.system.PathClassLoader: [/data/app/~~YYCrmbBaP4vkFjUCBceqsw==/com.littlecrabby.crabwise-bYNpfcIGSySICDWZw-7G4A==/base.apk], parent #1
+#3 dalvik.system.PathClassLoader: [/data/app/~~3qatB7hehNHFwuKy2Pgpug==/com.google.android.webview-60gvr-PcptfYS1sM_hd_mQ==/WebViewGoogle.apk], parent #1
+Done dumping class loaders
+Classes initialized: 0 in 0
+Intern table: 54463 strong; 1023 weak
+JNI: CheckJNI is on; globals=612 (plus 99 weak)
+Libraries: /data/app/~~eCHBEPBUPuQljc1ElP1voA==/com.google.android.trichromelibrary_699813538-rcoDhbwOKUq3qAQhAHnSnw==/TrichromeLibrary.apk!/lib/x86_64/libmonochrome_64.so /system/lib64/libwebviewchromium_plat_support.so libandroid.so libaudioeffect_jni.so libcompiler_rt.so libframework-connectivity-jni.so libframework-connectivity-tiramisu-jni.so libicu_jni.so libjavacore.so libjavacrypto.so libjnigraphics.so libmainlinecronet.141.0.7340.3.so libmedia_jni.so libopenjdk.so librs_jni.so librtp_jni.so libsoundpool.so libstats_jni.so libvintf_jni.so libwebviewchromium_loader.so (20)
+Heap: 87% free, 5906KB/48MB
+Image spaces:
+/system/framework/x86_64/boot.art
+/system/framework/x86_64/boot-core-libart.art
+/system/framework/x86_64/boot-okhttp.art
+/system/framework/x86_64/boot-bouncycastle.art
+/system/framework/x86_64/boot-apache-xml.art
+/system/framework/x86_64/boot-framework.art
+/system/framework/x86_64/boot-framework-graphics.art
+/system/framework/x86_64/boot-framework-location.art
+/system/framework/x86_64/boot-ext.art
+/system/framework/x86_64/boot-telephony-common.art
+/system/framework/x86_64/boot-voip-common.art
+/system/framework/x86_64/boot-ims-common.art
+/system/framework/x86_64/boot-framework-ondeviceintelligence-platform.art
+/system/framework/x86_64/boot-core-icu4j.art
+/system/framework/x86_64/boot-framework-adservices.art
+Dumping cumulative Gc timings
+Total bytes allocated 5906KB
+Total bytes freed 0B
+Free memory 42MB
+Free memory until GC 42MB
+Free memory until OOME 186MB
+Total memory 48MB
+Max memory 192MB
+Zygote space size 6444KB
+Total mutator paused time: 0
+Total time waiting for GC to complete: 0
+Total GC count: 0
+Total GC time: 0
+Total blocking GC count: 0
+Total blocking GC time: 0
+Total pre-OOME GC count: 0
+Native bytes total: 28113252 registered: 746836
+Total native bytes at last GC: 5188204
+/system_ext/framework/oat/x86_64/androidx.window.extensions.odex: verify
+/system/framework/oat/x86_64/org.apache.http.legacy.odex: speed-profile
+/system/framework/oat/x86_64/android.hidl.base-V1.0-java.odex: verify
+/system/framework/oat/x86_64/com.android.location.provider.odex: speed
+/system/framework/oat/x86_64/android.test.base.odex: verify
+/system/framework/oat/x86_64/android.hidl.manager-V1.0-java.odex: verify
+/system/framework/oat/x86_64/com.android.media.remotedisplay.odex: verify
+/system_ext/framework/oat/x86_64/androidx.window.sidecar.odex: verify
+/data/app/~~3qatB7hehNHFwuKy2Pgpug==/com.google.android.webview-60gvr-PcptfYS1sM_hd_mQ==/oat/x86_64/WebViewGoogle.odex: verify
+Current JIT code cache size (used / resident): 4519KB / 4588KB
+Current JIT data cache size (used / resident): 2117KB / 2248KB
+Zygote JIT code cache size (at point of fork): 0KB / 32KB
+Zygote JIT data cache size (at point of fork): 0KB / 32KB
+Current JIT mini-debug-info size: 1214KB
+Current JIT capacity: 9216KB
+Current number of JIT JNI stub entries: 193
+Current number of JIT code cache entries: 8408
+Total number of JIT baseline compilations: 0
+Total number of JIT fast compilations: 0
+Total number of JIT optimized compilations: 8601
+Total number of JIT compilations for on stack replacement: 0
+Total number of JIT code cache collections: 0
+Memory used for stack maps: Avg: 102B Max: 8752B Min: 16B
+Memory used for compiled code: Avg: 530B Max: 19KB Min: 263B
+Memory used for profiling info: <no data>
+Start Dumping Averages for 8696 iterations for JIT timings
+Compiling baseline:	Sum: 712.524ms Avg: 81.936us
+Compiling optimized:	Sum: 5.249ms Avg: 603ns
+TrimMaps:	Sum: 1.298ms Avg: 149ns
+Done Dumping Averages
+Memory used for compilation: Avg: 28KB Max: 5087KB Min: 4696B
+ProfileSaver total_bytes_written=0
+ProfileSaver total_number_of_writes=0
+ProfileSaver total_number_of_code_cache_queries=0
+ProfileSaver total_number_of_skipped_writes=0
+ProfileSaver total_number_of_failed_writes=0
+ProfileSaver total_ms_of_sleep=0
+ProfileSaver total_ms_of_work=0
+ProfileSaver total_number_of_hot_spikes=174
+ProfileSaver total_number_of_wake_ups=0
+
+*** ART internal metrics ***
+  Metadata:
+    timestamp_since_start_ms: 8219
+  Metrics:
+    ClassLoadingTotalTime: count = 33898
+    ClassVerificationTotalTime: count = 1078
+    ClassVerificationCount: count = 7
+    WorldStopTimeDuringGCAvg: count = 0
+    YoungGcCount: count = 0
+    FullGcCount: count = 0
+    TotalBytesAllocated: count = 3739120
+    TotalGcCollectionTime: count = 0
+    YoungGcThroughputAvg: count = 0
+    FullGcThroughputAvg: count = 0
+    YoungGcTracingThroughputAvg: count = 0
+    FullGcTracingThroughputAvg: count = 0
+    JitMethodCompileTotalTime: count = 1407500
+    JitMethodCompileCount: count = 8696
+    YoungGcCollectionTime: range = 0...60000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcCollectionTime: range = 0...60000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    YoungGcThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    YoungGcTracingThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    FullGcTracingThroughput: range = 0...10000, buckets: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    GcWorldStopTime: count = 0
+    GcWorldStopCount: count = 0
+    YoungGcScannedBytes: count = 0
+    YoungGcFreedBytes: count = 0
+    YoungGcDuration: count = 0
+    FullGcScannedBytes: count = 0
+    FullGcFreedBytes: count = 0
+    FullGcDuration: count = 0
+    GcWorldStopTimeDelta: count = 0
+    GcWorldStopCountDelta: count = 0
+    YoungGcScannedBytesDelta: count = 0
+    YoungGcFreedBytesDelta: count = 0
+    YoungGcDurationDelta: count = 0
+    FullGcScannedBytesDelta: count = 0
+    FullGcFreedBytesDelta: count = 0
+    FullGcDurationDelta: count = 0
+    JitMethodCompileTotalTimeDelta: count = 1407500
+    JitMethodCompileCountDelta: count = 8696
+    ClassVerificationTotalTimeDelta: count = 1078
+    ClassVerificationCountDelta: count = 7
+    ClassLoadingTotalTimeDelta: count = 31430
+    TotalBytesAllocatedDelta: count = 3739120
+    TotalGcCollectionTimeDelta: count = 0
+    YoungGcCountDelta: count = 0
+    FullGcCountDelta: count = 0
+    TimeElapsedDelta: count = 262102
+    AppSlowPathDuringYoungGcDurationDelta: count = 0
+    AppSlowPathDuringFullGcDurationDelta: count = 0
+*** Done dumping ART internal metrics ***
+
+----- end 5152 -----
+
+----- Waiting Channels: pid 5152 at 2026-12-25 09:03:30.461756344+0000 -----
+Cmd line: com.littlecrabby.crabwise
+
+sysTid=5152      futex_wait_queue
+sysTid=5154      do_sigtimedwait
+sysTid=5155      pipe_read
+sysTid=5156      do_sys_poll
+sysTid=5157      futex_wait_queue
+sysTid=5158      futex_wait_queue
+sysTid=5159      futex_wait_queue
+sysTid=5160      futex_wait_queue
+sysTid=5161      futex_wait_queue
+sysTid=5162      binder_ioctl_write_read
+sysTid=5163      binder_ioctl_write_read
+sysTid=5164      binder_ioctl_write_read
+sysTid=5165      binder_ioctl_write_read
+sysTid=5166      futex_wait_queue
+sysTid=5167      futex_wait_queue
+sysTid=5169      binder_ioctl_write_read
+sysTid=5170      binder_ioctl_write_read
+sysTid=5171      futex_wait_queue
+sysTid=5173      futex_wait_queue
+sysTid=5174      do_epoll_wait
+sysTid=5175      futex_wait_queue
+sysTid=5176      do_epoll_wait
+sysTid=5177      do_epoll_wait
+sysTid=5201      do_epoll_wait
+sysTid=5202      futex_wait_queue
+sysTid=5203      futex_wait_queue
+sysTid=5204      futex_wait_queue
+sysTid=5205      futex_wait_queue
+sysTid=5206      do_epoll_wait
+sysTid=5207      futex_wait_queue
+sysTid=5210      futex_wait_queue
+sysTid=5211      futex_wait_queue
+sysTid=5212      futex_wait_queue
+sysTid=5213      do_epoll_wait
+sysTid=5214      futex_wait_queue
+sysTid=5215      futex_wait_queue
+sysTid=5216      futex_wait_queue
+sysTid=5217      futex_wait_queue
+sysTid=5218      do_epoll_wait
+sysTid=5219      do_epoll_wait
+sysTid=5223      futex_wait_queue
+sysTid=5224      futex_wait_queue
+sysTid=5235      0
+sysTid=5236      do_epoll_wait
+sysTid=5237      do_epoll_wait
+sysTid=5242      do_sys_poll
+sysTid=5246      futex_wait_queue
+sysTid=5247      futex_wait_queue
+sysTid=5248      futex_wait_queue
+sysTid=5250      do_sys_poll
+sysTid=5251      futex_wait_queue
+sysTid=5252      futex_wait_queue
+sysTid=5253      do_epoll_wait
+sysTid=5280      do_epoll_wait
+
+----- end 5152 -----
+
+DurationsV5: 280043,3,0,3,19,13,2,292,1,0,0,0,0,0,0,4,321,4,1,300,2,1,3,0,4
+
+----- dumping ended at 280373
+End Data File
