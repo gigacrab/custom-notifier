@@ -1,9 +1,9 @@
-the phone settled, load 2.85 6.97 3.46 1/2315 4714
+the phone settled, load 2.90 6.34 3.12 3/2284 4492
 Android 17 Current WebView Update Service state
 
 == installing and opening
 PASS  asks for no permissions  [none]
-PASS  opens  [11019 ms until it could be tested]
+PASS  opens  [10293 ms until it could be tested]
 PASS  knows where the camera and the gesture bar are  [{"top":"55px","bottom":"24px","online":true,"w":411,"h":891}]
 PASS  cannot go online
 PASS  nothing can zoom the page
@@ -18,51 +18,67 @@ PASS  the first wave scores  [4,3]
 PASS  shoving Blue into the sea  [4,1]
 PASS  the lesson ends
 PASS  it is not offered as the first thing any more
-   26 s
+   24 s
 
 == two people, with names from the keyboard
 PASS  the name field stays above the keyboard  [{"h":555,"input":217.15476989746094}]
 PASS  the names are in
 PASS  touching the beach does nothing while the ticket is up
-PASS  six turns at normal speed  [8.4 s a turn here, 0 touches missed ]
+PASS  six turns at normal speed  [7.1 s a turn here, 0 touches missed ]
 PASS  the screen stays on during a game
-   70 s
+   61 s
 
 == leaving and coming back
-PASS  after the home screen, the ticket asks for the right person again  [{"where":"game","phase":"ticket","seat":0,"moves":6,"over":false,"score":[-2,1],"left":17,"sel":null,"ready":false}]
+PASS  after the home screen, the ticket asks for the right person again  [{"where":"game","phase":"ticket","seat":0,"moves":6,"over":false,"score":[-2,0],"left":1,"sel":null,"ready":false}]
 PASS  it noticed being sent to the background
 PASS  after closing the app, the game is where it was  [6 then 6]
-   missed {"m":736,"crab":0,"n":3,"dir":4,"face":1,"was":2,"from":37} {"crab":0,"dir":4,"n":3,"face":2}
-PASS  the game can be finished by touch  [39 moves, 20,18, 1 touches missed ]
-PASS  touches land where they should  [1]
-PASS  looking back works  [Dad turned on the spot. Dad's chance went from 71% to 40%.]
+PASS  the game can be finished by touch  [43 moves, 19,2, 0 touches missed ]
+PASS  touches land where they should  [0]
+PASS  looking back works  [Dad walked 3 steps. Dad's chance went from 51% to 39%.]
 PASS  back returns to the result
-   391 s
+   350 s
 
 == the back gesture
 PASS  leaves a page
 PASS  opens the pause card in a game
 PASS  closes it again
 PASS  undoes a walk that is not finished
-   14 s
+   13 s
 
 == against Gigacrab
 PASS  five turns against Gigacrab  [0 missed ]
-PASS  Gigacrab thinks for  [1782 ms on this slow phone]
+PASS  Gigacrab thinks for  [1468 ms on this slow phone]
 PASS  a hint shows a move that can be played
-   44 s
+   40 s
 
 == four people, and one phone lying flat
 PASS  eighteen turns with four people  [0 missed ]
 PASS  the picture turns to face the second player
 PASS  playing upside down works  [0 missed ]
-   191 s
+   171 s
 
 == silent phone, dark colours, big text
 PASS  a silent phone keeps the game quiet
 PASS  dark colours follow the phone
 PASS  and back again
 PASS  large text still fits
-   43 s
+   41 s
 
 == the S25 Ultra screen
+PASS  four turns at 1440 by 3120  [384 by 832, 0 missed ]
+PASS  turning the phone does not turn the game
+PASS  drawing speed, without a graphics chip  [10 pictures a second, 1.3 ms each]
+   50 s
+
+== thousands of random touches
+PASS  nothing crashes or hangs  [// Injection Failed Events injected: 1200 ## Network stats: elapsed time=28105ms (0ms mobile, 0ms wifi, 28105ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time=]
+PASS  and it still opens afterwards
+PASS  its saved data is sound  [1921 letters]
+   111 s
+
+== the real app, not open to the test robot
+PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]]
+PASS  still running
+   16 s
+
+47 of 47 checks passed
