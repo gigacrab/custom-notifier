@@ -1,18 +1,34 @@
-01:05:03 Android 17 API 37 | WebView Current WebView package (name, version): (com.google.android.webview, 145.0.7632.218)
-01:05:03 Success
-01:05:06 TotalTime: 2382 ms
-01:05:13 PASS the release app installs and starts (10 s)
-01:05:21 {"bridge":14,"info":"{\"sdk\":37,\"ips\":[\"10.0.2.15\",\"10.0.2.16\"]}","top":"54.9px","bottom":"24px","secure":true,"dpr":2.625,"w":411,"h":891,"rtc":"function","ua":"Chrome/145.0.7632.218"}
-01:05:21 PASS the test twin installs and its page can reach the phone (9 s)
-01:05:21 FAIL a whole solo game - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-01:05:23 FAIL the back button opens the menu and does not quit - the app is no longer in front
-01:05:25 FAIL hosting on Wi-Fi: a browser with no app joins and plays a full game - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-01:05:29 answer: 
-01:05:29 FAIL rooms are found nearby - no answer
-01:05:30 FAIL over the real internet: meet through public relays, then talk directly - locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
-01:05:31 background service: false
-01:05:31 FAIL the hosting phone goes in a pocket: the game goes on - Cannot read properties of undefined (reading 'evaluate')
-01:06:44 FAIL the hosting phone quits: the far player takes over and the phone comes back as a guest - timed out waiting for the guest to notice
-01:06:48 FAIL landscape, the invite sheet and sending the app - page.evaluate: Target page, context or browser has been closed
-01:06:49 crashes in the log: 0
-01:06:49 8 step(s) failed
+01:11:44 Android 17 API 37 | WebView Current WebView package (name, version): (com.google.android.webview, 145.0.7632.218)
+01:11:44 Success
+01:11:46 TotalTime: 1666 ms
+01:11:51 title screen drawn 4856 ms after that
+01:11:51 PASS the release app installs and starts (7 s)
+01:11:55 {"bridge":14,"info":"{\"sdk\":37,\"ips\":[\"10.0.2.15\",\"10.0.2.16\"]}","top":"54.9px","bottom":"24px","secure":true,"dpr":2.625,"w":411,"h":891,"rtc":"function","ua":"Chrome/145.0.7632.218"}
+01:11:55 PASS the test twin installs and its page can reach the phone (4 s)
+01:12:57 one computer turn takes 4.6 ms to work out
+01:13:12 idle for 15 s: app frames 0 | board drawings 0 | processor 0.3% of one core
+01:14:17 PASS a whole solo game (142 s)
+01:14:18 PASS the back button opens the menu and does not quit (1 s)
+01:14:20 serving at http://10.0.2.15:47800 port 47800
+01:15:07 same result on both, 362 actions, reply time 29 ms
+01:15:07 PASS hosting on Wi-Fi: a browser with no app joins and plays a full game (49 s)
+01:15:08 answer: WICKWAR!{"code":"SNBZE7","e":1,"name":"Phone","phase":"done","here":1,"seats":4,"port":47800}
+01:15:10 the phone hears itself: ["{\"code\":\"SNBZE7\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.16\"}"]
+01:15:10 PASS rooms are found nearby (3 s)
+01:15:18 relays reached from the phone: [["wss://broker.hivemq.com:8884/mqtt",true],["wss://broker.emqx.io:8084/mqtt",true],["wss://test.mosquitto.org:8081/mqtt",true]]
+01:15:19 seated after 1173 ms
+01:15:20 direct after 1330 ms
+01:15:21 connection direct reply time 14 ms
+01:15:29 PASS over the real internet: meet through public relays, then talk directly (18 s)
+01:15:30 background service: true
+01:18:00 in 150 s asleep: 3 guest turns, from action 60 to 109 round 4 to 7 | guest sees direct
+01:18:00 "Your turn" notification: true
+Warning: Activity not started, its current task has been brought to the front
+01:18:06 PASS the hosting phone goes in a pocket: the game goes on (157 s)
+01:18:39 noticed after 33220 ms
+01:18:54 phone is now {"n":166,"over":0,"round":10,"status":"direct","rtt":4}
+01:18:54 PASS the hosting phone quits: the far player takes over and the phone comes back as a guest (47 s)
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+01:19:07 PASS landscape, the invite sheet and sending the app (14 s)
+01:19:08 crashes in the log: 0
+01:19:08 everything passed
