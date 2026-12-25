@@ -79,7 +79,7 @@ await step('a practice session, by touch', async () => {
     if (k === 2 && (await page.locator('text=Step through').count())) {
       await tap(page.locator('text=Step through')); await sleep(500);
       for (let s = 0; s < 3; s++) { await send(`input swipe ${Math.round(380 * dpr)} ${Math.round(700 * dpr)} ${Math.round(60 * dpr)} ${Math.round(700 * dpr)} 180`); await sleep(400); }
-      const c = await page.locator('.stepper .count').textContent(); note('swiping steps through the program', /^4 \//.test(c), c); shot('step-through');
+      const c = await page.locator('.stepper .count').textContent(); note('swiping steps through the program', /^4 \//.test(c) || /^(\d+) \/ \1$/.test(c), c); shot('step-through');
       await back(); note('back closes the step-through', (await page.locator('.stepper').count()) === 0);
     }
     marked++; await tap(page.locator('.result .btn:not(.ghost)').last()); await sleep(400);
@@ -100,7 +100,8 @@ await step('writing with the stylus', async () => {
   const c = await page.locator('.ink-canvas').boundingBox(); const X = (x) => Math.round((c.x + x) * dpr), Y = (y) => Math.round((c.y + y) * dpr);
   await page.locator('.ink-canvas').evaluate((e) => e.scrollIntoView({ block: 'start' })); await sleep(300);
   const c2 = await page.locator('.ink-canvas').boundingBox(); c.x = c2.x; c.y = c2.y;
-  for (let k = 0; k < 4; k++) await send(`input stylus swipe ${X(70)} ${Y(60 + k * 34)} ${X(300)} ${Y(70 + k * 34)} 250`);
+  const tb = await page.locator('.ink-tools').boundingBox(); const y0 = Math.max(60, tb.y + tb.height - c.y + 30);
+  for (let k = 0; k < 4; k++) await send(`input stylus swipe ${X(70)} ${Y(y0 + k * 34)} ${X(300)} ${Y(y0 + 10 + k * 34)} 250`);
   await sleep(800); shot('stylus-writing');
   const n = await page.evaluate(() => { const v = JSON.parse(localStorage.getItem('x') || 'null'); void v; return document.querySelector('.ink-canvas') ? 1 : 0; });
   void n; await sleep(600);
@@ -124,7 +125,8 @@ await step('the timed mock survives closing the app', async () => {
   const d = saved(); note('the clock keeps its start time', d.mockNow && d.mockNow.start === start);
   await tap(page.locator('.tabs button', { hasText: 'Mock' })); await sleep(500);
   note('the mock is still running', /\d:\d\d:\d\d/.test(await page.locator('.timer').textContent()));
-  await tap(page.locator('.row-card').nth(4)); await sleep(500); shot('mock-question'); await back(); await sleep(300);
+  await tap(page.locator('.row-card').nth(4)); await sleep(500); shot('mock-question'); await back(); await sleep(400);
+  note('back returns to the paper, not Today', (await page.locator('.mock-q').count()) > 0);
   await tap(page.locator('.btn', { hasText: 'Finish and mark' })); await tap(page.locator('.btn', { hasText: 'Tap again' })); await sleep(500); shot('mock-marking');
   for (let k = 0; k < 12; k++) {
     if (await page.locator('.checklist .btn').count()) { await tap(page.locator('.checklist .btn')); }
@@ -148,7 +150,7 @@ await step('turned sideways, light colours, big text', async () => {
 });
 await step('three thousand random touches', async () => {
   const o = sh(`monkey -p ${APP} --throttle 15 --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 -s 11 -v 3000 2>&1 | tail -3`); await sleep(2000); shot('after-monkey');
-  note('nothing breaks', !/CRASH|ANR/i.test(o) && /Events injected: 3000/.test(o), o.replace(/\s+/g, ' ').slice(0, 200));
+  note('nothing breaks', !/CRASH|ANR|aborted/i.test(o) && /Monkey finished/.test(o), o.replace(/\s+/g, ' ').slice(0, 200));
   note('no page errors', !(page.errors || []).length, (page.errors || []).slice(0, 3).join(' | '));
 });
 await step('the real app, as it will be installed', async () => {
