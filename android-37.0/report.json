@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2543 ms"
+  "more": "2783 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -27,7 +27,7 @@
  {
   "what": "swiping steps through the program",
   "ok": true,
-  "more": "4 / 8"
+  "more": "3 / 3"
  },
  {
   "what": "back closes the step-through",
@@ -37,7 +37,7 @@
  {
   "what": "eight questions answered by touch",
   "ok": true,
-  "more": "4 of the right-on-purpose ones marked right"
+  "more": "3 of the right-on-purpose ones marked right"
  },
  {
   "what": "answers are saved in the app's own file",
@@ -47,7 +47,7 @@
  {
   "what": "every right answer was marked right",
   "ok": true,
-  "more": "4"
+  "more": "3"
  },
  {
   "what": "leaves the session",
@@ -62,7 +62,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{183666347 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{92681232 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
@@ -71,13 +71,13 @@
  },
  {
   "what": "the stylus writes",
-  "ok": false,
-  "more": "3 strokes saved"
+  "ok": true,
+  "more": "4 strokes saved"
  },
  {
   "what": "a finger scrolls instead of writing",
   "ok": true,
-  "more": "scrolled 644.1904907226562 → 672.3809814453125, strokes 3"
+  "more": "scrolled 458.28570556640625 → 486.4761962890625, strokes 4"
  },
  {
   "what": "a handwritten mark is saved",
@@ -95,9 +95,14 @@
   "more": ""
  },
  {
-  "what": "the timed mock survives closing the app: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.btn').filter({ hasText: 'Finish and mark' }) to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:128:9\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:120:1"
+  "what": "back returns to the paper, not Today",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the mock is marked out of 100",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "turning the phone keeps everything",
@@ -111,8 +116,8 @@
  },
  {
   "what": "nothing breaks",
-  "ok": false,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=38995ms (0ms mobile, 0ms wifi, 38995ms not connected) // Monkey finished"
+  "ok": true,
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=43371ms (0ms mobile, 0ms wifi, 43371ms not connected) // Monkey finished"
  },
  {
   "what": "no page errors",
