@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2783 ms"
+  "more": "2173 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -25,29 +25,9 @@
   "more": "Failed to fetch"
  },
  {
-  "what": "swiping steps through the program",
-  "ok": true,
-  "more": "3 / 3"
- },
- {
-  "what": "back closes the step-through",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "eight questions answered by touch",
-  "ok": true,
-  "more": "3 of the right-on-purpose ones marked right"
- },
- {
-  "what": "answers are saved in the app's own file",
-  "ok": true,
-  "more": "8"
- },
- {
-  "what": "every right answer was marked right",
-  "ok": true,
-  "more": "3"
+  "what": "a practice session, by touch: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.submit') to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at answer (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:9)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:45\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:1"
  },
  {
   "what": "leaves the session",
@@ -62,7 +42,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{92681232 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{79426037 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
  },
  {
   "what": "comes back to the same place",
@@ -70,17 +50,22 @@
   "more": ""
  },
  {
-  "what": "the stylus writes",
+  "what": "the keyboard opens",
   "ok": true,
-  "more": "4 strokes saved"
+  "more": "mInputShown=true"
  },
  {
-  "what": "a finger scrolls instead of writing",
+  "what": "typed text and symbol keys land in the answer",
   "ok": true,
-  "more": "scrolled 458.28570556640625 → 486.4761962890625, strokes 4"
+  "more": "\"class Box{\\n    int w;\""
  },
  {
-  "what": "a handwritten mark is saved",
+  "what": "the answer is saved as you type",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "a written answer's mark is saved",
   "ok": true,
   "more": ""
  },
@@ -117,7 +102,7 @@
  {
   "what": "nothing breaks",
   "ok": true,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=43371ms (0ms mobile, 0ms wifi, 43371ms not connected) // Monkey finished"
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=33357ms (0ms mobile, 0ms wifi, 33357ms not connected) // Monkey finished"
  },
  {
   "what": "no page errors",
