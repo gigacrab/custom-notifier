@@ -37,10 +37,10 @@ const saved = (f = 'progress') => { try { return JSON.parse(sh(`run-as ${APP} ca
 
 /** Answers the question on screen, right or wrong on purpose, with touches only. */
 async function answer(right) {
-  const q = await page.evaluate(() => { const t = document.querySelector('.q-title'); return { chips: !!document.querySelector('.chips'), text: !!document.querySelector('.out-input'), grid: !!document.querySelector('.grid'), becomes: !!document.querySelector('.becomes'), bug: !!document.querySelector('.code.pickable'), mcq: !!document.querySelector('.options'), ink: !!document.querySelector('.ink'), title: t ? t.textContent.slice(0, 60) : '' }; });
+  const q = await page.evaluate(() => { const t = document.querySelector('.q-title'); return { chips: !!document.querySelector('.chips'), text: !!document.querySelector('.out-input'), grid: !!document.querySelector('.grid'), becomes: !!document.querySelector('.becomes'), bug: !!document.querySelector('.code.pickable'), mcq: !!document.querySelector('.options'), ink: !!document.querySelector('textarea.typed'), title: t ? t.textContent.slice(0, 60) : '' }; });
   // the right answer comes from the page's own question, so the robot knows it
   const truth = await page.evaluate(() => window.ppTruth && window.ppTruth());
-  if (q.ink) { await tap(page.locator('.write-task > .btn')); await sleep(400); await tap(page.locator('.check').first()); await tap(page.locator('.checklist .btn')); return 'hand'; }
+  if (q.ink) { await tap(page.locator('textarea.typed')); await send("input text 'Many%sforms'"); await send('input keyevent 111'); await tap(page.locator('.write-task > .btn')); await sleep(400); await tap(page.locator('.check').first()); await tap(page.locator('.checklist .btn')); return 'hand'; }
   if (q.chips && truth) { const lines = right ? truth.output.replace(/\n$/, '').split('\n') : [truth.chips[0]]; for (const l of lines) await tap(page.locator('.chip', { hasText: l }).filter({ has: page.locator(`code:text-is(${JSON.stringify(l)})`) }).first()); }
   else if (q.text) { await tap(page.locator('.out-input')); await page.locator('.out-input').fill(right && truth ? truth.output : 'nothing'); await send('input keyevent 111'); }
   else if (q.grid) { const n = await page.locator('.yn').count(); const keys = truth ? Object.keys(truth.answer) : []; for (let i = 0; i < n; i++) await tap(page.locator('.yn').nth(i).locator('button').nth(right && truth && truth.answer[keys[i]] === false ? 1 : 0)); }
