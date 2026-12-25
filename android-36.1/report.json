@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1703 ms"
+  "more": "2122 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -42,17 +42,17 @@
  {
   "what": "Android's own picker opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{119461139 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
+  "more": "topResumedActivity=ActivityRecord{162685054 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
  },
  {
   "what": "it shows the photos",
   "ok": true,
-  "more": "Photo taken on Dec 25, 2026 2:05 AM"
+  "more": "Photo taken on Dec 25, 2026 2:20 AM"
  },
  {
   "what": "the photo arrives, upright and not too large",
   "ok": true,
-  "more": "{\"id\":\"p1-my2cmyok-my2cn6jt\",\"w\":2048,\"h\":1536}"
+  "more": "{\"id\":\"p1-my2d3m5v-my2d3vbi\",\"w\":2048,\"h\":1536}"
  },
  {
   "what": "offers the photo's own day",
@@ -62,7 +62,7 @@
  {
   "what": "it's kept in the app's private folder",
   "ok": true,
-  "more": "-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:06 p1-my2cmyok-my2cn6jt.jpg"
+  "more": "-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:19 p1-my2d3m5v-my2d3vbi.jpg"
  },
  {
   "what": "without its place or camera",
@@ -72,7 +72,7 @@
  {
   "what": "another photo takes its place",
   "ok": true,
-  "more": "{\"id\":\"p1-my2cmyok-my2cnms4\",\"w\":1536,\"h\":2048}"
+  "more": "{\"id\":\"p1-my2d3m5v-my2d4coi\",\"w\":1536,\"h\":2048}"
  },
  {
   "what": "one of them was a sideways 50-megapixel photo",
@@ -82,7 +82,7 @@
  {
   "what": "the old copy is gone",
   "ok": true,
-  "more": "p1-my2cmyok-my2cnms4.jpg"
+  "more": "p1-my2d3m5v-my2d4coi.jpg"
  },
  {
   "what": "leaving the picker changes nothing",
@@ -106,13 +106,13 @@
  },
  {
   "what": "the stamp prints where the finger put it",
-  "ok": false,
-  "more": "{\"x\":676.268437505999,\"y\":1201.4714735870705,\"rot\":-0.017378676667910264,\"force\":1,\"lean\":[0.02,-1],\"seed\":750536,\"ink\":\"kaki\",\"t\":1798164451735}"
+  "ok": true,
+  "more": "{\"x\":607.2123226515898,\"y\":916.5536365269693,\"rot\":0.004567824868389941,\"force\":1,\"lean\":[0.5,0.35],\"seed\":63777,\"ink\":\"kaki\",\"t\":1798165233734}"
  },
  {
   "what": "takes the chosen ink, the force and the lean",
-  "ok": false,
-  "more": "kaki 1 0.02,-1"
+  "ok": true,
+  "more": "kaki 1 0.5,0.35"
  },
  {
   "what": "then it teaches the name",
@@ -142,17 +142,17 @@
  {
   "what": "says where the PDF went",
   "ok": true,
-  "more": "Saved to Downloads, in the Pettan folder. after 3416 ms"
+  "more": "Saved to Downloads, in the Pettan folder. after 5010 ms"
  },
  {
   "what": "the PDF is in Downloads",
   "ok": true,
-  "more": "total 1416 -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf"
+  "more": "total 1424 -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf"
  },
  {
   "what": "and is whole",
   "ok": true,
-  "more": "1409 KB"
+  "more": "1417 KB"
  },
  {
   "what": "six pictures in the gallery",
@@ -162,7 +162,7 @@
  {
   "what": "Android's share sheet opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{2049979 u0 com.android.intentresolver/.ChooserActivityLauncher t8}"
+  "more": "topResumedActivity=ActivityRecord{44145444 u0 com.android.intentresolver/.ChooserActivityLauncher t8}"
  },
  {
   "what": "it may read the pictures",
@@ -177,27 +177,32 @@
  {
   "what": "back in the app afterwards",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{108349923 u0 com.littlecrabby.pettan/.MainActivity t8}"
+  "more": "topResumedActivity=ActivityRecord{236247011 u0 com.littlecrabby.pettan/.MainActivity t8}"
  },
  {
-  "what": "a backup in Downloads",
-  "ok": true,
-  "more": "26-12-25 02:09 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf"
- },
- {
-  "what": "a new phone starts empty",
+  "what": "Back closes a page",
   "ok": true,
   "more": ""
  },
  {
-  "what": "Android asks which file",
-  "ok": false,
-  "more": "Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items"
+  "what": "Back goes to the book first",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "back, home, and closed for real: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"All stamps\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:109:57\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:1"
+  "what": "then to the home screen",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{71304118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+ },
+ {
+  "what": "and returns to the same place",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the book is there after a restart",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "turning the phone keeps everything",
@@ -210,14 +215,74 @@
   "more": ""
  },
  {
-  "what": "sideways, big text, another cover: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.under button[aria-label=\"Change this page\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:114:70\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:264)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:1"
+  "what": "the page fits too",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "five thousand random touches: ran to the end",
-  "ok": false,
-  "more": "TypeError: Cannot read properties of null (reading 'pages')\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85\n    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:117:1"
+  "what": "big text fits",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text fits: Read",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text fits: Share",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text fits: Map",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "a backup in Downloads",
+  "ok": true,
+  "more": "26-12-25 02:24 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf"
+ },
+ {
+  "what": "a new phone starts empty",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "Android asks which file",
+  "ok": true,
+  "more": "sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} "
+ },
+ {
+  "what": "the backup brings every page back",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "with its photo",
+  "ok": true,
+  "more": "1536x2048"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": true,
+  "more": "5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250"
+ },
+ {
+  "what": "no errors on the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing can zoom the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the page still answers",
+  "ok": true,
+  "more": "3 pages before, 6 after"
  },
  {
   "what": "never stopped answering",
@@ -227,12 +292,12 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2002 ms"
+  "more": "1521 ms"
  },
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{102531784 u0 com.littlecrabby.pettan/.MainActivity t10}"
+  "more": "topResumedActivity=ActivityRecord{25322722 u0 com.littlecrabby.pettan/.MainActivity t12}"
  },
  {
   "what": "can't be debugged",

@@ -1,24 +1,24 @@
-load 24.92
-load 31.67
-load 25.58
-load 17.16
-load 11.46
-load 7.61
-load 5.22
-load 3.44
+load 21.68
+load 32.66
+load 32.78
+load 27.12
+load 18.45
+load 12.15
+load 8.07
+load 5.32
 16 36 Current WebView Update Service state Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
-ci/wide.jpg: 1 file pushed, 0 skipped. 91.7 MB/s (356641 bytes in 0.004s)
-ci/big.jpg: 1 file pushed, 0 skipped. 750.0 MB/s (822611 bytes in 0.001s)
+ci/wide.jpg: 1 file pushed, 0 skipped. 4.6 MB/s (356641 bytes in 0.075s)
+ci/big.jpg: 1 file pushed, 0 skipped. 547.1 MB/s (822611 bytes in 0.001s)
 Result: Bundle[{}]
 Row: 0 _display_name=wide.jpg, width=4000, height=3000
 Row: 1 _display_name=big.jpg, width=8160, height=6120
 Performing Streamed Install
 Success
 
-== open  (at 183 s)
+== open  (at 210 s)
 PASS  asks for no permissions
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1703 WaitTime: 1800 Complete
-PASS  opens  [1703 ms]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 2122 WaitTime: 2124 Complete
+PASS  opens  [2122 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"title":65,"shell":"object","ua":"Chrome/134.0.6998.135","at":"https://appassets.androidplatform.net/index.html?test","secure":true,"fonts":"Klee Klee StampA StampA StampB StampB Round Round Round"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  fills the screen  [411 x 891]
@@ -29,155 +29,146 @@ PASS  can't reach the internet  [reached https://example.com 0 opaque, reached h
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== find a place by typing  (at 194 s)
+== find a place by typing  (at 223 s)
 PASS  typing finds the place above the keyboard  [{"h":555,"first":274.14286041259766,"what":"嵐山"}]
 PASS  opens its page
 PASS  the page, the inks and the navigation bar keep apart  [{"page":670,"tray":709,"foot":867,"screen":891,"bottom":"24px"}]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== Android's photo picker  (at 213 s)
+== Android's photo picker  (at 245 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{119461139 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
 Failed to write while dumping service activity: Broken pipe
-PASS  it shows the photos  [Photo taken on Dec 25, 2026 2:05 AM]
-PASS  the photo arrives, upright and not too large  [{"id":"p1-my2cmyok-my2cn6jt","w":2048,"h":1536}]
+PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{162685054 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
+Failed to write while dumping service activity: Broken pipe
+PASS  it shows the photos  [Photo taken on Dec 25, 2026 2:20 AM]
+PASS  the photo arrives, upright and not too large  [{"id":"p1-my2d3m5v-my2d3vbi","w":2048,"h":1536}]
 PASS  offers the photo's own day  [Use the photo's day?This photo was taken on Thursday 24 December. The page says Friday 25 December.Use 24 DecKeep 25 Dec]
-PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:06 p1-my2cmyok-my2cn6jt.jpg]
-/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 73.7 MB/s (103014 bytes in 0.001s)
+PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:19 p1-my2d3m5v-my2d3vbi.jpg]
+/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 42.2 MB/s (103014 bytes in 0.002s)
 PASS  without its place or camera  [101 KB]
 Failed to write while dumping service activity: Broken pipe
-PASS  another photo takes its place  [{"id":"p1-my2cmyok-my2cnms4","w":1536,"h":2048}]
+PASS  another photo takes its place  [{"id":"p1-my2d3m5v-my2d4coi","w":1536,"h":2048}]
 PASS  one of them was a sideways 50-megapixel photo  [2048x1536, 1536x2048]
-PASS  the old copy is gone  [p1-my2cmyok-my2cnms4.jpg]
+PASS  the old copy is gone  [p1-my2d3m5v-my2d4coi.jpg]
 Failed to write while dumping service activity: Broken pipe
 PASS  leaving the picker changes nothing
-the emulator's own finger: not usable []
+the emulator's own finger: good [[206,75,"touch"]]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== write a line  (at 264 s)
+== write a line  (at 299 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 PASS  the keyboard comes by itself
 PASS  the keyboard doesn't cover the button  [{"h":555,"btn":531.0476379394531,"text":"Hello from a made-up phone"}]
 PASS  the line is on the page  [Hello from a made-up phone]
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
 
-== stamping by touch  (at 280 s)
+== stamping by touch  (at 315 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-FAIL  the stamp prints where the finger put it  [{"x":676.268437505999,"y":1201.4714735870705,"rot":-0.017378676667910264,"force":1,"lean":[0.02,-1],"seed":750536,"ink":"kaki","t":1798164451735}]
-FAIL  takes the chosen ink, the force and the lean  [kaki 1 0.02,-1]
-while pressing: 31 pictures, 243 ms apart, drawing took 2.7 ms (this phone has no graphics chip)
+PASS  the stamp prints where the finger put it  [{"x":607.2123226515898,"y":916.5536365269693,"rot":0.004567824868389941,"force":1,"lean":[0.5,0.35],"seed":63777,"ink":"kaki","t":1798165233734}]
+PASS  takes the chosen ink, the force and the lean  [kaki 1 0.5,0.35]
+while pressing: 26 pictures, 292 ms apart, drawing took 2.6 ms (this phone has no graphics chip)
 PASS  then it teaches the name
-a voice to listen to: none on this phone, so no button
+a voice to listen to: yes
 Failed to write while dumping service package: Broken pipe
 versionName=googletts.google-speech-apk_20250804.02_p3.800153222
 PASS  and the page is in the book
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== several earlier days  (at 301 s)
+== several earlier days  (at 336 s)
 PASS  two places on an earlier day  [arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22]
 PASS  all three are stamped
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== map and check  (at 330 s)
+== map and check  (at 369 s)
 PASS  the quick check ends
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== PDF, pictures and sharing  (at 356 s)
-PASS  says where the PDF went  [Saved to Downloads, in the Pettan folder. after 3416 ms]
-PASS  the PDF is in Downloads  [total 1416 -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf]
-/sdcard/Download/Pettan/Our trip to Japan.pdf: 1 file pulled, 0 skipped. 170.9 MB/s (1443114 bytes in 0.008s)
-PASS  and is whole  [1409 KB]
+== PDF, pictures and sharing  (at 398 s)
+PASS  says where the PDF went  [Saved to Downloads, in the Pettan folder. after 5010 ms]
+PASS  the PDF is in Downloads  [total 1424 -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf]
+/sdcard/Download/Pettan/Our trip to Japan.pdf: 1 file pulled, 0 skipped. 100.6 MB/s (1450800 bytes in 0.014s)
+PASS  and is whole  [1417 KB]
 PASS  six pictures in the gallery  [Row: 2 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 01.jpg, is_pending=0 Row: 3 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 02.jpg, is_pending=0]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  Android's share sheet opens  [topResumedActivity=ActivityRecord{2049979 u0 com.android.intentresolver/.ChooserActivityLauncher t8}]
-share sheet says: Sharing 6 images | {Image preview thumbnail} | {Image preview thumbnail} | No recommended people to share with | Quick Share | Drive | Maps | Add to Maps | Messages | Photos | Upload to Photos
+PASS  Android's share sheet opens  [topResumedActivity=ActivityRecord{44145444 u0 com.android.intentresolver/.ChooserActivityLauncher t8}]
+share sheet says: Sharing 6 images | {Image preview thumbnail} | {Image preview thumbnail} | No recommended people to share with | Quick Share | Messages | Gmail | Photos | Upload to Photos | Drive
 PASS  it may read the pictures
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 PASS  and for the PDF
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  back in the app afterwards  [topResumedActivity=ActivityRecord{108349923 u0 com.littlecrabby.pettan/.MainActivity t8}]
+PASS  back in the app afterwards  [topResumedActivity=ActivityRecord{236247011 u0 com.littlecrabby.pettan/.MainActivity t8}]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== backup and back again  (at 402 s)
-PASS  a backup in Downloads  [26-12-25 02:09 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf]
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1234 WaitTime: 1280 Complete
-PASS  a new phone starts empty
-files say: Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items
-FAIL  Android asks which file  [Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items]
+== back, home, and closed for real  (at 448 s)
+PASS  Back closes a page
+PASS  Back goes to the book first
 Failed to write while dumping service activity: Broken pipe
-
-== back, home, and closed for real  (at 428 s)
-FAIL  back, home, and closed for real: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('button[aria-label="All stamps"]') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:109:57
-    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:1]
+Failed to write while dumping service activity: Broken pipe
+PASS  then to the home screen  [topResumedActivity=ActivityRecord{71304118 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  and returns to the same place
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1553 WaitTime: 1599 Complete
+PASS  the book is there after a restart
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== sideways, big text, another cover  (at 444 s)
+== sideways, big text, another cover  (at 475 s)
 PASS  turning the phone keeps everything  [891 411 2]
 PASS  sideways fits
-FAIL  sideways, big text, another cover: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.under button[aria-label="Change this page"]') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:114:70
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:264)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:1]
+PASS  the page fits too
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Warning: Activity not started, intent has been delivered to currently running top-most instance. Status: ok LaunchState: UNKNOWN (0) Acti
+PASS  big text fits
+PASS  big text fits: Read
+PASS  big text fits: Share
+PASS  big text fits: Map
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
 
-== five thousand random touches  (at 467 s)
-cat: files/book.json: No such file or directory
-FAIL  five thousand random touches: ran to the end  [TypeError: Cannot read properties of null (reading 'pages')
-    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85
-    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:117:1]
+== backup and back again  (at 534 s)
+PASS  a backup in Downloads  [26-12-25 02:24 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a201 media_rw 1450800 2026-12-25 02:21 Our trip to Japan.pdf]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1424 WaitTime: 1426 Complete
+PASS  a new phone starts empty
+files say: sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} | Our trip to Japan backup.zip | 66.90 kB | 2:24 AM | Our trip to Japan.pdf | 1.45 MB | 2:21 AM
+PASS  Android asks which file  [sdk_gphone64_x86_64 | Download | Pettan | Large files | This week | Files in Pettan | {List view} | {Show roots} | Pettan | {Search} | {More options} | {Preview the file Our trip to Japan backup.zip} ]
+PASS  the backup brings every page back
+PASS  with its photo  [1536x2048]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== the real app, as it will be installed  (at 467 s)
+== five thousand random touches  (at 576 s)
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+PASS  nothing breaks  [5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250]
+PASS  no errors on the page
+PASS  nothing can zoom the page
+PASS  the page still answers  [3 pages before, 6 after]
+
+== the real app, as it will be installed  (at 729 s)
 PASS  never stopped answering
 Performing Streamed Install
 Success
-PASS  opens  [2002 ms]
+PASS  opens  [1521 ms]
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{102531784 u0 com.littlecrabby.pettan/.MainActivity t10}]
+PASS  stays open  [topResumedActivity=ActivityRecord{25322722 u0 com.littlecrabby.pettan/.MainActivity t12}]
 PASS  can't be debugged
 PASS  still no permissions
 
-43 of 49 checks passed
-  FAILED the stamp prints where the finger put it [{"x":676.268437505999,"y":1201.4714735870705,"rot":-0.017378676667910264,"force":1,"lean":[0.02,-1],"seed":750536,"ink":"kaki","t":1798164451735}]
-  FAILED takes the chosen ink, the force and the lean [kaki 1 0.02,-1]
-  FAILED Android asks which file [Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items]
-  FAILED back, home, and closed for real: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('button[aria-label="All stamps"]') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phon]
-  FAILED sideways, big text, another cover: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.under button[aria-label="Change this page"]') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-not]
-  FAILED five thousand random touches: ran to the end [TypeError: Cannot read properties of null (reading 'pages')
-    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85
-    at step (file:///home/runner/work/custom-notifier/cu]
+62 of 62 checks passed
