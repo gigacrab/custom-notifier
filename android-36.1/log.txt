@@ -1,13 +1,12 @@
 
 == install and open  (at 0 s)
-load 23.16
-load 29.53
-load 26.48
-load 17.85
-load 11.84
-load 7.8
-load 5.14
-load 3.38
+load 20.59
+load 29.82
+load 23.57
+load 15.66
+load 10.37
+load 6.83
+load 4.5
 16
 36
 Current WebView Update Service state
@@ -15,32 +14,162 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  no internet permission, and the microphone is the only one that Android asks about  [FOREGROUND_SERVICE FOREGROUND_SERVICE_MEDIA_PLAYBACK RECORD_AUDIO WAKE_LOCK]
-PASS  opens  [1601 ms]
-{"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","btn":88.7738037109375,"fonts":3,"clips":0,"dialog":0}
-PASS  leaves room for the status and navigation bars  [55px 24px]
-PASS  fills the screen  [411 x 891]
+PASS  opens  [1427 ms]
+{"top":"51px","bottom":"24px","w":384,"h":832,"ratio":2.8125,"ua":"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/134.0.6998.135 Mobile Safari/537.36","btn":89.20001220703125,"fonts":3,"clips":0,"dialog":0}
+PASS  leaves room for the status and navigation bars  [51px 24px]
+PASS  fills the screen  [384 x 832]
 console OK
 the emulator's own finger: good [[200,300,"touch"]]
 PASS  can't reach the internet  [Failed to fetch]
 pictures a second: 61
 PASS  the sounds inside the app decode, and the phone plays them  [mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37; noise:shop 14.20 s, loudest 0.82, true]
 
-== hands-free with the screen off  (at 191 s)
-PASS  mixes five minutes  [4 s]
-PASS  starts to speak  [{"t":6131,"on":1,"over":0}]
+== the first check, by touch  (at 184 s)
+  hear 3.9 s, 31 left
+  hear 1.7 s, 30 left
+  hear 2.2 s, 29 left
+  hear 2.9 s, 28 left
+  hear 2.7 s, 27 left
+  hear 2.2 s, 26 left
+  hear 2.8 s, 25 left
+  hear 2.3 s, 24 left
+  hear 2.3 s, 23 left
+  hear 1.8 s, 22 left
+  num 3.1 s, 21 left
+  num 3.5 s, 20 left
+  num 4.6 s, 19 left
+  num 4.7 s, 18 left
+  kana 2.9 s, 17 left
+  kana 0.4 s, 16 left
+  kana 0.9 s, 15 left
+  kana 0.8 s, 14 left
+  kana 1.1 s, 13 left
+  kana 1.1 s, 12 left
+  kana 0.9 s, 11 left
+  kana 1.1 s, 10 left
+  kana 1 s, 9 left
+  kana 1 s, 8 left
+  kana 0.9 s, 7 left
+  kana 1.1 s, 6 left
+  kana 1.1 s, 5 left
+  kana 1 s, 4 left
+  kana 1.1 s, 3 left
+  kana 1.1 s, 2 left
+  kana 1.3 s, 1 left
+PASS  the check ends and is written to the app's own file  [{"hear":10,"num":4,"kana":17} {"ear":1,"hira":0.7272727272727273,"kata":0.8333333333333334,"num":0.75}]
+PASS  then shows the street
+Failed to write while dumping service window: Broken pipe
+Failed to write while dumping service window: Broken pipe
+PASS  no permission asked so far  [mCurrentFocus=Window{c0d9dad u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}]
+
+== a whole session, by touch  (at 271 s)
+  num 4.5 s, 34 left
+  meet 5.3 s, 33 left
+  num 2.9 s, 33 left
+  trace 7.9 s, 32 left
+  hear 3 s, 31 left
+  meet 5.3 s, 30 left
+  num 2.8 s, 29 left
+Failed to write while dumping service window: Broken pipe
+Failed to write while dumping service window: Broken pipe
+PASS  asks for the microphone only now, at the first speaking exercise  [mCurrentFocus=Window{8fd50d8 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}]
+PASS  "Don't allow" can be pressed
+PASS  refusing is fine, and practice goes on without it  [Say it aloud after the voice.The microphone is off for this app. You can turn it on in Android’s settings for Noren.Hear itNot yetI can say it]
+  say 8.9 s, 28 left
+  pair 8.7 s, 27 left
+  num 2.8 s, 26 left
+  kana 0.7 s, 26 left
+  meet 7.4 s, 24 left
+  hear 3.4 s, 24 left
+  dict 6.8 s, 24 left
+  num 4.5 s, 23 left
+  write 5.5 s, 22 left
+  hear 3.3 s, 22 left
+  dict 5.8 s, 22 left
+  meet 4.1 s, 21 left
+  hear 3.2 s, 20 left
+  hear 2.9 s, 20 left
+  dict 7.7 s, 18 left
+Failed to write while dumping service window: Broken pipe
+Failed to write while dumping service window: Broken pipe
+PASS  asks once more at the next one  [mCurrentFocus=Window{c84d717 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}]
+PASS  "While using the app" can be pressed
+PASS  then records  [Listening to you.It stops by itself when you doNot now]
+PASS  a silent microphone is told apart from a wrong answer  [I didn't hear anything. Try closer to the phone.Tap, then speakBothAgainNext]
+  say 12.3 s, 17 left
+  hear 2.7 s, 17 left
+  meet 3.9 s, 15 left
+  kana 1.3 s, 15 left
+  pair 7 s, 14 left
+  pair 7.3 s, 13 left
+  trace 9.3 s, 12 left
+  kana 0.7 s, 12 left
+  hear 3.8 s, 10 left
+  kana 0.8 s, 10 left
+  num 4.6 s, 8 left
+  num 2.7 s, 7 left
+  write 5 s, 6 left
+  hear 3 s, 6 left
+  hear 3.5 s, 5 left
+  kana 0.7 s, 5 left
+  kana 2.3 s, 4 left
+  hear 3.1 s, 3 left
+  num 2.7 s, 2 left
+  hear 2.9 s, 2 left
+  kana 1.6 s, 1 left
+PASS  a session runs from start to finish  [{"num":8,"meet":5,"trace":2,"hear":11,"say":2,"pair":3,"kana":7,"dict":3,"write":2}]
+PASS  at least half of it was listening  [62%, 724 s]
+PASS  its cards are saved  [85]
+
+== the back gesture  (at 1004 s)
+PASS  leaves a session that has only just begun
+Failed to write while dumping service activity: Broken pipe
+PASS  then goes to the home screen  [topResumedActivity=ActivityRecord{3522853 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  comes back to the same place
+
+== closed and opened again  (at 1014 s)
+PASS  remembers everything  [{"n":85,"s":1,"home":true}]
+
+== hands-free with the screen off  (at 1026 s)
+PASS  mixes five minutes  [3 s]
+PASS  starts to speak  [{"t":4665,"on":1,"over":0}]
 Failed to write while dumping service power: Broken pipe
 mWakefulness=Asleep
-PASS  goes on with the screen off  [10218 to 35223 ms in 25 s]
+PASS  goes on with the screen off  [8671 to 33675 ms in 25 s]
 Now forced in to light idle mode
-PASS  and when the phone goes to sleep in a pocket  [35223 to 50247 ms]
-PASS  screen off: a Bluetooth button pauses  [{"on":0,"moved":319,"took":1323}]
-PASS  and goes on  [{"on":1,"moved":1046,"took":1331}]
-PASS  and skips to the next one  [{"on":1,"moved":9073,"took":1321}]
-PASS  and back  [{"on":1,"moved":-10067,"took":1321}]
-PASS  screen on: the button of wired earphones pauses  [{"on":0,"moved":167,"took":1606}]
-PASS  and goes on again  [{"on":1,"moved":1362,"took":1405}]
-PASS  shows its controls among the notifications, without asking for a permission  [Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=6587, ownerUid=10226, userId=0       package=com.littlecrabby.noren       launchIntent=null]
+PASS  and when the phone goes to sleep in a pocket  [33675 to 48697 ms]
+PASS  screen off: a Bluetooth button pauses  [{"on":0,"moved":324,"took":1333}]
+PASS  and goes on  [{"on":1,"moved":1040,"took":1319}]
+PASS  and skips to the next one  [{"on":1,"moved":2870,"took":1321}]
+PASS  and back  [{"on":1,"moved":-10148,"took":1321}]
+PASS  screen on: the button of wired earphones pauses  [{"on":0,"moved":234,"took":1691}]
+PASS  and goes on again  [{"on":1,"moved":1384,"took":1507}]
+PASS  shows its controls among the notifications, without asking for a permission  [Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=13264, ownerUid=10226, userId=0       package=com.littlecrabby.noren       launchIntent=nul]
 PASS  ends with the list of what was asked
 PASS  nothing keeps running afterwards  [0]
 
-19 of 19 checks passed
+== saving a copy  (at 1111 s)
+PASS  Android asks where
+PASS  the copy is there  [Noren progress.json]
+
+== turned sideways, big text, night, small screen  (at 1122 s)
+PASS  turning the phone keeps everything
+PASS  nothing sticks out  [0]
+PASS  turns dark with the phone  [#131a2c]
+PASS  and light again  [#f3f5f2]
+PASS  big text on a short screen still fits  [{"x":0,"y":0}]
+
+== three thousand random touches  (at 1169 s)
+PASS  nothing breaks  [:Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0) Events injected: 3000 :Sending rotation degree=0, persist=false :Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed t]
+PASS  never stopped answering
+
+== built like the real app  (at 1232 s)
+Performing Streamed Install
+Success
+PASS  opens  [1186 ms]
+PASS  can't be debugged
+Failed to write while dumping service activity: Broken pipe
+PASS  stays open  [topResumedActivity=ActivityRecord{158728518 u0 com.littlecrabby.noren/.MainActivity t11}]
+
+
+48 of 48 checks passed
