@@ -1,13 +1,73 @@
-the phone settled, load 14.66 11.31 4.64 1/2470 4598
+the phone settled, load 2.85 6.23 3.04 1/2427 4550
 Android 16 Current WebView Update Service state
 
 == installing and opening
 PASS  asks for no permissions  [none]
-FAIL  installing and opening: ran to the end  [androidDevice.webView: Timeout 8000ms exceeded while waiting for event "webview"
-    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:16:119)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:49:309
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1]
-FAIL  never stops responding  [12-25 07:32:40.631   701  5190 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)]
-   112 s
-it does not open, so there is nothing more to test
+PASS  opens  [10082 ms until it could be tested]
+PASS  knows where the camera and the gesture bar are  [{"top":"55px","bottom":"24px","online":true,"w":411,"h":891}]
+PASS  cannot go online
+PASS  nothing can zoom the page
+PASS  adapts to a slow phone  [quality step 2]
+   14 s
+
+== the lesson, by touch
+PASS  dragging from the very edge is not taken for the back gesture
+PASS  first walk  [Every patch you step on is yours, and a shell counts 3. Now tap an arrow to point the crab up the beach.]
+PASS  Blue answers
+PASS  the first wave scores  [4,3]
+PASS  shoving Blue into the sea  [4,1]
+PASS  the lesson ends
+PASS  it is not offered as the first thing any more
+   22 s
+
+== two people, with names from the keyboard
+PASS  the name field stays above the keyboard  [{"h":555,"input":217.15476989746094}]
+PASS  the names are in
+PASS  touching the beach does nothing while the ticket is up
+PASS  six turns at normal speed  [6.3 s a turn here, 0 touches missed ]
+PASS  the screen stays on during a game
+   56 s
+
+== leaving and coming back
+PASS  after the home screen, the ticket asks for the right person again  [{"where":"game","phase":"ticket","seat":0,"moves":6,"over":false,"score":[0,0],"left":2,"sel":null,"ready":false}]
+PASS  it noticed being sent to the background
+PASS  after closing the app, the game is where it was  [6 then 6]
+PASS  the game can be finished by touch  [45 moves, 11,12, 0 touches missed ]
+PASS  touches land where they should  [0]
+PASS  looking back works  [Mei walked 4 steps, shoved Dad and brought the wave. Mei's chance went from 56% to 31%.]
+PASS  back returns to the result
+   329 s
+
+== the back gesture
+PASS  leaves a page
+PASS  opens the pause card in a game
+PASS  closes it again
+PASS  undoes a walk that is not finished
+   12 s
+
+== against Gigacrab
+PASS  five turns against Gigacrab  [0 missed ]
+PASS  Gigacrab thinks for  [1418 ms on this slow phone]
+PASS  a hint shows a move that can be played
+   37 s
+
+== four people, and one phone lying flat
+PASS  eighteen turns with four people  [0 missed ]
+PASS  the picture turns to face the second player
+PASS  playing upside down works  [0 missed ]
+   158 s
+
+== silent phone, dark colours, big text
+PASS  a silent phone keeps the game quiet
+PASS  dark colours follow the phone
+PASS  and back again
+PASS  large text still fits
+   39 s
+
+== the S25 Ultra screen
+PASS  four turns at 1440 by 3120  [384 by 832, 0 missed ]
+PASS  turning the phone does not turn the game
+PASS  drawing speed, without a graphics chip  [10 pictures a second, 1.1 ms each]
+   49 s
+
+== thousands of random touches
