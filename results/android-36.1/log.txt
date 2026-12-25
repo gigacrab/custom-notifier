@@ -1,34 +1,34 @@
-01:37:21 Android 16 API 36 | WebView Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
-01:37:22 Success
-01:37:25 TotalTime: 2602 ms
-01:37:27 title screen drawn 1424 ms after that
-01:37:27 PASS the release app installs and starts (6 s)
-01:37:40 {"bridge":14,"info":"{\"sdk\":36,\"ips\":[\"10.0.2.15\",\"10.0.2.16\"]}","top":"54.9px","bottom":"24px","secure":true,"dpr":2.625,"w":411,"h":891,"rtc":"function","ua":"Chrome/134.0.6998.135"}
-01:37:40 PASS the test twin installs and its page can reach the phone (13 s)
-01:39:27 one computer turn takes 0.9 ms to work out
-01:39:42 idle for 15 s: app frames 0 | board drawings 0 | processor 0.3% of one core
-01:41:43 FAIL a whole solo game - the game stalled at [{"n":355,"over":0,"round":20,"status":"","rtt":0}]
-01:41:48 PASS the back button opens the menu and does not quit (4 s)
-01:41:51 serving at http://10.0.2.15:47800 port 47800
-01:42:46 same result on both, 346 actions, reply time 8 ms
-01:42:46 PASS hosting on Wi-Fi: a browser with no app joins and plays a full game (58 s)
-01:42:47 answer: WICKWAR!{"code":"KVQMYS","e":1,"name":"Phone","phase":"done","here":1,"seats":4,"port":47800}
-01:42:50 the phone hears itself: ["{\"code\":\"KVQMYS\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.15\"}","{\"code\":\"KVQMYS\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.16\"}","{\"code\":\"KVQMYS\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.2\"}"]
-01:42:50 PASS rooms are found nearby (4 s)
-01:42:57 relays reached from the phone: [["wss://broker.hivemq.com:8884/mqtt",true],["wss://broker.emqx.io:8084/mqtt",true],["wss://test.mosquitto.org:8081/mqtt",true]]
-01:42:59 seated after 859 ms
-01:42:59 direct after 1034 ms
-01:43:00 connection direct reply time 3 ms
-01:43:08 PASS over the real internet: meet through public relays, then talk directly (18 s)
-01:43:10 background service: true
-01:45:40 in 150 s asleep: 3 guest turns, from action 66 to 110 round 4 to 7 | guest sees direct
-01:45:40 "Your turn" notification: true
+02:01:20 Android 16 API 36 | WebView Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
+02:01:20 Success
+02:01:22 TotalTime: 1869 ms
+02:01:23 title screen drawn 778 ms after that
+02:01:23 PASS the release app installs and starts (4 s)
+02:01:30 {"bridge":14,"info":"{\"sdk\":36,\"ips\":[\"10.0.2.15\",\"10.0.2.16\"]}","top":"54.9px","bottom":"24px","secure":true,"dpr":2.625,"w":411,"h":891,"rtc":"function","ua":"Chrome/134.0.6998.135"}
+02:01:30 PASS the test twin installs and its page can reach the phone (7 s)
+02:02:27 one computer turn takes 0.8 ms to work out
+02:02:42 idle for 15 s: app frames 0 | board drawings 0 | processor 0.3% of one core
+02:04:22 PASS a whole solo game (172 s)
+02:04:24 PASS the back button opens the menu and does not quit (2 s)
+02:04:26 serving at http://10.0.2.15:47800 port 47800
+02:05:14 same result on both, 356 actions, reply time 3 ms
+02:05:14 PASS hosting on Wi-Fi: a browser with no app joins and plays a full game (51 s)
+02:05:15 answer: WICKWAR!{"code":"F5JH7G","e":1,"name":"Phone","phase":"done","here":1,"seats":4,"port":47800}
+02:05:17 the phone hears itself: ["{\"code\":\"F5JH7G\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.15\"}","{\"code\":\"F5JH7G\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.16\"}","{\"code\":\"F5JH7G\",\"e\":1,\"name\":\"Phone\",\"phase\":\"done\",\"here\":1,\"seats\":4,\"port\":47800,\"ip\":\"10.0.2.2\"}"]
+02:05:17 PASS rooms are found nearby (3 s)
+02:05:25 relays reached from the phone: [["wss://broker.hivemq.com:8884/mqtt",true],["wss://broker.emqx.io:8084/mqtt",true],["wss://test.mosquitto.org:8081/mqtt",true]]
+02:05:26 seated after 1042 ms
+02:05:26 direct after 1201 ms
+02:05:27 connection direct reply time 8 ms
+02:05:36 PASS over the real internet: meet through public relays, then talk directly (18 s)
+02:05:37 background service: true
+02:08:07 in 150 s asleep: 3 guest turns, from action 69 to 117 round 4 to 7 | guest sees direct
+02:08:07 "Your turn" notification: true
 Warning: Activity not started, its current task has been brought to the front
-01:45:48 PASS the hosting phone goes in a pocket: the game goes on (159 s)
-01:46:08 noticed after 20657 ms
-01:46:24 phone is now {"n":170,"over":0,"round":10,"status":"direct","rtt":0}
-01:46:24 PASS the hosting phone quits: the far player takes over and the phone comes back as a guest (36 s)
+02:08:14 PASS the hosting phone goes in a pocket: the game goes on (158 s)
+02:08:36 noticed after 21850 ms
+02:08:50 phone is now {"n":168,"over":0,"round":10,"status":"direct","rtt":5}
+02:08:50 PASS the hosting phone quits: the far player takes over and the phone comes back as a guest (36 s)
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
-01:46:39 PASS landscape, the invite sheet and sending the app (15 s)
-01:46:39 crashes in the log: 0
-01:46:39 1 step(s) failed
+02:09:04 PASS landscape, the invite sheet and sending the app (14 s)
+02:09:04 crashes in the log: 0
+02:09:04 everything passed
