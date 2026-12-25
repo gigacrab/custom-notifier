@@ -3,5 +3,230 @@
   "what": "asks for no permissions",
   "ok": true,
   "more": "none"
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": "11108 ms until it could be tested"
+ },
+ {
+  "what": "knows where the camera and the gesture bar are",
+  "ok": true,
+  "more": "{\"top\":\"55px\",\"bottom\":\"24px\",\"online\":true,\"w\":411,\"h\":891}"
+ },
+ {
+  "what": "cannot go online",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing can zoom the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "adapts to a slow phone",
+  "ok": true,
+  "more": "quality step 2"
+ },
+ {
+  "what": "dragging from the very edge is not taken for the back gesture",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "first walk",
+  "ok": true,
+  "more": "Every patch you step on is yours, and a shell counts 3. Now tap an arrow to point the crab up the beach."
+ },
+ {
+  "what": "Blue answers",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the first wave scores",
+  "ok": true,
+  "more": "4,3"
+ },
+ {
+  "what": "shoving Blue into the sea",
+  "ok": true,
+  "more": "4,1"
+ },
+ {
+  "what": "the lesson ends",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "it is not offered as the first thing any more",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the name field stays above the keyboard",
+  "ok": true,
+  "more": "{\"h\":555,\"input\":217.15476989746094}"
+ },
+ {
+  "what": "the names are in",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "touching the beach does nothing while the ticket is up",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "six turns at normal speed",
+  "ok": true,
+  "more": "8.3 s a turn here, 0 touches missed "
+ },
+ {
+  "what": "the screen stays on during a game",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "after the home screen, the ticket asks for the right person again",
+  "ok": true,
+  "more": "{\"where\":\"game\",\"phase\":\"ticket\",\"seat\":0,\"moves\":6,\"over\":false,\"score\":[1,-2],\"left\":17,\"sel\":null,\"ready\":false}"
+ },
+ {
+  "what": "it noticed being sent to the background",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "after closing the app, the game is where it was",
+  "ok": true,
+  "more": "6 then 6"
+ },
+ {
+  "what": "the game can be finished by touch",
+  "ok": true,
+  "more": "42 moves, 12,15, 0 touches missed "
+ },
+ {
+  "what": "touches land where they should",
+  "ok": true,
+  "more": "0"
+ },
+ {
+  "what": "looking back works",
+  "ok": true,
+  "more": "Mei walked 1 step, brought the wave and soaked Dad. Mei's chance went from 74% to 42%."
+ },
+ {
+  "what": "back returns to the result",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "leaves a page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "opens the pause card in a game",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "closes it again",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "undoes a walk that is not finished",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "five turns against Gigacrab",
+  "ok": true,
+  "more": "0 missed "
+ },
+ {
+  "what": "Gigacrab thinks for",
+  "ok": true,
+  "more": "1975 ms on this slow phone"
+ },
+ {
+  "what": "a hint shows a move that can be played",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "eighteen turns with four people",
+  "ok": true,
+  "more": "0 missed "
+ },
+ {
+  "what": "the picture turns to face the second player",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "playing upside down works",
+  "ok": true,
+  "more": "0 missed "
+ },
+ {
+  "what": "a silent phone keeps the game quiet",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "dark colours follow the phone",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "and back again",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "large text still fits",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the S25 Ultra screen: ran to the end",
+  "ok": false,
+  "more": "locator.boundingBox: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:24:211)\n    at async game (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:41:788)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:277\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:85:1"
+ },
+ {
+  "what": "never stops responding",
+  "ok": false,
+  "more": "12-25 07:46:47.230   623 13190 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity) 12-25 07:47:12.425   623 13504 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)"
+ },
+ {
+  "what": "nothing crashes or hangs",
+  "ok": true,
+  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=51889ms (0ms mobile, 0ms wifi, 51889ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
+ },
+ {
+  "what": "and it still opens afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "its saved data is sound",
+  "ok": true,
+  "more": "1951 letters"
+ },
+ {
+  "what": "it is not a debug build",
+  "ok": true,
+  "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]"
+ },
+ {
+  "what": "still running",
+  "ok": true,
+  "more": ""
  }
 ]
