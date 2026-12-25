@@ -7,30 +7,32 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-PASS  opens  [2121 ms]
+PASS  opens  [3500 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"brand":71,"tabs":891.4286041259766,"font":"Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif","fontOk":true}
 PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  its own fonts load
 PASS  can't reach the internet  [Failed to fetch]
 
 == a practice session, by touch
-PASS  swiping steps through the program  [4 / 6]
+PASS  swiping steps through the program  [4 / 17]
 PASS  back closes the step-through
-PASS  eight questions answered by touch  [3 of the right-on-purpose ones marked right]
+PASS  eight questions answered by touch  [4 of the right-on-purpose ones marked right]
 PASS  answers are saved in the app's own file  [8]
-PASS  every right answer was marked right  [3]
+PASS  every right answer was marked right  [4]
 
 == the back gesture
 PASS  leaves the session
 PASS  goes back to Today
 Failed to write while dumping service activity: Broken pipe
-PASS  then to the home screen  [topResumedActivity=ActivityRecord{169780823 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
+PASS  then to the home screen  [topResumedActivity=ActivityRecord{29671153 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
 PASS  comes back to the same place
 
-== writing with the stylus
-PASS  the stylus writes  [4 strokes saved]
-PASS  a finger scrolls instead of writing  [scrolled 665.90478515625 → 694.09521484375, strokes 4]
-PASS  a handwritten mark is saved
+== typing a written answer
+Failed to write while dumping service input_method: Broken pipe
+PASS  the keyboard opens  [mInputShown=true]
+FAIL  typed text and symbol keys land in the answer  ["cllass Box{\n    int w;"]
+PASS  the answer is saved as you type
+PASS  a written answer's mark is saved
 
 == the timed mock survives closing the app
 PASS  the clock keeps its start time
@@ -43,7 +45,7 @@ PASS  turning the phone keeps everything
 PASS  big text still fits the screen
 
 == three thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=32250ms (0ms mobile, 0ms wifi, 32250ms not connected) // Monkey finished]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=43667ms (0ms mobile, 0ms wifi, 43667ms not connected) // Monkey finished]
 PASS  no page errors
 
 == the real app, as it will be installed
@@ -51,4 +53,4 @@ Performing Streamed Install
 Success
 PASS  opens
 
-26 of 26 checks passed
+26 of 27 checks passed
