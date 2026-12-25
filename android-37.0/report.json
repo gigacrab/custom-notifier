@@ -7,17 +7,17 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1380 ms"
+  "more": "1356 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
   "ok": true,
-  "more": "55px 24px"
+  "more": "51px 24px"
  },
  {
   "what": "fills the screen",
   "ok": true,
-  "more": "411 x 891"
+  "more": "384 x 832"
  },
  {
   "what": "can't reach the internet",
@@ -30,59 +30,144 @@
   "more": "mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37; noise:shop 14.20 s, loudest 0.82, true"
  },
  {
+  "what": "the check ends and is written to the app's own file",
+  "ok": true,
+  "more": "{\"hear\":10,\"num\":4,\"kana\":17} {\"ear\":0.8,\"hira\":0.8181818181818182,\"kata\":0.5,\"num\":0.75}"
+ },
+ {
+  "what": "then shows the street",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "no permission asked so far",
+  "ok": true,
+  "more": "mCurrentFocus=Window{7c01838 u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
+ },
+ {
+  "what": "asks for the microphone only now, at the first speaking exercise",
+  "ok": true,
+  "more": "mCurrentFocus=Window{4330a0a u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+ },
+ {
+  "what": "\"Don't allow\" can be pressed",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "refusing is fine, and practice goes on without it",
+  "ok": true,
+  "more": "Say it aloud after the voice.The microphone is off for this app. You can turn it on in Android’s settings for Noren.Hear itNot yetI can say it"
+ },
+ {
+  "what": "asks once more at the next one",
+  "ok": true,
+  "more": "mCurrentFocus=Window{58cb307 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+ },
+ {
+  "what": "\"While using the app\" can be pressed",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then records",
+  "ok": true,
+  "more": "Listening to you.It stops by itself when you doNot now"
+ },
+ {
+  "what": "a silent microphone is told apart from a wrong answer",
+  "ok": true,
+  "more": "I didn't hear anything. Try closer to the phone.Tap, then speakBothAgainNext"
+ },
+ {
+  "what": "a session runs from start to finish",
+  "ok": true,
+  "more": "{\"hear\":12,\"meet\":5,\"trace\":2,\"num\":6,\"say\":2,\"kana\":6,\"dict\":3,\"write\":2,\"pair\":6,\"menu\":1,\"sign\":2}"
+ },
+ {
+  "what": "at least half of it was listening",
+  "ok": true,
+  "more": "59%, 832 s"
+ },
+ {
+  "what": "its cards are saved",
+  "ok": true,
+  "more": "74"
+ },
+ {
+  "what": "leaves a session that has only just begun",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then goes to the home screen",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{157813041 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+ },
+ {
+  "what": "comes back to the same place",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "remembers everything",
+  "ok": true,
+  "more": "{\"n\":74,\"s\":1,\"home\":true}"
+ },
+ {
   "what": "mixes five minutes",
   "ok": true,
-  "more": "4 s"
+  "more": "3 s"
  },
  {
   "what": "starts to speak",
   "ok": true,
-  "more": "{\"t\":5648,\"on\":1,\"over\":0}"
+  "more": "{\"t\":4640,\"on\":1,\"over\":0}"
  },
  {
   "what": "goes on with the screen off",
   "ok": true,
-  "more": "9711 to 34715 ms in 25 s"
+  "more": "8647 to 33651 ms in 25 s"
  },
  {
   "what": "and when the phone goes to sleep in a pocket",
   "ok": true,
-  "more": "34715 to 49741 ms"
+  "more": "33651 to 48672 ms"
  },
  {
   "what": "screen off: a Bluetooth button pauses",
   "ok": true,
-  "more": "{\"on\":0,\"moved\":326,\"took\":1330}"
+  "more": "{\"on\":0,\"moved\":316,\"took\":1318}"
  },
  {
   "what": "and goes on",
   "ok": true,
-  "more": "{\"on\":1,\"moved\":1030,\"took\":1322}"
+  "more": "{\"on\":1,\"moved\":1031,\"took\":1319}"
  },
  {
   "what": "and skips to the next one",
   "ok": true,
-  "more": "{\"on\":1,\"moved\":9419,\"took\":1326}"
+  "more": "{\"on\":1,\"moved\":1889,\"took\":1321}"
  },
  {
   "what": "and back",
   "ok": true,
-  "more": "{\"on\":1,\"moved\":-10082,\"took\":1327}"
+  "more": "{\"on\":1,\"moved\":-9782,\"took\":1320}"
  },
  {
   "what": "screen on: the button of wired earphones pauses",
   "ok": true,
-  "more": "{\"on\":0,\"moved\":233,\"took\":1804}"
+  "more": "{\"on\":0,\"moved\":273,\"took\":1714}"
  },
  {
   "what": "and goes on again",
   "ok": true,
-  "more": "{\"on\":1,\"moved\":1386,\"took\":1544}"
+  "more": "{\"on\":1,\"moved\":1510,\"took\":1618}"
  },
  {
   "what": "shows its controls among the notifications, without asking for a permission",
   "ok": true,
-  "more": "Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=6369, ownerUid=10234, userId=0       package=com.littlecrabby.noren       launchIntent=null"
+  "more": "Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=13907, ownerUid=10234, userId=0       package=com.littlecrabby.noren       launchIntent=nul"
  },
  {
   "what": "ends with the list of what was asked",
@@ -93,5 +178,65 @@
   "what": "nothing keeps running afterwards",
   "ok": true,
   "more": "0"
+ },
+ {
+  "what": "Android asks where",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the copy is there",
+  "ok": true,
+  "more": "Noren progress.json"
+ },
+ {
+  "what": "turning the phone keeps everything",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing sticks out",
+  "ok": true,
+  "more": "0"
+ },
+ {
+  "what": "turns dark with the phone",
+  "ok": true,
+  "more": "#131a2c"
+ },
+ {
+  "what": "and light again",
+  "ok": true,
+  "more": "#f3f5f2"
+ },
+ {
+  "what": "big text on a short screen still fits",
+  "ok": true,
+  "more": "{\"x\":0,\"y\":0}"
+ },
+ {
+  "what": "nothing breaks",
+  "ok": true,
+  "more": ":Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0) Events injected: 3000 :Sending rotation degree=0, persist=false :Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed t"
+ },
+ {
+  "what": "never stopped answering",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": "1267 ms"
+ },
+ {
+  "what": "can't be debugged",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "stays open",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{100439329 u0 com.littlecrabby.noren/.MainActivity t12}"
  }
 ]
