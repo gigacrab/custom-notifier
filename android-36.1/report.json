@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1590 ms"
+  "more": "1801 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -27,12 +27,12 @@
  {
   "what": "the sounds inside the app decode, and the phone plays them",
   "ok": true,
-  "more": "mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37, true"
+  "more": "mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37; noise:shop 14.20 s, loudest 0.82, true"
  },
  {
   "what": "the check ends and is written to the app's own file",
   "ok": true,
-  "more": "{\"hear\":10,\"num\":4,\"kana\":17} {\"ear\":0.6,\"hira\":0.7272727272727273,\"kata\":1,\"num\":0.75}"
+  "more": "{\"hear\":10,\"num\":4,\"kana\":17} {\"ear\":0.9,\"hira\":0.6363636363636364,\"kata\":0.6666666666666666,\"num\":0.75}"
  },
  {
   "what": "then shows the street",
@@ -42,12 +42,12 @@
  {
   "what": "no permission asked so far",
   "ok": true,
-  "more": "mCurrentFocus=Window{41d77ce u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
+  "more": "mCurrentFocus=Window{3cb9a1a u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
  },
  {
   "what": "asks for the microphone only now, at the first speaking exercise",
   "ok": true,
-  "more": "mCurrentFocus=Window{438a716 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+  "more": "mCurrentFocus=Window{1d0ba97 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
  },
  {
   "what": "\"Don't allow\" can be pressed",
@@ -62,7 +62,7 @@
  {
   "what": "asks once more at the next one",
   "ok": true,
-  "more": "mCurrentFocus=Window{a95e29b u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+  "more": "mCurrentFocus=Window{71e18b2 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
  },
  {
   "what": "\"While using the app\" can be pressed",
@@ -82,17 +82,17 @@
  {
   "what": "a session runs from start to finish",
   "ok": true,
-  "more": "{\"hear\":14,\"pair\":3,\"meet\":5,\"trace\":2,\"say\":2,\"kana\":5,\"dict\":1,\"write\":2,\"num\":6}"
+  "more": "{\"hear\":12,\"num\":7,\"meet\":5,\"pair\":3,\"trace\":2,\"say\":2,\"kana\":7,\"dict\":1,\"write\":2}"
  },
  {
   "what": "at least half of it was listening",
   "ok": true,
-  "more": "68%, 719 s"
+  "more": "64%, 750 s"
  },
  {
   "what": "its cards are saved",
   "ok": true,
-  "more": "88"
+  "more": "45"
  },
  {
   "what": "leaves a session that has only just begun",
@@ -102,7 +102,7 @@
  {
   "what": "then goes to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{1822994 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{130942438 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -112,12 +112,57 @@
  {
   "what": "remembers everything",
   "ok": true,
-  "more": "{\"n\":88,\"s\":1,\"home\":true}"
+  "more": "{\"n\":45,\"s\":1,\"home\":true}"
  },
  {
-  "what": "hands-free with the screen off: ran to the end",
+  "what": "mixes five minutes",
+  "ok": true,
+  "more": "5 s"
+ },
+ {
+  "what": "starts to speak",
+  "ok": true,
+  "more": "{\"t\":5046,\"on\":1,\"over\":0}"
+ },
+ {
+  "what": "goes on with the screen off",
+  "ok": true,
+  "more": "9254 to 34261 ms in 25 s"
+ },
+ {
+  "what": "and when the phone goes to sleep in a pocket",
+  "ok": true,
+  "more": "34261 to 49293 ms"
+ },
+ {
+  "what": "the button on earphones pauses",
   "ok": false,
-  "more": "Error: waited too long for () => !!document.querySelector('.walkgo')\n    at waitFor (file:///home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:2:200)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:66:392\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1"
+  "more": "{\"t\":60846,\"on\":1,\"over\":0}"
+ },
+ {
+  "what": "and goes on",
+  "ok": true,
+  "more": "{\"t\":72375,\"on\":1,\"over\":0}"
+ },
+ {
+  "what": "and skips to the next one",
+  "ok": true,
+  "more": "72375 to 83902 ms"
+ },
+ {
+  "what": "shows its controls among the notifications, without asking for a permission",
+  "ok": true,
+  "more": "Media button session is com.littlecrabby.noren/Noren/2 (userId=0)   Sessions Stack - have 1 sessions:     Noren com.littlecrabby.noren/Noren/2 (userId=0)       ownerPid=13579, ownerUid=10226, userId=0       package=com.littlecrabby.noren       launchIntent=nul"
+ },
+ {
+  "what": "ends with the list of what was asked",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing keeps running afterwards",
+  "ok": true,
+  "more": "0"
  },
  {
   "what": "Android asks where",
@@ -167,7 +212,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1476 ms"
+  "more": "1493 ms"
  },
  {
   "what": "can't be debugged",
@@ -177,6 +222,6 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{17550273 u0 com.littlecrabby.noren/.MainActivity t11}"
+  "more": "topResumedActivity=ActivityRecord{221777865 u0 com.littlecrabby.noren/.MainActivity t11}"
  }
 ]
