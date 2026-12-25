@@ -1,8 +1,143 @@
-Failed to write while dumping service package: Broken pipe
-Android 17 cores 2 versionName=145.0.7632.218
-as it is: {"pictures":3.7,"script":5.6,"frames":3.7}, tap seen after 276, 103, 125, 493 ms, NOT RESPONDING
-eight pictures a second: {"pictures":4,"script":2,"frames":9.2}, tap seen after lost, lost, lost, lost ms, NOT RESPONDING
-low resolution: {"pictures":8.3,"script":2.1,"frames":8.8}, tap seen after 126, 78, 187, 196 ms, NOT RESPONDING
-low resolution, eight a second: {"pictures":7.5,"script":0.7,"frames":59.7}, tap seen after 74, 48, 50, 30 ms, NOT RESPONDING
-drawn by the processor: {"pictures":7.2,"script":1.5,"frames":7.2}, tap seen after 135, 125, 59, 119 ms, NOT RESPONDING
-standing still: {"pictures":0,"script":null,"frames":60}, tap seen after lost, lost, lost, lost ms, NOT RESPONDING
+the phone settled, load 12.82 9.61 3.94 1/2309 4600
+Android 17 Current WebView Update Service state
+
+== installing and opening
+PASS  asks for no permissions  [none]
+PASS  opens  [9746 ms until it could be tested]
+PASS  knows where the camera and the gesture bar are  [{"top":"55px","bottom":"24px","online":true,"w":411,"h":891}]
+PASS  cannot go online
+PASS  nothing can zoom the page
+PASS  adapts to a slow phone  [quality step 2]
+FAIL  never stops responding  [12-25 05:57:26.695   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   14 s
+
+== the lesson, by touch
+PASS  first walk  [Every patch you step on is yours, and a shell counts 3. Now tap an arrow to point the crab up the beach.]
+PASS  Blue answers
+PASS  the first wave scores  [4,3]
+PASS  shoving Blue into the sea  [4,1]
+PASS  the lesson ends
+PASS  it is not offered as the first thing any more
+FAIL  never stops responding  [12-25 05:57:50.331   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   23 s
+
+== two people, with names from the keyboard
+PASS  the name field stays above the keyboard  [{"h":555,"input":217.15476989746094}]
+PASS  the names are in
+PASS  touching the beach does nothing while the ticket is up
+   missed {"m":768,"crab":0,"n":4,"dir":0,"face":1,"was":0,"from":7} {"crab":0,"dir":0,"n":3,"face":1}
+   missed {"m":221,"crab":5,"n":3,"dir":3,"face":0,"was":1,"from":25} {"crab":5,"dir":3,"n":2,"face":0}
+   missed {"m":1289,"crab":1,"n":4,"dir":1,"face":2,"was":0,"from":45} {"crab":1,"dir":1,"n":3,"face":2}
+PASS  six turns at normal speed  [8.6 s a turn here, 3 touches missed ]
+PASS  the screen stays on during a game
+FAIL  never stops responding  [12-25 05:58:59.991   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   70 s
+
+== leaving and coming back
+FAIL  after the home screen, the ticket asks for the right person again  [{"where":"game","phase":"play","seat":0,"moves":6,"over":false,"score":[-2,1],"left":20,"sel":null,"ready":false}]
+PASS  after closing the app, the game is where it was  [6 then 6]
+   missed {"m":805,"crab":5,"n":4,"dir":4,"face":1,"was":2,"from":28} {"crab":5,"dir":4,"n":3,"face":1}
+   missed {"m":292,"crab":4,"n":4,"dir":4,"face":0,"was":2,"from":15} {"crab":4,"dir":4,"n":3,"face":0}
+   missed {"m":803,"crab":3,"n":4,"dir":4,"face":1,"was":2,"from":12} {"crab":3,"dir":4,"n":3,"face":1}
+FAIL  the game can be finished by touch  [20 moves, 1,2, 13 touches missed ]
+FAIL  touches land where they should  [13]
+FAIL  leaving and coming back: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Look back' }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:63:9
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:1]
+FAIL  never stops responding  [12-25 06:02:23.349   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   203 s
+
+== the back gesture
+FAIL  the back gesture: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Rules/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:66:9
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:98)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:65:7]
+FAIL  never stops responding  [12-25 06:02:44.086   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   21 s
+
+== against Gigacrab
+PASS  five turns against Gigacrab  [0 missed ]
+PASS  Gigacrab thinks for  [927 ms on this slow phone]
+FAIL  never stops responding  [12-25 06:03:33.719   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   50 s
+
+== four people, and one phone lying flat
+   missed {"m":1323,"crab":3,"n":4,"dir":5,"face":2,"was":2,"from":28} {"crab":3,"dir":5,"n":3,"face":2}
+   missed {"m":1293,"crab":5,"n":4,"dir":1,"face":2,"was":0,"from":25} {"crab":5,"dir":1,"n":3,"face":2}
+   missed {"m":1289,"crab":1,"n":4,"dir":1,"face":2,"was":0,"from":58} {"crab":1,"dir":1,"n":3,"face":2}
+PASS  eighteen turns with four people  [4 missed ]
+PASS  the picture turns to face the second player
+PASS  playing upside down works  [0 missed ]
+FAIL  never stops responding  [12-25 06:06:42.398   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   189 s
+
+== silent phone, dark colours, big text
+PASS  a silent phone keeps the game quiet
+PASS  dark colours follow the phone
+PASS  and back again
+PASS  large text still fits
+FAIL  never stops responding  [12-25 06:07:23.289   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   41 s
+
+== the S25 Ultra screen
+   missed {"m":779,"crab":3,"n":4,"dir":1,"face":1,"was":0,"from":12} {"crab":3,"dir":1,"n":3,"face":1}
+   missed {"m":779,"crab":3,"n":4,"dir":1,"face":1,"was":0,"from":12} {"crab":3,"dir":1,"n":3,"face":1}
+   missed {"m":1291,"crab":3,"n":4,"dir":1,"face":2,"was":0,"from":12} {"crab":3,"dir":1,"n":3,"face":2}
+FAIL  four turns at 1440 by 3120  [384 by 832, 4 missed ]
+PASS  turning the phone does not turn the game
+PASS  drawing speed, without a graphics chip  [10 pictures a second, 0.9 ms each]
+FAIL  never stops responding  [12-25 06:08:30.548   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   67 s
+
+== thousands of random touches
+PASS  nothing crashes or hangs  [// Injection Failed Events injected: 1200 ## Network stats: elapsed time=28150ms (0ms mobile, 0ms wifi, 28150ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time=]
+PASS  and it still opens afterwards
+PASS  its saved data is sound  [1504 letters]
+FAIL  never stops responding  [12-25 06:10:34.248   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   124 s
+
+== the real app, not open to the test robot
+PASS  it is not a debug build  [Command failed: adb shell dumpsys package com.littlecrabby.crabwise | grep -m1 -i "pkgFlags\|flags="]
+PASS  still running
+FAIL  never stops responding  [12-25 06:10:50.224   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2']
+   16 s
+
+34 of 51 checks passed
+  failed: never stops responding | 12-25 05:57:26.695   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 05:57:50.331   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 05:58:59.991   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: after the home screen, the ticket asks for the right person again | {"where":"game","phase":"play","seat":0,"moves":6,"over":false,"score":[-2,1],"left":20,"sel":null,"ready":false}
+  failed: the game can be finished by touch | 20 moves, 1,2, 13 touches missed 
+  failed: touches land where they should | 13
+  failed: leaving and coming back: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Look back' }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:63:9
+    at a
+  failed: never stops responding | 12-25 06:02:23.349   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: the back gesture: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /Rules/ }).first() to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:66:9
+    at step 
+  failed: never stops responding | 12-25 06:02:44.086   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 06:03:33.719   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 06:06:42.398   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 06:07:23.289   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: four turns at 1440 by 3120 | 384 by 832, 4 missed 
+  failed: never stops responding | 12-25 06:08:30.548   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 06:10:34.248   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
+  failed: never stops responding | 12-25 06:10:50.224   503   503 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep "ANR in com.littlecrabby.crabwise" | tail -2'
