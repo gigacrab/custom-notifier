@@ -1,121 +1,77 @@
-   host memory 5266564 qemu-system-x86 Mem: 15982 6528 1718 47 8127 9453 
-   host memory 5266652 qemu-system-x86 Mem: 15982 6528 1651 47 8193 9453 
-   host memory 5266652 qemu-system-x86 Mem: 15982 6528 1521 47 8325 9453 
-   host memory 5266500 qemu-system-x86 Mem: 15982 6527 1464 47 8382 9454 
-   host memory 5266488 qemu-system-x86 Mem: 15982 6180 1808 47 8386 9801 
-   host memory 5266488 qemu-system-x86 Mem: 15982 6179 1751 47 8444 9802 
-   host memory 5266040 qemu-system-x86 Mem: 15982 6177 1749 47 8447 9804 
-   host memory 5266028 qemu-system-x86 Mem: 15982 6171 1736 47 8466 9810 
-the phone settled, load 2.80 5.51 2.66 1/2432 9148
+   host memory 5010944 qemu-system-x86 Mem: 15983 6259 2015 45 8097 9723 
+   host memory 5011008 qemu-system-x86 Mem: 15983 6245 1966 45 8160 9737 
+   host memory 5013276 qemu-system-x86 Mem: 15983 6246 1776 45 8349 9736 
+   host memory 5015324 qemu-system-x86 Mem: 15983 6250 1742 45 8379 9732 
+   host memory 5015228 qemu-system-x86 Mem: 15983 5900 2023 45 8449 10082 
+   host memory 5015288 qemu-system-x86 Mem: 15983 5900 2019 45 8453 10082 
+   host memory 5014892 qemu-system-x86 Mem: 15983 5900 2015 45 8458 10082 
+   host memory 5014676 qemu-system-x86 Mem: 15983 5900 2012 45 8461 10082 
+   host memory 5014616 qemu-system-x86 Mem: 15983 5900 2012 46 8461 10082 
+the phone settled, load 2.98 6.20 3.10 1/2422 8444
 Android 14 Current WebView Update Service state
 
-== installing and opening   (5266068 qemu-system-x86 Mem: 15982 6177 1729 47 8467 9804 )
+== installing and opening   (5014656 qemu-system-x86 Mem: 15983 5905 2004 46 8464 10077 )
 PASS  asks for no permissions  [none]
-PASS  opens  [7544 ms until it could be tested]
+   host memory 5044808 qemu-system-x86 Mem: 15983 5928 1980 46 8464 10054 
+PASS  opens  [10262 ms until it could be tested]
 PASS  lies on its side and fills the screen  [892 by 412 at 2.625]
 PASS  cannot go online
 PASS  sound starts without a touch  [running]
 PASS  all sounds unpack  [74 sounds, music: landing]
 PASS  safe edges  [55px 0px]
-   16 s
+   24 s
 
-== the first rooms, by touch   (5434840 qemu-system-x86 Mem: 15982 6320 1584 48 8469 9661 )
-   host memory 5434840 qemu-system-x86 Mem: 15982 6324 1579 48 8470 9657 
+== the first rooms, by touch   (5199628 qemu-system-x86 Mem: 15983 6066 1840 46 8467 9916 )
+   host memory 5199628 qemu-system-x86 Mem: 15983 6069 1837 46 8467 9913 
+   host memory 5206212 qemu-system-x86 Mem: 15983 6073 1818 46 8482 9910 
 PASS  the story can be tapped through
 PASS  the words are for fingers
-   host memory 5435444 qemu-system-x86 Mem: 15982 6325 1573 48 8475 9656 
-PASS  the bulb lights the ground around it  [[[52,57,96],[133,143,204],[70,75,110],[51,57,97],[13,18,52]]]
-PASS  holding the stick walks  [9.5 to 12.06, speed 7.2]
+PASS  the bulb lights the ground around it  [[[41,46,83],[55,60,99],[55,60,99],[41,46,86],[14,18,53]]]
+   host memory 5206368 qemu-system-x86 Mem: 15983 6073 1816 46 8483 9909 
+PASS  holding the stick walks  [9.5 to 11.34, speed 7.2]
 PASS  the jump button jumps  [height 11.23]
+   host memory 5206372 qemu-system-x86 Mem: 15983 6073 1812 46 8487 9909 
 PASS  dragging aims, letting go shoots the panel
-   38 s
+   77 s
 
-== back, home, and coming back   (5435444 qemu-system-x86 Mem: 15982 6327 1563 48 8483 9654 )
+== back, home, and coming back   (5206380 qemu-system-x86 Mem: 15983 6078 1806 46 8489 9904 )
+   host memory 5206380 qemu-system-x86 Mem: 15983 6080 1803 46 8489 9902 
 PASS  back opens the pause menu
-   host memory 5435444 qemu-system-x86 Mem: 15982 6328 1562 48 8484 9653 
 PASS  back closes it
 PASS  it falls silent in the background  [suspended]
-PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":21,"q":0.5}]
+PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":45,"q":1}]
 PASS  the sound is back
-   host memory 5503380 qemu-system-x86 Mem: 15982 6395 1490 48 8488 9586 
+   host memory 5322988 qemu-system-x86 Mem: 15983 6195 1685 46 8493 9787 
 PASS  after closing the app, it offers to continue
+   host memory 5325352 qemu-system-x86 Mem: 15983 6197 1678 46 8497 9785 
 PASS  the coins and the lamp are kept  [37 coins, room L2]
-error: closed
-   no picture yet: Command failed: adb exec-out screencap -p
-error: closed
+   host memory 5328228 qemu-system-x86 Mem: 15983 6197 1675 46 8501 9785 
+PASS  a second copy survives when the web storage is lost
+   78 s
 
-error: no devices/emulators found
-   no picture yet: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
+== menus   (5328140 qemu-system-x86 Mem: 15983 6200 1668 46 8505 9782 )
+PASS  map: nothing sticks out
+   host memory 5328276 qemu-system-x86 Mem: 15983 6201 1666 46 8507 9781 
+PASS  shop: nothing sticks out
+PASS  album: nothing sticks out
+   host memory 5338084 qemu-system-x86 Mem: 15983 6204 1657 46 8511 9778 
+PASS  settings: nothing sticks out
+PASS  how: nothing sticks out
+PASS  back at the game
+   42 s
 
-error: no devices/emulators found
-   no picture yet: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
+== the S25 Ultra screen   (5338092 qemu-system-x86 Mem: 15983 6204 1656 46 8513 9778 )
+   host memory 5618628 qemu-system-x86 Mem: 15983 6467 1391 46 8515 9515 
+   host memory 5652828 qemu-system-x86 Mem: 15983 6509 1344 46 8520 9473 
+PASS  fits 1440 by 3120  [832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip]
+   host memory 5672060 qemu-system-x86 Mem: 15983 6535 1313 46 8525 9447 
+   57 s
 
-error: no devices/emulators found
-error: no devices/emulators found
-   no picture yet: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
+== the real app, not open to the test robot   (5692740 qemu-system-x86 Mem: 15983 6557 1285 46 8531 9425 )
+PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP LARGE_HEAP ]]
+   host memory 5692900 qemu-system-x86 Mem: 15983 6561 1273 46 8539 9421 
+PASS  still running
+   39 s
+PASS  no errors in the page
 
-error: no devices/emulators found
-   no picture yet: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
-
-error: no devices/emulators found
-   no picture yet: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
-
-error: no devices/emulators found
-FAIL  back, home, and coming back: ran to the end  [Error: Command failed: adb exec-out screencap -p
-error: no devices/emulators found
-
-    at genericNodeError (node:internal/errors:983:15)
-    at wrappedFn (node:internal/errors:537:14)
-    at checkExecSyncError (node:child_process:916:11)
-    at execFileSync (node:child_process:952:15)
-    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
-    at snap (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:96)
-    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:62)
-    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:504
-    at async step (file:///home/runner/work/custom-notifier/cus]
-- waiting for device -
-node:internal/child_process:1120
-    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
-                   ^
-
-<ref *1> Error: spawnSync adb ETIMEDOUT
-    at Object.spawnSync (node:internal/child_process:1120:20)
-    at spawnSync (node:child_process:902:24)
-    at execFileSync (node:child_process:945:15)
-    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
-    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:458)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:1 {
-  errno: -110,
-  code: 'ETIMEDOUT',
-  syscall: 'spawnSync adb',
-  path: 'adb',
-  spawnargs: [ 'logcat', '-d', '-b', 'crash' ],
-  error: [Circular *1],
-  status: null,
-  signal: 'SIGTERM',
-  output: [
-    null,
-    Buffer(0) [Uint8Array] [],
-    Buffer(23) [Uint8Array] [
-       45,  32, 119,  97, 105, 116,
-      105, 110, 103,  32, 102, 111,
-      114,  32, 100, 101, 118, 105,
-       99, 101,  32,  45,  10
-    ]
-  ],
-  pid: 3992,
-  stdout: Buffer(0) [Uint8Array] [],
-  stderr: Buffer(23) [Uint8Array] [
-     45,  32, 119,  97, 105, 116,
-    105, 110, 103,  32, 102, 111,
-    114,  32, 100, 101, 118, 105,
-     99, 101,  32,  45,  10
-  ]
-}
-
-Node.js v22.24.0
+31 of 31 checks passed

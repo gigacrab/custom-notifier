@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "7544 ms until it could be tested"
+  "more": "10262 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,12 +47,12 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[52,57,96],[133,143,204],[70,75,110],[51,57,97],[13,18,52]]"
+  "more": "[[41,46,83],[55,60,99],[55,60,99],[41,46,86],[14,18,53]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 12.06, speed 7.2"
+  "more": "9.5 to 11.34, speed 7.2"
  },
  {
   "what": "the jump button jumps",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":21,\"q\":0.5}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":45,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -100,8 +100,58 @@
   "more": "37 coins, room L2"
  },
  {
-  "what": "back, home, and coming back: ran to the end",
-  "ok": false,
-  "more": "Error: Command failed: adb exec-out screencap -p\nerror: no devices/emulators found\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)\n    at snap (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:96)\n    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:62)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:504\n    at async step (file:///home/runner/work/custom-notifier/cus"
+  "what": "a second copy survives when the web storage is lost",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "map: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "shop: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "album: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "settings: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "how: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back at the game",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "fits 1440 by 3120",
+  "ok": true,
+  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
+ },
+ {
+  "what": "it is not a debug build",
+  "ok": true,
+  "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP LARGE_HEAP ]"
+ },
+ {
+  "what": "still running",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "no errors in the page",
+  "ok": true,
+  "more": ""
  }
 ]
