@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2113 ms"
+  "more": "1590 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -27,12 +27,12 @@
  {
   "what": "the sounds inside the app decode, and the phone plays them",
   "ok": true,
-  "more": "mizu|f 0.93 s, loudest 0.39; mizu|m 0.80 s, loudest 0.50; mizu|fs 1.24 s, loudest 0.38, true"
+  "more": "mizu|f 0.94 s, loudest 0.35; mizu|m 0.94 s, loudest 0.64; mizu|fs 1.26 s, loudest 0.37, true"
  },
  {
   "what": "the check ends and is written to the app's own file",
   "ok": true,
-  "more": "{\"hear\":10,\"num\":1,\"kana\":17} {\"ear\":0.5,\"hira\":0.7272727272727273,\"kata\":0.5,\"num\":1}"
+  "more": "{\"hear\":10,\"num\":4,\"kana\":17} {\"ear\":0.6,\"hira\":0.7272727272727273,\"kata\":1,\"num\":0.75}"
  },
  {
   "what": "then shows the street",
@@ -42,72 +42,82 @@
  {
   "what": "no permission asked so far",
   "ok": true,
-  "more": "mCurrentFocus=Window{653d954 u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
+  "more": "mCurrentFocus=Window{41d77ce u0 com.littlecrabby.noren/com.littlecrabby.noren.MainActivity}"
  },
  {
-  "what": "a whole session, by touch: ran to the end",
-  "ok": false,
-  "more": "Error: waited too long for () => { const b = document.querySelector('.after [data-enter]'); return b && !b.disabled; \n    at waitFor (file:///home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:2:200)\n    at async next (file:///home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:10:30)\n    at async answer (file:///home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:22:480)\n    at async play (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:34:190)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:57:99\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:154)\n    at async"
+  "what": "asks for the microphone only now, at the first speaking exercise",
+  "ok": true,
+  "more": "mCurrentFocus=Window{438a716 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
  },
  {
-  "what": "the back gesture: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.start').first() to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:75)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:60:9\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:187)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:7"
+  "what": "\"Don't allow\" can be pressed",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "refusing is fine, and practice goes on without it",
+  "ok": true,
+  "more": "Say it aloud after the voice.The microphone is off for this app. You can turn it on in Android’s settings for Noren.Hear itNot yetI can say it"
+ },
+ {
+  "what": "asks once more at the next one",
+  "ok": true,
+  "more": "mCurrentFocus=Window{a95e29b u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+ },
+ {
+  "what": "\"While using the app\" can be pressed",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then records",
+  "ok": true,
+  "more": "Listening to you.It stops by itself when you doNot now"
+ },
+ {
+  "what": "a silent microphone is told apart from a wrong answer",
+  "ok": true,
+  "more": "I didn't hear anything. Try closer to the phone.Tap, then speakBothAgainNext"
+ },
+ {
+  "what": "a session runs from start to finish",
+  "ok": true,
+  "more": "{\"hear\":14,\"pair\":3,\"meet\":5,\"trace\":2,\"say\":2,\"kana\":5,\"dict\":1,\"write\":2,\"num\":6}"
+ },
+ {
+  "what": "at least half of it was listening",
+  "ok": true,
+  "more": "68%, 719 s"
+ },
+ {
+  "what": "its cards are saved",
+  "ok": true,
+  "more": "88"
+ },
+ {
+  "what": "leaves a session that has only just begun",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then goes to the home screen",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{1822994 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+ },
+ {
+  "what": "comes back to the same place",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "remembers everything",
   "ok": true,
-  "more": "{\"n\":30,\"s\":0,\"home\":true}"
+  "more": "{\"n\":88,\"s\":1,\"home\":true}"
  },
  {
-  "what": "mixes five minutes",
-  "ok": true,
-  "more": "2 s"
- },
- {
-  "what": "starts to speak",
+  "what": "hands-free with the screen off: ran to the end",
   "ok": false,
-  "more": "{\"t\":0,\"on\":0,\"over\":1}"
- },
- {
-  "what": "goes on with the screen off",
-  "ok": false,
-  "more": "0 to 0 ms in 25 s"
- },
- {
-  "what": "and when the phone goes to sleep in a pocket",
-  "ok": false,
-  "more": "0 to 0 ms"
- },
- {
-  "what": "the button on earphones pauses",
-  "ok": true,
-  "more": "{\"t\":0,\"on\":0,\"over\":1}"
- },
- {
-  "what": "and goes on",
-  "ok": false,
-  "more": "{\"t\":0,\"on\":0,\"over\":1}"
- },
- {
-  "what": "and skips to the next one",
-  "ok": false,
-  "more": "0 to 0 ms"
- },
- {
-  "what": "shows its controls among the notifications, without asking for a permission",
-  "ok": false,
-  "more": ""
- },
- {
-  "what": "ends with the list of what was asked",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "nothing keeps running afterwards",
-  "ok": false,
-  "more": "1"
+  "more": "Error: waited too long for () => !!document.querySelector('.walkgo')\n    at waitFor (file:///home/runner/work/custom-notifier/custom-notifier/ci/robot.mjs:2:200)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:66:392\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:154)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1"
  },
  {
   "what": "Android asks where",
@@ -130,14 +140,24 @@
   "more": "0"
  },
  {
+  "what": "turns dark with the phone",
+  "ok": true,
+  "more": "#131a2c"
+ },
+ {
+  "what": "and light again",
+  "ok": true,
+  "more": "#f3f5f2"
+ },
+ {
   "what": "big text on a short screen still fits",
   "ok": true,
   "more": "{\"x\":0,\"y\":0}"
  },
  {
   "what": "nothing breaks",
-  "ok": false,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed time=83362ms (0ms mobile, 0ms wifi, 83362ms not connected) // Monkey finished"
+  "ok": true,
+  "more": ":Sending Trackball (ACTION_MOVE): 0:(-1.0,3.0) Events injected: 3000 :Sending rotation degree=0, persist=false :Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0 ## Network stats: elapsed t"
  },
  {
   "what": "never stopped answering",
@@ -147,7 +167,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1586 ms"
+  "more": "1476 ms"
  },
  {
   "what": "can't be debugged",
@@ -157,6 +177,6 @@
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{242580633 u0 com.littlecrabby.noren/.MainActivity t11}"
+  "more": "topResumedActivity=ActivityRecord{17550273 u0 com.littlecrabby.noren/.MainActivity t11}"
  }
 ]
