@@ -1,5 +1,13 @@
-the phone settled, load 9.65 8.49 3.55 1/2461 4873
+the phone settled, load 14.66 11.31 4.64 1/2470 4598
 Android 16 Current WebView Update Service state
 
 == installing and opening
 PASS  asks for no permissions  [none]
+FAIL  installing and opening: ran to the end  [androidDevice.webView: Timeout 8000ms exceeded while waiting for event "webview"
+    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:16:119)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:49:309
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1]
+FAIL  never stops responding  [12-25 07:32:40.631   701  5190 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)]
+   112 s
+it does not open, so there is nothing more to test

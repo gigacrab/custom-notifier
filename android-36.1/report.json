@@ -3,5 +3,15 @@
   "what": "asks for no permissions",
   "ok": true,
   "more": "none"
+ },
+ {
+  "what": "installing and opening: ran to the end",
+  "ok": false,
+  "more": "androidDevice.webView: Timeout 8000ms exceeded while waiting for event \"webview\"\n    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:16:119)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:49:309\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:102)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1"
+ },
+ {
+  "what": "never stops responding",
+  "ok": false,
+  "more": "12-25 07:32:40.631   701  5190 E ActivityManager: ANR in com.littlecrabby.crabwise (com.littlecrabby.crabwise/.MainActivity)"
  }
 ]
