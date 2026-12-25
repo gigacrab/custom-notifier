@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "10082 ms until it could be tested"
+  "more": "10372 ms until it could be tested"
  },
  {
   "what": "knows where the camera and the gesture bar are",
@@ -66,8 +66,8 @@
  },
  {
   "what": "the name field stays above the keyboard",
-  "ok": true,
-  "more": "{\"h\":555,\"input\":217.15476989746094}"
+  "ok": false,
+  "more": "{\"h\":891,\"input\":217.15476989746094}"
  },
  {
   "what": "the names are in",
@@ -82,7 +82,7 @@
  {
   "what": "six turns at normal speed",
   "ok": true,
-  "more": "6.3 s a turn here, 0 touches missed "
+  "more": "7.0 s a turn here, 0 touches missed "
  },
  {
   "what": "the screen stays on during a game",
@@ -92,7 +92,7 @@
  {
   "what": "after the home screen, the ticket asks for the right person again",
   "ok": true,
-  "more": "{\"where\":\"game\",\"phase\":\"ticket\",\"seat\":0,\"moves\":6,\"over\":false,\"score\":[0,0],\"left\":2,\"sel\":null,\"ready\":false}"
+  "more": "{\"where\":\"game\",\"phase\":\"ticket\",\"seat\":0,\"moves\":6,\"over\":false,\"score\":[-1,-2],\"left\":17,\"sel\":null,\"ready\":false}"
  },
  {
   "what": "it noticed being sent to the background",
@@ -107,7 +107,7 @@
  {
   "what": "the game can be finished by touch",
   "ok": true,
-  "more": "45 moves, 11,12, 0 touches missed "
+  "more": "43 moves, 17,15, 0 touches missed "
  },
  {
   "what": "touches land where they should",
@@ -117,7 +117,7 @@
  {
   "what": "looking back works",
   "ok": true,
-  "more": "Mei walked 4 steps, shoved Dad and brought the wave. Mei's chance went from 56% to 31%."
+  "more": "Mei walked 4 steps. Mei's chance went from 79% to 48%."
  },
  {
   "what": "back returns to the result",
@@ -152,7 +152,7 @@
  {
   "what": "Gigacrab thinks for",
   "ok": true,
-  "more": "1418 ms on this slow phone"
+  "more": "2093 ms on this slow phone"
  },
  {
   "what": "a hint shows a move that can be played",
@@ -196,8 +196,8 @@
  },
  {
   "what": "four turns at 1440 by 3120",
-  "ok": true,
-  "more": "384 by 832, 0 missed "
+  "ok": false,
+  "more": "384 by 832, 1 missed "
  },
  {
   "what": "turning the phone does not turn the game",
@@ -207,6 +207,31 @@
  {
   "what": "drawing speed, without a graphics chip",
   "ok": true,
-  "more": "10 pictures a second, 1.1 ms each"
+  "more": "10 pictures a second, 0.9 ms each"
+ },
+ {
+  "what": "nothing crashes or hangs",
+  "ok": true,
+  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=33973ms (0ms mobile, 0ms wifi, 33973ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
+ },
+ {
+  "what": "and it still opens afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "its saved data is sound",
+  "ok": true,
+  "more": "1911 letters"
+ },
+ {
+  "what": "it is not a debug build",
+  "ok": true,
+  "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]"
+ },
+ {
+  "what": "still running",
+  "ok": true,
+  "more": ""
  }
 ]
