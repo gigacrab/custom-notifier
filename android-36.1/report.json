@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "8141 ms until it could be tested"
+  "more": "10396 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,12 +47,12 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[42,48,86],[59,65,103],[57,64,103],[44,50,89],[14,19,53]]"
+  "more": "[[41,46,85],[57,62,101],[56,62,100],[43,48,88],[14,19,53]]"
  },
  {
   "what": "holding the stick walks",
   "ok": false,
-  "more": "9.5 to 9.55, speed 2.5"
+  "more": "9.5 to 9.52, speed 1.3"
  },
  {
   "what": "the jump button jumps",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":11.78,\"vx\":0,\"light\":60,\"shots\":0,\"coins\":0,\"fps\":51,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":60,\"shots\":0,\"coins\":0,\"fps\":43,\"q\":0.86}"
  },
  {
   "what": "the sound is back",
@@ -107,12 +107,12 @@
  {
   "what": "the recorded game reaches the lantern room",
   "ok": true,
-  "more": "{\"done\":true,\"room\":\"H4\",\"pos\":59705,\"falls\":0,\"light\":87}"
+  "more": "{\"done\":true,\"room\":\"H4\",\"pos\":59821,\"falls\":0,\"light\":87}"
  },
  {
   "what": "drawing one picture takes",
   "ok": true,
-  "more": "232.3 ms of work for 1990 pictures"
+  "more": "157.7 ms of work for 1994 pictures"
  },
  {
   "what": "and it runs on afterwards",
@@ -156,8 +156,8 @@
  },
  {
   "what": "nothing crashes or hangs",
-  "ok": false,
-  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=81373ms (0ms mobile, 0ms wifi, 81373ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
+  "ok": true,
+  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=79498ms (0ms mobile, 0ms wifi, 79498ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
  },
  {
   "what": "and it still opens afterwards",
@@ -168,5 +168,15 @@
   "what": "it is not a debug build",
   "ok": true,
   "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]"
+ },
+ {
+  "what": "still running",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "no errors in the page",
+  "ok": true,
+  "more": ""
  }
 ]
