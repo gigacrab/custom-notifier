@@ -95,27 +95,19 @@ await step('the back gesture', async () => {
   await back(); await sleep(1200); const top = sh('dumpsys activity activities | grep -m1 -i topResumedActivity'); note('then to the home screen', !top.includes(APP), top.slice(0, 120));
   await page.evaluate(() => { window.sameOne = 1; }).catch(() => {}); sh(`am start -W -n ${APP}/.MainActivity`); await sleep(900); note('comes back to the same place', (await page.evaluate(() => window.sameOne)) === 1);
 });
-await step('writing with the stylus', async () => {
-  await tap(page.locator('.tabs button', { hasText: 'Paper' })); await tap(page.locator('.row-card').first()); await sleep(700);
-  const c = await page.locator('.ink-canvas').boundingBox(); const X = (x) => Math.round((c.x + x) * dpr), Y = (y) => Math.round((c.y + y) * dpr);
-  await page.locator('.ink-canvas').evaluate((e) => e.scrollIntoView({ block: 'start' })); await sleep(300);
-  const c2 = await page.locator('.ink-canvas').boundingBox(); c.x = c2.x; c.y = c2.y;
-  const tb = await page.locator('.ink-tools').boundingBox(); const y0 = Math.max(60, tb.y + tb.height - c.y + 30);
-  for (let k = 0; k < 4; k++) await send(`input stylus swipe ${X(70)} ${Y(y0 + k * 34)} ${X(300)} ${Y(y0 + 10 + k * 34)} 250`);
-  await sleep(800); shot('stylus-writing');
-  const n = await page.evaluate(() => { const v = JSON.parse(localStorage.getItem('x') || 'null'); void v; return document.querySelector('.ink-canvas') ? 1 : 0; });
-  void n; await sleep(600);
-  const ink = saved('ink'); const strokes = ink ? Object.values(ink).reduce((a, p) => a + p.strokes.length, 0) : 0;
-  note('the stylus writes', strokes >= 4, strokes + ' strokes saved');
-  const before = await page.evaluate(() => document.querySelector('.task .scroll').scrollTop);
-  await send(`input touchscreen swipe ${X(200)} ${Y(300)} ${X(200)} ${Y(60)} 300`); await sleep(800);
-  const after = await page.evaluate(() => document.querySelector('.task .scroll').scrollTop);
-  const ink2 = saved('ink'); const strokes2 = ink2 ? Object.values(ink2).reduce((a, p) => a + p.strokes.length, 0) : 0;
-  note('a finger scrolls instead of writing', strokes2 === strokes && after > before, `scrolled ${before} → ${after}, strokes ${strokes2}`);
+await step('typing a written answer', async () => {
+  await tap(page.locator('.tabs button', { hasText: 'Write' })); await tap(page.locator('.row-card').first()); await sleep(700);
+  await tap(page.locator('textarea.typed')); await sleep(900);
+  const kb = sh('dumpsys input_method | grep -m1 mInputShown'); note('the keyboard opens', /true/.test(kb), kb);
+  await send("input text 'class%sBox'"); await tap(page.locator('.key', { hasText: '{' }).first()); await send('input keyevent 66'); await send("input text 'int%sw'"); await tap(page.locator('.key', { hasText: ';' }).first());
+  await sleep(800); shot('typing');
+  const v = await page.locator('textarea.typed').inputValue(); note('typed text and symbol keys land in the answer', /class Box\{\n {4}int w;/.test(v), JSON.stringify(v));
+  await sleep(600); const d = saved('ink'); note('the answer is saved as you type', d && JSON.stringify(d).includes('int w;'));
+  await send('input keyevent 111'); await sleep(400);
   await tap(page.locator('.write-task > .btn')); await sleep(600); shot('model-beside-mine');
   await tap(page.locator('.check').first()); await tap(page.locator('.check').nth(1)); shot('checklist');
   await tap(page.locator('.checklist .btn')); await sleep(400); shot('marked');
-  note('a handwritten mark is saved', (saved().log || []).some((l) => /write/.test(l.k)));
+  note('a written answer\'s mark is saved', (saved().log || []).some((l) => /write/.test(l.k)));
   await back();
 });
 await step('the timed mock survives closing the app', async () => {
