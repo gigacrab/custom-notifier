@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "8174 ms until it could be tested"
+  "more": "8141 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -40,14 +40,24 @@
   "more": ""
  },
  {
-  "what": "holding the stick walks",
+  "what": "the words are for fingers",
   "ok": true,
-  "more": "9.5 to 12.06, speed 7.2"
+  "more": ""
+ },
+ {
+  "what": "the bulb lights the ground around it",
+  "ok": true,
+  "more": "[[42,48,86],[59,65,103],[57,64,103],[44,50,89],[14,19,53]]"
+ },
+ {
+  "what": "holding the stick walks",
+  "ok": false,
+  "more": "9.5 to 9.55, speed 2.5"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 10.57"
+  "more": "height 11.73"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -72,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":21,\"q\":0.5}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":11.78,\"vx\":0,\"light\":60,\"shots\":0,\"coins\":0,\"fps\":51,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -86,12 +96,77 @@
  },
  {
   "what": "the coins and the lamp are kept",
-  "ok": false,
-  "more": "0 coins, room L2"
+  "ok": true,
+  "more": "37 coins, room L2"
  },
  {
-  "what": "back, home, and coming back: ran to the end",
+  "what": "a second copy survives when the web storage is lost",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the recorded game reaches the lantern room",
+  "ok": true,
+  "more": "{\"done\":true,\"room\":\"H4\",\"pos\":59705,\"falls\":0,\"light\":87}"
+ },
+ {
+  "what": "drawing one picture takes",
+  "ok": true,
+  "more": "232.3 ms of work for 1990 pictures"
+ },
+ {
+  "what": "and it runs on afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "map: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "shop: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "album: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "settings: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "how: nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back at the game",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "fits 1440 by 3120",
+  "ok": true,
+  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
+ },
+ {
+  "what": "nothing crashes or hangs",
   "ok": false,
-  "more": "Error: Command failed: adb exec-out screencap -p\nerror: closed\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)\n    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:96)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:503\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:115)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/pho"
+  "more": "// Injection Failed Events injected: 1200 ## Network stats: elapsed time=81373ms (0ms mobile, 0ms wifi, 81373ms not connected) // Injection Failed Events injected: 1200 ## Network stats: elapsed time="
+ },
+ {
+  "what": "and it still opens afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "it is not a debug build",
+  "ok": true,
+  "more": "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]"
  }
 ]
