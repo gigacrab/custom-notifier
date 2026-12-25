@@ -1,25 +1,24 @@
-load 19.2
-load 30.62
-load 28.14
-load 18.59
-load 12.36
-load 8.14
-load 5.36
-load 3.53
+load 24.92
+load 31.67
+load 25.58
+load 17.16
+load 11.46
+load 7.61
+load 5.22
+load 3.44
 16 36 Current WebView Update Service state Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)
-ci/wide.jpg: 1 file pushed, 0 skipped. 6.7 MB/s (356641 bytes in 0.051s)
-ci/big.jpg: 1 file pushed, 0 skipped. 426.7 MB/s (822611 bytes in 0.002s)
+ci/wide.jpg: 1 file pushed, 0 skipped. 91.7 MB/s (356641 bytes in 0.004s)
+ci/big.jpg: 1 file pushed, 0 skipped. 750.0 MB/s (822611 bytes in 0.001s)
 Result: Bundle[{}]
 Row: 0 _display_name=wide.jpg, width=4000, height=3000
 Row: 1 _display_name=big.jpg, width=8160, height=6120
 Performing Streamed Install
 Success
 
-== open  (at 188 s)
+== open  (at 183 s)
 PASS  asks for no permissions
-Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 2044 WaitTime: 2050 Complete
-CONSOLE Failed to load resource: the server responded with a status of 404 (Not here)
-PASS  opens  [2044 ms]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1703 WaitTime: 1800 Complete
+PASS  opens  [1703 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"ratio":2.625,"title":65,"shell":"object","ua":"Chrome/134.0.6998.135","at":"https://appassets.androidplatform.net/index.html?test","secure":true,"fonts":"Klee Klee StampA StampA StampB StampB Round Round Round"}
 PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  fills the screen  [411 x 891]
@@ -27,183 +26,148 @@ CONSOLE Failed to load resource: the server responded with a status of 404 (Not 
 CONSOLE Failed to load resource: the server responded with a status of 404 (Not here)
 CONSOLE WebSocket connection to 'wss://echo.websocket.org/' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
 PASS  can't reach the internet  [reached https://example.com 0 opaque, reached https://claude.ai/favicon.ico 0 opaque, no socket]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== find a place by typing  (at 203 s)
+== find a place by typing  (at 194 s)
 PASS  typing finds the place above the keyboard  [{"h":555,"first":274.14286041259766,"what":"嵐山"}]
 PASS  opens its page
 PASS  the page, the inks and the navigation bar keep apart  [{"page":670,"tray":709,"foot":867,"screen":891,"bottom":"24px"}]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== Android's photo picker  (at 229 s)
-Failed to write while dumping service activity: Broken pipe
-picker says: {Drag handle} | Photos | Collections | {More} | Pettan will only have access to the photos you select | Dismiss | {Photo taken on Dec 25, 2026 1:50 AM} | {Photo taken on Dec 25, 2026 1:43 AM} 
- topResumedActivity=ActivityRecord{226203447 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}
+== Android's photo picker  (at 213 s)
 Failed to write while dumping service activity: Broken pipe
 Failed to write while dumping service activity: Broken pipe
-PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{226203447 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
-PASS  it shows the photos  [Photo taken on Dec 25, 2026 1:50 AM]
 Failed to write while dumping service activity: Broken pipe
-has to be confirmed
-PASS  the photo arrives, upright and not too large  [{"id":"p1-my2c0upo-my2c13at","w":2048,"h":1536}]
+PASS  Android's own picker opens  [topResumedActivity=ActivityRecord{119461139 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}]
+Failed to write while dumping service activity: Broken pipe
+PASS  it shows the photos  [Photo taken on Dec 25, 2026 2:05 AM]
+PASS  the photo arrives, upright and not too large  [{"id":"p1-my2cmyok-my2cn6jt","w":2048,"h":1536}]
 PASS  offers the photo's own day  [Use the photo's day?This photo was taken on Thursday 24 December. The page says Friday 25 December.Use 24 DecKeep 25 Dec]
-PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 01:49 p1-my2c0upo-my2c13at.jpg]
-/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 54.5 MB/s (103014 bytes in 0.002s)
+PASS  it's kept in the app's private folder  [-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:06 p1-my2cmyok-my2cn6jt.jpg]
+/data/local/tmp/kept.jpg: 1 file pulled, 0 skipped. 73.7 MB/s (103014 bytes in 0.001s)
 PASS  without its place or camera  [101 KB]
-FAIL  another photo takes its place  [{"id":"p1-my2c0upo-my2c13at","w":2048,"h":1536}]
-FAIL  one of them was a sideways 50-megapixel photo  [2048x1536, 2048x1536]
-FAIL  the old copy is gone  [p1-my2c0upo-my2c13at.jpg]
-FAIL  Android's photo picker: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.slip .go') to be visible
+Failed to write while dumping service activity: Broken pipe
+PASS  another photo takes its place  [{"id":"p1-my2cmyok-my2cnms4","w":1536,"h":2048}]
+PASS  one of them was a sideways 50-megapixel photo  [2048x1536, 1536x2048]
+PASS  the old copy is gone  [p1-my2cmyok-my2cnms4.jpg]
+Failed to write while dumping service activity: Broken pipe
+PASS  leaving the picker changes nothing
+the emulator's own finger: not usable []
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:102
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1]
+== write a line  (at 264 s)
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+PASS  the keyboard comes by itself
+PASS  the keyboard doesn't cover the button  [{"h":555,"btn":531.0476379394531,"text":"Hello from a made-up phone"}]
+PASS  the line is on the page  [Hello from a made-up phone]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== write a line  (at 321 s)
-FAIL  the keyboard comes by itself
-FAIL  write a line: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('#line') to be visible
+== stamping by touch  (at 280 s)
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+FAIL  the stamp prints where the finger put it  [{"x":676.268437505999,"y":1201.4714735870705,"rot":-0.017378676667910264,"force":1,"lean":[0.02,-1],"seed":750536,"ink":"kaki","t":1798164451735}]
+FAIL  takes the chosen ink, the force and the lean  [kaki 1 0.02,-1]
+while pressing: 31 pictures, 243 ms apart, drawing took 2.7 ms (this phone has no graphics chip)
+PASS  then it teaches the name
+a voice to listen to: none on this phone, so no button
+Failed to write while dumping service package: Broken pipe
+versionName=googletts.google-speech-apk_20250804.02_p3.800153222
+PASS  and the page is in the book
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:351
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1]
+== several earlier days  (at 301 s)
+PASS  two places on an earlier day  [arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22]
+PASS  all three are stamped
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== stamping by touch  (at 348 s)
-FAIL  stamping by touch: ran to the end  [page.waitForFunction: Timeout 15000ms exceeded.
-    at stamp (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:650)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:3
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1]
+== map and check  (at 330 s)
+PASS  the quick check ends
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== several earlier days  (at 369 s)
-FAIL  several earlier days: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.cell').filter({ has: locator('small:text-is("Osaka")') }) to be visible
+== PDF, pictures and sharing  (at 356 s)
+PASS  says where the PDF went  [Saved to Downloads, in the Pettan folder. after 3416 ms]
+PASS  the PDF is in Downloads  [total 1416 -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf]
+/sdcard/Download/Pettan/Our trip to Japan.pdf: 1 file pulled, 0 skipped. 170.9 MB/s (1443114 bytes in 0.008s)
+PASS  and is whole  [1409 KB]
+PASS  six pictures in the gallery  [Row: 2 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 01.jpg, is_pending=0 Row: 3 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 02.jpg, is_pending=0]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+PASS  Android's share sheet opens  [topResumedActivity=ActivityRecord{2049979 u0 com.android.intentresolver/.ChooserActivityLauncher t8}]
+share sheet says: Sharing 6 images | {Image preview thumbnail} | {Image preview thumbnail} | No recommended people to share with | Quick Share | Drive | Maps | Add to Maps | Messages | Photos | Upload to Photos
+PASS  it may read the pictures
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+PASS  and for the PDF
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+PASS  back in the app afterwards  [topResumedActivity=ActivityRecord{108349923 u0 com.littlecrabby.pettan/.MainActivity t8}]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:239
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1]
+== backup and back again  (at 402 s)
+PASS  a backup in Downloads  [26-12-25 02:09 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf]
+Starting: Intent { cmp=com.littlecrabby.pettan/.MainActivity } Status: ok LaunchState: COLD Activity: com.littlecrabby.pettan/.MainActivity TotalTime: 1234 WaitTime: 1280 Complete
+PASS  a new phone starts empty
+files say: Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items
+FAIL  Android asks which file  [Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items]
+Failed to write while dumping service activity: Broken pipe
 
-== map and check  (at 392 s)
-FAIL  map and check: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.map .chip') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:87:86
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:1]
-
-== PDF, pictures and sharing  (at 414 s)
-FAIL  PDF, pictures and sharing: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.share .btn.line') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:116
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:91:1]
-
-== backup and back again  (at 435 s)
-FAIL  backup and back again: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.over .row .btn').first() to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:98:179
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:97:1]
-
-== back, home, and closed for real  (at 459 s)
+== back, home, and closed for real  (at 428 s)
 FAIL  back, home, and closed for real: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
 Call log:
   - waiting for locator('button[aria-label="All stamps"]') to be visible
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:115
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:102:1]
+    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:109:57
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:1]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== sideways, big text, another cover  (at 476 s)
-PASS  turning the phone keeps everything  [836 411 2]
+== sideways, big text, another cover  (at 444 s)
+PASS  turning the phone keeps everything  [891 411 2]
 PASS  sideways fits
 FAIL  sideways, big text, another cover: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
 Call log:
   - waiting for locator('.under button[aria-label="Change this page"]') to be visible
 
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:70
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:106:1]
+    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:114:70
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:264)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:1]
+Failed to write while dumping service activity: Broken pipe
+Failed to write while dumping service activity: Broken pipe
 
-== five thousand random touches  (at 499 s)
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-Failed to write while dumping service activity: Broken pipe
-PASS  nothing breaks  [5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250]
-PASS  no errors on the page
-PASS  nothing can zoom the page
-PASS  the page still answers  [1 pages before, 4 after]
+== five thousand random touches  (at 467 s)
+cat: files/book.json: No such file or directory
+FAIL  five thousand random touches: ran to the end  [TypeError: Cannot read properties of null (reading 'pages')
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:117:1]
 
-== the real app, as it will be installed  (at 622 s)
+== the real app, as it will be installed  (at 467 s)
 PASS  never stopped answering
 Performing Streamed Install
 Success
-PASS  opens  [1585 ms]
+PASS  opens  [2002 ms]
 Failed to write while dumping service activity: Broken pipe
-PASS  stays open  [topResumedActivity=ActivityRecord{263477968 u0 com.littlecrabby.pettan/.MainActivity t9}]
+Failed to write while dumping service activity: Broken pipe
+PASS  stays open  [topResumedActivity=ActivityRecord{102531784 u0 com.littlecrabby.pettan/.MainActivity t10}]
 PASS  can't be debugged
 PASS  still no permissions
 
-25 of 38 checks passed
-  FAILED another photo takes its place [{"id":"p1-my2c0upo-my2c13at","w":2048,"h":1536}]
-  FAILED one of them was a sideways 50-megapixel photo [2048x1536, 2048x1536]
-  FAILED the old copy is gone [p1-my2c0upo-my2c13at.jpg]
-  FAILED Android's photo picker: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.slip .go') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /h]
-  FAILED the keyboard comes by itself []
-  FAILED write a line: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('#line') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /home/]
-  FAILED stamping by touch: ran to the end [page.waitForFunction: Timeout 15000ms exceeded.
-    at stamp (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:650)
-    at async file:///home/runner/work/custom-notifier/custom-notifi]
-  FAILED several earlier days: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.cell').filter({ has: locator('small:text-is("Osaka")') }) to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifie]
-  FAILED map and check: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.map .chip') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-    at /]
-  FAILED PDF, pictures and sharing: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.share .btn.line') to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)
-  ]
-  FAILED backup and back again: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.over .row .btn').first() to be visible
-
-    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25]
+43 of 49 checks passed
+  FAILED the stamp prints where the finger put it [{"x":676.268437505999,"y":1201.4714735870705,"rot":-0.017378676667910264,"force":1,"lean":[0.02,-1],"seed":750536,"ink":"kaki","t":1798164451735}]
+  FAILED takes the chosen ink, the force and the lean [kaki 1 0.02,-1]
+  FAILED Android asks which file [Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items]
   FAILED back, home, and closed for real: ran to the end [locator.waitFor: Timeout 15000ms exceeded.
 Call log:
   - waiting for locator('button[aria-label="All stamps"]') to be visible
@@ -214,3 +178,6 @@ Call log:
   - waiting for locator('.under button[aria-label="Change this page"]') to be visible
 
     at Proxy.v (/home/runner/work/custom-notifier/custom-not]
+  FAILED five thousand random touches: ran to the end [TypeError: Cannot read properties of null (reading 'pages')
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85
+    at step (file:///home/runner/work/custom-notifier/cu]

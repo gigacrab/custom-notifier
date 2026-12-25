@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "2044 ms"
+  "more": "1703 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -42,17 +42,17 @@
  {
   "what": "Android's own picker opens",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{226203447 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
+  "more": "topResumedActivity=ActivityRecord{119461139 u0 com.google.android.photopicker/com.android.photopicker.MainActivity t8}"
  },
  {
   "what": "it shows the photos",
   "ok": true,
-  "more": "Photo taken on Dec 25, 2026 1:50 AM"
+  "more": "Photo taken on Dec 25, 2026 2:05 AM"
  },
  {
   "what": "the photo arrives, upright and not too large",
   "ok": true,
-  "more": "{\"id\":\"p1-my2c0upo-my2c13at\",\"w\":2048,\"h\":1536}"
+  "more": "{\"id\":\"p1-my2cmyok-my2cn6jt\",\"w\":2048,\"h\":1536}"
  },
  {
   "what": "offers the photo's own day",
@@ -62,7 +62,7 @@
  {
   "what": "it's kept in the app's private folder",
   "ok": true,
-  "more": "-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 01:49 p1-my2c0upo-my2c13at.jpg"
+  "more": "-rw------- 1 u0_a226 u0_a226 103014 2026-12-25 02:06 p1-my2cmyok-my2cn6jt.jpg"
  },
  {
   "what": "without its place or camera",
@@ -71,68 +71,138 @@
  },
  {
   "what": "another photo takes its place",
-  "ok": false,
-  "more": "{\"id\":\"p1-my2c0upo-my2c13at\",\"w\":2048,\"h\":1536}"
+  "ok": true,
+  "more": "{\"id\":\"p1-my2cmyok-my2cnms4\",\"w\":1536,\"h\":2048}"
  },
  {
   "what": "one of them was a sideways 50-megapixel photo",
-  "ok": false,
-  "more": "2048x1536, 2048x1536"
+  "ok": true,
+  "more": "2048x1536, 1536x2048"
  },
  {
   "what": "the old copy is gone",
-  "ok": false,
-  "more": "p1-my2c0upo-my2c13at.jpg"
+  "ok": true,
+  "more": "p1-my2cmyok-my2cnms4.jpg"
  },
  {
-  "what": "Android's photo picker: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.slip .go') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:102\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1"
- },
- {
-  "what": "the keyboard comes by itself",
-  "ok": false,
+  "what": "leaving the picker changes nothing",
+  "ok": true,
   "more": ""
  },
  {
-  "what": "write a line: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#line') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:351\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:76:1"
+  "what": "the keyboard comes by itself",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "stamping by touch: ran to the end",
-  "ok": false,
-  "more": "page.waitForFunction: Timeout 15000ms exceeded.\n    at stamp (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:650)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1"
+  "what": "the keyboard doesn't cover the button",
+  "ok": true,
+  "more": "{\"h\":555,\"btn\":531.0476379394531,\"text\":\"Hello from a made-up phone\"}"
  },
  {
-  "what": "several earlier days: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.cell').filter({ has: locator('small:text-is(\"Osaka\")') }) to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:239\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1"
+  "what": "the line is on the page",
+  "ok": true,
+  "more": "Hello from a made-up phone"
  },
  {
-  "what": "map and check: ran to the end",
+  "what": "the stamp prints where the finger put it",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.map .chip') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:87:86\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:86:1"
+  "more": "{\"x\":676.268437505999,\"y\":1201.4714735870705,\"rot\":-0.017378676667910264,\"force\":1,\"lean\":[0.02,-1],\"seed\":750536,\"ink\":\"kaki\",\"t\":1798164451735}"
  },
  {
-  "what": "PDF, pictures and sharing: ran to the end",
+  "what": "takes the chosen ink, the force and the lean",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.share .btn.line') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:92:116\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:91:1"
+  "more": "kaki 1 0.02,-1"
  },
  {
-  "what": "backup and back again: ran to the end",
+  "what": "then it teaches the name",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "and the page is in the book",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "two places on an earlier day",
+  "ok": true,
+  "more": "arashiyama 2026-12-24, osaka 2026-12-22, universal 2026-12-22"
+ },
+ {
+  "what": "all three are stamped",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the quick check ends",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "says where the PDF went",
+  "ok": true,
+  "more": "Saved to Downloads, in the Pettan folder. after 3416 ms"
+ },
+ {
+  "what": "the PDF is in Downloads",
+  "ok": true,
+  "more": "total 1416 -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf"
+ },
+ {
+  "what": "and is whole",
+  "ok": true,
+  "more": "1409 KB"
+ },
+ {
+  "what": "six pictures in the gallery",
+  "ok": true,
+  "more": "Row: 2 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 01.jpg, is_pending=0 Row: 3 relative_path=Pictures/Pettan/, _display_name=Our trip to Japan 02.jpg, is_pending=0"
+ },
+ {
+  "what": "Android's share sheet opens",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{2049979 u0 com.android.intentresolver/.ChooserActivityLauncher t8}"
+ },
+ {
+  "what": "it may read the pictures",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "and for the PDF",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back in the app afterwards",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{108349923 u0 com.littlecrabby.pettan/.MainActivity t8}"
+ },
+ {
+  "what": "a backup in Downloads",
+  "ok": true,
+  "more": "26-12-25 02:09 Our trip to Japan backup.zip -rwxrwx--- 1 u0_a218 media_rw 1443114 2026-12-25 02:08 Our trip to Japan.pdf"
+ },
+ {
+  "what": "a new phone starts empty",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "Android asks which file",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.over .row .btn').first() to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:98:179\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:97:1"
+  "more": "Large files | This week | Recent files | {Grid view} | {Show roots} | Recent | {Search} | {More options} | No items"
  },
  {
   "what": "back, home, and closed for real: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"All stamps\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:103:115\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:102:1"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"All stamps\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:109:57\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:1"
  },
  {
   "what": "turning the phone keeps everything",
   "ok": true,
-  "more": "836 411 2"
+  "more": "891 411 2"
  },
  {
   "what": "sideways fits",
@@ -142,27 +212,12 @@
  {
   "what": "sideways, big text, another cover: ran to the end",
   "ok": false,
-  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.under button[aria-label=\"Change this page\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:70\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:172)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:106:1"
+  "more": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.under button[aria-label=\"Change this page\"]') to be visible\n\n    at Proxy.v (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:26:57)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:114:70\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:264)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:112:1"
  },
  {
-  "what": "nothing breaks",
-  "ok": true,
-  "more": "5000 events. 7: 1250 | 8: 1250 | 9: 1250 | 10: 1250"
- },
- {
-  "what": "no errors on the page",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "nothing can zoom the page",
-  "ok": true,
-  "more": ""
- },
- {
-  "what": "the page still answers",
-  "ok": true,
-  "more": "1 pages before, 4 after"
+  "what": "five thousand random touches: ran to the end",
+  "ok": false,
+  "more": "TypeError: Cannot read properties of null (reading 'pages')\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:118:85\n    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:297)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:117:1"
  },
  {
   "what": "never stopped answering",
@@ -172,12 +227,12 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "1585 ms"
+  "more": "2002 ms"
  },
  {
   "what": "stays open",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{263477968 u0 com.littlecrabby.pettan/.MainActivity t9}"
+  "more": "topResumedActivity=ActivityRecord{102531784 u0 com.littlecrabby.pettan/.MainActivity t10}"
  },
  {
   "what": "can't be debugged",
