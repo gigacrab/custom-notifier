@@ -1,0 +1,97 @@
+[
+ {
+  "what": "asks for no permissions",
+  "ok": true,
+  "more": "none"
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": "8174 ms until it could be tested"
+ },
+ {
+  "what": "lies on its side and fills the screen",
+  "ok": true,
+  "more": "891 by 411 at 2.625"
+ },
+ {
+  "what": "cannot go online",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "sound starts without a touch",
+  "ok": true,
+  "more": "running"
+ },
+ {
+  "what": "all sounds unpack",
+  "ok": true,
+  "more": "74 sounds, music: landing"
+ },
+ {
+  "what": "safe edges",
+  "ok": true,
+  "more": "55px 0px"
+ },
+ {
+  "what": "the story can be tapped through",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "holding the stick walks",
+  "ok": true,
+  "more": "9.5 to 12.06, speed 7.2"
+ },
+ {
+  "what": "the jump button jumps",
+  "ok": true,
+  "more": "height 10.57"
+ },
+ {
+  "what": "dragging aims, letting go shoots the panel",
+  "ok": false,
+  "more": ""
+ },
+ {
+  "what": "back opens the pause menu",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back closes it",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "it falls silent in the background",
+  "ok": true,
+  "more": "suspended"
+ },
+ {
+  "what": "and waits, paused, when you return",
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":21,\"q\":0.5}"
+ },
+ {
+  "what": "the sound is back",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "after closing the app, it offers to continue",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the coins and the lamp are kept",
+  "ok": false,
+  "more": "0 coins, room L2"
+ },
+ {
+  "what": "back, home, and coming back: ran to the end",
+  "ok": false,
+  "more": "Error: Command failed: adb exec-out screencap -p\nerror: closed\n\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)\n    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:96)\n    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:503\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:115)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/pho"
+ }
+]
