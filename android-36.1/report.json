@@ -1,0 +1,107 @@
+[
+ {
+  "what": "asks for no permissions",
+  "ok": true,
+  "more": "none"
+ },
+ {
+  "what": "opens",
+  "ok": true,
+  "more": "13534 ms until it could be tested"
+ },
+ {
+  "what": "knows where the camera and the gesture bar are",
+  "ok": true,
+  "more": "{\"top\":\"55px\",\"bottom\":\"24px\",\"online\":true,\"w\":411,\"h\":891}"
+ },
+ {
+  "what": "cannot go online",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "nothing can zoom the page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the lesson, by touch: ran to the end",
+  "ok": false,
+  "more": "Error: waited too long  {\"where\":\"front\",\"poster\":true}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:51:101\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:1"
+ },
+ {
+  "what": "two people, with names from the keyboard: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('#name-0') to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:45\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1"
+ },
+ {
+  "what": "leaving and coming back: ran to the end",
+  "ok": false,
+  "more": "Error: waited too long  {\"where\":\"front\",\"poster\":true}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:11\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:58:1"
+ },
+ {
+  "what": "leaves a page",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the back gesture: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('radio', { name: /Gigacrab/ }) to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:65:141\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:64:1"
+ },
+ {
+  "what": "against Gigacrab: ran to the end",
+  "ok": false,
+  "more": "Error: waited too long for a turn {\"where\":\"front\",\"poster\":true}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:165)\n    at async game (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:63)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:54\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:68:1"
+ },
+ {
+  "what": "four people, and one phone lying flat: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Person$/ }).first() to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:74:45\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:73:1"
+ },
+ {
+  "what": "a silent phone keeps the game quiet",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "dark colours follow the phone",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "silent phone, dark colours, big text: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:79:172\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:77:1"
+ },
+ {
+  "what": "the S25 Ultra screen: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Carry on at/ }).first() to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:33)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:83:137\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:9:92)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:82:1"
+ },
+ {
+  "what": "nothing crashes or hangs",
+  "ok": true,
+  "more": "spawnSync adb ETIMEDOUT"
+ },
+ {
+  "what": "and it still opens afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "its saved data is sound",
+  "ok": true,
+  "more": "334 letters"
+ },
+ {
+  "what": "it is not a debug build",
+  "ok": true,
+  "more": "Command failed: adb shell dumpsys package com.littlecrabby.crabwise | grep -m1 -i \"pkgFlags\\|flags=\""
+ },
+ {
+  "what": "still running",
+  "ok": true,
+  "more": ""
+ }
+]
