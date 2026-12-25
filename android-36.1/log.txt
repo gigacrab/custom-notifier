@@ -1,91 +1,72 @@
-   host memory 5083744 qemu-system-x86 Mem: 15982 6338 1631 47 8404 9643 
-   host memory 5086012 qemu-system-x86 Mem: 15982 6311 1629 47 8433 9670 
-   host memory 5086160 qemu-system-x86 Mem: 15982 6320 1560 47 8493 9661 
-   host memory 5096540 qemu-system-x86 Mem: 15982 5980 1825 47 8568 10001 
-   host memory 5119084 qemu-system-x86 Mem: 15982 6008 1642 47 8723 9973 
-   host memory 5119120 qemu-system-x86 Mem: 15982 6006 1611 48 8757 9975 
-   host memory 5119072 qemu-system-x86 Mem: 15982 6006 1457 48 8910 9975 
-   host memory 5119072 qemu-system-x86 Mem: 15982 6005 1457 48 8912 9976 
-   host memory 5119056 qemu-system-x86 Mem: 15982 6008 1454 48 8912 9973 
-   host memory 5119152 qemu-system-x86 Mem: 15982 6008 1454 48 8912 9973 
-   host memory 5119080 qemu-system-x86 Mem: 15982 6008 1447 48 8919 9973 
-   host memory 5119112 qemu-system-x86 Mem: 15982 6008 1444 48 8921 9973 
-the phone settled, load 2.97 10.40 5.79 1/2460 6509
+   host memory 5125984 qemu-system-x86 Mem: 15983 6371 1571 45 8430 9611 
+   host memory 5142780 qemu-system-x86 Mem: 15983 6382 1203 45 8787 9600 
+   host memory 5142780 qemu-system-x86 Mem: 15983 6378 1112 45 8881 9604 
+   host memory 5142780 qemu-system-x86 Mem: 15983 6383 1059 45 8930 9599 
+   host memory 5142772 qemu-system-x86 Mem: 15983 6025 1416 45 8931 9957 
+   host memory 5142788 qemu-system-x86 Mem: 15983 6024 1416 45 8932 9958 
+   host memory 5142852 qemu-system-x86 Mem: 15983 6029 1408 45 8935 9953 
+   host memory 5142748 qemu-system-x86 Mem: 15983 6023 1413 46 8937 9959 
+   host memory 5142796 qemu-system-x86 Mem: 15983 6022 1412 46 8938 9960 
+the phone settled, load 2.85 7.06 3.52 1/2421 6785
 Android 16 Current WebView Update Service state
 
-== installing and opening   (5119368 qemu-system-x86 Mem: 15982 6011 1436 48 8927 9970 )
+== installing and opening   (5142884 qemu-system-x86 Mem: 15983 6022 1410 46 8941 9960 )
 PASS  asks for no permissions  [none]
-   host memory 5169312 qemu-system-x86 Mem: 15982 6055 1391 48 8928 9926 
-PASS  opens  [13133 ms until it could be tested]
+PASS  opens  [8139 ms until it could be tested]
 PASS  lies on its side and fills the screen  [891 by 411 at 2.625]
 PASS  cannot go online
 PASS  sound starts without a touch  [running]
+   host memory 5371220 qemu-system-x86 Mem: 15983 6231 1194 46 8948 9751 
 PASS  all sounds unpack  [74 sounds, music: landing]
 PASS  safe edges  [55px 0px]
-   29 s
+   19 s
 
-== the first rooms, by touch   (5372280 qemu-system-x86 Mem: 15982 6251 1193 48 8930 9730 )
-   host memory 5372280 qemu-system-x86 Mem: 15982 6252 1192 48 8930 9729 
-   host memory 5375088 qemu-system-x86 Mem: 15982 6252 1183 48 8939 9729 
-FAIL  the first rooms, by touch: ran to the end  [Error: waited too long  {"screen":"title","panel":null,"busy":0,"playing":false,"room":"L1","x":9.5,"y":12,"vx":0,"light":100,"shots":0,"coins":0,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:29
-    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:37:1]
-   30 s
+== the first rooms, by touch   (5371220 qemu-system-x86 Mem: 15983 6234 1190 46 8948 9748 )
+   host memory 5376680 qemu-system-x86 Mem: 15983 6242 1172 46 8958 9740 
+PASS  the story can be tapped through
+PASS  the words are for fingers
+PASS  the bulb lights the ground around it  [[[41,46,83],[54,60,99],[55,60,99],[41,46,85],[12,17,51]]]
+PASS  holding the stick walks  [9.5 to 11.22, speed 7.2]
+PASS  the jump button jumps  [height 11.23]
+   host memory 5377064 qemu-system-x86 Mem: 15983 6241 1167 46 8964 9741 
+PASS  dragging aims, letting go shoots the panel
+   52 s
 
-== back, home, and coming back   (5375088 qemu-system-x86 Mem: 15982 6254 1176 48 8945 9727 )
-FAIL  back opens the pause menu
-   host memory 5382776 qemu-system-x86 Mem: 15982 6260 1168 48 8946 9721 
-FAIL  back closes it
+== back, home, and coming back   (5377088 qemu-system-x86 Mem: 15983 6241 1162 46 8970 9741 )
+PASS  back opens the pause menu
+   host memory 5377116 qemu-system-x86 Mem: 15983 6243 1158 46 8971 9739 
+PASS  back closes it
 PASS  it falls silent in the background  [suspended]
-FAIL  and waits, paused, when you return  [{"screen":"title","panel":null,"busy":0,"playing":false,"room":"L1","x":9.5,"y":12,"vx":0,"light":100,"shots":0,"coins":0,"fps":49,"q":1}]
+PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":34,"q":1}]
 PASS  the sound is back
-   host memory 5396416 qemu-system-x86 Mem: 15982 6271 1154 48 8949 9710 
-FAIL  after closing the app, it offers to continue
-   host memory 5396740 qemu-system-x86 Mem: 15982 6276 1149 48 8949 9705 
-FAIL  back, home, and coming back: ran to the end  [Error: waited too long  {"screen":"story","panel":null,"busy":0,"playing":false,"x":0,"y":0,"vx":0,"light":100,"shots":0,"coins":0,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:46:313
-    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:1]
-   73 s
+   host memory 5438420 qemu-system-x86 Mem: 15983 6306 1094 46 8974 9676 
+PASS  after closing the app, it offers to continue
+PASS  the coins and the lamp are kept  [37 coins, room L2]
+   host memory 5445664 qemu-system-x86 Mem: 15983 6311 1086 46 8976 9671 
+PASS  a second copy survives when the web storage is lost
+   55 s
 
-== menus   (5403228 qemu-system-x86 Mem: 15982 6284 1139 48 8950 9697 )
-   host memory 5418648 qemu-system-x86 Mem: 15982 6307 1111 48 8956 9674 
+== menus   (5445712 qemu-system-x86 Mem: 15983 6320 1077 46 8976 9662 )
 PASS  map: nothing sticks out
 PASS  shop: nothing sticks out
+   host memory 5446012 qemu-system-x86 Mem: 15983 6326 1067 46 8980 9656 
 PASS  album: nothing sticks out
-   host memory 5450812 qemu-system-x86 Mem: 15982 6341 1074 48 8959 9640 
 PASS  settings: nothing sticks out
 PASS  how: nothing sticks out
-FAIL  back at the game
-   43 s
+PASS  back at the game
+   30 s
 
-== the S25 Ultra screen   (5463176 qemu-system-x86 Mem: 15982 6352 1060 48 8962 9629 )
-   host memory 5463936 qemu-system-x86 Mem: 15982 6352 1061 48 8962 9629 
-   host memory 5599924 qemu-system-x86 Mem: 15982 6500 908 48 8966 9481 
-PASS  fits 1440 by 3120  [832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip]
-   host memory 5615828 qemu-system-x86 Mem: 15982 6513 890 48 8971 9468 
-   57 s
+== the S25 Ultra screen   (5446092 qemu-system-x86 Mem: 15983 6324 1059 46 8989 9658 )
+   host memory 5446108 qemu-system-x86 Mem: 15983 6325 1059 46 8989 9657 
+   host memory 5696244 qemu-system-x86 Mem: 15983 6590 791 46 8993 9392 
+PASS  fits 1440 by 3120  [832 by 384 at 3.75, canvas 1560x720, 27 pictures a second without a graphics chip]
+   40 s
 
-== the real app, not open to the test robot   (5633668 qemu-system-x86 Mem: 15982 6539 864 48 8971 9442 )
+== the real app, not open to the test robot   (5725520 qemu-system-x86 Mem: 15983 6630 745 46 8998 9352 )
 PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]]
-   host memory 5645384 qemu-system-x86 Mem: 15982 6542 857 48 8975 9439 
-   host memory 5645492 qemu-system-x86 Mem: 15982 6543 852 48 8979 9438 
+   host memory 5725964 qemu-system-x86 Mem: 15983 6616 754 46 9004 9366 
 PASS  still running
-   41 s
+   28 s
 PASS  no errors in the page
 
-18 of 25 checks passed
-  failed: the first rooms, by touch: ran to the end | Error: waited too long  {"screen":"title","panel":null,"busy":0,"playing":false,"room":"L1","x":9.5,"y":12,"vx":0,"light":100,"shots":0,"coins":0,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/c
-  failed: back opens the pause menu | 
-  failed: back closes it | 
-  failed: and waits, paused, when you return | {"screen":"title","panel":null,"busy":0,"playing":false,"room":"L1","x":9.5,"y":12,"vx":0,"light":100,"shots":0,"coins":0,"fps":49,"q":1}
-  failed: after closing the app, it offers to continue | 
-  failed: back, home, and coming back: ran to the end | Error: waited too long  {"screen":"story","panel":null,"busy":0,"playing":false,"x":0,"y":0,"vx":0,"light":100,"shots":0,"coins":0,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/
-  failed: back at the game | 
+31 of 31 checks passed

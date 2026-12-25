@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "13133 ms until it could be tested"
+  "more": "8139 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -35,18 +35,43 @@
   "more": "55px 0px"
  },
  {
-  "what": "the first rooms, by touch: ran to the end",
-  "ok": false,
-  "more": "Error: waited too long  {\"screen\":\"title\",\"panel\":null,\"busy\":0,\"playing\":false,\"room\":\"L1\",\"x\":9.5,\"y\":12,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:39:29\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:37:1"
+  "what": "the story can be tapped through",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the words are for fingers",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the bulb lights the ground around it",
+  "ok": true,
+  "more": "[[41,46,83],[54,60,99],[55,60,99],[41,46,85],[12,17,51]]"
+ },
+ {
+  "what": "holding the stick walks",
+  "ok": true,
+  "more": "9.5 to 11.22, speed 7.2"
+ },
+ {
+  "what": "the jump button jumps",
+  "ok": true,
+  "more": "height 11.23"
+ },
+ {
+  "what": "dragging aims, letting go shoots the panel",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "back opens the pause menu",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
   "what": "back closes it",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
@@ -56,8 +81,8 @@
  },
  {
   "what": "and waits, paused, when you return",
-  "ok": false,
-  "more": "{\"screen\":\"title\",\"panel\":null,\"busy\":0,\"playing\":false,\"room\":\"L1\",\"x\":9.5,\"y\":12,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"fps\":49,\"q\":1}"
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":34,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -66,13 +91,18 @@
  },
  {
   "what": "after closing the app, it offers to continue",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
-  "what": "back, home, and coming back: ran to the end",
-  "ok": false,
-  "more": "Error: waited too long  {\"screen\":\"story\",\"panel\":null,\"busy\":0,\"playing\":false,\"x\":0,\"y\":0,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:46:313\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:1"
+  "what": "the coins and the lamp are kept",
+  "ok": true,
+  "more": "37 coins, room L2"
+ },
+ {
+  "what": "a second copy survives when the web storage is lost",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "map: nothing sticks out",
@@ -101,13 +131,13 @@
  },
  {
   "what": "back at the game",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
   "what": "fits 1440 by 3120",
   "ok": true,
-  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
+  "more": "832 by 384 at 3.75, canvas 1560x720, 27 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
