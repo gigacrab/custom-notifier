@@ -1,40 +1,48 @@
-the phone settled, load 2.86 5.59 2.72 1/2399 9002
+   host memory 5266564 qemu-system-x86 Mem: 15982 6528 1718 47 8127 9453 
+   host memory 5266652 qemu-system-x86 Mem: 15982 6528 1651 47 8193 9453 
+   host memory 5266652 qemu-system-x86 Mem: 15982 6528 1521 47 8325 9453 
+   host memory 5266500 qemu-system-x86 Mem: 15982 6527 1464 47 8382 9454 
+   host memory 5266488 qemu-system-x86 Mem: 15982 6180 1808 47 8386 9801 
+   host memory 5266488 qemu-system-x86 Mem: 15982 6179 1751 47 8444 9802 
+   host memory 5266040 qemu-system-x86 Mem: 15982 6177 1749 47 8447 9804 
+   host memory 5266028 qemu-system-x86 Mem: 15982 6171 1736 47 8466 9810 
+the phone settled, load 2.80 5.51 2.66 1/2432 9148
 Android 14 Current WebView Update Service state
 
-== installing and opening
+== installing and opening   (5266068 qemu-system-x86 Mem: 15982 6177 1729 47 8467 9804 )
 PASS  asks for no permissions  [none]
-PASS  opens  [6881 ms until it could be tested]
+PASS  opens  [7544 ms until it could be tested]
 PASS  lies on its side and fills the screen  [892 by 412 at 2.625]
 PASS  cannot go online
 PASS  sound starts without a touch  [running]
 PASS  all sounds unpack  [74 sounds, music: landing]
 PASS  safe edges  [55px 0px]
-   15 s
+   16 s
 
-== the first rooms, by touch
+== the first rooms, by touch   (5434840 qemu-system-x86 Mem: 15982 6320 1584 48 8469 9661 )
+   host memory 5434840 qemu-system-x86 Mem: 15982 6324 1579 48 8470 9657 
 PASS  the story can be tapped through
 PASS  the words are for fingers
-PASS  the bulb lights the ground around it  [[[52,57,96],[134,143,204],[70,75,110],[51,57,97],[13,18,52]]]
-PASS  holding the stick walks  [9.5 to 11.7, speed 7.2]
-PASS  the jump button jumps  [height 10.57]
+   host memory 5435444 qemu-system-x86 Mem: 15982 6325 1573 48 8475 9656 
+PASS  the bulb lights the ground around it  [[[52,57,96],[133,143,204],[70,75,110],[51,57,97],[13,18,52]]]
+PASS  holding the stick walks  [9.5 to 12.06, speed 7.2]
+PASS  the jump button jumps  [height 11.23]
 PASS  dragging aims, letting go shoots the panel
-   36 s
+   38 s
 
-== back, home, and coming back
+== back, home, and coming back   (5435444 qemu-system-x86 Mem: 15982 6327 1563 48 8483 9654 )
 PASS  back opens the pause menu
+   host memory 5435444 qemu-system-x86 Mem: 15982 6328 1562 48 8484 9653 
 PASS  back closes it
 PASS  it falls silent in the background  [suspended]
 PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":21,"q":0.5}]
 PASS  the sound is back
+   host memory 5503380 qemu-system-x86 Mem: 15982 6395 1490 48 8488 9586 
 PASS  after closing the app, it offers to continue
 PASS  the coins and the lamp are kept  [37 coins, room L2]
-PASS  a second copy survives when the web storage is lost
-   43 s
-
-== the whole game, replayed on the phone
-error: device offline
+error: closed
    no picture yet: Command failed: adb exec-out screencap -p
-error: device offline
+error: closed
 
 error: no devices/emulators found
    no picture yet: Command failed: adb exec-out screencap -p
@@ -45,10 +53,31 @@ error: no devices/emulators found
 error: no devices/emulators found
 
 error: no devices/emulators found
-FAIL  the whole game, replayed on the phone: ran to the end  [page.evaluate: Target page, context or browser has been closed
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:47
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:10:115)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:45:1]
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+   no picture yet: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+error: no devices/emulators found
+FAIL  back, home, and coming back: ran to the end  [Error: Command failed: adb exec-out screencap -p
+error: no devices/emulators found
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at snap (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:8:96)
+    at shot (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:7:62)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:44:504
+    at async step (file:///home/runner/work/custom-notifier/cus]
 - waiting for device -
 node:internal/child_process:1120
     result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
@@ -59,11 +88,8 @@ node:internal/child_process:1120
     at spawnSync (node:child_process:902:24)
     at execFileSync (node:child_process:945:15)
     at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
-    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:10:444)
-    at runNextTicks (node:internal/process/task_queues:64:5)
-    at process.processImmediate (node:internal/timers:452:9)
-    at process.callbackTrampoline (node:internal/async_hooks:130:17)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:45:1 {
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:458)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:42:1 {
   errno: -110,
   code: 'ETIMEDOUT',
   syscall: 'spawnSync adb',
@@ -82,7 +108,7 @@ node:internal/child_process:1120
        99, 101,  32,  45,  10
     ]
   ],
-  pid: 3828,
+  pid: 3992,
   stdout: Buffer(0) [Uint8Array] [],
   stderr: Buffer(23) [Uint8Array] [
      45,  32, 119,  97, 105, 116,
