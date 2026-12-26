@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "10180 ms until it could be tested"
+  "more": "8138 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[37,42,78],[48,54,94],[49,54,94],[37,42,80],[14,18,53]]"
+  "more": "[[42,48,86],[56,62,100],[57,62,101],[42,49,87],[14,18,53]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.22, speed 7.2"
+  "more": "9.5 to 11.34, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11.23"
+  "more": "height 11.73"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":42,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":45,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -142,7 +142,7 @@
  {
   "what": "nothing crashes or hangs",
   "ok": true,
-  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=32211ms (0ms mobile, 0ms wifi, 32211ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=54"
+  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=34797ms (0ms mobile, 0ms wifi, 34797ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=50"
  },
  {
   "what": "and it still opens afterwards",
@@ -217,7 +217,7 @@
  {
   "what": "the Glare is awake",
   "ok": true,
-  "more": "music: glare, 42 pictures a second without a graphics chip"
+  "more": "music: glare, 41 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
