@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "8139 ms until it could be tested"
+  "more": "7548 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[41,46,83],[54,60,99],[55,60,99],[41,46,85],[12,17,51]]"
+  "more": "[[37,42,79],[49,54,94],[50,55,94],[37,42,80],[12,17,51]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.22, speed 7.2"
+  "more": "9.5 to 11.34, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11.23"
+  "more": "height 11.73"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":34,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":43,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -135,9 +135,29 @@
   "more": ""
  },
  {
-  "what": "fits 1440 by 3120",
+  "what": "the new version installs over the old one",
   "ok": true,
-  "more": "832 by 384 at 3.75, canvas 1560x720, 27 pictures a second without a graphics chip"
+  "more": "Performing Streamed Install\nSuccess"
+ },
+ {
+  "what": "it is the new version",
+  "ok": true,
+  "more": "Based on “Dim Light” by Twster and Tim · 1.1"
+ },
+ {
+  "what": "and offers to go on",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "everything is still there",
+  "ok": true,
+  "more": "{\"room\":\"T\",\"coins\":41,\"hat\":\"top\",\"gone\":[],\"steps\":3,\"doors\":0}"
+ },
+ {
+  "what": "Hoop has steps, the Quiet Bed has a door",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "it is not a debug build",
