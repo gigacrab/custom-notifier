@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "13678 ms until it could be tested"
+  "more": "6170 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[34,40,76],[46,51,90],[46,52,92],[34,40,77],[12,17,51]]"
+  "more": "[[44,48,87],[57,63,101],[58,64,102],[44,49,88],[12,17,51]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.22, speed 7.2"
+  "more": "9.5 to 11.58, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11"
+  "more": "height 11.23"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":46,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":32,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -92,17 +92,47 @@
  {
   "what": "after closing the app, it offers to continue",
   "ok": true,
-  "more": ""
+  "more": "ContinueThe Landing · 0%"
  },
  {
-  "what": "the coins and the lamp are kept",
+  "what": "it goes on from exactly the same spot",
   "ok": true,
-  "more": "37 coins, room L2"
+  "more": "[[\"L3\",11.1,12,59],[\"L3\",11.1,12,59]]"
  },
  {
   "what": "a second copy survives when the web storage is lost",
   "ok": true,
   "more": ""
+ },
+ {
+  "what": "thrown out without a warning, it still knows the spot",
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"L3\",\"x\":6.5,\"y\":12,\"vx\":0,\"light\":47,\"shots\":1,\"coins\":38,\"q\":1}"
+ },
+ {
+  "what": "the Save button",
+  "ok": true,
+  "more": "Saved. You can stop here and go on from exactly this spot. [78.5,12,47,1]"
+ },
+ {
+  "what": "the save code goes to the clipboard of the phone",
+  "ok": true,
+  "more": "120 letters"
+ },
+ {
+  "what": "and comes back out of it",
+  "ok": true,
+  "more": "Here it is. Slot 3 goes on where the other game was left."
+ },
+ {
+  "what": "saved games: ran to the end",
+  "ok": false,
+  "more": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.acts .warn').first() to be visible\n\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:107)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:403\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:1"
+ },
+ {
+  "what": "deleted and installed again, the saves come back with the backup of the phone",
+  "ok": false,
+  "more": "false,0,false"
  },
  {
   "what": "map: nothing sticks out",
@@ -131,18 +161,18 @@
  },
  {
   "what": "back at the game",
-  "ok": true,
+  "ok": false,
   "more": ""
  },
  {
-  "what": "fits 1440 by 3120",
-  "ok": true,
-  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
+  "what": "the S25 Ultra screen: ran to the end",
+  "ok": false,
+  "more": "Error: waited too long  {\"screen\":\"story\",\"panel\":null,\"busy\":0,\"playing\":false,\"x\":0,\"y\":0,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"fps\":44,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:71:157\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:1"
  },
  {
   "what": "nothing crashes or hangs",
   "ok": true,
-  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=48987ms (0ms mobile, 0ms wifi, 48987ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=68"
+  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=40193ms (0ms mobile, 0ms wifi, 40193ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=64"
  },
  {
   "what": "and it still opens afterwards",
@@ -217,7 +247,7 @@
  {
   "what": "the Glare is awake",
   "ok": true,
-  "more": "music: glare, 51 pictures a second without a graphics chip"
+  "more": "music: glare, 26 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
