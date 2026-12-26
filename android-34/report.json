@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "10163 ms until it could be tested"
+  "more": "10048 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[42,48,86],[56,62,100],[57,62,101],[42,49,87],[14,18,53]]"
+  "more": "[[41,46,83],[54,60,99],[55,60,99],[41,46,85],[14,18,53]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.34, speed 7.2"
+  "more": "9.5 to 11.46, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11"
+  "more": "height 11.73"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":45,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":37,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -106,23 +106,53 @@
  },
  {
   "what": "thrown out without a warning, it still knows the spot",
-  "ok": false,
-  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":37,\"q\":1}"
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"L3\",\"x\":6.5,\"y\":12,\"vx\":0,\"light\":47,\"shots\":1,\"coins\":38,\"q\":1}"
  },
  {
   "what": "the Save button",
-  "ok": false,
-  "more": "Kept on this phone. The game saves by itself while you play. [83.1,12,59,1]"
+  "ok": true,
+  "more": "Saved. You can stop here and go on from exactly this spot. [78.5,12,47,1]"
  },
  {
-  "what": "saved games: ran to the end",
-  "ok": false,
-  "more": "Error: waited too long  {\"screen\":\"play\",\"panel\":\"enter\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":37,\"fps\":44,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:41\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:1"
+  "what": "the save code goes to the clipboard of the phone",
+  "ok": true,
+  "more": "120 letters"
+ },
+ {
+  "what": "and comes back out of it",
+  "ok": true,
+  "more": "Here it is. Slot 3 goes on where the other game was left."
+ },
+ {
+  "what": "a slot can be emptied",
+  "ok": true,
+  "more": "Slot 3 is empty now."
+ },
+ {
+  "what": "a game from another device goes on where it was left",
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"W3\",\"x\":7.5,\"y\":31,\"vx\":0,\"light\":58,\"shots\":0,\"coins\":58,\"fps\":41,\"q\":1}"
+ },
+ {
+  "what": "a new game starts next to the others",
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"L1\",\"x\":9.5,\"y\":12,\"vx\":0,\"light\":18,\"shots\":0,\"coins\":0,\"fps\":33,\"q\":1}"
+ },
+ {
+  "what": "nothing sticks out",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back in the first game, on the same spot",
+  "ok": true,
+  "more": "{\"screen\":\"play\",\"panel\":null,\"busy\":0,\"playing\":true,\"room\":\"L3\",\"x\":6.5,\"y\":12,\"vx\":0,\"light\":47,\"shots\":1,\"coins\":38,\"fps\":39,\"q\":1}"
  },
  {
   "what": "deleted and installed again, the saves come back with the backup of the phone",
-  "ok": false,
-  "more": "false,0,false"
+  "ok": true,
+  "more": "true,39,true"
  },
  {
   "what": "map: nothing sticks out",
@@ -151,18 +181,18 @@
  },
  {
   "what": "back at the game",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
-  "what": "the S25 Ultra screen: ran to the end",
-  "ok": false,
-  "more": "Error: waited too long  {\"screen\":\"story\",\"panel\":null,\"busy\":0,\"playing\":false,\"x\":0,\"y\":0,\"vx\":0,\"light\":100,\"shots\":0,\"coins\":0,\"q\":1}\n    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:71:157\n    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:1"
+  "what": "fits 1440 by 3120",
+  "ok": true,
+  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
  },
  {
   "what": "nothing crashes or hangs",
   "ok": true,
-  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=50072ms (0ms mobile, 0ms wifi, 50072ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=60"
+  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=36605ms (0ms mobile, 0ms wifi, 36605ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=47"
  },
  {
   "what": "and it still opens afterwards",
@@ -207,7 +237,7 @@
  {
   "what": "jumps are higher up there",
   "ok": true,
-  "more": "4.6 tiles"
+  "more": "4.4 tiles"
  },
  {
   "what": "a shot into a plughole",
@@ -237,7 +267,7 @@
  {
   "what": "the Glare is awake",
   "ok": true,
-  "more": "music: glare, 48 pictures a second without a graphics chip"
+  "more": "music: glare, 37 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
