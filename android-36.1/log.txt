@@ -1,275 +1,168 @@
-   host memory 5102636 qemu-system-x86 Mem: 15983 6364 1539 45 8469 9618 
-   host memory 5113068 qemu-system-x86 Mem: 15983 6373 1344 46 8655 9609 
-   host memory 5123404 qemu-system-x86 Mem: 15983 6377 1117 46 8878 9605 
-   host memory 5123432 qemu-system-x86 Mem: 15983 6401 955 46 9017 9581 
-   host memory 5125488 qemu-system-x86 Mem: 15983 6021 1334 46 9018 9962 
-   host memory 5125504 qemu-system-x86 Mem: 15983 6014 1261 46 9097 9968 
-   host memory 5125536 qemu-system-x86 Mem: 15983 6014 1254 46 9105 9968 
-   host memory 5125416 qemu-system-x86 Mem: 15983 6009 1254 46 9110 9973 
-   host memory 5125448 qemu-system-x86 Mem: 15983 6010 1253 46 9110 9972 
-the phone settled, load 2.80 7.35 3.73 1/2467 6683
+   host memory 5088468 qemu-system-x86 Mem: 15982 6352 1525 45 8493 9629 
+   host memory 5088800 qemu-system-x86 Mem: 15982 6342 1524 45 8505 9639 
+   host memory 5109364 qemu-system-x86 Mem: 15982 6371 1392 45 8608 9610 
+   host memory 5111576 qemu-system-x86 Mem: 15982 6012 1698 45 8661 9969 
+   host memory 5121856 qemu-system-x86 Mem: 15982 6019 1432 45 8920 9962 
+   host memory 5121760 qemu-system-x86 Mem: 15982 6024 1427 45 8921 9957 
+   host memory 5122116 qemu-system-x86 Mem: 15982 6003 1396 46 8972 9978 
+   host memory 5122132 qemu-system-x86 Mem: 15982 6004 1393 46 8975 9977 
+   host memory 5122080 qemu-system-x86 Mem: 15982 6004 1372 46 8996 9977 
+   host memory 5121964 qemu-system-x86 Mem: 15982 6005 1371 46 8996 9976 
+   host memory 5121972 qemu-system-x86 Mem: 15982 6005 1370 46 8996 9976 
+   host memory 5122012 qemu-system-x86 Mem: 15982 6007 1362 46 9003 9974 
+the phone settled, load 2.98 10.78 5.97 1/2440 6727
 Android 16 Current WebView Update Service state
 
-== installing and opening   (5125656 qemu-system-x86 Mem: 15983 6021 1235 46 9117 9961 )
+== installing and opening   (5122056 qemu-system-x86 Mem: 15982 6016 1350 46 9006 9965 )
 PASS  asks for no permissions  [none]
-   host memory 5165720 qemu-system-x86 Mem: 15983 6060 1195 46 9118 9922 
-PASS  opens  [6170 ms until it could be tested]
+   host memory 5162148 qemu-system-x86 Mem: 15982 6055 1311 46 9006 9926 
+PASS  opens  [9442 ms until it could be tested]
 PASS  lies on its side and fills the screen  [891 by 411 at 2.625]
 PASS  cannot go online
 PASS  sound starts without a touch  [running]
 PASS  all sounds unpack  [98 sounds, music: landing]
 PASS  safe edges  [55px 0px]
-   15 s
+   24 s
 
-== the first rooms, by touch   (5347840 qemu-system-x86 Mem: 15983 6241 1013 46 9120 9741 )
-   host memory 5352028 qemu-system-x86 Mem: 15983 6247 1006 47 9120 9735 
+== the first rooms, by touch   (5370124 qemu-system-x86 Mem: 15982 6267 1096 46 9009 9714 )
+   host memory 5376320 qemu-system-x86 Mem: 15982 6272 1092 46 9009 9709 
+   host memory 5376680 qemu-system-x86 Mem: 15982 6274 1076 46 9022 9707 
 PASS  the story can be tapped through
 PASS  the words are for fingers
-   host memory 5352656 qemu-system-x86 Mem: 15983 6249 988 47 9136 9733 
-PASS  the bulb lights the ground around it  [[[44,48,87],[57,63,101],[58,64,102],[44,49,88],[12,17,51]]]
-PASS  holding the stick walks  [9.5 to 11.58, speed 7.2]
-PASS  the jump button jumps  [height 11.23]
+PASS  the bulb lights the ground around it  [[[37,42,79],[49,54,94],[50,55,94],[37,42,80],[12,17,51]]]
+PASS  holding the stick walks  [9.5 to 11.1, speed 7.2]
+   host memory 5377044 qemu-system-x86 Mem: 15982 6279 1065 46 9028 9702 
+PASS  the jump button jumps  [height 11.73]
+   host memory 5377136 qemu-system-x86 Mem: 15982 6279 1063 46 9030 9702 
 PASS  dragging aims, letting go shoots the panel
-   51 s
-   host memory 5352768 qemu-system-x86 Mem: 15983 6250 981 47 9143 9733 
+   73 s
 
-== back, home, and coming back   (5352768 qemu-system-x86 Mem: 15983 6250 980 47 9143 9732 )
+== back, home, and coming back   (5377156 qemu-system-x86 Mem: 15982 6282 1059 46 9032 9699 )
 PASS  back opens the pause menu
+   host memory 5377220 qemu-system-x86 Mem: 15982 6281 1057 46 9033 9700 
 PASS  back closes it
 PASS  it falls silent in the background  [suspended]
-PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":32,"q":1}]
+PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":42,"q":1}]
 PASS  the sound is back
-   host memory 5408636 qemu-system-x86 Mem: 15983 6318 909 47 9147 9664 
+   host memory 5413636 qemu-system-x86 Mem: 15982 6310 1026 46 9035 9671 
 PASS  after closing the app, it offers to continue  [ContinueThe Landing · 0%]
 PASS  it goes on from exactly the same spot  [[["L3",11.1,12,59],["L3",11.1,12,59]]]
-   host memory 5451468 qemu-system-x86 Mem: 15983 6365 859 47 9149 9617 
+   host memory 5416888 qemu-system-x86 Mem: 15982 6315 1021 46 9036 9666 
 PASS  a second copy survives when the web storage is lost
-   host memory 5454632 qemu-system-x86 Mem: 15983 6358 866 47 9149 9624 
-   host memory 5454444 qemu-system-x86 Mem: 15983 6358 864 47 9152 9624 
-   host memory 5454476 qemu-system-x86 Mem: 15983 6361 861 47 9152 9621 
-   host memory 5455112 qemu-system-x86 Mem: 15983 6364 858 47 9152 9618 
+   host memory 5423932 qemu-system-x86 Mem: 15982 6332 1002 46 9038 9649 
+   host memory 5428592 qemu-system-x86 Mem: 15982 6342 992 46 9039 9639 
 PASS  thrown out without a warning, it still knows the spot  [{"screen":"play","panel":null,"busy":0,"playing":true,"room":"L3","x":6.5,"y":12,"vx":0,"light":47,"shots":1,"coins":38,"q":1}]
-   124 s
+   92 s
 
-== saved games   (5455116 qemu-system-x86 Mem: 15983 6364 858 47 9152 9618 )
+== saved games   (5428988 qemu-system-x86 Mem: 15982 6342 992 46 9039 9639 )
+   host memory 5435252 qemu-system-x86 Mem: 15982 6348 980 46 9045 9633 
 PASS  the Save button  [Saved. You can stop here and go on from exactly this spot. [78.5,12,47,1]]
-   host memory 5465412 qemu-system-x86 Mem: 15983 6374 844 47 9155 9608 
-PASS  the save code goes to the clipboard of the phone  [120 letters]
-   host memory 5476056 qemu-system-x86 Mem: 15983 6387 826 47 9161 9595 
+   host memory 5435488 qemu-system-x86 Mem: 15982 6345 981 46 9046 9636 
+PASS  the save code goes to the clipboard of the phone  [119 letters]
+   host memory 5464728 qemu-system-x86 Mem: 15982 6380 944 46 9048 9601 
+   host memory 5464576 qemu-system-x86 Mem: 15982 6373 951 46 9048 9608 
 PASS  and comes back out of it  [Here it is. Slot 3 goes on where the other game was left.]
-   host memory 5476296 qemu-system-x86 Mem: 15983 6388 825 47 9161 9594 
-   host memory 5476336 qemu-system-x86 Mem: 15983 6388 825 47 9161 9594 
-FAIL  saved games: ran to the end  [locator.waitFor: Timeout 20000ms exceeded.
-Call log:
-  - waiting for locator('.acts .warn').first() to be visible
+   host memory 5464724 qemu-system-x86 Mem: 15982 6375 950 46 9048 9606 
+PASS  a slot can be emptied  [Slot 3 is empty now.]
+   host memory 5464812 qemu-system-x86 Mem: 15982 6376 949 46 9048 9605 
+   host memory 5464816 qemu-system-x86 Mem: 15982 6378 945 46 9050 9603 
+PASS  a game from another device goes on where it was left  [{"screen":"play","panel":null,"busy":0,"playing":true,"room":"W3","x":7.5,"y":31,"vx":0,"light":58,"shots":0,"coins":58,"fps":49,"q":1}]
+   host memory 5465388 qemu-system-x86 Mem: 15982 6378 942 46 9052 9603 
+   host memory 5465416 qemu-system-x86 Mem: 15982 6381 939 46 9053 9600 
+PASS  a new game starts next to the others  [{"screen":"play","panel":null,"busy":0,"playing":true,"room":"L1","x":9.5,"y":12,"vx":0,"light":18,"shots":0,"coins":0,"fps":47,"q":1}]
+   host memory 5465568 qemu-system-x86 Mem: 15982 6384 935 46 9053 9597 
+PASS  nothing sticks out
+   host memory 5482812 qemu-system-x86 Mem: 15982 6399 918 46 9055 9582 
+PASS  back in the first game, on the same spot  [{"screen":"play","panel":null,"busy":0,"playing":true,"room":"L3","x":6.5,"y":12,"vx":0,"light":47,"shots":1,"coins":38,"fps":50,"q":1}]
+   227 s
 
-    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:107)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:403
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:1]
-   83 s
+== the phone’s own backup   (5482872 qemu-system-x86 Mem: 15982 6398 920 46 9055 9583 )
+   com.android.localtransport/.LocalTransport
+    com.google.android.gms/.backup.migrate.service.D2dTransport
+  * com.google.android.gms/.backup.BackupTransportService Backup Manager now enabled Selected transport com.android.localtransport/.LocalTransport (formerly com.google.android.gms/.backup.BackupTransportService)
+   Running incremental backup for 1 requested packages. Package @pm@ with result: Success Package com.littlecrabby.dimlight with progress: 2560/3072 Package com.littlecrabby.dimlight with progress: 3072/3072 Package com.littlecrabby.dimlight with progress: 5632/3072 Package com.littlecrabby.dimlight with result: Success Backup finished with result: Success
+   host memory 5532304 qemu-system-x86 Mem: 15982 6449 865 46 9057 9532 
+   Scheduling restore: Local disk image restoreStarting: 1 packages onUpdate: 1 = com.littlecrabby.dimlight restoreFinished: 0 done
+PASS  deleted and installed again, the saves come back with the backup of the phone  [true,39,true]
+   host memory 5539068 qemu-system-x86 Mem: 15982 6460 838 46 9074 9521 
+   42 s
 
-== the phone’s own backup   (5476360 qemu-system-x86 Mem: 15983 6388 823 47 9162 9594 )
-usage: bmgr [--user <userId>] [backup|restore|list|transport|run]
-       bmgr backup PACKAGE
-       bmgr enable BOOL
-       bmgr enabled
-       bmgr list transports [-c]
-       bmgr list sets
-       bmgr transport WHICH|-c WHICH_COMPONENT
-       bmgr restore TOKEN [--monitor|--monitor-verbose]
-       bmgr restore TOKEN PACKAGE... [--monitor|--monitor-verbose]
-       bmgr run
-       bmgr wipe TRANSPORT PACKAGE
-       bmgr fullbackup PACKAGE...
-       bmgr backupnow [--monitor|--monitor-verbose] --all|PACKAGE...
-       bmgr cancel backups
-       bmgr init TRANSPORT...
-       bmgr activate BOOL
-       bmgr activated
-       bmgr autorestore BOOL
-       bmgr scheduling BOOL
-
-The '--user' option specifies the user on which the operation is run.
-It must be the first argument before the operation.
-The default value is 0 which is the system user.
-
-The 'backup' command schedules a backup pass for the named package.
-Note that the backup pass will effectively be a no-op if the package
-does not actually have changed data to store.
-
-The 'enable' command enables or disables the entire backup mechanism.
-If the argument is 'true' it will be enabled, otherwise it will be
-disabled.  When disabled, neither backup or restore operations will
-be performed.
-
-The 'enabled' command reports the current enabled/disabled state of
-the backup mechanism.
-
-The 'list transports' command reports the names of the backup transports
-BackupManager is currently bound to. These names can be passed as arguments
-to the 'transport' and 'wipe' commands.  The currently active transport
-is indicated with a '*' character. If -c flag is used, all available
-transport components on the device are listed. These can be used with
-the component variant of 'transport' command.
-
-The 'list sets' command reports the token and name of each restore set
-available to the device via the currently active transport.
-
-The 'transport' command designates the named transport as the currently
-active one.  This setting is persistent across reboots. If -c flag is
-specified, the following string is treated as a component name.
-
-The 'restore' command when given just a restore token initiates a full-system
-restore operation from the currently active transport.  It will deliver
-the restore set designated by the TOKEN argument to each application
-that had contributed data to that restore set.
-    --monitor flag prints monitor events (important events and errors
-              encountered during restore).
-    --monitor-verbose flag prints monitor events with all keys.
-
-The 'restore' command when given a token and one or more package names
-initiates a restore operation of just those given packages from the restore
-set designated by the TOKEN argument.  It is effectively the same as the
-'restore' operation supplying only a token, but applies a filter to the
-set of applications to be restored.
-    --monitor flag prints monitor events (important events and errors
-              encountered during restore).
-    --monitor-verbose flag prints monitor events with all keys.
-
-The 'run' command causes any scheduled backup operation to be initiated
-immediately, without the usual waiting period for batching together
-data changes.
-
-The 'wipe' command causes all backed-up data for the given package to be
-erased from the given transport's storage.  The next backup operation
-that the given application performs will rewrite its entire data set.
-Transport names to use here are those reported by 'list transports'.
-
-The 'fullbackup' command induces a full-data stream backup for one or more
-packages.  The data is sent via the currently active transport.
-
-The 'backupnow' command runs an immediate backup for one or more packages.
-    --all flag runs backup for all eligible packages.
-    --monitor flag prints monitor events (important events and errors
-              encountered during backup).
-    --monitor-verbose flag prints monitor events with all keys.
-For each package it will run key/value or full data backup 
-depending on the package's manifest declarations.
-The data is sent via the currently active transport.
-
-The 'cancel backups' command cancels all running backups.
-
-The 'init' command initializes the given transports, wiping all data
-from their backing data stores.
-
-The 'activate' command activates or deactivates the backup service.
-If the argument is 'true' it will be activated, otherwise it will be
-deactivated. When deactivated, the service will not be running and no
-operations can be performed until activation.
-
-The 'activated' command reports the current activated/deactivated
-state of the backup mechanism.
-
-The 'autorestore' command enables or disables automatic restore when
-a new package is installed.
-
-The 'scheduling' command enables or disables backup scheduling in the
-framework.
-    Backup Manager now enabled Selected transport com.android.localtransport/.LocalTransport (formerly com.google.android.gms/.backup.BackupTransportService)
-   Running incremental backup for 1 requested packages. Package com.littlecrabby.dimlight with result: Backup is not allowed Package @pm@ with result: Success Backup finished with result: Success
-   Scheduling restore: Local disk image restoreStarting: 1 packages restoreFinished: 0 done
-   host memory 5477244 qemu-system-x86 Mem: 15983 6387 821 47 9166 9595 
-FAIL  deleted and installed again, the saves come back with the backup of the phone  [false,0,false]
-   26 s
-
-== menus   (5522844 qemu-system-x86 Mem: 15983 6461 745 47 9167 9521 )
+== menus   (5539080 qemu-system-x86 Mem: 15982 6459 839 46 9075 9522 )
 PASS  map: nothing sticks out
-   host memory 5533064 qemu-system-x86 Mem: 15983 6450 753 47 9171 9532 
 PASS  shop: nothing sticks out
+   host memory 5538756 qemu-system-x86 Mem: 15982 6459 835 47 9079 9522 
 PASS  album: nothing sticks out
 PASS  settings: nothing sticks out
-   host memory 5543340 qemu-system-x86 Mem: 15983 6459 724 47 9190 9523 
+   host memory 5538780 qemu-system-x86 Mem: 15982 6459 832 47 9082 9522 
 PASS  how: nothing sticks out
-FAIL  back at the game
-   34 s
+PASS  back at the game
+   42 s
 
-== the S25 Ultra screen   (5544028 qemu-system-x86 Mem: 15983 6454 730 47 9190 9528 )
-   host memory 5690916 qemu-system-x86 Mem: 15983 6605 575 47 9194 9377 
-   host memory 5691144 qemu-system-x86 Mem: 15983 6597 582 47 9195 9385 
-FAIL  the S25 Ultra screen: ran to the end  [Error: waited too long  {"screen":"story","panel":null,"busy":0,"playing":false,"x":0,"y":0,"vx":0,"light":100,"shots":0,"coins":0,"fps":44,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:71:157
-    at async step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:13:168)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:1]
-   59 s
+== the S25 Ultra screen   (5539372 qemu-system-x86 Mem: 15982 6460 829 47 9084 9521 )
+   host memory 5706144 qemu-system-x86 Mem: 15982 6649 640 47 9084 9332 
+   host memory 5706416 qemu-system-x86 Mem: 15982 6632 651 47 9089 9349 
+PASS  fits 1440 by 3120  [832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip]
+   50 s
 
-== thousands of random touches   (5690424 qemu-system-x86 Mem: 15983 6599 573 47 9201 9383 )
-   host memory 5690424 qemu-system-x86 Mem: 15983 6601 571 47 9201 9381 
-PASS  nothing crashes or hangs  [// Injection Failed Events injected: 700 ## Network stats: elapsed time=40193ms (0ms mobile, 0ms wifi, 40193ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=64]
-   host memory 5813352 qemu-system-x86 Mem: 15983 6723 449 47 9202 9259 
+== thousands of random touches   (5714628 qemu-system-x86 Mem: 15982 6638 640 47 9095 9343 )
+   host memory 5714592 qemu-system-x86 Mem: 15982 6640 638 47 9095 9341 
+PASS  nothing crashes or hangs  [// Injection Failed Events injected: 700 ## Network stats: elapsed time=48008ms (0ms mobile, 0ms wifi, 48008ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=55]
+   host memory 5722028 qemu-system-x86 Mem: 15982 6641 631 47 9102 9340 
+   not there yet, opening it again: page.waitForFunction: Target page, context or browser has been closed
 PASS  and it still opens afterwards
-   186 s
+   178 s
 
-== the update over the old game   (5854836 qemu-system-x86 Mem: 15983 6772 397 47 9206 9210 )
-   host memory 5854016 qemu-system-x86 Mem: 15983 6766 397 47 9211 9216 
-   host memory 5868528 qemu-system-x86 Mem: 15983 6779 383 47 9212 9203 
+== the update over the old game   (5721988 qemu-system-x86 Mem: 15982 6642 627 47 9104 9339 )
+   host memory 5721684 qemu-system-x86 Mem: 15982 6648 619 47 9107 9333 
+   host memory 5721792 qemu-system-x86 Mem: 15982 6645 622 47 9107 9336 
 PASS  the new version installs over the old one  [Performing Streamed Install
 Success]
-   host memory 5868352 qemu-system-x86 Mem: 15983 6787 363 48 9224 9195 
+   host memory 5721724 qemu-system-x86 Mem: 15982 6645 617 47 9111 9336 
 PASS  it is the new version  [Based on “Dim Light” by Twster and Tim · 1.2]
 PASS  and offers to go on
+   host memory 5721624 qemu-system-x86 Mem: 15982 6644 612 47 9117 9337 
 PASS  the news from the moon arrives  [Something blinks on the moonWick in Socket Square knows more. And there is a telescope in the lantern room now.]
 PASS  everything is still there  [{"room":"T","coins":41,"hat":"top","gone":[],"steps":3,"doors":0}]
 PASS  Hoop has steps, the Quiet Bed has a door
-   73 s
+   85 s
 
-== after the ending, by touch   (5870508 qemu-system-x86 Mem: 15983 6781 363 48 9230 9201 )
-   host memory 5870508 qemu-system-x86 Mem: 15983 6783 361 48 9230 9199 
-   host memory 5870776 qemu-system-x86 Mem: 15983 6775 365 48 9234 9207 
-   host memory 5870744 qemu-system-x86 Mem: 15983 6775 359 48 9240 9207 
+== after the ending, by touch   (5721876 qemu-system-x86 Mem: 15982 6649 593 47 9132 9332 )
+   host memory 5722112 qemu-system-x86 Mem: 15982 6647 594 47 9132 9334 
+   host memory 5722112 qemu-system-x86 Mem: 15982 6643 598 47 9132 9338 
+   host memory 5722096 qemu-system-x86 Mem: 15982 6648 591 47 9134 9333 
 PASS  the rocket flies to the moon  [music: moon]
-   host memory 5870856 qemu-system-x86 Mem: 15983 6777 358 48 9240 9205 
-PASS  jumps are higher up there  [4.5 tiles]
-   host memory 5870876 qemu-system-x86 Mem: 15983 6776 359 48 9240 9206 
+   host memory 5722096 qemu-system-x86 Mem: 15982 6649 590 47 9134 9332 
+PASS  jumps are higher up there  [4.3 tiles]
+   host memory 5721768 qemu-system-x86 Mem: 15982 6649 590 47 9134 9332 
 PASS  a shot into a plughole
-   host memory 5870880 qemu-system-x86 Mem: 15983 6774 358 48 9243 9208 
-   host memory 5870020 qemu-system-x86 Mem: 15983 6770 358 48 9247 9212 
-   host memory 5870048 qemu-system-x86 Mem: 15983 6768 357 48 9249 9214 
-   host memory 5870908 qemu-system-x86 Mem: 15983 6766 356 48 9252 9216 
+   host memory 5721904 qemu-system-x86 Mem: 15982 6648 589 47 9136 9333 
+   host memory 5722096 qemu-system-x86 Mem: 15982 6649 588 47 9136 9332 
+   host memory 5722100 qemu-system-x86 Mem: 15982 6650 585 47 9138 9331 
+   host memory 5722252 qemu-system-x86 Mem: 15982 6650 583 47 9140 9331 
+   host memory 5722288 qemu-system-x86 Mem: 15982 6652 581 47 9140 9329 
+   host memory 5722408 qemu-system-x86 Mem: 15982 6656 575 47 9143 9325 
 PASS  one star lights the whole spoon
-   host memory 5870932 qemu-system-x86 Mem: 15983 6765 354 48 9255 9217 
-   host memory 5869908 qemu-system-x86 Mem: 15983 6765 354 48 9255 9217 
+   host memory 5722436 qemu-system-x86 Mem: 15982 6652 577 47 9145 9329 
+   host memory 5722440 qemu-system-x86 Mem: 15982 6655 573 47 9145 9326 
+   host memory 5722408 qemu-system-x86 Mem: 15982 6655 574 47 9145 9326 
 PASS  back leads to the lantern room
-   host memory 5871188 qemu-system-x86 Mem: 15983 6767 350 48 9258 9215 
-   host memory 5871292 qemu-system-x86 Mem: 15983 6771 346 48 9258 9211 
+   host memory 5722200 qemu-system-x86 Mem: 15982 6655 571 47 9147 9326 
 PASS  the painting opens
+   host memory 5722200 qemu-system-x86 Mem: 15982 6654 571 47 9148 9327 
 PASS  and closes again
-   host memory 5871316 qemu-system-x86 Mem: 15983 6771 341 48 9263 9211 
-PASS  the Glare is awake  [music: glare, 26 pictures a second without a graphics chip]
-   Native Heap    53559    53512        0        0    57428    67420    60302     2436
-  Dalvik Heap     1524     1408        0        0     9140     5100     2550     2550
-         Native Heap:    53512                          57428
-   host memory 5871440 qemu-system-x86 Mem: 15983 6777 331 48 9267 9205 
-   282 s
+   host memory 5722248 qemu-system-x86 Mem: 15982 6657 566 47 9150 9324 
+   host memory 5721720 qemu-system-x86 Mem: 15982 6658 564 47 9152 9323 
+PASS  the Glare is awake  [music: glare, 45 pictures a second without a graphics chip]
+   Native Heap    53318    53272        0        0    57084    67072    60056     2362
+  Dalvik Heap     1544     1432        0        0     9156     5108     2554     2554
+         Native Heap:    53272                          57084
+   355 s
 
-== the real app, not open to the test robot   (5871440 qemu-system-x86 Mem: 15983 6777 330 48 9268 9205 )
+== the real app, not open to the test robot   (5721980 qemu-system-x86 Mem: 15982 6657 563 47 9153 9324 )
 PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]]
-   host memory 5871372 qemu-system-x86 Mem: 15983 6780 319 48 9275 9202 
+   host memory 5721484 qemu-system-x86 Mem: 15982 6658 558 47 9157 9323 
 PASS  still running
-   34 s
+   36 s
 PASS  no errors in the page
 
-49 of 53 checks passed
-  failed: saved games: ran to the end | locator.waitFor: Timeout 20000ms exceeded.
-Call log:
-  - waiting for locator('.acts .warn').first() to be visible
-
-    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:107)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:403
-    at async step (/home/
-  failed: deleted and installed again, the saves come back with the backup of the phone | false,0,false
-  failed: back at the game | 
-  failed: the S25 Ultra screen: ran to the end | Error: waited too long  {"screen":"story","panel":null,"busy":0,"playing":false,"x":0,"y":0,"vx":0,"light":100,"shots":0,"coins":0,"fps":44,"q":1}
-    at until (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:27:163)
-    at async file:///home/runner/work/custom-notifier/custom-
+57 of 57 checks passed
