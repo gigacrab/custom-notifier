@@ -1,134 +1,139 @@
-   host memory 5104480 qemu-system-x86 Mem: 15983 6345 1611 45 8415 9637 
-   host memory 5104884 qemu-system-x86 Mem: 15983 6339 1576 45 8457 9643 
-   host memory 5127544 qemu-system-x86 Mem: 15983 6359 1466 45 8547 9623 
-   host memory 5137980 qemu-system-x86 Mem: 15983 6377 1377 45 8618 9605 
-   host memory 5138008 qemu-system-x86 Mem: 15983 6018 1466 45 8888 9964 
-   host memory 5137720 qemu-system-x86 Mem: 15983 6021 1395 45 8955 9961 
-   host memory 5137752 qemu-system-x86 Mem: 15983 6035 1379 45 8958 9947 
-   host memory 5137764 qemu-system-x86 Mem: 15983 6013 1397 46 8962 9969 
-   host memory 5137764 qemu-system-x86 Mem: 15983 6014 1396 46 8962 9968 
-   host memory 5137792 qemu-system-x86 Mem: 15983 6015 1395 46 8963 9967 
-   host memory 5137784 qemu-system-x86 Mem: 15983 6017 1389 46 8967 9965 
-the phone settled, load 2.99 10.40 5.60 1/2449 6547
+   host memory 5091640 qemu-system-x86 Mem: 15983 6334 1614 47 8426 9648 
+   host memory 5091964 qemu-system-x86 Mem: 15983 6341 1583 47 8450 9641 
+   host memory 5118796 qemu-system-x86 Mem: 15983 6351 1469 47 8554 9631 
+   host memory 5129076 qemu-system-x86 Mem: 15983 6021 1573 47 8780 9961 
+   host memory 5129076 qemu-system-x86 Mem: 15983 6013 1525 47 8836 9969 
+   host memory 5128932 qemu-system-x86 Mem: 15983 6013 1412 47 8950 9969 
+   host memory 5128932 qemu-system-x86 Mem: 15983 6013 1411 47 8950 9969 
+   host memory 5128884 qemu-system-x86 Mem: 15983 6013 1410 47 8951 9969 
+   host memory 5129028 qemu-system-x86 Mem: 15983 6012 1410 47 8952 9970 
+   host memory 5128884 qemu-system-x86 Mem: 15983 6014 1408 48 8952 9968 
+   host memory 5129060 qemu-system-x86 Mem: 15983 6014 1400 48 8960 9968 
+   host memory 5128892 qemu-system-x86 Mem: 15983 6012 1398 48 8964 9970 
+the phone settled, load 2.89 8.98 4.93 1/2432 6457
 Android 16 Current WebView Update Service state
 
-== installing and opening   (5137876 qemu-system-x86 Mem: 15983 6023 1377 46 8972 9959 )
+== installing and opening   (5129080 qemu-system-x86 Mem: 15983 6017 1391 48 8967 9965 )
 PASS  asks for no permissions  [none]
-   host memory 5187768 qemu-system-x86 Mem: 15983 6069 1332 46 8972 9913 
-PASS  opens  [8586 ms until it could be tested]
+   host memory 5332024 qemu-system-x86 Mem: 15983 6206 1180 48 8988 9776 
+PASS  opens  [13678 ms until it could be tested]
 PASS  lies on its side and fills the screen  [891 by 411 at 2.625]
 PASS  cannot go online
 PASS  sound starts without a touch  [running]
 PASS  all sounds unpack  [98 sounds, music: landing]
 PASS  safe edges  [55px 0px]
-   24 s
+   29 s
 
-== the first rooms, by touch   (5374060 qemu-system-x86 Mem: 15983 6245 1153 46 8975 9737 )
-   host memory 5374072 qemu-system-x86 Mem: 15983 6246 1152 46 8975 9736 
-   host memory 5379756 qemu-system-x86 Mem: 15983 6253 1130 46 8990 9729 
+== the first rooms, by touch   (5373896 qemu-system-x86 Mem: 15983 6252 1133 48 8990 9730 )
+   host memory 5375192 qemu-system-x86 Mem: 15983 6252 1133 48 8990 9730 
+   host memory 5379220 qemu-system-x86 Mem: 15983 6257 1110 48 9008 9725 
 PASS  the story can be tapped through
 PASS  the words are for fingers
-   host memory 5380496 qemu-system-x86 Mem: 15983 6260 1117 46 8995 9722 
-PASS  the bulb lights the ground around it  [[[42,48,85],[56,62,100],[57,62,100],[42,48,87],[12,17,51]]]
-PASS  holding the stick walks  [9.5 to 11.1, speed 7.2]
-PASS  the jump button jumps  [height 11.48]
-   host memory 5380548 qemu-system-x86 Mem: 15983 6261 1117 46 8996 9721 
-   host memory 5380544 qemu-system-x86 Mem: 15983 6263 1113 46 8997 9719 
+   host memory 5379840 qemu-system-x86 Mem: 15983 6259 1105 48 9011 9723 
+PASS  the bulb lights the ground around it  [[[34,40,76],[46,51,90],[46,52,92],[34,40,77],[12,17,51]]]
+PASS  holding the stick walks  [9.5 to 11.22, speed 7.2]
+PASS  the jump button jumps  [height 11]
+   host memory 5379932 qemu-system-x86 Mem: 15983 6261 1103 48 9011 9721 
 PASS  dragging aims, letting go shoots the panel
-   88 s
+   85 s
+   host memory 5379936 qemu-system-x86 Mem: 15983 6263 1098 48 9014 9719 
 
-== back, home, and coming back   (5380564 qemu-system-x86 Mem: 15983 6266 1108 46 8999 9716 )
+== back, home, and coming back   (5379936 qemu-system-x86 Mem: 15983 6266 1095 48 9014 9717 )
 PASS  back opens the pause menu
 PASS  back closes it
-   host memory 5390660 qemu-system-x86 Mem: 15983 6274 1098 46 9001 9708 
 PASS  it falls silent in the background  [suspended]
-PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":41,"q":1}]
+   host memory 5389860 qemu-system-x86 Mem: 15983 6275 1084 48 9016 9707 
+PASS  and waits, paused, when you return  [{"screen":"play","panel":"pause","busy":0,"playing":false,"room":"L3","x":11.1,"y":12,"vx":0,"light":59,"shots":1,"coins":0,"fps":46,"q":1}]
 PASS  the sound is back
-   host memory 5413576 qemu-system-x86 Mem: 15983 6298 1072 46 9002 9684 
+   host memory 5418800 qemu-system-x86 Mem: 15983 6303 1054 48 9018 9679 
 PASS  after closing the app, it offers to continue
 PASS  the coins and the lamp are kept  [37 coins, room L2]
-   host memory 5436656 qemu-system-x86 Mem: 15983 6328 1041 46 9004 9654 
+   host memory 5438192 qemu-system-x86 Mem: 15983 6323 1033 48 9018 9659 
 PASS  a second copy survives when the web storage is lost
-   76 s
+   73 s
 
-== menus   (5467320 qemu-system-x86 Mem: 15983 6366 1001 46 9005 9616 )
-   host memory 5467320 qemu-system-x86 Mem: 15983 6367 1001 46 9005 9615 
+== menus   (5438248 qemu-system-x86 Mem: 15983 6325 1031 48 9018 9657 )
 PASS  map: nothing sticks out
+   host memory 5474012 qemu-system-x86 Mem: 15983 6374 981 48 9020 9608 
 PASS  shop: nothing sticks out
-   host memory 5476132 qemu-system-x86 Mem: 15983 6374 988 46 9011 9608 
 PASS  album: nothing sticks out
+   host memory 5529668 qemu-system-x86 Mem: 15983 6422 926 48 9027 9560 
 PASS  settings: nothing sticks out
 PASS  how: nothing sticks out
 PASS  back at the game
    42 s
 
-== the S25 Ultra screen   (5475988 qemu-system-x86 Mem: 15983 6372 987 46 9015 9610 )
-   host memory 5475988 qemu-system-x86 Mem: 15983 6375 984 46 9015 9607 
-   host memory 5647032 qemu-system-x86 Mem: 15983 6548 805 46 9020 9434 
+== the S25 Ultra screen   (5529632 qemu-system-x86 Mem: 15983 6423 922 48 9029 9559 )
+   host memory 5562716 qemu-system-x86 Mem: 15983 6463 882 48 9030 9519 
+   host memory 5615844 qemu-system-x86 Mem: 15983 6509 831 48 9035 9473 
 PASS  fits 1440 by 3120  [832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip]
-   host memory 5647168 qemu-system-x86 Mem: 15983 6541 808 46 9024 9441 
-   51 s
+   host memory 5623884 qemu-system-x86 Mem: 15983 6516 820 48 9039 9466 
+   54 s
 
-== thousands of random touches   (5647500 qemu-system-x86 Mem: 15983 6542 805 46 9026 9440 )
-PASS  nothing crashes or hangs  [// Injection Failed Events injected: 700 ## Network stats: elapsed time=49729ms (0ms mobile, 0ms wifi, 49729ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=64]
-   host memory 5648932 qemu-system-x86 Mem: 15983 6547 793 46 9034 9435 
+== thousands of random touches   (5623944 qemu-system-x86 Mem: 15983 6517 818 48 9039 9465 )
+PASS  nothing crashes or hangs  [// Injection Failed Events injected: 700 ## Network stats: elapsed time=48987ms (0ms mobile, 0ms wifi, 48987ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=68]
+   host memory 5624856 qemu-system-x86 Mem: 15983 6514 814 48 9047 9468 
 PASS  and it still opens afterwards
-   214 s
+   219 s
 
-== the update over the old game   (5655452 qemu-system-x86 Mem: 15983 6558 778 46 9037 9424 )
-   host memory 5655528 qemu-system-x86 Mem: 15983 6559 771 46 9043 9423 
-   host memory 5655328 qemu-system-x86 Mem: 15983 6551 779 47 9044 9431 
+== the update over the old game   (5625016 qemu-system-x86 Mem: 15983 6519 807 48 9049 9463 )
+   host memory 5624796 qemu-system-x86 Mem: 15983 6521 800 48 9054 9461 
+   host memory 5624960 qemu-system-x86 Mem: 15983 6520 800 48 9055 9462 
 PASS  the new version installs over the old one  [Performing Streamed Install
 Success]
-   host memory 5655492 qemu-system-x86 Mem: 15983 6555 765 47 9054 9427 
-   not there yet, opening it again: page.waitForFunction: Target page, context or browser has been closed
+   host memory 5624612 qemu-system-x86 Mem: 15983 6521 789 49 9066 9461 
 PASS  it is the new version  [Based on “Dim Light” by Twster and Tim · 1.2]
 PASS  and offers to go on
-   host memory 5654576 qemu-system-x86 Mem: 15983 6550 764 47 9060 9432 
+   host memory 5624680 qemu-system-x86 Mem: 15983 6516 779 49 9081 9466 
 PASS  the news from the moon arrives  [Something blinks on the moonWick in Socket Square knows more. And there is a telescope in the lantern room now.]
 PASS  everything is still there  [{"room":"T","coins":41,"hat":"top","gone":[],"steps":3,"doors":0}]
 PASS  Hoop has steps, the Quiet Bed has a door
-   91 s
+   96 s
 
-== after the ending, by touch   (5654796 qemu-system-x86 Mem: 15983 6555 756 47 9063 9427 )
-   host memory 5654796 qemu-system-x86 Mem: 15983 6555 755 47 9063 9427 
-   host memory 5656036 qemu-system-x86 Mem: 15983 6549 756 47 9069 9433 
-   host memory 5656024 qemu-system-x86 Mem: 15983 6554 748 47 9071 9428 
+== after the ending, by touch   (5625164 qemu-system-x86 Mem: 15983 6517 775 49 9083 9465 )
+   host memory 5625164 qemu-system-x86 Mem: 15983 6520 773 49 9083 9462 
+   host memory 5625252 qemu-system-x86 Mem: 15983 6522 771 49 9083 9460 
+   host memory 5625588 qemu-system-x86 Mem: 15983 6519 772 49 9085 9463 
 PASS  the rocket flies to the moon  [music: moon]
-   host memory 5656024 qemu-system-x86 Mem: 15983 6552 750 47 9071 9430 
-PASS  jumps are higher up there  [4.6 tiles]
-   host memory 5656024 qemu-system-x86 Mem: 15983 6552 751 47 9071 9430 
+   host memory 5625172 qemu-system-x86 Mem: 15983 6521 770 49 9085 9461 
+   host memory 5625300 qemu-system-x86 Mem: 15983 6520 771 49 9085 9462 
+PASS  jumps are higher up there  [4.5 tiles]
+   host memory 5625604 qemu-system-x86 Mem: 15983 6519 772 49 9085 9463 
+   host memory 5625276 qemu-system-x86 Mem: 15983 6522 767 49 9087 9460 
 PASS  a shot into a plughole
-   host memory 5656024 qemu-system-x86 Mem: 15983 6554 746 47 9073 9428 
-   host memory 5656036 qemu-system-x86 Mem: 15983 6554 745 47 9075 9428 
-   host memory 5656028 qemu-system-x86 Mem: 15983 6555 743 47 9075 9427 
-   host memory 5656144 qemu-system-x86 Mem: 15983 6557 741 47 9077 9425 
-   host memory 5656200 qemu-system-x86 Mem: 15983 6557 738 47 9079 9425 
-   host memory 5656188 qemu-system-x86 Mem: 15983 6555 740 47 9079 9427 
-FAIL  one star lights the whole spoon
-   host memory 5656196 qemu-system-x86 Mem: 15983 6558 734 47 9083 9424 
+   host memory 5625684 qemu-system-x86 Mem: 15983 6523 766 49 9087 9459 
+   host memory 5625704 qemu-system-x86 Mem: 15983 6521 766 49 9089 9461 
+   host memory 5625704 qemu-system-x86 Mem: 15983 6522 765 49 9089 9460 
+   host memory 5625896 qemu-system-x86 Mem: 15983 6524 761 49 9091 9458 
+   host memory 5626224 qemu-system-x86 Mem: 15983 6520 765 49 9091 9462 
+   host memory 5626224 qemu-system-x86 Mem: 15983 6521 762 49 9093 9461 
+PASS  one star lights the whole spoon
+   host memory 5626224 qemu-system-x86 Mem: 15983 6522 759 49 9094 9460 
+   host memory 5626232 qemu-system-x86 Mem: 15983 6524 758 49 9095 9458 
+   host memory 5626232 qemu-system-x86 Mem: 15983 6522 759 49 9095 9460 
+   host memory 5626248 qemu-system-x86 Mem: 15983 6524 757 49 9095 9458 
+   host memory 5625680 qemu-system-x86 Mem: 15983 6524 757 49 9095 9458 
 PASS  back leads to the lantern room
-   host memory 5655340 qemu-system-x86 Mem: 15983 6555 737 47 9083 9427 
-   host memory 5655328 qemu-system-x86 Mem: 15983 6557 734 47 9083 9425 
+   host memory 5626356 qemu-system-x86 Mem: 15983 6526 754 49 9097 9456 
+   host memory 5626508 qemu-system-x86 Mem: 15983 6527 752 49 9097 9455 
+   host memory 5626344 qemu-system-x86 Mem: 15983 6528 749 49 9098 9454 
 PASS  the painting opens
-   host memory 5656396 qemu-system-x86 Mem: 15983 6560 728 47 9086 9422 
+   host memory 5626496 qemu-system-x86 Mem: 15983 6527 748 49 9101 9455 
 PASS  and closes again
-   host memory 5656416 qemu-system-x86 Mem: 15983 6560 728 47 9086 9422 
-   host memory 5656416 qemu-system-x86 Mem: 15983 6559 728 47 9086 9423 
-PASS  the Glare is awake  [music: glare, 55 pictures a second without a graphics chip]
-   Native Heap    52835    52792        0        0    56628    67188    60149     2245
-  Dalvik Heap     1902     1788        0        0     9636     5076     2538     2538
-         Native Heap:    52792                          56628
-   host memory 5656420 qemu-system-x86 Mem: 15983 6559 727 47 9089 9423 
-   360 s
+   host memory 5626544 qemu-system-x86 Mem: 15983 6529 745 49 9101 9453 
+   host memory 5626556 qemu-system-x86 Mem: 15983 6530 743 49 9103 9452 
+PASS  the Glare is awake  [music: glare, 51 pictures a second without a graphics chip]
+   Native Heap    51905    51860        0        0    55716    67132    60104     2519
+  Dalvik Heap     2109     1996        0        0     9732     5108     2586     2522
+         Native Heap:    51860                          55716
+   473 s
 
-== the real app, not open to the test robot   (5656432 qemu-system-x86 Mem: 15983 6558 725 47 9091 9424 )
+== the real app, not open to the test robot   (5626600 qemu-system-x86 Mem: 15983 6529 741 49 9105 9453 )
 PASS  it is not a debug build  [flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]]
-   host memory 5656412 qemu-system-x86 Mem: 15983 6560 718 47 9096 9422 
-   host memory 5656304 qemu-system-x86 Mem: 15983 6561 715 47 9098 9421 
+   host memory 5626544 qemu-system-x86 Mem: 15983 6534 733 49 9110 9448 
+   host memory 5626584 qemu-system-x86 Mem: 15983 6528 736 49 9112 9454 
 PASS  still running
-   37 s
+   41 s
 PASS  no errors in the page
 
-46 of 47 checks passed
-  failed: one star lights the whole spoon | 
+47 of 47 checks passed

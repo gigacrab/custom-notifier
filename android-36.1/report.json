@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "8586 ms until it could be tested"
+  "more": "13678 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[42,48,85],[56,62,100],[57,62,100],[42,48,87],[12,17,51]]"
+  "more": "[[34,40,76],[46,51,90],[46,52,92],[34,40,77],[12,17,51]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.1, speed 7.2"
+  "more": "9.5 to 11.22, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11.48"
+  "more": "height 11"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":41,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":46,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -142,7 +142,7 @@
  {
   "what": "nothing crashes or hangs",
   "ok": true,
-  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=49729ms (0ms mobile, 0ms wifi, 49729ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=64"
+  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=48987ms (0ms mobile, 0ms wifi, 48987ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=68"
  },
  {
   "what": "and it still opens afterwards",
@@ -187,7 +187,7 @@
  {
   "what": "jumps are higher up there",
   "ok": true,
-  "more": "4.6 tiles"
+  "more": "4.5 tiles"
  },
  {
   "what": "a shot into a plughole",
@@ -196,7 +196,7 @@
  },
  {
   "what": "one star lights the whole spoon",
-  "ok": false,
+  "ok": true,
   "more": ""
  },
  {
@@ -217,7 +217,7 @@
  {
   "what": "the Glare is awake",
   "ok": true,
-  "more": "music: glare, 55 pictures a second without a graphics chip"
+  "more": "music: glare, 51 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
