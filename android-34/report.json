@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "9215 ms until it could be tested"
+  "more": "10180 ms until it could be tested"
  },
  {
   "what": "lies on its side and fills the screen",
@@ -27,7 +27,7 @@
  {
   "what": "all sounds unpack",
   "ok": true,
-  "more": "74 sounds, music: landing"
+  "more": "98 sounds, music: landing"
  },
  {
   "what": "safe edges",
@@ -47,17 +47,17 @@
  {
   "what": "the bulb lights the ground around it",
   "ok": true,
-  "more": "[[42,48,86],[56,62,100],[57,62,101],[42,49,87],[14,18,53]]"
+  "more": "[[37,42,78],[48,54,94],[49,54,94],[37,42,80],[14,18,53]]"
  },
  {
   "what": "holding the stick walks",
   "ok": true,
-  "more": "9.5 to 11.1, speed 7.2"
+  "more": "9.5 to 11.22, speed 7.2"
  },
  {
   "what": "the jump button jumps",
   "ok": true,
-  "more": "height 11.73"
+  "more": "height 11.23"
  },
  {
   "what": "dragging aims, letting go shoots the panel",
@@ -82,7 +82,7 @@
  {
   "what": "and waits, paused, when you return",
   "ok": true,
-  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":44,\"q\":1}"
+  "more": "{\"screen\":\"play\",\"panel\":\"pause\",\"busy\":0,\"playing\":false,\"room\":\"L3\",\"x\":11.1,\"y\":12,\"vx\":0,\"light\":59,\"shots\":1,\"coins\":0,\"fps\":42,\"q\":1}"
  },
  {
   "what": "the sound is back",
@@ -135,6 +135,21 @@
   "more": ""
  },
  {
+  "what": "fits 1440 by 3120",
+  "ok": true,
+  "more": "832 by 384 at 3.75, canvas 1560x720, undefined pictures a second without a graphics chip"
+ },
+ {
+  "what": "nothing crashes or hangs",
+  "ok": true,
+  "more": "// Injection Failed Events injected: 700 ## Network stats: elapsed time=32211ms (0ms mobile, 0ms wifi, 32211ms not connected) // Injection Failed Events injected: 700 ## Network stats: elapsed time=54"
+ },
+ {
+  "what": "and it still opens afterwards",
+  "ok": true,
+  "more": ""
+ },
+ {
   "what": "the new version installs over the old one",
   "ok": true,
   "more": "Performing Streamed Install\nSuccess"
@@ -142,12 +157,17 @@
  {
   "what": "it is the new version",
   "ok": true,
-  "more": "Based on “Dim Light” by Twster and Tim · 1.1"
+  "more": "Based on “Dim Light” by Twster and Tim · 1.2"
  },
  {
   "what": "and offers to go on",
   "ok": true,
   "more": ""
+ },
+ {
+  "what": "the news from the moon arrives",
+  "ok": true,
+  "more": "Something blinks on the moonWick in Socket Square knows more. And there is a telescope in the lantern room now."
  },
  {
   "what": "everything is still there",
@@ -158,6 +178,46 @@
   "what": "Hoop has steps, the Quiet Bed has a door",
   "ok": true,
   "more": ""
+ },
+ {
+  "what": "the rocket flies to the moon",
+  "ok": true,
+  "more": "music: moon"
+ },
+ {
+  "what": "jumps are higher up there",
+  "ok": true,
+  "more": "4.4 tiles"
+ },
+ {
+  "what": "a shot into a plughole",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "one star lights the whole spoon",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back leads to the lantern room",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the painting opens",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "and closes again",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the Glare is awake",
+  "ok": true,
+  "more": "music: glare, 42 pictures a second without a graphics chip"
  },
  {
   "what": "it is not a debug build",
