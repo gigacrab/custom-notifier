@@ -41,7 +41,7 @@ jobs:
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH
           npm i --no-audit --no-fund playwright@1.63.0 > /dev/null 2>&1; mkdir -p out
-          SLOW=1 STEPS='installing|first rooms|back, home|update over|menus|real app' node ci/phone.mjs 2>&1 | tee out/log.txt || true
+          SLOW=1 STEPS='installing|first rooms|back, home|update over|after the ending|menus|S25|random|real app' node ci/phone.mjs 2>&1 | tee out/log.txt || true
       - if: always()
         env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}', WHICH: 'android-${{ matrix.android }}' }
         run: |
