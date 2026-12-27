@@ -43,7 +43,8 @@ const press = async (ids) => { for (let i = 0; i < 20; i++) { let x = ''; try { 
 await step('the wall', async () => {
   note('3D drawing works', await get(() => !!__app.scene), await get(() => { const g = __app.scene?.gl, e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; }));
   note('the wall fills with creatures', await until(() => [...__app.act.values()].filter((b) => b.body > 0.8).length > 12, 150000), await get(() => `${__app.act.size} bubbles, ${__app.shapes().have.size} shapes, ${__app.shapes().solo ? 'made on the page' : __app.shapes().workers.length + ' workers'}, ${innerWidth}x${innerHeight}`)); shot('wall');
-  const a = await get(() => __app.V.pos); await send('input swipe 900 1100 250 1120 250'); await get((q) => { window.__from = q; }, a); await until(() => Math.abs(__app.V.pos - window.__from) > 60, 30000); const b = await get(() => __app.V.pos); note('a swipe spins it', Math.abs(a - b) > 60, `${a | 0} to ${b | 0}`);
+  await get(() => { window.__ev = []; for (const k of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) addEventListener(k, (e) => __ev.push(`${k.slice(7)}@${e.clientX | 0}`), true); window.__from = __app.V.pos; });
+  let spun = false, tries = 0; while (!spun && tries < 5) { tries++; await send(`input swipe 900 1100 250 1120 ${300 + tries * 150}`); spun = await until(() => Math.abs(__app.V.pos - window.__from) > 60, 9000); } note('a swipe spins it', spun, `try ${tries}, ${await get(() => `${window.__from | 0} to ${__app.V.pos | 0}, saw ${__ev.slice(0, 14).join(' ')}`)}`);
   note('sorts by colour', await tapFor(page.locator('[data-sort=colour]'), () => __app.store.sort === 'colour')); await sleep(9000); shot('by-colour');
   await tapFor(page.locator('[data-sort=number]'), () => __app.store.sort === 'number'); await sleep(2500);
 });
