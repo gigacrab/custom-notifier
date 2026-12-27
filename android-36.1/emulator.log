@@ -16,7 +16,7 @@ INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
 ##  data is being collected by emulator as part of usage statistics.        ##
 ##############################################################################
 INFO         | Guest GLES Driver: Auto (ext controls)
-INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swangle
 INFO         | Checking system compatibility:
 INFO         |   Checking: hasSufficientDiskSpace
 INFO         |      Ok: Disk space requirements to run avd: `phone` are met
@@ -26,94 +26,33 @@ INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `phone` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
 ERROR        | Unable to connect to adb daemon on port: 5037
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3180
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2443
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
-INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
-INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+INFO         | initIcdPaths: ICD set to 'lavapipe', using Lavapipe ICD
+INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/lvp_icd.json
 INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
 INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
 INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
 INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
-INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+INFO         | Selecting Vulkan device: llvmpipe (LLVM 21.1.8, 256 bits), Version: 1.4.363
 INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
-INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
 INFO         | SharedLibrary::open for [libX11]
 WARNING      | Could not open libX11.so, try libX11.so.6
 INFO         | SharedLibrary::open for [libX11.so.6]
 INFO         | SharedLibrary::open for [libX11-xcb]
 WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
 INFO         | SharedLibrary::open for [libX11-xcb.so.1]
-INFO         | queryConfigs: Host EGL config 0x10 was not added
-INFO         | queryConfigs: Host EGL config 0x11 was not added
-INFO         | queryConfigs: Host EGL config 0x12 was not added
-INFO         | queryConfigs: Host EGL config 0x13 was not added
-INFO         | queryConfigs: Host EGL config 0x14 was not added
-INFO         | queryConfigs: Host EGL config 0x15 was not added
-INFO         | queryConfigs: Host EGL config 0x17 was not added
-INFO         | queryConfigs: Host EGL config 0x18 was not added
-INFO         | queryConfigs: Host EGL config 0x19 was not added
-INFO         | queryConfigs: Host EGL config 0x1a was not added
-INFO         | queryConfigs: Host EGL config 0x1b was not added
-INFO         | queryConfigs: Host EGL config 0x1c was not added
-INFO         | queryConfigs: Host EGL config 0x1d was not added
-INFO         | queryConfigs: Host EGL config 0x1e was not added
-INFO         | queryConfigs: Host EGL config 0x1f was not added
-INFO         | queryConfigs: Host EGL config 0x21 was not added
-INFO         | queryConfigs: Host EGL config 0x22 was not added
-INFO         | queryConfigs: Host EGL config 0x23 was not added
-INFO         | queryConfigs: Host EGL config 0x24 was not added
-INFO         | queryConfigs: Host EGL config 0x25 was not added
-INFO         | queryConfigs: Host EGL config 0x26 was not added
-INFO         | queryConfigs: Host EGL config 0x27 was not added
-INFO         | queryConfigs: Host EGL config 0x28 was not added
-INFO         | queryConfigs: Host EGL config 0x29 was not added
-INFO         | queryConfigs: Host EGL config 0x2a was not added
-INFO         | queryConfigs: Host EGL config 0x2b was not added
-INFO         | queryConfigs: Host EGL config 0x2c was not added
-INFO         | queryConfigs: Host EGL config 0x2d was not added
-INFO         | queryConfigs: Host EGL config 0x2e was not added
-INFO         | queryConfigs: Host EGL config 0x2f was not added
-INFO         | queryConfigs: Host EGL config 0x30 was not added
-INFO         | queryConfigs: Host EGL config 0x31 was not added
-INFO         | queryConfigs: Host EGL config 0x32 was not added
-INFO         | queryConfigs: Host EGL config 0x33 was not added
-INFO         | queryConfigs: Host EGL config 0x35 was not added
-INFO         | queryConfigs: Host EGL config 0x36 was not added
-INFO         | queryConfigs: Host EGL config 0x37 was not added
-INFO         | queryConfigs: Host EGL config 0x38 was not added
-INFO         | queryConfigs: Host EGL config 0x39 was not added
-INFO         | queryConfigs: Host EGL config 0x3a was not added
-INFO         | queryConfigs: Host EGL config 0x3b was not added
-INFO         | queryConfigs: Host EGL config 0x3c was not added
-INFO         | queryConfigs: Host EGL config 0x3d was not added
-INFO         | queryConfigs: Host EGL config 0x3f was not added
-INFO         | queryConfigs: Host EGL config 0x40 was not added
-INFO         | queryConfigs: Host EGL config 0x41 was not added
-INFO         | queryConfigs: Host EGL config 0x42 was not added
-INFO         | queryConfigs: Host EGL config 0x43 was not added
-INFO         | queryConfigs: Host EGL config 0x44 was not added
-INFO         | queryConfigs: Host EGL config 0x45 was not added
-INFO         | queryConfigs: Host EGL config 0x46 was not added
-INFO         | queryConfigs: Host EGL config 0x47 was not added
-INFO         | queryConfigs: Host EGL config 0x48 was not added
-INFO         | queryConfigs: Host EGL config 0x49 was not added
-INFO         | queryConfigs: Host EGL config 0x4a was not added
-INFO         | queryConfigs: Host EGL config 0x4b was not added
-INFO         | queryConfigs: Host EGL config 0x1 was not added
-INFO         | queryConfigs: Host EGL config 0x2 was not added
-INFO         | queryConfigs: Host EGL config 0x3 was not added
-INFO         | queryConfigs: Host EGL config 0x5 was not added
-INFO         | queryConfigs: Host EGL config 0x6 was not added
-INFO         | queryConfigs: Host EGL config 0x7 was not added
-INFO         | queryConfigs: Host EGL config 0x8 was not added
-INFO         | queryConfigs: Host EGL config 0xa was not added
-INFO         | queryConfigs: Host EGL config 0xb was not added
-INFO         | queryConfigs: Host EGL config 0xc was not added
-INFO         | queryConfigs: Host EGL config 0xd was not added
-INFO         | queryConfigs: Host EGL config 0xe was not added
-INFO         | queryConfigs: Host EGL config 0xf was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e8290 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e9130 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e8f90 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e8df0 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e81c0 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e9200 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e9060 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e8ec0 was not added
+INFO         | queryConfigs: Host EGL config 0x55f7b94e8d20 was not added
 INFO         | Initializing VkEmulation features:
 INFO         |     glInteropSupported: false
 INFO         |     useDeferredCommands: true
@@ -127,13 +66,15 @@ INFO         |     useDedicatedAllocations: false
 INFO         |     guestVulkanMaxApiVersion: 1.3.0
 INFO         |     enableProtectedMemoryEmulation: false
 INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
-INFO         | Graphics Adapter Vendor Google (Google Inc.)
-INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
-INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
-INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Adapter Vendor Google (Google Inc. (Google))
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAABEHR6kPNsm92kgarKzIERc5eIZt9jF/4PvyuBiivzK9MRJ9jKpxfBYMg5tskputUsVsD10Eh9k+oe14e8b2cd87Nv8uYfnf1PzJDrp8y163+cBETxVhd8NOD8WHs+qvG/VDp/UE+ohnuF16yP5GxmPZn2pBSl5vtI06G9DXvq/ASZqhOfrmiRNn4q6JGJDHnXUwzJtC1r4Jjn3Y3y5cGtXT1BZFs5/op9p4UbIy1J1pC5mcpLTCQ4FJ3vFuJo8jBXvZ54mhMxdicRALDcu7nzrgNi013+aGQMHhFOM8t5PQjqEN8yKFyFmDc3KUsQ9ojX5+2vtOl3p6MqIG1v67h+oGD5nRXvf2LwphCTKAUMRS4gec1IbzWWaalrZNwmQ9ANBrBpC9EWPiDQeqCUt7wU+Srud9UgzS8eKkjbtuNJdDA/qwDPcu3aTG6Crs+bcwtscQhd0K3EU/e2TZIe0YHuMjG7RDQ8qoFsHWev1Wul2csX+e6g5uJFNlaA0RhefaXljDiW3Dcgdi1n63GN6CwNEp++0WHfRCiDSrcR53QvYuxYq0a5G71uBQven/9onIwP5QjdMFNYHWvrStgVhatfMdrX7Fcn42kEDmOiyp1rps3sdqNmIBiG8BPcObitcUBe6EcFKj+IYOdFiMx5D2q/kKwFcKgs2TJgspPlmj65YL94y7IAEAAQA= runner@unknown]
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAAFPEC3Ul4Oxf/9cMbP3ehPHLP7nVWtctwLH1uw7AjXtYhDujHt9BbwjsBYIY4rq/Wy1F0yVvRgrZw12Bro1v20v27Hj6S0qa7ByaroY7jcg/NuRyXIShTdvo4FW5skPnApgNs1F/rIqpJUIFfywEbeNs+G/ZT5UU/laaPi3VT4j/cZeBtq9HkMl2sZpDU54geSWyryhPLv5QTQWIT3E2ujwUURRyhkr45a9RsFhZTciGKvIlEEtdDvFgb7WxX45EfbEgGkmygyHDjcfaeOi4zGg/dKG3KN5t7KNEUwSCxEf2mfHMOGfGdHRAontYJwVXGt1YG2FbcVdvXQmIJJg83z9y1e7wVSffVABWmbpapaC4v9WdTNvRgHritdAN5Po0R12AKaTYAt8qcpu5wIsafqnf1pAWjwG9WI7zkLJDHz1UrlE7JoXS976hbZlm/kGTSKnCgKYTImgtoRqcNTyYq5c2WYCKYf9Fx2/RLDzdT82zcdwBwB+ZVyAlkI7y94+RIJMPrfdDscCcxtfdZao+1fERurLV/FUW84fbjcL4tiSXEMQX5hf4wMPetf1aRVL8rnyQr21ULo8Mo37cKTMCrjYOX2fccMGAZjXA5dkPUYGXxq7Tp700ZuYVjeF+CmKWBW9gwbdg36CbCGUDLSRx6xkzvETV4MACWtI306hV9rFMzIdhUwEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -143,9 +84,9 @@ INFO         |   androidboot.hardware=ranchu
 INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
-INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAABEHR6kPNsm92kgarKzIERc5eIZt9jF/4PvyuBiivzK9MRJ9jKpxfBYMg5tskputUsVsD10Eh9k+oe14e8b2cd87Nv8uYfnf1PzJDrp8y163+cBETxVhd8NOD8WHs+qvG/VDp/UE+ohnuF16yP5GxmPZn2pBSl5vtI06G9DXvq/ASZqhOfrmiRNn4q6JGJDHnXUwzJtC1r4Jjn3Y3y5cGtXT1BZFs5/op9p4UbIy1J1pC5mcpLTCQ4FJ3vFuJo8jBXvZ54mhMxdicRALDcu7nzrgNi013+aGQMHhFOM8t5PQjqEN8yKFyFmDc3KUsQ9ojX5+2vtOl3p6MqIG1v67h+oGD5nRXvf2LwphCTKAUMRS4gec1IbzWWaalrZNwmQ9ANBrBpC9EWPiDQeqCUt7wU+Srud9UgzS8eKkjbtuNJdDA/qwDPcu3aTG6Crs+bcwtscQhd0K3EU/e2TZIe0YHuMjG7RDQ8qoFsHWev1Wul2csX+e6g5uJFNlaA0RhefaXljDiW3Dcgdi1n63GN6CwNEp++0WHfRCiDSrcR53QvYuxYq0a5G71uBQven/9onIwP5QjdMFNYHWvrStgVhatfMdrX7Fcn42kEDmOiyp1rps3sdqNmIBiG8BPcObitcUBe6EcFKj+IYOdFiMx5D2q/kKwFcKgs2TJgspPlmj65YL94y7IAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAFPEC3Ul4Oxf/9cMbP3ehPHLP7nVWtctwLH1uw7AjXtYhDujHt9BbwjsBYIY4rq/Wy1F0yVvRgrZw12Bro1v20v27Hj6S0qa7ByaroY7jcg/NuRyXIShTdvo4FW5skPnApgNs1F/rIqpJUIFfywEbeNs+G/ZT5UU/laaPi3VT4j/cZeBtq9HkMl2sZpDU54geSWyryhPLv5QTQWIT3E2ujwUURRyhkr45a9RsFhZTciGKvIlEEtdDvFgb7WxX45EfbEgGkmygyHDjcfaeOi4zGg/dKG3KN5t7KNEUwSCxEf2mfHMOGfGdHRAontYJwVXGt1YG2FbcVdvXQmIJJg83z9y1e7wVSffVABWmbpapaC4v9WdTNvRgHritdAN5Po0R12AKaTYAt8qcpu5wIsafqnf1pAWjwG9WI7zkLJDHz1UrlE7JoXS976hbZlm/kGTSKnCgKYTImgtoRqcNTyYq5c2WYCKYf9Fx2/RLDzdT82zcdwBwB+ZVyAlkI7y94+RIJMPrfdDscCcxtfdZao+1fERurLV/FUW84fbjcL4tiSXEMQX5hf4wMPetf1aRVL8rnyQr21ULo8Mo37cKTMCrjYOX2fccMGAZjXA5dkPUYGXxq7Tp700ZuYVjeF+CmKWBW9gwbdg36CbCGUDLSRx6xkzvETV4MACWtI306hV9rFMzIdhUwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -164,25 +105,34 @@ INFO         |   androidboot.vbmeta.digest=bfe3f95f17d2d67ea81b07d4846e4fe2c540e
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fafc3e01000 as it is in the protected range from 0x7faec3e00000 to 0x7fafc4000000
+WARNING: cannnot unmap ptr 0x7f3854601000 as it is in the protected range from 0x7f3754600000 to 0x7f3854800000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3180/jwks/5843eafb-0906-425f-8c89-b5c1f279e606/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3180/jwks/5843eafb-0906-425f-8c89-b5c1f279e606 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2443/jwks/47f44af7-159f-42b3-9294-1b98b816639f/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2443/jwks/47f44af7-159f-42b3-9294-1b98b816639f for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3180.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2443.ini
 INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Activated packet streamer for uwb emulation
 INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
 INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2340
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 49016 ms
+INFO         | Boot completed in 37715 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Created VkInstance:0x55be6f23a800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55be6f23a800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55f7cc79a000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55f7cc79a000 for application:'' engine:''.
+ERROR        | Failed to find ColorBuffer: 187
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | bad color buffer handle 518
+ERROR        | bad color buffer handle 538
+ERROR        | bad color buffer handle 566
+INFO         | Created VkInstance:0x55f7d493b800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55f7d493b800 for application:'' engine:''.
+ERROR        | Failed to find ColorBuffer: 614
+ERROR        | Failed to bind to texture: invalid color buffer.
