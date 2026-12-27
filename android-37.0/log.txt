@@ -4,46 +4,35 @@ Performing Streamed Install
 Success
 PASS  asks for the camera and nothing else  [android.permission.CAMERA]
 PASS  the camera is not allowed until asked for
-PASS  opens  [4565 ms]
+PASS  opens  [5974 ms]
 PASS  can't reach the internet  [Failed to fetch]
 
 == the wall
 PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
-PASS  the wall fills with creatures  [26 bubbles, 26 shapes, 2 workers, 411x891]
-FAIL  a swipe spins it  [0 to 0]
+PASS  the wall fills with creatures  [25 bubbles, 26 shapes, 2 workers, 411x891]
+PASS  a swipe spins it  [0 to 2685]
 FAIL  sorts by colour
 
 == meeting one
-PASS  a tap pops its bubble  [Round-eared Quaverly]
-PASS  keeping one is saved in the app  [{"kept":[1021],"met":[1021],"sort":"number","down":false,"quiet":false}]
+PASS  a tap pops its bubble  [Roadside Morrow]
+PASS  keeping one is saved in the app  [{"kept":[4],"met":[4],"sort":"number","down":true,"quiet":false}]
 PASS  the next one comes along
 PASS  back goes to the wall
 
 == filter and find
-FAIL  filter and find: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('[data-air="6"]') to be visible
-    9 × locator resolved to hidden <button data-air="6" aria-pressed="false">…</button>
-
-    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:65
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
+PASS  the filter works
+PASS  back closes the sheet
+PASS  typing finds them  [1]
+PASS  everyone comes back
 
 == the room view
 PASS  the phone asks first
 PASS  saying no is fine
-ERROR: null root node returned by UiTestAutomationBridge.
-cat: /sdcard/d.xml: No such file or directory
-ERROR: null root node returned by UiTestAutomationBridge.
-cat: /sdcard/d.xml: No such file or directory
-ERROR: null root node returned by UiTestAutomationBridge.
-cat: /sdcard/d.xml: No such file or directory
-FAIL  it asks again
-FAIL  the room appears behind the wall  [0x0]
+PASS  it asks again
+PASS  the room appears behind the wall  [720x1280]
 PASS  the camera stops when you leave
 Warning: Activity not started, its current task has been brought to the front
-FAIL  and comes back with you
+PASS  and comes back with you
 PASS  it turns off
 
 == sideways, big text, closed and reopened
@@ -52,7 +41,7 @@ PASS  what was kept is still there
 PASS  big text still fits the screen
 
 == a thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=105066ms (0ms mobile, 0ms wifi, 105066ms not connected) // Monkey finished ]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=75491ms (0ms mobile, 0ms wifi, 75491ms not connected) // Monkey finished ]
 PASS  no page errors
 
-19 of 25 checks passed
+27 of 28 checks passed
