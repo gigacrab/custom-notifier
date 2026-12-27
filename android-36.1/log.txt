@@ -4,59 +4,15 @@ Performing Streamed Install
 Success
 PASS  asks for the camera and nothing else  [android.permission.CAMERA]
 PASS  the camera is not allowed until asked for
-PASS  opens  [5149 ms]
-PASS  can't reach the internet  [Failed to fetch]
-
-== the wall
-PASS  3D drawing works  [Android Emulator OpenGL ES Translator (Google SwiftShader)]
-PASS  the wall fills with creatures  [26 bubbles, 26 shapes, 2 workers, 411x891]
-FAIL  a swipe spins it  [0 to 0]
-PASS  sorts by colour
-
-== meeting one
-PASS  a tap pops its bubble  [Lanky Brimble]
-PASS  keeping one is saved in the app  [{"kept":[49],"met":[49],"sort":"colour","down":false,"quiet":false}]
-PASS  the next one comes along
-PASS  back goes to the wall
-
-== filter and find
-FAIL  filter and find: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('[data-air="6"]') to be visible
-    6 × locator resolved to hidden <button data-air="6" aria-pressed="false">…</button>
-
-    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:65
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
-
-== the room view
-ERROR: null root node returned by UiTestAutomationBridge.
-cat: /sdcard/d.xml: No such file or directory
-FAIL  the room view: ran to the end  [Error: Command failed: adb shell cat /sdcard/d.xml
-cat: /sdcard/d.xml: No such file or directory
-
-    at genericNodeError (node:internal/errors:983:15)
-    at wrappedFn (node:internal/errors:537:14)
-    at checkExecSyncError (node:child_process:916:11)
-    at execFileSync (node:child_process:952:15)
-    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
-    at sh (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:100)
-    at press (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:40:110)
-    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:59:117
-    at async step (file:///home/runner/work/cus]
-
-== sideways, big text, closed and reopened
-PASS  turning the phone keeps everything
-error: device offline
+error: closed
 no screenshot Command failed: adb exec-out screencap -p
-error: device offline
+error: closed
 
-FAIL  sideways, big text, closed and reopened: ran to the end  [page.evaluate: Target page, context or browser has been closed
-    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:148)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:66:123
+FAIL  install and open: ran to the end  [page.waitForFunction: Timeout 20000ms exceeded.
+    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:14)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:34:13
     at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:63:1]
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:31:1]
 - waiting for device -
 node:internal/child_process:1120
     result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
@@ -68,7 +24,7 @@ node:internal/child_process:1120
     at execFileSync (node:child_process:945:15)
     at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
     at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:13)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:63:1 {
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:31:1 {
   errno: -110,
   code: 'ETIMEDOUT',
   syscall: 'spawnSync adb',
@@ -87,7 +43,7 @@ node:internal/child_process:1120
        99, 101,  32,  45,  10
     ]
   ],
-  pid: 2971,
+  pid: 3513,
   stdout: Buffer(0) [Uint8Array] [],
   stderr: Buffer(23) [Uint8Array] [
      45,  32, 119,  97, 105, 116,
