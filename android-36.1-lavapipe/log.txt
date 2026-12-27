@@ -1,0 +1,54 @@
+
+== install and open
+Performing Streamed Install
+Success
+PASS  asks for the camera and nothing else  [android.permission.CAMERA]
+PASS  the camera is not allowed until asked for
+PASS  opens  [3820 ms]
+PASS  can't reach the internet  [Failed to fetch]
+
+== the wall
+PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
+PASS  the wall fills with creatures  [25 bubbles, 25 shapes, 2 workers, 411x891]
+PASS  a swipe spins it  [0 to 172]
+FAIL  sorts by colour
+
+== meeting one
+PASS  a tap pops its bubble  [Common Nodkin]
+PASS  keeping one is saved in the app  [{"kept":[6],"met":[6],"sort":"number","down":false,"quiet":false}]
+PASS  the next one comes along
+PASS  back goes to the wall
+
+== filter and find
+PASS  the filter works
+PASS  back closes the sheet
+FAIL  typing finds them  [0]
+PASS  everyone comes back
+
+== the room view
+PASS  the phone asks first
+PASS  saying no is fine
+PASS  it asks again
+PASS  the room appears behind the wall  [720x1280]
+FAIL  the camera stops when you leave
+Warning: Activity not started, its current task has been brought to the front
+PASS  and comes back with you
+PASS  it turns off
+
+== sideways, big text, closed and reopened
+PASS  turning the phone keeps everything
+PASS  what was kept is still there
+PASS  big text still fits the screen
+
+== three thousand random touches
+FAIL  three thousand random touches: ran to the end  [Error: spawnSync adb ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at sh (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:100)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:13
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:15)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:7]
+
+23 of 27 checks passed
