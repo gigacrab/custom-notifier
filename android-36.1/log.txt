@@ -4,46 +4,40 @@ Performing Streamed Install
 Success
 PASS  asks for the camera and nothing else  [android.permission.CAMERA]
 PASS  the camera is not allowed until asked for
-PASS  opens  [5868 ms]
+PASS  opens  [5752 ms]
 PASS  can't reach the internet  [Failed to fetch]
 
 == the wall
 PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
 PASS  the wall fills with creatures  [25 bubbles, 25 shapes, 2 workers, 411x891]
-FAIL  a swipe spins it  [0 to 0]
-FAIL  sorts by colour
+PASS  a swipe spins it  [0 to 227]
+PASS  sorts by colour
 
 == meeting one
-FAIL  a tap pops its bubble
-FAIL  meeting one: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator('.keep') to be visible
-    10 × locator resolved to hidden <button class="btn keep" aria-pressed="false"></button>
-
-    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:9
-    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
-    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1]
+PASS  a tap pops its bubble  [Round-eared Quaverly]
+FAIL  keeping one is saved in the app  [{"kept":[],"met":[1021],"sort":"number","down":false,"quiet":false}]
+PASS  the next one comes along
+PASS  back goes to the wall
 
 == filter and find
 FAIL  filter and find: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
 Call log:
   - waiting for locator('[data-air="6"]') to be visible
-    9 × locator resolved to hidden <button data-air="6" aria-pressed="false">…</button>
+    14 × locator resolved to hidden <button data-air="6" aria-pressed="false">…</button>
 
     at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
-    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:65
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:119
     at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
     at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
 
 == the room view
-FAIL  the phone asks first
-FAIL  saying no is fine
-FAIL  it asks again
-FAIL  the room appears behind the wall  [0x0]
+PASS  the phone asks first
+PASS  saying no is fine
+PASS  it asks again
+PASS  the room appears behind the wall  [720x1280]
 PASS  the camera stops when you leave
 Warning: Activity not started, its current task has been brought to the front
-FAIL  and comes back with you
+PASS  and comes back with you
 PASS  it turns off
 
 == sideways, big text, closed and reopened
@@ -52,7 +46,7 @@ FAIL  what was kept is still there
 PASS  big text still fits the screen
 
 == a thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=107615ms (0ms mobile, 0ms wifi, 107615ms not connected) // Monkey finished ]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=75163ms (0ms mobile, 0ms wifi, 75163ms not connected) // Monkey finished ]
 PASS  no page errors
 
-12 of 23 checks passed
+22 of 25 checks passed
