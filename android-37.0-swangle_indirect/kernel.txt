@@ -1,0 +1,4 @@
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6045         347          47        9980        9936
+Swap:           3071           0        3071
+2527 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd phone -no-window -gpu swangl
