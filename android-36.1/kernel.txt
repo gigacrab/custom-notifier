@@ -1,4 +1,4 @@
                total        used        free      shared  buff/cache   available
-Mem:           15983        5945        1459          54        8978       10037
+Mem:           15983        6046        1405          56        8931        9936
 Swap:           3071           0        3071
-2728 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd phone -no-window -gpu lavapi
+2428 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd phone -no-window -gpu lavapi
