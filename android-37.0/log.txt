@@ -4,18 +4,18 @@ Performing Streamed Install
 Success
 PASS  asks for the camera and nothing else  [android.permission.CAMERA]
 PASS  the camera is not allowed until asked for
-PASS  opens  [5974 ms]
+PASS  opens  [5884 ms]
 PASS  can't reach the internet  [Failed to fetch]
 
 == the wall
 PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
 PASS  the wall fills with creatures  [25 bubbles, 26 shapes, 2 workers, 411x891]
-PASS  a swipe spins it  [0 to 2685]
-FAIL  sorts by colour
+FAIL  a swipe spins it  [0 to 0]
+PASS  sorts by colour
 
 == meeting one
-PASS  a tap pops its bubble  [Roadside Morrow]
-PASS  keeping one is saved in the app  [{"kept":[4],"met":[4],"sort":"number","down":true,"quiet":false}]
+PASS  a tap pops its bubble  [Cloaked Cordle]
+PASS  keeping one is saved in the app  [{"kept":[7],"met":[7],"sort":"number","down":false,"quiet":false}]
 PASS  the next one comes along
 PASS  back goes to the wall
 
@@ -41,7 +41,7 @@ PASS  what was kept is still there
 PASS  big text still fits the screen
 
 == a thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=75491ms (0ms mobile, 0ms wifi, 75491ms not connected) // Monkey finished ]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=75330ms (0ms mobile, 0ms wifi, 75330ms not connected) // Monkey finished ]
 PASS  no page errors
 
 27 of 28 checks passed
