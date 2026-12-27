@@ -4,13 +4,13 @@ Performing Streamed Install
 Success
 PASS  asks for the camera and nothing else  [android.permission.CAMERA]
 PASS  the camera is not allowed until asked for
-PASS  opens  [6874 ms]
+PASS  opens  [3474 ms]
 PASS  can't reach the internet  [Failed to fetch]
 
 == the wall
 PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
-PASS  the wall fills with creatures  [25 bubbles, 19 shapes, 2 workers, 411x891]
-PASS  a swipe spins it  [try 1, 0 to 153, saw down@342 move@300 up@95]
+PASS  the wall fills with creatures  [25 bubbles, 25 shapes, 2 workers, 411x891]
+PASS  a swipe spins it  [try 1, 0 to 247, saw down@342 up@95]
 PASS  sorts by colour
 
 == meeting one
@@ -41,7 +41,7 @@ PASS  what was kept is still there
 PASS  big text still fits the screen
 
 == a thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=68061ms (0ms mobile, 0ms wifi, 68061ms not connected) // Monkey finished ]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0 ## Network stats: elapsed time=52250ms (0ms mobile, 0ms wifi, 52250ms not connected) // Monkey finished ]
 PASS  no page errors
 
 28 of 28 checks passed
