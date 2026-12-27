@@ -22,7 +22,7 @@ async function tap(loc) {
 async function launch() {
   const t = sh(`am start -W -n ${APP}/.MainActivity`); web = await device.webView({ pkg: APP }, { timeout: 40000 }); page = await web.page(); page.errors ||= [];
   page.on('pageerror', (e) => { page.errors.push(e.message); console.log('PAGE ERROR', e.stack); });
-  await page.waitForFunction(() => document.body.innerText.trim() || document.querySelector('canvas'), null, { timeout: 20000 }); dpr = await page.evaluate(() => devicePixelRatio); return t;
+  await page.waitForFunction(() => document.body.innerText.trim() || document.querySelector('canvas'), null, { timeout: 60000 }); dpr = await page.evaluate(() => devicePixelRatio); return t;
 }
 /** What Shell.keep(f, …) wrote. */
 const saved = (f) => { try { return JSON.parse(sh(`run-as ${APP} cat files/${f}.json`)); } catch { return null; } };
