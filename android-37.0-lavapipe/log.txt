@@ -1,0 +1,41 @@
+
+== install and open
+Performing Streamed Install
+Success
+PASS  asks for the camera and nothing else  [android.permission.CAMERA]
+PASS  the camera is not allowed until asked for
+PASS  opens  [3101 ms]
+PASS  can't reach the internet  [Failed to fetch]
+
+== the wall
+PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
+PASS  the wall fills with creatures  [26 bubbles, 26 shapes, 2 workers, 411x891]
+FAIL  a swipe spins it  [0 to 0]
+PASS  sorts by colour
+
+== meeting one
+FAIL  a tap pops its bubble
+FAIL  meeting one: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('.keep') to be visible
+    7 × locator resolved to hidden <button class="btn keep" aria-pressed="false"></button>
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:50:9
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:48:1]
+
+== filter and find
+PASS  the filter works
+PASS  back closes the sheet
+FAIL  typing finds them  [85]
+FAIL  filter and find: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('.view.on .clear') to be visible
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:55:446
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
+
+== the room view
