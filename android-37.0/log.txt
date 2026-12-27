@@ -1,0 +1,56 @@
+
+== install and open
+Performing Streamed Install
+Success
+PASS  asks for the camera and nothing else  [android.permission.CAMERA]
+PASS  the camera is not allowed until asked for
+error: device offline
+no screenshot Command failed: adb exec-out screencap -p
+error: device offline
+
+FAIL  install and open: ran to the end  [page.waitForFunction: Timeout 20000ms exceeded.
+    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:25:14)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:34:13
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:31:1]
+- waiting for device -
+node:internal/child_process:1120
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync adb ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:13)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:31:1 {
+  errno: -110,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync adb',
+  path: 'adb',
+  spawnargs: [ 'logcat', '-d', '-b', 'crash' ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(23) [Uint8Array] [
+       45,  32, 119,  97, 105, 116,
+      105, 110, 103,  32, 102, 111,
+      114,  32, 100, 101, 118, 105,
+       99, 101,  32,  45,  10
+    ]
+  ],
+  pid: 3320,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(23) [Uint8Array] [
+     45,  32, 119,  97, 105, 116,
+    105, 110, 103,  32, 102, 111,
+    114,  32, 100, 101, 118, 105,
+     99, 101,  32,  45,  10
+  ]
+}
+
+Node.js v22.24.0
