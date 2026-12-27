@@ -1,0 +1,73 @@
+
+== install and open
+Performing Streamed Install
+Success
+PASS  asks for the camera and nothing else  [android.permission.CAMERA]
+PASS  the camera is not allowed until asked for
+PASS  opens  [5988 ms]
+PASS  can't reach the internet  [Failed to fetch]
+
+== the wall
+PASS  3D drawing works  [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))]
+PASS  the wall fills with creatures  [25 bubbles, 25 shapes, 2 workers, 411x891]
+FAIL  a swipe spins it  [0 to 0]
+FAIL  sorts by colour
+
+== meeting one
+PASS  a tap pops its bubble  [Round-eared Quaverly]
+FAIL  keeping one is saved in the app  [{"kept":[],"met":[1021],"sort":"number","down":false,"quiet":false}]
+PASS  the next one comes along
+PASS  back goes to the wall
+
+== filter and find
+FAIL  filter and find: ran to the end  [locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('[data-air="6"]') to be visible
+    5 × locator resolved to hidden <button data-air="6" aria-pressed="false">…</button>
+
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:19:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:54:65
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:53:1]
+
+== the room view
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+FAIL  the phone asks first
+FAIL  saying no is fine
+ERROR: null root node returned by UiTestAutomationBridge.
+cat: /sdcard/d.xml: No such file or directory
+PASS  it asks again
+PASS  the room appears behind the wall  [720x1280]
+FAIL  the camera stops when you leave
+Warning: Activity not started, its current task has been brought to the front
+PASS  and comes back with you
+FAIL  it turns off
+
+== sideways, big text, closed and reopened
+PASS  turning the phone keeps everything
+FAIL  what was kept is still there
+PASS  big text still fits the screen
+
+== three thousand random touches
+FAIL  three thousand random touches: ran to the end  [Error: spawnSync adb ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at adb (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:23)
+    at sh (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:6:100)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:70:13
+    at step (file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:11:15)
+    at file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:69:7]
+
+14 of 24 checks passed
