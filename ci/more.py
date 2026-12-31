@@ -671,9 +671,9 @@ def photo():
 
 def clear():
     """Deletes everything in the app's list."""
-    front(); n = find(text="Send", cls="Button", wait=3) or find(text="Done", cls="Button", wait=1)
-    if n is None: return
-    y = middle(n)[1]; sh(f"input swipe 400 {y} 400 {y} 900"); time.sleep(.8)
+    front(); time.sleep(1); rows = [middle(n)[1] for n in nodes() if n.get("text") in ("Send", "Done") and n.get("class", "").endswith("Button")]
+    if not rows: return
+    y = min(rows); sh(f"input swipe 400 {y} 400 {y} 900"); time.sleep(.8)
     tap(desc="Select all"); time.sleep(.6); tap(desc="Delete"); time.sleep(.8); tap(text="Delete", cls="Button"); time.sleep(1.5)
 
 
@@ -735,7 +735,7 @@ def bulk():
     note("holding one starts selecting", find(text="1 selected", wait=3) is not None)
     tap(text="Bulk two"); time.sleep(.5); shot("bulk-two"); note("a tap adds another", find(text="2 selected", wait=3) is not None)
     tap(desc="Send"); time.sleep(2.5); note("both are sent", titled("Bulk one") is not None and titled("Bulk two") is not None and titled("Bulk three") is None)
-    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
+    time.sleep(12); front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
     note("both are taken down", titled("Bulk one") is None and titled("Bulk two") is None)
     front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); sh("input keyevent 4"); time.sleep(1)
     note("Back only stops selecting", find(text="Notifications", wait=3) is not None and find(text="1 selected", wait=1) is None)

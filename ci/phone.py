@@ -33,7 +33,12 @@ def shot(name):
         f.write(adb("exec-out", "screencap", "-p", binary=True))
 
 
+LAST = []   # what nodes() found last
+
+
 def nodes():
+    """Everything on the screen, as a screen reader sees it."""
+    global LAST
     for _ in range(4):
         out = sh("uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml")
         at = out.find("<?xml")
@@ -47,6 +52,7 @@ def nodes():
                 print("   the phone says that something isn't responding, waiting", flush=True)
                 x, y = middle(hold); sh(f"input tap {x} {y}"); time.sleep(8); continue
             if found is not None:
+                LAST = found
                 return found
         time.sleep(1)
     return []
@@ -98,13 +104,13 @@ def seek(tries=14, **kw):
     """Scrolls down until something is on screen."""
     last = None
     for _ in range(tries):
-        n = find(wait=1, **kw)
+        n = find(wait=0, **kw)
         if n and middle(n)[1] < 2000:
             return n
-        drag()
-        here = [(m.get("text"), m.get("bounds")) for m in nodes()]
+        here = [(m.get("text"), m.get("bounds")) for m in LAST]
         if here == last: break   # the end of the page
         last = here
+        drag()
     return find(wait=2, **kw)
 
 
