@@ -88,12 +88,12 @@ def recent():
             note(f"the note is in the list {place}", False, "not listed, so it can't be picked there"); sh("input keyevent 4; input keyevent 4"); time.sleep(1); continue
         tap(text=file); time.sleep(2.5); look(f"picked-from-{place}")
         uri = re.findall(r'"uri":"([^"]*)"', sh(f"cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"').replace("\\/", "/"))
-        note(f"a note from {place} shows its folder", any("Documents/Vault" in w for w in words()), uri[-1:])
+        note(f"a note from {place} shows its folder", any("Documents/Vault" in w for w in words()), sorted(set(u.split("/")[2] + " " + u.split("/")[-1] for u in uri if u)))
         tap(text="Open in Obsidian"); time.sleep(1.5)
         if find(has="Which folder", wait=2): shot(f"vault-for-{place}"); tap(text="Vault")
         time.sleep(12); look(f"opened-from-{place}")
         note(f"and opens in Obsidian", any(inside in w for w in words()), place)
 
 
-for f in (setup, begin, add_widget, button, without_vault, recent, typing):
+for f in (setup, begin, add_widget, button, typing, without_vault, recent):
     phone.step(f)

@@ -39,7 +39,7 @@ jobs:
           case "$MESSAGE" in *'[steps:'*' update'*) go=yes;; *'[steps:'*) go=;; *) go=yes;; esac
           if [ -n "$go" ]; then
             git fetch -q --depth 1 origin e4072f2e529dc9f9709400b5dd2f51251cb78a7e && git worktree add -q ../old FETCH_HEAD
-            (cd ../old && ./gradlew --console=plain -q :app:assembleRelease) && $BT/apksigner sign --ks test.jks --ks-pass pass:testing --out apks/old.apk ../old/app/build/outputs/apk/release/app-release-unsigned.apk
+            (cd ../old && chmod +x gradlew && ./gradlew --console=plain -q :app:assembleRelease) && $BT/apksigner sign --ks test.jks --ks-pass pass:testing --out apks/old.apk ../old/app/build/outputs/apk/release/app-release-unsigned.apk
           fi
           ls -la apks; $BT/aapt2 dump permissions apks/unsigned.apk
           grep -E "(error|warning):" apks/lint-results-release.txt | head -40 || true

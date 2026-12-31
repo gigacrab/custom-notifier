@@ -1,5 +1,5 @@
 """Second half of the phone tests: notifications, schedules, the editor, themes and restarts."""
-import json, os, re, time
+import json, os, re, struct, time, zlib
 from __main__ import APP, OUT, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
 
 
@@ -312,7 +312,7 @@ def looks():
     make("Own colours", "Mint background and dark text")
     seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); shot("editor-colours")
     seek(text="Comes back if swiped away"); tap(text="Comes back if swiped away"); time.sleep(.5)
-    tap(text="Send now"); time.sleep(1); shot("popup-colours"); time.sleep(.5); shade(); shot("bar-colours")
+    tap(text="Send now"); time.sleep(1); shot("popup-colours"); time.sleep(.6); shot("popup-colours-later"); shade(); shot("bar-colours")
     n = find(text="Own colours", wait=4)
     card = next((m for m in nodes() if m.get("resource-id", "").endswith("notifier:id/card") and box(m)[1] <= middle(n)[1] <= box(m)[3]), None) if n else None
     if card:
@@ -606,6 +606,7 @@ def menu():
         if find(text="Widgets", wait=1): break
         sh("input keyevent 4"); time.sleep(1); sh("input swipe 900 1000 150 1000 250"); time.sleep(1.5)
     shot("home-menu"); tap(text="Widgets"); time.sleep(2.5)
+    if find(text="Browse", wait=2): tap(text="Browse"); time.sleep(1.5)
     n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
     n = find(has="Note", wait=3, last=True); n = next((m for m in nodes() if "4 " in m.get("content-desc", "") + m.get("text", "") and ("×" in m.get("content-desc", "") + m.get("text", "") or "by" in m.get("content-desc", ""))), n)
     x, y = middle(n); sh(f"input tap {x} {y - 120}"); time.sleep(1.5); shot("widgets-list-add")
@@ -619,6 +620,46 @@ def menu():
     tap(text="Tap to choose a note"); time.sleep(2.5); pick("Shopping.md"); time.sleep(1); shot("home-settings-done"); tap(text="Done", cls="Button"); time.sleep(2)
     if not find(text="Rice", wait=2): sh("input keyevent 3"); time.sleep(2)
     shot("home-from-menu"); note("and shows the chosen note", find(text="Rice", wait=4) is not None)
+    me = next(k for k, f in sorted(faces().items(), reverse=True) if f["name"] == "Shopping.md")
+    for value in ("0", "30"):
+        sh(f"am start -W -n {APP}/.WidgetPage --ei appWidgetId {me}"); time.sleep(1.5)
+        if value == "0": seek(desc="Background colour: Orange"); tap(desc="Background colour: Orange"); number("Transparency", "0")
+        number("Corner roundness", value); sh("input keyevent 3"); time.sleep(3); shot("home-corners-" + value)
+        rice = middle(find(text="Rice", wait=4)); card = next((box(n) for n in nodes() if n.get("resource-id") == "android:id/background" and box(n)[0] < rice[0] < box(n)[2] and box(n)[1] < rice[1] < box(n)[3]), None)
+        where, hits = block(ORANGE, card)
+        note(f"corner roundness {value} works on the real home screen", hits == (4 if value == "0" else 0), f"{hits} filled corners, card {where}, widget {card}")
+
+
+def photo():
+    """A picture of a sky, made on the spot."""
+    w, h = 800, 500
+    rows = b"".join(b"\0" + bytes(v for x in range(w) for v in (60 + x * 150 // w, 120 + y * 100 // h, 200 - x * 90 // w)) for y in range(h))
+    part = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d))
+    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b"")
+
+
+def cards():
+    """Looks at every kind of card that the app draws itself"""
+    with open("photo.png", "wb") as f: f.write(photo())
+    adb("push", "photo.png", "/sdcard/Pictures/photo.png"); sh("content call --method scan_file --uri content://media --arg /storage/emulated/0/Pictures/photo.png"); time.sleep(2)
+    def pick_photo():
+        seek(text="Picture on the right"); tap(text="Picture on the right"); time.sleep(3)
+        n = find(has="Photo taken", wait=5) or find(has="photo.png", wait=1)
+        if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2)
+        if not find(text="Send now", wait=1): tap(text="Done", last=True); time.sleep(2)
+    def colour(what, name): seek(desc=f"{what} colour: {name}"); tap(desc=f"{what} colour: {name}")
+    def go(name):
+        shot(f"card-{name}-editor-end"); tap(text="Send now", cls="Button"); time.sleep(4); shade(); shot(f"card-{name}"); shade(False)
+    long = "First line of a longer text that does not fit on one line of the screen\\nSecond line\\nThird line"
+    make("Only a text colour", "Orange words on the phone's own card".replace("'", "")); colour("Text", "Orange"); go("text-colour")
+    make("With a picture", "And nothing else"); pick_photo(); go("picture")
+    make("Large picture", "Sand on navy"); pick_photo(); seek(text="Show it large when opened"); tap(text="Show it large when opened"); colour("Text", "Sand") if find(desc="Text colour: Sand", wait=1) else None; colour("Background", "Navy"); sh("input swipe 540 700 540 1900 200"); time.sleep(1); sh("input swipe 540 700 540 1900 200"); time.sleep(1); shot("card-large-editor"); go("large")
+    make("Own accent", "An orange card with an orange icon"); colour("Background", "Orange"); go("orange")
+    make("Tea on black", "Counts down"); colour("Background", "Black"); seek(text="Countdown or timer"); tap(text="Countdown or timer"); tap(text="Count down"); tap(text="5 min"); go("timer")
+    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); shade(False)
+    sh("cmd uimode night yes"); time.sleep(2); shade(); shot("cards-at-night"); swipe(part=.3); shot("cards-at-night-2"); sh("cmd uimode night no"); shade(False)
+    texts = [w for w in ("Only a text colour", "With a picture", "Large picture", "Own accent", "Tea on black") if titled(w) is None]
+    note("all kinds of cards are shown", not texts, texts)
 
 
 def bulk():
@@ -675,5 +716,5 @@ def update():
     shade(); shot("after-update-bar"); shade(False)
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, themes, schedule, restart, update]
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, cards, themes, schedule, restart, update]
 EXTRA = [edit_kinds]   # only when asked for by name
