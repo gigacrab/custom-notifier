@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a199 media_rw  54 2026-12-31 16:37 Shopping.md
--rw-rw---- 1 u0_a199 media_rw 398 2026-12-31 16:37 To-do.md]
+-rw-rw---- 1 u0_a206 media_rw  54 2026-12-31 16:59 Shopping.md
+-rw-rw---- 1 u0_a206 media_rw 398 2026-12-31 16:59 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -20,77 +20,63 @@ PASS  front page opens
 PASS  widget settings show the note
 PASS  widget shows the formatted note
 
-== editor: Writes a notification and sends it
-PASS  a notification is sent
-PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
-PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
-PASS  it has Edit, Snooze and Done
-
-== edit_in_bar: Edits the notification inside the notification bar
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  the current text is offered as a starting point
-PASS  text edited in the bar, four times  [[{'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]]
-PASS  title edited in the bar
-PASS  its own buttons come back
-
-== snooze_and_done: Snoozes, comes back, and is finished with Done
-PASS  snooze hides it
-PASS  the app says when it returns
-PASS  it comes back after the snooze, without the exact alarm permission  [about 0.3 s late]
-PASS  Done removes it
-PASS  the front page keeps up with the bar
-PASS  nothing is left planned
-
-== looks: Colours, pictures, checklists, pinning and coming back
-PASS  Tick next ticks two items
-PASS  the colour fills the whole card, to every edge  [[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1380, 1038, 1645], [42, 1480, 1038, 1531], [42, 1552, 1038, 1603], [42, 1650, 1038, 1839]]]
-PASS  the icon stays on the left  [[232, 682, 857, 739]]
-PASS  it comes back after a swipe
-PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
-
-== countdown: Sends a notification with a countdown
-   the bar is not being read, try 1
-   the bar is not being read, try 2
-   the bar is not being read, try 3
-   the bar is not being read, try 4
-   the bar is not being read, try 5
-PASS  the notification counts down
-PASS  it says when time is up  [about 0.1 s late]
-PASS  Done in the app removes it
-
-== sizes: Widgets in several sizes and styles
-PASS  four widgets at once
-
-== copy_style: Copies a style to one chosen widget
-PASS  only the chosen widget gets the style, and it keeps its own note  [changed [3] of [2, 3, 4, 5]]
-
 == menu: Adds a widget from the home screen's own menu
-FAIL  menu ran to the end  [RuntimeError('not on screen: Custom Notifier')]
+FAIL  menu ran to the end  [TypeError("'NoneType' object is not subscriptable")]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 609, in menu
-    n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
-                                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 612, in menu
+    x, y = middle(n); sh(f"input tap {x} {y - 120}"); time.sleep(1.5); shot("widgets-list-add")
+           ~~~~~~^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 50, in middle
+    a, b, c, d = map(int, re.findall(r"-?\d+", n["bounds"]))
+                                               ~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+== cards: Looks at every kind of card that the app draws itself
+   the bar is not being read, try 1
+FAIL  cards ran to the end  [RuntimeError('not on screen: Snooze')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 659, in cards
+    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); shade(False)
+             ~~~^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Custom Notifier
-
-== bulk: Selects several notifications and acts on them together
-PASS  holding one starts selecting
-PASS  a tap adds another
-PASS  both are sent
-PASS  both are taken down
-PASS  Back only stops selecting
-PASS  three copies are made  [6]
-PASS  Delete removes them, several at a time  [up to 3 at once]
+RuntimeError: not on screen: Snooze
 
 == update: Updates version 2.0 to this one, with a widget and notifications on it
-no old version here
+Success Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+PASS  the update keeps the widget's look  [{'uri': 'content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md', 'name': 'To-do.md', 'showTitle': True, 'showTime': True, 'showDone': True, 'shadow': True, 'text': -1, 'head': -16008, 'ground': -16777216, 'clear': 100, 'font': '', 'size': 16, 'lead': 130, 'align': 0, 'radius': 26, 'pad': 14, 'link': 0, 'done': 0}]
+PASS  the widget still follows its note
+PASS  notifications are still allowed, and the one on screen is still there  [True]
+PASS  nothing is lost
 
-36 of 37 checks passed
- - menu ran to the end RuntimeError('not on screen: Custom Notifier')
+== edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
+   Chat one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Chat one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Chat one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Chat one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+   Pinned one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Pinned one 2 {'offered': True, 'keyboard': True, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
+   Pinned one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+FAIL  Pinned one: edited four times in a row  [2 of 3 texts right, 0 crashes of the phone's own bar]
+   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Coloured one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+   Logo one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Logo one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Logo one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
+
+12 of 15 checks passed
+ - menu ran to the end TypeError("'NoneType' object is not subscriptable")
+ - cards ran to the end RuntimeError('not on screen: Snooze')
+ - Pinned one: edited four times in a row 2 of 3 texts right, 0 crashes of the phone's own bar
