@@ -7,7 +7,7 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "4299 ms"
+  "more": "2667 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
@@ -23,6 +23,16 @@
   "what": "can't reach the internet",
   "ok": true,
   "more": "Failed to fetch"
+ },
+ {
+  "what": "swiping steps through the program",
+  "ok": true,
+  "more": "4 / 11"
+ },
+ {
+  "what": "back closes the step-through",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "eight questions answered by touch",
@@ -57,12 +67,12 @@
  {
   "what": "there is a wrong answer to look back at",
   "ok": true,
-  "more": "fun.loop"
+  "more": "fun.theory"
  },
  {
   "what": "tapping a topic lists the questions done in it",
   "ok": true,
-  "more": "2"
+  "more": "1"
  },
  {
   "what": "an old answer opens with the right answer shown",
@@ -92,7 +102,7 @@
  {
   "what": "it is on the phone",
   "ok": true,
-  "more": "passplus-progress-2026-12-31-1622.json"
+  "more": "passplus-progress-2026-12-31-1632.json"
  },
  {
   "what": "erased for the test",
@@ -102,7 +112,7 @@
  {
   "what": "the picker shows the exported file",
   "ok": true,
-  "more": "passplus-progress-2026-12-31-1622.json"
+  "more": "passplus-progress-2026-12-31-1632.json"
  },
  {
   "what": "import asks before replacing",
@@ -127,7 +137,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{71248605 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
+  "more": "topResumedActivity=ActivityRecord{169205563 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}"
  },
  {
   "what": "comes back to the same place",
@@ -187,7 +197,7 @@
  {
   "what": "nothing breaks",
   "ok": true,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=43105ms (0ms mobile, 0ms wifi, 43105ms not connected) // Monkey finished"
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=42092ms (0ms mobile, 0ms wifi, 42092ms not connected) // Monkey finished"
  },
  {
   "what": "no page errors",
