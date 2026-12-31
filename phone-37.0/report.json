@@ -2,11 +2,506 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a207 media_rw  54 2026-12-31 18:22 Shopping.md\n-rw-rw---- 1 u0_a207 media_rw 398 2026-12-31 18:22 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a222 media_rw  54 2026-12-31 18:28 Shopping.md\n-rw-rw---- 1 u0_a222 media_rw 398 2026-12-31 18:28 To-do.md"
  },
  {
   "check": "only three permissions",
   "ok": true,
   "detail": "['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']"
+ },
+ {
+  "check": "front page opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "widget settings show the note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "widget shows the formatted note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "refresh, sync 1",
+  "ok": true,
+  "detail": "589 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 2",
+  "ok": true,
+  "detail": "575 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 3",
+  "ok": true,
+  "detail": "572 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 4",
+  "ok": true,
+  "detail": "591 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 5",
+  "ok": true,
+  "detail": "586 ms, app was closed"
+ },
+ {
+  "check": "refresh, sync 6",
+  "ok": true,
+  "detail": "544 ms, app was running"
+ },
+ {
+  "check": "refresh, noscan 1",
+  "ok": true,
+  "detail": "592 ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 2",
+  "ok": true,
+  "detail": "563 ms, app was closed"
+ },
+ {
+  "check": "refresh, noscan 3",
+  "ok": true,
+  "detail": "570 ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 1",
+  "ok": true,
+  "detail": "19962 ms, app was closed"
+ },
+ {
+  "check": "refresh, edit 2",
+  "ok": true,
+  "detail": "45062 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 1",
+  "ok": true,
+  "detail": "577 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 2",
+  "ok": true,
+  "detail": "588 ms, app was closed"
+ },
+ {
+  "check": "refresh, hidden 3",
+  "ok": true,
+  "detail": "572 ms, app was closed"
+ },
+ {
+  "check": "refresh after waking",
+  "ok": true,
+  "detail": "411 ms after waking"
+ },
+ {
+  "check": "a notification is sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it counts as a chat, so the icon takes the logo's place",
+  "ok": true,
+  "detail": "shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))"
+ },
+ {
+  "check": "it makes a sound and pops up",
+  "ok": true,
+  "detail": "channel=v2_POPUP_SHORT_default"
+ },
+ {
+  "check": "it has Edit, Snooze and Done",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the current text is offered as a starting point",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "text edited in the bar, four times",
+  "ok": true,
+  "detail": "[{'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]"
+ },
+ {
+  "check": "title edited in the bar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "its own buttons come back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Chat one: edited four times in a row",
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
+ },
+ {
+  "check": "Pinned one: edited four times in a row",
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
+ },
+ {
+  "check": "Coloured one: edited four times in a row",
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
+ },
+ {
+  "check": "Logo one: edited four times in a row",
+  "ok": true,
+  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
+ },
+ {
+  "check": "snooze hides it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the app says when it returns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it comes back after the snooze, without the exact alarm permission",
+  "ok": true,
+  "detail": "about 0.1 s late"
+ },
+ {
+  "check": "Done removes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the front page keeps up with the bar",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "nothing is left planned",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it asks before throwing words away",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Save keeps them",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it doesn't ask when nothing changed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a copy opens as a new one with the same contents",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the copy is saved next to the first one",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "shared words are filled in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a shared link gets an Open button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Tick next ticks two items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the colour fills the whole card, to every edge",
+  "ok": true,
+  "detail": "[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1207, 1038, 1396], [42, 1443, 1038, 1632], [42, 1810, 1038, 2075], [42, 1910, 1038, 1961], [42, 1982, 1038, 2033]]"
+ },
+ {
+  "check": "the icon stays on the left",
+  "ok": true,
+  "detail": "[232, 682, 857, 739]"
+ },
+ {
+  "check": "it comes back after a swipe",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Android accepts it as pinned",
+  "ok": true,
+  "detail": "flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING"
+ },
+ {
+  "check": "both arrive",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the notification counts down",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it says when time is up",
+  "ok": true,
+  "detail": "about 0.2 s late"
+ },
+ {
+  "check": "Done in the app removes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the own icon is used",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a backup file is made",
+  "ok": true,
+  "detail": "['/storage/emulated/0/Download/custom-notifier-backup.json']"
+ },
+ {
+  "check": "it holds the notifications and the own icon",
+  "ok": true,
+  "detail": "14950"
+ },
+ {
+  "check": "importing adds them",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the Quick Settings button opens a new notification",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "four widgets at once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "a typed text size is kept inside the limits",
+  "ok": true,
+  "detail": "['120', '4', '22'], saved 22"
+ },
+ {
+  "check": "and so is the line spacing",
+  "ok": true,
+  "detail": "['4', '0.6', '1.35'], saved 135"
+ },
+ {
+  "check": "corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round",
+  "ok": true,
+  "detail": "filled corners: (4, (47, 934, 788, 1675)), (4, (47, 934, 788, 1675)), (0, (25, 912, 810, 1697))"
+ },
+ {
+  "check": "each side has its own margin",
+  "ok": true,
+  "detail": "['4', '90', '60', '150']"
+ },
+ {
+  "check": "the note stands that far from the edges",
+  "ok": true,
+  "detail": "card (25, 912, 810, 1697), title [182, 923, 626, 1028]"
+ },
+ {
+  "check": "a tap on the note updates the time, also below the last line",
+  "ok": true,
+  "detail": "1798745544931, 1798745834679, 1798745837650"
+ },
+ {
+  "check": "and nothing says Checked",
+  "ok": true,
+  "detail": "['', '', '', '', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', '', '', '', 'Shopping', '', '', '\u2022', 'Rice', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', '', '', '', 'Shopping', '', '', '\u2022', 'Rice', '', '', '', '', '', 'Style', '7:37 PM', '', '', '', '', '', 'First task', '', '', '', 'Second task', '', '', '', 'Third task']"
+ },
+ {
+  "check": "with the note on the right, the time is on the left",
+  "ok": true,
+  "detail": "time [[182, 958, 367, 1019]], title [367, 923, 811, 1028], was at 626"
+ },
+ {
+  "check": "without the update time, a tap shows no time at all",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "style ran to the end",
+  "ok": false,
+  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
+ },
+ {
+  "check": "only the chosen widget gets the style, and it keeps its own note",
+  "ok": true,
+  "detail": "changed [4] of [3, 4, 5, 6, 7]"
+ },
+ {
+  "check": "the widget lands on the real home screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it shows the note there",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the widget stands on the home screen right away",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "and shows the chosen note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "corner roundness 0 works on the real home screen",
+  "ok": true,
+  "detail": "4 filled corners, card (72, 997, 1008, 1729), widget [50, 975, 1030, 1752]"
+ },
+ {
+  "check": "corner roundness 30 works on the real home screen",
+  "ok": true,
+  "detail": "0 filled corners, card (50, 975, 1029, 1751), widget [50, 975, 1030, 1752]"
+ },
+ {
+  "check": "a missing note keeps its last copy and says so",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "links and done tasks get their own colours",
+  "ok": true,
+  "detail": "[[0, 0], [638, 0], [638, 1304]]"
+ },
+ {
+  "check": "holding one starts selecting",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "a tap adds another",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "both are sent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "bulk ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Bulk one')"
+ },
+ {
+  "check": "a coloured card pops up in its own colour",
+  "ok": false,
+  "detail": "None"
+ },
+ {
+  "check": "snoozing offers three times on the card itself",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "all kinds of cards are shown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Android doesn't fold them into one stack",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "and not when there are eight of them",
+  "ok": false,
+  "detail": "38 on screen, 3 folded"
+ },
+ {
+  "check": "and not when eight are silent",
+  "ok": false,
+  "detail": "39 on screen, 3 folded"
+ },
+ {
+  "check": "taking them down leaves nothing behind",
+  "ok": true,
+  "detail": "10 before, ([], []) after"
+ },
+ {
+  "check": "the card with a timer has working buttons",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the next times are shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the number of hours can be typed, and stays inside its limits",
+  "ok": true,
+  "detail": "['72', '18']"
+ },
+ {
+  "check": "an exact alarm is set",
+  "ok": true,
+  "detail": "    RTC_WAKEUP #7: Alarm{a4682eb type 0 origWhen 1798747200000 whenElapsed 3464816 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-31 20:00:00.000 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x21       policyWhenElapsed: requester=+4m17s28"
+ },
+ {
+  "check": "the app knows the next time",
+  "ok": true,
+  "detail": "[1798747200000]"
+ },
+ {
+  "check": "it arrives at the planned time, with the app closed",
+  "ok": true,
+  "detail": "1016 ms after the minute"
+ },
+ {
+  "check": "the next day is planned",
+  "ok": true,
+  "detail": "[1798833600000]"
+ },
+ {
+  "check": "notifications come back after a restart",
+  "ok": true,
+  "detail": "[84] -> [84]"
+ },
+ {
+  "check": "schedules come back after a restart",
+  "ok": true,
+  "detail": "RTC_WAKEUP #15: Alarm{cdbc07f type 0 origWhen 1798747200000 whenElapsed 2324796 com.littlecrabby.notifier}"
+ },
+ {
+  "check": "the note is watched again after a restart",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "update ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Background colour: Mint')"
  }
 ]
