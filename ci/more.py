@@ -608,13 +608,13 @@ def menu():
     shot("home-menu"); tap(text="Widgets"); time.sleep(2.5)
     if find(text="Browse", wait=2): tap(text="Browse"); time.sleep(1.5)
     n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
-    n = find(has="Note", wait=3, last=True); n = next((m for m in nodes() if "4 " in m.get("content-desc", "") + m.get("text", "") and ("×" in m.get("content-desc", "") + m.get("text", "") or "by" in m.get("content-desc", ""))), n)
-    x, y = middle(n); sh(f"input tap {x} {y - 120}"); time.sleep(1.5); shot("widgets-list-add")
+    sh("input swipe 540 1700 540 1000 400"); time.sleep(1.2); n = find(text="Custom Notifier", wait=3)
+    x, y = 540, (box(n)[3] if n else 700) + 260; sh(f"input tap {x} {y}"); time.sleep(1.8); shot("widgets-list-add")   # the picture of the widget, below the app's name
     add = find(text="Add", wait=2) or find(desc="Add", wait=1) or find(has="Add", cls="Button", wait=1)
     if add:
         x, y = middle(add); sh(f"input tap {x} {y}")
     else:
-        sh(f"input draganddrop {x} {y - 120} 540 1100 2500")
+        sh(f"input draganddrop {x} {y} 540 1100 2500")
     time.sleep(4); shot("home-after-adding")
     note("the widget stands on the home screen right away", find(text="Tap to choose a note", wait=4) is not None and find(text="Widget settings", wait=1) is None)
     tap(text="Tap to choose a note"); time.sleep(2.5); pick("Shopping.md"); time.sleep(1); shot("home-settings-done"); tap(text="Done", cls="Button"); time.sleep(2)
@@ -649,17 +649,19 @@ def cards():
         if not find(text="Send now", wait=1): tap(text="Done", last=True); time.sleep(2)
     def colour(what, name): seek(desc=f"{what} colour: {name}"); tap(desc=f"{what} colour: {name}")
     def go(name):
-        shot(f"card-{name}-editor-end"); tap(text="Send now", cls="Button"); time.sleep(4); shade(); shot(f"card-{name}"); shade(False)
+        tap(text="Send now", cls="Button"); time.sleep(9); shade(); shot(f"card-{name}"); shade(False)   # after the pop-up has gone
     long = "First line of a longer text that does not fit on one line of the screen\\nSecond line\\nThird line"
     make("Only a text colour", "Orange words on the phone's own card".replace("'", "")); colour("Text", "Orange"); go("text-colour")
     make("With a picture", "And nothing else"); pick_photo(); go("picture")
     make("Large picture", "Sand on navy"); pick_photo(); seek(text="Show it large when opened"); tap(text="Show it large when opened"); colour("Text", "Sand") if find(desc="Text colour: Sand", wait=1) else None; colour("Background", "Navy"); sh("input swipe 540 700 540 1900 200"); time.sleep(1); sh("input swipe 540 700 540 1900 200"); time.sleep(1); shot("card-large-editor"); go("large")
     make("Own accent", "An orange card with an orange icon"); colour("Background", "Orange"); go("orange")
     make("Tea on black", "Counts down"); colour("Background", "Black"); seek(text="Countdown or timer"); tap(text="Countdown or timer"); tap(text="Count down"); tap(text="5 min"); go("timer")
-    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); shade(False)
+    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
     sh("cmd uimode night yes"); time.sleep(2); shade(); shot("cards-at-night"); swipe(part=.3); shot("cards-at-night-2"); sh("cmd uimode night no"); shade(False)
-    texts = [w for w in ("Only a text colour", "With a picture", "Large picture", "Own accent", "Tea on black") if titled(w) is None]
-    note("all kinds of cards are shown", not texts, texts)
+    kinds = ("Only a text colour", "With a picture", "Large picture", "Own accent", "Tea on black"); gone = [w for w in kinds if titled(w) is None]
+    note("all kinds of cards are shown", not gone, gone)
+    shade(); seen = {n.get("text") for n in nodes()}; swipe(part=.3); seen |= {n.get("text") for n in nodes()}; shade(False)
+    note("Android doesn't fold them into one stack", sum(w in seen for w in kinds) >= 4, [w for w in kinds if w in seen])
 
 
 def bulk():

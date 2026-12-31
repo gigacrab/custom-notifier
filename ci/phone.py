@@ -144,8 +144,10 @@ def setup():
     sh("logcat -G 8M; logcat -c; logcat -b crash -c")
     write(NOTE, TODO)
     write("/storage/emulated/0/Documents/Vault/Shopping.md", "# Shopping\\n- Rice\\n- Eggs\\n- Coffee filters\\n- Hand soap\\n")
-    time.sleep(3)
-    note("test note written", "To-do.md" in sh("ls /storage/emulated/0/Documents/Vault"), sh("ls -la /storage/emulated/0/Documents/Vault").strip()[-200:])
+    for _ in range(12):
+        time.sleep(1.5)
+        if {"To-do.md", "Shopping.md"} <= set(sh("ls /storage/emulated/0/Documents/Vault").split()): break
+    note("test note written", "To-do.md" in sh("ls /storage/emulated/0/Documents/Vault").split(), sh("ls -la /storage/emulated/0/Documents/Vault").strip()[-200:])
     perms = re.findall(r"android\.permission\.(\w+)", sh(f"dumpsys package {APP} | sed -n '/requested permissions/,/install permissions/p'"))
     note("only three permissions", sorted(set(perms)) == ["POST_NOTIFICATIONS", "POST_PROMOTED_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED"], sorted(set(perms)))
 

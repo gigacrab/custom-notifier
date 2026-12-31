@@ -194,7 +194,7 @@ object Poster {
 
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
         if (drawn) {
-            b.setStyle(null)
+            talk(c, b, item, title, lines, live.since)   // Android folds several notifications of one app into a grey stack, but never chats
             b.setCustomContentView(card(c, item, title, lines, buttons, Fold.SHUT))
             b.setCustomBigContentView(card(c, item, title, lines, buttons, Fold.OPEN))
             b.setCustomHeadsUpContentView(card(c, item, title, lines, buttons, Fold.POPUP))
