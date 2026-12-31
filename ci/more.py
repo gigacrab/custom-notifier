@@ -760,13 +760,13 @@ def bulk():
 
 
 def update():
-    """Updates version 2.0 to this one, with a widget and notifications on it"""
+    """Updates the last released version to this one, with a widget and notifications on it"""
     if not os.path.exists("old.apk"):
         return print("no old version here")
     print(adb("uninstall", APP).strip(), adb("install", "old.apk", timeout=180).strip())
     sh(f"am start -W -n {APP}/.MainPage")
     if find(text="Allow", wait=10): tap(text="Allow")
-    make("Old reminder", "Written in 2.0"); seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); tap(text="Send now", cls="Button"); time.sleep(2)
+    make("Old reminder", "Written before the update"); seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); tap(text="Send now", cls="Button"); time.sleep(2)
     make("Old saved one", "Only saved"); tap(text="Save", cls="Button"); time.sleep(1)
     sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3); pick("To-do.md"); time.sleep(1); shot("old-widget-settings"); sh("input keyevent 4"); time.sleep(1)
     old = max(faces()); before = faces()[old]

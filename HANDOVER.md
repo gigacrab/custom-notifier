@@ -2,6 +2,12 @@
 
 For whoever works on this app next. `README.md` says what the app does. This file says how it is made, why, and what went wrong before.
 
+## Where things stand
+
+Version 2.1 (commit `6c35923`) was handed over on 1 January 2027. Nobody has seen it on Samsung's own software yet, so ask first how these turned out there: square corners, coloured notifications from edge to edge with the icon on the left, several coloured ones staying separate, and adding a widget from the home screen's own menu.
+
+The branch `v2-results` only holds test results. It can be deleted at any time, and the next test run makes it again.
+
 ## Ground rules
 
 - No internet permission, and as few other permissions as possible. There are three now.
