@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a206 media_rw  54 2026-12-31 16:59 Shopping.md\n-rw-rw---- 1 u0_a206 media_rw 398 2026-12-31 16:59 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a212 media_rw  54 2026-12-31 17:24 Shopping.md\n-rw-rw---- 1 u0_a212 media_rw 398 2026-12-31 17:24 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -27,51 +27,11 @@
  {
   "check": "menu ran to the end",
   "ok": false,
-  "detail": "TypeError(\"'NoneType' object is not subscriptable\")"
+  "detail": "RuntimeError('not on screen: Custom Notifier')"
  },
  {
   "check": "cards ran to the end",
   "ok": false,
   "detail": "RuntimeError('not on screen: Snooze')"
- },
- {
-  "check": "the update keeps the widget's look",
-  "ok": true,
-  "detail": "{'uri': 'content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md', 'name': 'To-do.md', 'showTitle': True, 'showTime': True, 'showDone': True, 'shadow': True, 'text': -1, 'head': -16008, 'ground': -16777216, 'clear': 100, 'font': '', 'size': 16, 'lead': 130, 'align': 0, 'radius': 26, 'pad': 14, 'link': 0, 'done': 0}"
- },
- {
-  "check": "the widget still follows its note",
-  "ok": true,
-  "detail": ""
- },
- {
-  "check": "notifications are still allowed, and the one on screen is still there",
-  "ok": true,
-  "detail": "True"
- },
- {
-  "check": "nothing is lost",
-  "ok": true,
-  "detail": ""
- },
- {
-  "check": "Chat one: edited four times in a row",
-  "ok": true,
-  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
- },
- {
-  "check": "Pinned one: edited four times in a row",
-  "ok": false,
-  "detail": "2 of 3 texts right, 0 crashes of the phone's own bar"
- },
- {
-  "check": "Coloured one: edited four times in a row",
-  "ok": true,
-  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
- },
- {
-  "check": "Logo one: edited four times in a row",
-  "ok": true,
-  "detail": "3 of 3 texts right, 0 crashes of the phone's own bar"
  }
 ]

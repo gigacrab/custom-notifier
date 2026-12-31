@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a206 media_rw  54 2026-12-31 16:59 Shopping.md
--rw-rw---- 1 u0_a206 media_rw 398 2026-12-31 16:59 To-do.md]
+-rw-rw---- 1 u0_a212 media_rw  54 2026-12-31 17:24 Shopping.md
+-rw-rw---- 1 u0_a212 media_rw 398 2026-12-31 17:24 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -21,62 +21,31 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == menu: Adds a widget from the home screen's own menu
-FAIL  menu ran to the end  [TypeError("'NoneType' object is not subscriptable")]
+FAIL  menu ran to the end  [RuntimeError('not on screen: Custom Notifier')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 612, in menu
-    x, y = middle(n); sh(f"input tap {x} {y - 120}"); time.sleep(1.5); shot("widgets-list-add")
-           ~~~~~~^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 50, in middle
-    a, b, c, d = map(int, re.findall(r"-?\d+", n["bounds"]))
-                                               ~^^^^^^^^^^
-TypeError: 'NoneType' object is not subscriptable
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 610, in menu
+    n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
+                                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Custom Notifier
 
 == cards: Looks at every kind of card that the app draws itself
-   the bar is not being read, try 1
 FAIL  cards ran to the end  [RuntimeError('not on screen: Snooze')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 659, in cards
-    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); shade(False)
+    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
              ~~~^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
 RuntimeError: not on screen: Snooze
 
-== update: Updates version 2.0 to this one, with a widget and notifications on it
-Success Performing Streamed Install
-Success
-Performing Streamed Install
-Success
-PASS  the update keeps the widget's look  [{'uri': 'content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md', 'name': 'To-do.md', 'showTitle': True, 'showTime': True, 'showDone': True, 'shadow': True, 'text': -1, 'head': -16008, 'ground': -16777216, 'clear': 100, 'font': '', 'size': 16, 'lead': 130, 'align': 0, 'radius': 26, 'pad': 14, 'link': 0, 'done': 0}]
-PASS  the widget still follows its note
-PASS  notifications are still allowed, and the one on screen is still there  [True]
-PASS  nothing is lost
-
-== edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
-   Chat one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Chat one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Chat one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Chat one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-   Pinned one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Pinned one 2 {'offered': True, 'keyboard': True, 'typed': False, 'crashed': False, 'shown': False, 'saved': False}
-   Pinned one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-FAIL  Pinned one: edited four times in a row  [2 of 3 texts right, 0 crashes of the phone's own bar]
-   Coloured one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Coloured one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Coloured one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Coloured one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-   Logo one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Logo one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   Logo one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
-
-12 of 15 checks passed
- - menu ran to the end TypeError("'NoneType' object is not subscriptable")
+5 of 7 checks passed
+ - menu ran to the end RuntimeError('not on screen: Custom Notifier')
  - cards ran to the end RuntimeError('not on screen: Snooze')
- - Pinned one: edited four times in a row 2 of 3 texts right, 0 crashes of the phone's own bar
