@@ -7,43 +7,69 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-PASS  opens  [2666 ms]
+PASS  opens  [4843 ms]
 {"top":"55px","bottom":"24px","w":411,"h":891,"brand":71,"tabs":891.4286041259766,"font":"Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif","fontOk":true}
 PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  its own fonts load
 PASS  can't reach the internet  [Failed to fetch]
 
 == a practice session, by touch
-PASS  eight questions answered by touch  [3 of the right-on-purpose ones marked right]
+PASS  swiping steps through the program  [4 / 8]
+PASS  back closes the step-through
+PASS  eight questions answered by touch  [4 of the right-on-purpose ones marked right]
 PASS  answers are saved in the app's own file  [8]
-PASS  every right answer was marked right  [3]
+PASS  every right answer was marked right  [4]
+
+== updating keeps progress
+Performing Streamed Install
+Success
+PASS  installs over the old version
+PASS  still asks for no permissions
+FAIL  updating keeps progress: ran to the end  [page.waitForSelector: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('.tabs, .session') to be visible
+
+    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:33:14)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:3
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:101:1]
+
+== export and import through the file picker
+FAIL  export and import through the file picker: ran to the end  [locator.waitFor: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:123:23
+    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)
+    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:122:1]
 
 == the back gesture
-PASS  leaves the session
-PASS  goes back to Today
-Failed to write while dumping service activity: Broken pipe
-PASS  then to the home screen  [topResumedActivity=ActivityRecord{134703821 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}]
-PASS  comes back to the same place
+FAIL  the back gesture: ran to the end  [locator.count: Target page, context or browser has been closed
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:141:58
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:140:7]
 
 == typing a written answer
-Failed to write while dumping service input_method: Broken pipe
-PASS  the keyboard opens  [mInputShown=true]
-PASS  typed text and symbol keys land in the answer  ["class Box{\n    int w;"]
-PASS  the answer is saved as you type
-PASS  a written answer's mark is saved
+FAIL  typing a written answer: ran to the end  [locator.waitFor: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:148:9
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:147:7]
 
 == the timed mock survives closing the app
-PASS  the clock keeps its start time
-PASS  the mock is still running
-PASS  back returns to the paper, not Today
-PASS  the mock is marked out of 100
+FAIL  the timed mock survives closing the app: ran to the end  [locator.waitFor: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:163:9
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:162:7]
 
 == turned sideways, light colours, big text
-PASS  turning the phone keeps everything
-PASS  big text still fits the screen
+FAIL  turned sideways, light colours, big text: ran to the end  [locator.waitFor: Target page, context or browser has been closed
+    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:181:9
+    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)
+    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:180:7]
 
 == three thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=42617ms (0ms mobile, 0ms wifi, 42617ms not connected) // Monkey finished]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=58332ms (0ms mobile, 0ms wifi, 58332ms not connected) // Monkey finished]
 PASS  no page errors
 
 == the real app, as it will be installed
@@ -51,4 +77,4 @@ Performing Streamed Install
 Success
 PASS  opens
 
-25 of 25 checks passed
+15 of 21 checks passed
