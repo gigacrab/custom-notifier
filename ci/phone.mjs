@@ -54,7 +54,8 @@ async function answer(right) {
 [device] = await _android.devices(); device.setDefaultTimeout(30000);
 await step('install and open', async () => {
   console.log(sh('getprop ro.build.version.release; getprop ro.build.version.sdk; dumpsys webviewupdate | grep -i "current webview"'));
-  console.log(adb('install', '-r', '-t', 'passplus-test.apk').toString().trim());
+  // the version already on the phone first, so the update can be tested with real progress in it
+  console.log(adb('install', '-r', '-t', 'passplus-old.apk').toString().trim());
   sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1'); adb('logcat', '-b', 'crash', '-c');
   const p = sh(`dumpsys package ${APP}`); const asked = (/requested permissions:([\s\S]*?)(install permissions|User 0)/.exec(p) || [])[1] || '';
   note('asks for no permissions', !/android\.permission/.test(asked), asked.trim().slice(0, 200));
@@ -87,6 +88,54 @@ await step('a practice session, by touch', async () => {
   note('eight questions answered by touch', marked === 8, `${rightOnes} of the right-on-purpose ones marked right`);
   const d = saved(); note('answers are saved in the app\'s own file', d && d.log.length >= 7, d ? d.log.length : 'nothing');
   note('every right answer was marked right', rightOnes >= 3, rightOnes);
+});
+/** Taps a control of the system file picker by its text, read from the screen's layout. */
+async function sysTap(re, tries = 8) {
+  for (let k = 0; k < tries; k++) {
+    sh('uiautomator dump /sdcard/ui.xml >/dev/null 2>&1'); const x = sh('cat /sdcard/ui.xml');
+    for (const m of x.matchAll(/<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)) if (re.test(m[1])) { await send(`input tap ${(+m[2] + +m[4]) >> 1} ${(+m[3] + +m[5]) >> 1}`); await sleep(1200); return m[1]; }
+    await sleep(1500);
+  }
+  return null;
+}
+await step('updating keeps progress', async () => {
+  const before = saved(); const n0 = before ? before.log.length : 0;
+  await web.close?.().catch(() => {});
+  console.log(adb('install', '-r', '-t', 'passplus-test.apk').toString().trim());
+  note('installs over the old version', /versionCode=2/.test(sh(`dumpsys package ${APP} | grep versionCode`)));
+  const p = sh(`dumpsys package ${APP}`); const asked = (/requested permissions:([\s\S]*?)(install permissions|User 0)/.exec(p) || [])[1] || '';
+  note('still asks for no permissions', !/android\.permission/.test(asked), asked.trim().slice(0, 200));
+  await launch(); await sleep(1000);
+  const after = saved(); note('every answer from before the update is still there', n0 >= 7 && after && after.log.length === n0, `${n0} before, ${after && after.log.length} after`);
+  await tap(page.locator('.tabs button', { hasText: 'Progress' })); await sleep(400); shot('progress-after-update');
+  const wrong = after.log.find((l) => l.s < l.m && l.fam && !l.fam.endsWith('.write'));
+  note('there is a wrong answer to look back at', !!wrong, wrong && wrong.k);
+  await tap(page.locator(`.progress-screen .row-card[data-k="${wrong.k}"]`)); await sleep(500); shot('history');
+  note('tapping a topic lists the questions done in it', (await page.locator('.row-card.hist').count()) >= 1, await page.locator('.row-card.hist').count());
+  await tap(page.locator('.row-card.hist').filter({ has: page.locator('.hmark.no, .hmark.part') }).first()); await sleep(600); shot('review');
+  note('an old answer opens with the right answer shown', (await page.locator('.result').count()) === 1);
+  await tap(page.locator('button', { hasText: 'I know this' })); await sleep(400); shot('known');
+  const d = saved(); const same = d.log.filter((l) => l.known);
+  note('"I know this" counts it right and drops it from the retry list', same.length >= 1 && same.every((l) => l.s === l.m && !d.retry.some((r) => r.fam === l.fam && r.seed === l.seed)), same.length);
+  await back(); await back(); note('back returns to Progress', (await page.locator('.progress-screen').count()) === 1);
+});
+await step('export and import through the file picker', async () => {
+  await back(); await tap(page.locator('button[aria-label="Settings"]')); await sleep(500);
+  await tap(page.locator('.move button', { hasText: 'Export' })); await sleep(2500); shot('picker-save');
+  const saveBtn = await sysTap(/^(SAVE|Save)$/); note('the system picker opens to save the file', !!saveBtn, saveBtn);
+  await sleep(1500); const msg = await page.locator('.move .note[role=status]').textContent().catch(() => ''); shot('exported');
+  note('the file is saved', /^Saved/.test(msg), msg);
+  const files = sh('ls /sdcard/Download /sdcard/Documents 2>/dev/null | grep passplus || true'); note('it is on the phone', /passplus-progress-.*\.json/.test(files), files);
+  const n = saved().log.length;
+  await tap(page.locator('button', { hasText: 'Erase my progress' })); await tap(page.locator('button', { hasText: 'Tap again to erase' })); await sleep(400);
+  note('erased for the test', saved().log.length === 0);
+  await tap(page.locator('.move button', { hasText: 'Import' })); await sleep(2500); shot('picker-open');
+  const picked = await sysTap(/^passplus-progress-.*\.json$/); note('the picker shows the exported file', !!picked, picked);
+  await sleep(1500); shot('import-confirm');
+  note('import asks before replacing', (await page.locator('.confirm').count()) === 1);
+  await tap(page.locator('button', { hasText: 'Replace my progress' })); await sleep(500);
+  note('import brings every answer back', saved().log.length === n, `${saved().log.length} of ${n}`);
+  await back();
 });
 await step('the back gesture', async () => {
   for (let k = 0; k < 4 && !(await page.locator('.tabs').count()); k++) await back();
