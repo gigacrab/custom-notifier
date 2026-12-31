@@ -7,12 +7,12 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "3267 ms"
+  "more": "3405 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
   "ok": true,
-  "more": "24px 24px"
+  "more": "55px 24px"
  },
  {
   "what": "its own fonts load",
@@ -67,7 +67,7 @@
  {
   "what": "there is a wrong answer to look back at",
   "ok": true,
-  "more": "poly.operator"
+  "more": "cls.bug"
  },
  {
   "what": "tapping a topic lists the questions done in it",
@@ -102,7 +102,7 @@
  {
   "what": "it is on the phone",
   "ok": true,
-  "more": "passplus-progress-2026-12-31-1622.json"
+  "more": "passplus-progress-2026-12-31-1632.json"
  },
  {
   "what": "erased for the test",
@@ -112,7 +112,7 @@
  {
   "what": "the picker shows the exported file",
   "ok": true,
-  "more": "passplus-progress-2026-12-31-1622.json"
+  "more": "passplus-progress-2026-12-31-1632.json"
  },
  {
   "what": "import asks before replacing",
@@ -137,7 +137,7 @@
  {
   "what": "then to the home screen",
   "ok": true,
-  "more": "topResumedActivity=ActivityRecord{77704054 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+  "more": "topResumedActivity=ActivityRecord{236147337 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}"
  },
  {
   "what": "comes back to the same place",
@@ -197,7 +197,7 @@
  {
   "what": "nothing breaks",
   "ok": true,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=32791ms (0ms mobile, 0ms wifi, 32791ms not connected) // Monkey finished"
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=73950ms (0ms mobile, 0ms wifi, 73950ms not connected) // Monkey finished"
  },
  {
   "what": "no page errors",

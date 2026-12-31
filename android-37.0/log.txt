@@ -7,9 +7,9 @@ Current WebView Update Service state
 Performing Streamed Install
 Success
 PASS  asks for no permissions
-PASS  opens  [3267 ms]
-{"top":"24px","bottom":"24px","w":411,"h":891,"brand":40,"tabs":891.4286041259766,"font":"Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif","fontOk":true}
-PASS  leaves room for the status and navigation bars  [24px 24px]
+PASS  opens  [3405 ms]
+{"top":"55px","bottom":"24px","w":411,"h":891,"brand":71,"tabs":891.4286041259766,"font":"Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif","fontOk":true}
+PASS  leaves room for the status and navigation bars  [55px 24px]
 PASS  its own fonts load
 PASS  can't reach the internet  [Failed to fetch]
 
@@ -26,7 +26,7 @@ Success
 PASS  installs over the old version
 PASS  still asks for no permissions
 PASS  every answer from before the update is still there  [8 before, 8 after]
-PASS  there is a wrong answer to look back at  [poly.operator]
+PASS  there is a wrong answer to look back at  [cls.bug]
 PASS  tapping a topic lists the questions done in it  [1]
 PASS  an old answer opens with the right answer shown
 PASS  "I know this" counts it right and drops it from the retry list  [1]
@@ -35,9 +35,9 @@ PASS  back returns to Progress
 == export and import through the file picker
 PASS  the system picker opens to save the file  [SAVE]
 PASS  the file is saved  [Saved. Keep the file somewhere safe, like Drive or a USB stick.]
-PASS  it is on the phone  [passplus-progress-2026-12-31-1622.json]
+PASS  it is on the phone  [passplus-progress-2026-12-31-1632.json]
 PASS  erased for the test
-PASS  the picker shows the exported file  [passplus-progress-2026-12-31-1622.json]
+PASS  the picker shows the exported file  [passplus-progress-2026-12-31-1632.json]
 PASS  import asks before replacing
 PASS  import brings every answer back  [8 of 8]
 
@@ -45,7 +45,7 @@ PASS  import brings every answer back  [8 of 8]
 PASS  leaves the session
 PASS  goes back to Today
 Failed to write while dumping service activity: Broken pipe
-PASS  then to the home screen  [topResumedActivity=ActivityRecord{77704054 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}]
+PASS  then to the home screen  [topResumedActivity=ActivityRecord{236147337 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}]
 PASS  comes back to the same place
 
 == typing a written answer
@@ -66,7 +66,7 @@ PASS  turning the phone keeps everything
 PASS  big text still fits the screen
 
 == three thousand random touches
-PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=32791ms (0ms mobile, 0ms wifi, 32791ms not connected) // Monkey finished]
+PASS  nothing breaks  [:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=73950ms (0ms mobile, 0ms wifi, 73950ms not connected) // Monkey finished]
 PASS  no page errors
 
 == the real app, as it will be installed

@@ -23,10 +23,11 @@ INFO         |      Ok: Disk space requirements to run avd: `phone` are met
 INFO         |   Checking: hasSufficientHwGpu
 INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
-INFO         |      Warning: Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15983 MiB)
-USER_WARNING | Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15983 MiB).
+INFO         |      Warning: Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15982 MiB)
+USER_WARNING | Suggested minimum system RAM to run avd 'phone' is 16384 MiB (available: 15982 MiB).
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2713
+ERROR        | Unable to connect to adb daemon on port: 5037
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2660
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -134,7 +135,7 @@ INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0
 INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAAC1h1ORbaf7qkFcw+qJQO/eot4mQ58Vqua2XcJgs27fSgNrfaEmVggsp8oXoh85vW0kYfBzbkczAvO+NSVS87EZajFJR4k22byBSLFrWUboj3HDz/j9aCkEmbE+rZ8YcDuPl7n7z7yx/IrkY9IRvfUpdT/BrxydE7XLF8qFEj4oTy47uYAik3+sbJtOQPRa0FCDL/MQWcrC5XL66rj7UAAMJMpHkk9nPy95MN1wiTRv1oms2XaKE22DSyu436TJ3VYRyQ9gLIKFvtGkrzWVNfKsfiqTcq+751leqknNmHcel+LI9QNnp8nhm00qqckjLwRYfecuxwSrL2pyfxAKIoUJUaEym3CM31eJ1+mMqLJ1UNuF47dSp+Qg5uAOPfrszZo5RdxY5MJRF7/s+ZJjtowKvwuu+HFoEHKOv/w96lASHkP/vG5ecCj0fdkhMLPKhYlNVHwKVZ1hxZQNemMv3GdIPRWHulscCW31AIt0cjdg2SFf0Df/8tda2ZbUXy+oW9o2OzyzB0c3i02yIsDP0Sq5RFwECGzQsS4mqpd3XFYU7hnMiSLDVjvh5yV2K15KZeFbrBe7fqooyP52BOUzxjyjO37bjnSIcygYuiKZyT0n/fRwHr5cw0+Tw6L2lYwYJN9RKJ0eaMUQJLX4NuhIrz+Rm3G2LjxJQhOYus/pfXV9BD28NLAEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAAJlN06hXSZAh8yfj8zFY6NwgqHjjaBJLQfdLA+kWASEH2igISf8zmRayOU0gaIcNLwbyNcX2QeCVF/SB4MdAQbbHfgUBAXgtYnn7807g6nbhUqHxnTWdlxjotqnYMpLK72s4vCAk78uWD13nK70D+rLmoGHnMQ+0hWsLliFek+SDz/NGzM7bcipGNHwEjlF8ez06981YDMnZb8TAfQk6S+eVke0mQ2k7Vw1Yz3zJGQpqiOKFtRBfy7NAiA1FtNPrpNLbEBaqYoyRN30xtGfgl0qbBHeYkmAmaGyjgbpJZUu1ymSLF3gejflnGa8GDjLtNh1TWJ05soxFy0kjUe6FvzN79SrIG2OOyGdXX3IOAnr/9e0NUxGSuGgiATV9EZHg0H9//fqDuvNf4suWriHzMHYVd8IpGyD/L3Lw1YWOINM2xzSRmJ03J3tH54DuNFjRiMD35CM0yiUPYWPVbHCI9yWh741r3xIKzIvROJ5g5q3A9EHUfekj5Ek1AqYaV3s4G9ld9/trP/F/pYVby9z9E4nZSPYp4zUv74iFE5dSM1hsKYowAVuBAl/HZSGhtuXQ0UDcA1NyOOWoxAI3MNtdvMlsajqmVRMcZowPspi/WSIkVZ1pNiFeuCEdgE5kDqLvLz9nJx2spHoLjRAksrmOyzo/y1O+sviNjg4AI+BVtWFCSCCkqwEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -146,7 +147,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAC1h1ORbaf7qkFcw+qJQO/eot4mQ58Vqua2XcJgs27fSgNrfaEmVggsp8oXoh85vW0kYfBzbkczAvO+NSVS87EZajFJR4k22byBSLFrWUboj3HDz/j9aCkEmbE+rZ8YcDuPl7n7z7yx/IrkY9IRvfUpdT/BrxydE7XLF8qFEj4oTy47uYAik3+sbJtOQPRa0FCDL/MQWcrC5XL66rj7UAAMJMpHkk9nPy95MN1wiTRv1oms2XaKE22DSyu436TJ3VYRyQ9gLIKFvtGkrzWVNfKsfiqTcq+751leqknNmHcel+LI9QNnp8nhm00qqckjLwRYfecuxwSrL2pyfxAKIoUJUaEym3CM31eJ1+mMqLJ1UNuF47dSp+Qg5uAOPfrszZo5RdxY5MJRF7/s+ZJjtowKvwuu+HFoEHKOv/w96lASHkP/vG5ecCj0fdkhMLPKhYlNVHwKVZ1hxZQNemMv3GdIPRWHulscCW31AIt0cjdg2SFf0Df/8tda2ZbUXy+oW9o2OzyzB0c3i02yIsDP0Sq5RFwECGzQsS4mqpd3XFYU7hnMiSLDVjvh5yV2K15KZeFbrBe7fqooyP52BOUzxjyjO37bjnSIcygYuiKZyT0n/fRwHr5cw0+Tw6L2lYwYJN9RKJ0eaMUQJLX4NuhIrz+Rm3G2LjxJQhOYus/pfXV9BD28NLAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJlN06hXSZAh8yfj8zFY6NwgqHjjaBJLQfdLA+kWASEH2igISf8zmRayOU0gaIcNLwbyNcX2QeCVF/SB4MdAQbbHfgUBAXgtYnn7807g6nbhUqHxnTWdlxjotqnYMpLK72s4vCAk78uWD13nK70D+rLmoGHnMQ+0hWsLliFek+SDz/NGzM7bcipGNHwEjlF8ez06981YDMnZb8TAfQk6S+eVke0mQ2k7Vw1Yz3zJGQpqiOKFtRBfy7NAiA1FtNPrpNLbEBaqYoyRN30xtGfgl0qbBHeYkmAmaGyjgbpJZUu1ymSLF3gejflnGa8GDjLtNh1TWJ05soxFy0kjUe6FvzN79SrIG2OOyGdXX3IOAnr/9e0NUxGSuGgiATV9EZHg0H9//fqDuvNf4suWriHzMHYVd8IpGyD/L3Lw1YWOINM2xzSRmJ03J3tH54DuNFjRiMD35CM0yiUPYWPVbHCI9yWh741r3xIKzIvROJ5g5q3A9EHUfekj5Ek1AqYaV3s4G9ld9/trP/F/pYVby9z9E4nZSPYp4zUv74iFE5dSM1hsKYowAVuBAl/HZSGhtuXQ0UDcA1NyOOWoxAI3MNtdvMlsajqmVRMcZowPspi/WSIkVZ1pNiFeuCEdgE5kDqLvLz9nJx2spHoLjRAksrmOyzo/y1O+sviNjg4AI+BVtWFCSCCkqwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -165,17 +166,17 @@ INFO         |   androidboot.vbmeta.digest=b486c947d336ef3fcf9dd40bb66aa55c11e4f
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6848
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fe746201000 as it is in the protected range from 0x7fe646200000 to 0x7fe746400000
+WARNING: cannnot unmap ptr 0x7f462b601000 as it is in the protected range from 0x7f452b600000 to 0x7f462b800000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2713/jwks/bf0c4d6c-785c-41f9-859d-b59d477e9129/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2713/jwks/bf0c4d6c-785c-41f9-859d-b59d477e9129 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2660/jwks/b6b863b6-5e19-46a3-8061-9822e2037c51/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2660/jwks/b6b863b6-5e19-46a3-8061-9822e2037c51 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2713.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2660.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for uwb emulation
 INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2340
@@ -183,17 +184,15 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-ERROR        | Failed to find ColorBuffer: 34
-ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Boot completed in 46618 ms
+INFO         | Boot completed in 51567 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Created VkInstance:0x55687ab7a000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55687ab7a000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55688748f000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55688748f000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55689a551000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55689a551000 for application:'' engine:''.
-INFO         | Created VkInstance:0x556880eac000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x556880eac000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55687b18c800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55687b18c800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55aeea816000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55aeea816000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55aedff04800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55aedff04800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55aeda582000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55aeda582000 for application:'' engine:''.
+INFO         | Created VkInstance:0x55aecc0f8800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55aecc0f8800 for application:'' engine:''.
+INFO         | Created VkInstance:0x55aeda585000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55aeda585000 for application:'' engine:''.
