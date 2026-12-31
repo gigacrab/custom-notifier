@@ -258,8 +258,8 @@ STEPS = [setup, first_look, add_widget, refresh, asleep]
 if __name__ == "__main__":
     chosen = os.environ.get("STEPS", "").split()
     try:
-        from more import EXTRA, MORE
-        STEPS += MORE + [s for s in EXTRA if s.__name__ in chosen]
+        from more import MORE
+        STEPS += MORE
     except ImportError:
         pass
     for s in STEPS:

@@ -33,6 +33,7 @@ For whoever works on this app next. `README.md` says what the app does. This fil
 
 - **`targetSdk` is 30.** Android squeezes a custom notification into a box inside its own card if the app targets 31 or later. With 30 the app draws the whole card (`Poster.card`). It also makes exact alarms free. The price is a Play Protect warning while installing. Because of it, Android asks for the notification permission by itself, once the app has been opened from the home screen and has a notification category (`Poster.prepare`).
 - **Three ways to draw a notification.** Without own colours or a picture it is a chat (`Poster.talk`), because only chats show an icon where the app's logo would be. With them it is `Poster.card`. A pinned one uses Android's own layout with the app's logo, because Android refuses to pin the other two.
+- **A group for each coloured notification.** From an app's second notification on, Android folds them all into one grey stack and the colours are gone. Only chats and groups are left alone. So each one gets a group of its own, along with a second notification that stands for the group and that Android never shows (`Poster.standIn`). The two differ in kind: one with sound has a silent stand-in, and a silent one has a chat. Otherwise Android would stack them after all from the sixth on.
 - **Editing in the bar** switches to Android's own layout, which has the text boxes. Android 17's notification bar crashes when one text box is used twice, so there it gets a plain layout that is built anew each time (`renew`). Android 17 may also put "Me: …" over a quick update, so the notification is shown once more after 1.5 seconds (`repeat`).
 - **Widget corners.** Home screens round the corners of every widget. The outer frame `@android:id/background` with `clipToOutline` asks them not to. For home screens that do it anyway, a card with sharper corners is drawn a little further in (`Notes.inset`).
 - **`configuration_optional`** lets a widget land on the home screen before it has a note. Without it, pressing Home instead of Back threw the new widget away.
@@ -44,10 +45,11 @@ For whoever works on this app next. `README.md` says what the app does. This fil
 
 Every push to `v2` builds the app and tries it on simulated phones with Android 16 and 17. A full run takes about 40 minutes.
 
-- `[steps: first_look add_widget style]` in the commit message runs only those steps of `ci/phone.py` and `ci/more.py`. Always include `first_look`. Steps marked `EXTRA` only run by name.
+- `[steps: first_look add_widget style]` in the commit message runs only those steps of `ci/phone.py` and `ci/more.py`. Always include `first_look`.
 - `[obsidian]` in the message also tests with the real Obsidian app (`ci/obsidian.py`).
 - A new push cancels the run before it. Changes to `.md` files alone start nothing.
 - Results land on the branch `v2-results`. `tools/collect.sh <commit> phone-37.0 500` waits for them, `python3 -I tools/results.py <folder>` prints the checks, and `python3 tools/sheet.py` puts screenshots side by side. Look at the screenshots: a check can pass while something looks wrong.
+- The tests read the screen with `uiautomator`, which waits until nothing moves. With a running timer in sight it never finishes, so look at a screenshot instead.
 
 Nothing has been tested on Samsung's own software. That is where surprises come from: its home screen, its notification bar and its battery saving.
 

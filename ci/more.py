@@ -642,7 +642,11 @@ def menu():
     me = next(k for k, f in sorted(faces().items(), reverse=True) if f["name"] == "Shopping.md")
     for value in ("0", "30"):
         sh(f"am start -W -n {APP}/.WidgetPage --ei appWidgetId {me}"); time.sleep(1.5)
-        if value == "0": seek(desc="Background colour: Orange"); tap(desc="Background colour: Orange"); number("Transparency", "0")
+        if value == "0":
+            for _ in range(12):   # in small steps, because the picture of the widget covers the top of the screen
+                if find(desc="Background colour: Orange", wait=1): break
+                swipe(part=.18)
+            tap(desc="Background colour: Orange"); number("Transparency", "0")
         number("Corner roundness", value); sh("input keyevent 3"); time.sleep(3); shot("home-corners-" + value)
         rice = middle(find(text="Rice", wait=4)); card = next((box(n) for n in nodes() if n.get("resource-id") == "android:id/background" and box(n)[0] < rice[0] < box(n)[2] and box(n)[1] < rice[1] < box(n)[3]), None)
         where, hits = block(ORANGE, card)
@@ -667,12 +671,16 @@ def cards():
         if n: x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(2)
         if not find(text="Send now", wait=1): tap(text="Done", last=True); time.sleep(2)
     def colour(what, name): seek(desc=f"{what} colour: {name}"); tap(desc=f"{what} colour: {name}")
-    def go(name):
-        tap(text="Send now", cls="Button"); time.sleep(9); shade(); shot(f"card-{name}"); shade(False)   # after the pop-up has gone
+    def go(name, popup=None):
+        tap(text="Send now", cls="Button")
+        if popup:   # seen over the home screen, where nothing else has this colour
+            sh("input keyevent 3"); time.sleep(.8); where = block(popup, (0, 40, 1080, 900))[0]; shot("card-popup")
+            note("a coloured card pops up in its own colour", where is not None and where[2] - where[0] > 800 and where[3] - where[1] > 120, where)
+        time.sleep(9); shade(); shot(f"card-{name}"); shade(False)   # after the pop-up has gone
     long = "First line of a longer text that does not fit on one line of the screen\\nSecond line\\nThird line"
     make("Only a text colour", "Orange words on the phone's own card".replace("'", "")); colour("Text", "Orange"); go("text-colour")
     make("With a picture", "And nothing else"); pick_photo(); go("picture")
-    make("Large picture", "Sand on navy"); pick_photo(); seek(text="Show it large when opened"); tap(text="Show it large when opened"); colour("Text", "Sand") if find(desc="Text colour: Sand", wait=1) else None; colour("Background", "Navy"); sh("input swipe 540 700 540 1900 200"); time.sleep(1); sh("input swipe 540 700 540 1900 200"); time.sleep(1); shot("card-large-editor"); go("large")
+    make("Large picture", "Sand on navy"); pick_photo(); seek(text="Show it large when opened"); tap(text="Show it large when opened"); colour("Text", "Sand") if find(desc="Text colour: Sand", wait=1) else None; colour("Background", "Navy"); sh("input swipe 540 700 540 1900 200"); time.sleep(1); sh("input swipe 540 700 540 1900 200"); time.sleep(1); shot("card-large-editor"); go("large", popup=(0x1B, 0x2F, 0x45))
     make("Own accent", "An orange card with an orange icon"); colour("Background", "Orange"); go("orange")
     shade(); at = {k: middle(find(text=k, wait=4)) for k in ("Snooze", "Done")}; tap(text="Snooze"); time.sleep(1.5); shot("card-snooze")
     note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
@@ -753,5 +761,4 @@ def update():
     shade(); shot("after-update-bar"); shade(False)
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, cards, themes, schedule, restart, update]
-EXTRA = [edit_kinds]   # only when asked for by name
+MORE = [editor, edit_in_bar, edit_kinds, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, cards, themes, schedule, restart, update]
