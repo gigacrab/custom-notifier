@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a219 media_rw  54 2026-12-31 16:19 Shopping.md\n-rw-rw---- 1 u0_a219 media_rw 398 2026-12-31 16:19 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a213 media_rw  54 2026-12-31 16:37 Shopping.md\n-rw-rw---- 1 u0_a213 media_rw 398 2026-12-31 16:37 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -26,78 +26,128 @@
  },
  {
   "check": "a notification is sent",
-  "ok": false,
+  "ok": true,
   "detail": ""
  },
  {
   "check": "it counts as a chat, so the icon takes the logo's place",
-  "ok": false,
-  "detail": "None"
+  "ok": true,
+  "detail": "shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))"
  },
  {
   "check": "it makes a sound and pops up",
-  "ok": false,
-  "detail": "None"
+  "ok": true,
+  "detail": "channel=v2_POPUP_SHORT_default"
  },
  {
   "check": "it has Edit, Snooze and Done",
-  "ok": false,
+  "ok": true,
   "detail": ""
  },
  {
-  "check": "looks ran to the end",
+  "check": "the current text is offered as a starting point",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "text edited in the bar, four times",
+  "ok": true,
+  "detail": "[{'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]"
+ },
+ {
+  "check": "title edited in the bar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "its own buttons come back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "snooze hides it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the app says when it returns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it comes back after the snooze, without the exact alarm permission",
+  "ok": true,
+  "detail": "about 0.1 s late"
+ },
+ {
+  "check": "Done removes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the front page keeps up with the bar",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "nothing is left planned",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Tick next ticks two items",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the colour fills the whole card, to every edge",
+  "ok": true,
+  "detail": "[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1380, 1038, 1645], [42, 1480, 1038, 1531], [42, 1552, 1038, 1603]]"
+ },
+ {
+  "check": "the icon stays on the left",
+  "ok": true,
+  "detail": "[232, 682, 857, 739]"
+ },
+ {
+  "check": "it comes back after a swipe",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Android accepts it as pinned",
+  "ok": true,
+  "detail": "flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING"
+ },
+ {
+  "check": "the notification counts down",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "it says when time is up",
+  "ok": true,
+  "detail": "about 0.2 s late"
+ },
+ {
+  "check": "Done in the app removes it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "four widgets at once",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "only the chosen widget gets the style, and it keeps its own note",
+  "ok": true,
+  "detail": "changed [4] of [3, 4, 5, 6]"
+ },
+ {
+  "check": "menu ran to the end",
   "ok": false,
-  "detail": "RuntimeError('not on screen: Tick next')"
- },
- {
-  "check": "a typed text size is kept inside the limits",
-  "ok": true,
-  "detail": "['120', '4', '22'], saved 22"
- },
- {
-  "check": "and so is the line spacing",
-  "ok": true,
-  "detail": "['4', '0.6', '1.35'], saved 135"
- },
- {
-  "check": "corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round",
-  "ok": true,
-  "detail": "filled corners: (4, (47, 370, 788, 1111)), (4, (47, 370, 788, 1111)), (0, (25, 348, 810, 1133))"
- },
- {
-  "check": "each side has its own margin",
-  "ok": true,
-  "detail": "['4', '90', '60', '150']"
- },
- {
-  "check": "the note stands that far from the edges",
-  "ok": true,
-  "detail": "card (25, 348, 810, 1133), title [182, 359, 626, 464]"
- },
- {
-  "check": "a tap on the note updates the time, also below the last line",
-  "ok": true,
-  "detail": "1798734165695, 1798734446158, 1798734449124"
- },
- {
-  "check": "and nothing says Checked",
-  "ok": true,
-  "detail": "['', '', '', '', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', 'Style', '4:27 PM', '', '', '', '', '', 'First task', '', '', '', 'Second task', '', '', '', 'Third task']"
- },
- {
-  "check": "with the note on the right, the time is on the left",
-  "ok": true,
-  "detail": "time [[182, 394, 367, 455]], title [367, 359, 811, 464], was at 626"
- },
- {
-  "check": "without the update time, a tap shows no time at all",
-  "ok": true,
-  "detail": "[]"
- },
- {
-  "check": "copy_style ran to the end",
-  "ok": false,
-  "detail": "IndexError('list index out of range')"
+  "detail": "RuntimeError('not on screen: Custom Notifier')"
  },
  {
   "check": "holding one starts selecting",
@@ -111,12 +161,27 @@
  },
  {
   "check": "both are sent",
-  "ok": false,
+  "ok": true,
   "detail": ""
  },
  {
-  "check": "bulk ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Notifications')"
+  "check": "both are taken down",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Back only stops selecting",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "three copies are made",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "check": "Delete removes them, several at a time",
+  "ok": true,
+  "detail": "up to 3 at once"
  }
 ]
