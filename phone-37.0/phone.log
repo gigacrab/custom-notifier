@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a232 media_rw  54 2026-12-31 17:24 Shopping.md
--rw-rw---- 1 u0_a232 media_rw 398 2026-12-31 17:24 To-do.md]
+-rw-rw---- 1 u0_a233 media_rw  54 2026-12-31 17:45 Shopping.md
+-rw-rw---- 1 u0_a233 media_rw 398 2026-12-31 17:45 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -23,21 +23,48 @@ PASS  widget shows the formatted note
 == menu: Adds a widget from the home screen's own menu
 PASS  the widget stands on the home screen right away
 PASS  and shows the chosen note
-PASS  corner roundness 0 works on the real home screen  [4 filled corners, card (72, 997, 1008, 1728), widget [50, 975, 1030, 1752]]
+PASS  corner roundness 0 works on the real home screen  [4 filled corners, card (72, 997, 1008, 1729), widget [50, 975, 1030, 1752]]
 PASS  corner roundness 30 works on the real home screen  [0 filled corners, card (50, 975, 1029, 1751), widget [50, 975, 1030, 1752]]
 
 == cards: Looks at every kind of card that the app draws itself
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+   the bar is not being read, try 4
+   the bar is not being read, try 5
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+   the bar is not being read, try 4
+   the bar is not being read, try 5
 FAIL  cards ran to the end  [RuntimeError('not on screen: Snooze')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 659, in cards
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 672, in cards
     shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
              ~~~^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
 RuntimeError: not on screen: Snooze
 
-9 of 10 checks passed
+== schedule: Schedules a notification and moves the clock to that time
+PASS  the next times are shown
+FAIL  the number of hours can be typed, and stays inside its limits  [['Take vitamins', 'Take vitamins18']]
+FAIL  schedule ran to the end  [RuntimeError('not on screen: Daily')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 293, in schedule
+    tap(text="Daily"); time.sleep(.6)
+    ~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Daily
+
+10 of 13 checks passed
  - cards ran to the end RuntimeError('not on screen: Snooze')
+ - the number of hours can be typed, and stays inside its limits ['Take vitamins', 'Take vitamins18']
+ - schedule ran to the end RuntimeError('not on screen: Daily')
