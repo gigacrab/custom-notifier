@@ -58,4 +58,5 @@ Nothing has been tested on Samsung's own software. That is where surprises come 
 1. Raise `versionCode` and `versionName` in `app/build.gradle`, and push.
 2. Ask for the signing key zip (`custom-notifier.jks` and its password). An app signed with another key can't be installed over this one.
 3. `tools/release.sh <commit> <folder with the key> "Custom Notifier.apk"` signs the build that GitHub tested, and checks it.
-4. Remind them that Auto Blocker has to be off while installing.
+4. Remind them that Auto Blocker has to be off while installing, and that Play Protect will warn about "an older version of Android".
+5. `build.yml` also builds the last released version, to test updating from it. After a release, put that release's commit there.

@@ -658,9 +658,13 @@ def menu():
 
 
 def photo():
-    """A picture of a sky, made on the spot."""
-    w, h = 800, 500
-    rows = b"".join(b"\0" + bytes(v for x in range(w) for v in (60 + x * 150 // w, 120 + y * 100 // h, 200 - x * 90 // w)) for y in range(h))
+    """A tall picture, made on the spot: a sky with thin lines and a sun in the middle, to see whether it is cut right and stays sharp."""
+    w, h = 900, 1200
+    def dot(x, y):
+        if (x - w // 2) ** 2 + (y - h // 2) ** 2 < 150 ** 2: return 255, 214, 140
+        if x % 75 < 3 or y % 75 < 3: return 235, 245, 255
+        return 60 + x * 150 // w, 120 + y * 100 // h, 200 - x * 90 // w
+    rows = b"".join(b"\0" + bytes(v for x in range(w) for v in dot(x, y)) for y in range(h))
     part = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d))
     return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b"")
 

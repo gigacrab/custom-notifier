@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import android.graphics.Bitmap
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.net.Uri
@@ -210,9 +211,11 @@ object Poster {
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
         if (drawn) {
             b.setStyle(null).setContentText(SpannableStringBuilder().also { all -> lines.forEach { if (all.isNotEmpty()) all.append('\n'); all.append(it) } })   // for a watch, which shows no cards of its own
-            b.setCustomContentView(card(c, item, title, lines, buttons, Fold.SHUT))
-            b.setCustomBigContentView(card(c, item, title, lines, buttons, Fold.OPEN))
-            b.setCustomHeadsUpContentView(card(c, item, title, lines, buttons, Fold.POPUP))
+            val face = if (Store.swap(c)) Icon.createWithAdaptiveBitmap(Images.face(c, item)) else null
+            val picture = Images.load(c, item.picture)
+            b.setCustomContentView(card(c, item, title, lines, buttons, face, picture, Fold.SHUT))
+            b.setCustomBigContentView(card(c, item, title, lines, buttons, face, picture, Fold.OPEN))
+            b.setCustomHeadsUpContentView(card(c, item, title, lines, buttons, face, picture, Fold.POPUP))
         } else if (!renew && swapped(c, item) && talk(c, b, item, title, lines, live.since)) {
             // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
@@ -351,8 +354,9 @@ object Poster {
     /**
      * A notification from edge to edge, in its own colours. Android only shows it like this for apps that say
      * they are made for Android 11 or older. In newer ones it would squeeze the colour into a box inside its own card.
+     * Without a [face] of its own, the app's logo stands on the left.
      */
-    private fun card(c: Context, item: Item, title: CharSequence, lines: List<CharSequence>, buttons: List<Notification.Action>, fold: Fold): RemoteViews {
+    private fun card(c: Context, item: Item, title: CharSequence, lines: List<CharSequence>, buttons: List<Notification.Action>, face: Icon?, picture: Bitmap?, fold: Fold): RemoteViews {
         val v = RemoteViews(c.packageName, R.layout.card)
         val live = item.live!!
         val now = System.currentTimeMillis()
@@ -362,9 +366,8 @@ object Poster {
         if (item.ground != 0) for (id in listOf(R.id.card, R.id.fill)) v.setInt(id, "setBackgroundColor", item.ground)
 
         val logo = Icon.createWithResource(c, R.mipmap.launcher)
-        val swap = Store.swap(c)
-        v.setImageViewIcon(R.id.face, if (swap) Icon.createWithAdaptiveBitmap(Images.face(c, item)) else logo)
-        if (swap) v.setImageViewIcon(R.id.badge, logo) else see(R.id.badge, false)
+        v.setImageViewIcon(R.id.face, face ?: logo)
+        if (face != null) v.setImageViewIcon(R.id.badge, logo) else see(R.id.badge, false)
 
         v.setTextViewText(R.id.title, title)
         val words = SpannableStringBuilder()
@@ -379,11 +382,10 @@ object Poster {
         v.setTextViewText(R.id.time, DateFormat.getTimeFormat(c).format(Date(live.since)))
         if (runs) { v.setChronometer(R.id.timer, SystemClock.elapsedRealtime() + live.timerAt - now, null, true); v.setChronometerCountDown(R.id.timer, item.timer == Timer.COUNTDOWN) }
 
-        val picture = Images.load(c, item.picture)
         val large = fold == Fold.OPEN && item.bigPicture && picture != null
-        val thumb = if (large) null else picture?.let { Images.fit(it, 200) } ?: if (swap) null else Images.face(c, item, spare = false)
+        val thumb = if (large) null else picture?.let { Images.middle(it, 1, 176) } ?: if (face != null) null else Images.face(c, item, spare = false)
         if (thumb != null) { see(R.id.thumb, true); v.setImageViewBitmap(R.id.thumb, thumb); round(R.id.thumb, 11f) }
-        if (large) { see(R.id.picture, true); v.setImageViewBitmap(R.id.picture, Images.fit(picture, 720)); round(R.id.picture, 16f) }
+        if (large) { see(R.id.picture, true); v.setImageViewBitmap(R.id.picture, Images.middle(picture, 2, 900)); round(R.id.picture, 16f) }
 
         if (fold != Fold.SHUT && buttons.isNotEmpty()) {
             see(R.id.buttons, true)

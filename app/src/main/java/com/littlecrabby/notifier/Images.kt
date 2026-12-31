@@ -70,6 +70,13 @@ object Images {
         return if (scale >= 1) image else Bitmap.createScaledBitmap(image, (image.width * scale).roundToInt().coerceAtLeast(1), (image.height * scale).roundToInt().coerceAtLeast(1), true)
     }
 
+    /** The middle of a picture, [ratio] times as wide as it is high. A notification shows no more of it, and it may not be heavy, so this keeps it sharp. */
+    fun middle(image: Bitmap, ratio: Int, most: Int): Bitmap {
+        val w = minOf(image.width, image.height * ratio)
+        val h = minOf(image.height, (w / ratio).coerceAtLeast(1))
+        return fit(Bitmap.createBitmap(image, (image.width - w) / 2, (image.height - h) / 2, w, h), most)
+    }
+
     fun icon(c: Context, name: String): Icon {
         if (name.startsWith("file:")) load(c, name.removePrefix("file:"))?.let { return Icon.createWithBitmap(it) }
         return Icon.createWithResource(c, icons[name] ?: R.drawable.ic_bell)
