@@ -75,8 +75,8 @@ object Images {
         return Icon.createWithResource(c, icons[name] ?: R.drawable.ic_bell)
     }
 
-    /** The colour behind an icon. */
-    fun tone(c: Context, item: Item) = if (item.tint != 0) item.tint else if (item.ground != 0) item.ground else Skin.mark(c)
+    /** The colour behind an icon: its own, or the app's accent, unless that could not be told apart from the card. */
+    fun tone(c: Context, item: Item) = if (item.tint != 0) item.tint else Skin.mark(c).let { if (item.ground != 0 && Tone.contrast(it, item.ground) < 1.25) Tone.on(item.ground) else it }
 
     /**
      * The icon on its colour. With [spare] it has extra colour around it, because Android cuts the

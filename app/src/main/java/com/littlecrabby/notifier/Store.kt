@@ -16,8 +16,10 @@ object Work {
 /** Why a note could not be read. */
 enum class Trouble { NONE, NO_ACCESS, MISSING }
 
-/** What the widget last read. */
-data class Seen(val modified: Long = 0, val size: Long = -1, val trouble: Trouble = Trouble.NONE)
+/** What the widget last read, and when it was last brought up to date: by a change in the note, or by a tap. */
+data class Seen(val modified: Long = 0, val size: Long = -1, val trouble: Trouble = Trouble.NONE, val at: Long = 0) {
+    fun same(o: Seen) = modified == o.modified && size == o.size && trouble == o.trouble
+}
 
 /** Everything the app remembers. It never leaves the app's own storage on this phone. */
 object Store {
@@ -97,10 +99,10 @@ object Store {
 
     fun seen(c: Context, widget: Int): Seen {
         val parts = prefs(c).getString("seen_$widget", "")!!.split(',')
-        return if (parts.size < 3) Seen() else Seen(parts[0].toLongOrNull() ?: 0, parts[1].toLongOrNull() ?: -1, Trouble.entries.firstOrNull { it.name == parts[2] } ?: Trouble.NONE)
+        return if (parts.size < 3) Seen() else Seen(parts[0].toLongOrNull() ?: 0, parts[1].toLongOrNull() ?: -1, Trouble.entries.firstOrNull { it.name == parts[2] } ?: Trouble.NONE, parts.getOrNull(3)?.toLongOrNull() ?: 0)
     }
 
-    fun see(c: Context, widget: Int, seen: Seen) { prefs(c).edit().putString("seen_$widget", "${seen.modified},${seen.size},${seen.trouble}").commit() }
+    fun see(c: Context, widget: Int, seen: Seen) { prefs(c).edit().putString("seen_$widget", "${seen.modified},${seen.size},${seen.trouble},${seen.at}").commit() }
 
     /** The last copy of the note, so the widget still shows something if the file goes away. */
     fun note(c: Context, widget: Int) = File(c.filesDir, "note_$widget.md")

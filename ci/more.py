@@ -1,5 +1,5 @@
 """Second half of the phone tests: notifications, schedules, the editor, themes and restarts."""
-import re, time
+import json, os, re, time
 from __main__ import APP, OUT, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
 
 
@@ -272,7 +272,6 @@ def share():
 
 def schedule():
     """Schedules a notification and moves the clock to that time"""
-    sh(f"appops set {APP} SCHEDULE_EXACT_ALARM allow"); time.sleep(1)
     make("Take vitamins", "With breakfast")
     tap(text="Schedule"); time.sleep(1.5); shot("schedule")
     tap(text="Weekdays"); time.sleep(.8); shot("schedule-weekdays")
@@ -313,8 +312,20 @@ def looks():
     make("Own colours", "Mint background and dark text")
     seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); shot("editor-colours")
     seek(text="Comes back if swiped away"); tap(text="Comes back if swiped away"); time.sleep(.5)
-    tap(text="Send now"); time.sleep(1.5); shade(); shot("bar-colours")
+    tap(text="Send now"); time.sleep(1); shot("popup-colours"); time.sleep(.5); shade(); shot("bar-colours")
     n = find(text="Own colours", wait=4)
+    card = next((m for m in nodes() if m.get("resource-id", "").endswith("notifier:id/card") and box(m)[1] <= middle(n)[1] <= box(m)[3]), None) if n else None
+    if card:
+        raw, w, h, start = screen(); a, b, c, d = box(card)
+        at = lambda x, y: tuple(raw[start + (y * w + x) * 4:start + (y * w + x) * 4 + 3])
+        edge = [at(x, y) for x, y in ((a + 90, b + 5), (c - 90, b + 5), (a + 90, d - 5), (c - 90, d - 5), (a + 5, (b + d) // 2), (c - 5, (b + d) // 2))]
+        rows = [box(m) for m in nodes() if m.get("resource-id", "").endswith("systemui:id/expandableNotificationRow")]
+        whole = any(abs(r[0] - a) < 4 and abs(r[2] - c) < 4 for r in rows)
+        note("the colour fills the whole card, to every edge", all(max(abs(p[k] - (168, 224, 180)[k]) for k in range(3)) < 12 for p in edge) and whole, f"{edge}, card {box(card)}, rows {rows}")
+        face = next((box(m) for m in nodes() if m.get("resource-id", "").endswith("notifier:id/title") and m.get("text") == "Own colours"), None)
+        note("the icon stays on the left", face is not None and face[0] - a > 120, face)
+    else:
+        note("the colour fills the whole card, to every edge", False, "no card found")
     if n:
         x, y = middle(n); sh(f"input swipe 200 {y} 1060 {y} 120"); time.sleep(2.5)
         note("it comes back after a swipe", titled("Own colours") is not None); shot("bar-after-swipe")
@@ -430,16 +441,43 @@ def duplicate():
     front(); note("the copy is saved next to the first one", seek(text="Weekly review copy") is not None and find(text="Weekly review", wait=3) is not None)
 
 
-def painted(n, colour, near=40):
-    """Counts the points of about this colour inside something on the screen."""
+def screen():
+    """The points on the screen: the bytes, the width, the height, and where the first point starts."""
     raw = adb("exec-out", "screencap", binary=True)
     w, h = (int.from_bytes(raw[k:k + 4], "little") for k in (0, 4))
-    x0, y0, x1, y1 = map(int, re.findall(r"\d+", n["bounds"]))
-    start, hits = len(raw) - w * h * 4, 0
+    return raw, w, h, len(raw) - w * h * 4
+
+
+def box(n):
+    return list(map(int, re.findall(r"-?\d+", n["bounds"])))
+
+
+def painted(n, colour, near=40):
+    """Counts the points of about this colour inside something on the screen."""
+    raw, w, h, start = screen()
+    x0, y0, x1, y1 = box(n)
+    hits = 0
     for y in range(y0, y1):
         line = raw[start + (y * w + x0) * 4:start + (y * w + x1) * 4]
         hits += sum(all(abs(line[i + k] - colour[k]) < near for k in range(3)) for i in range(0, len(line), 4))
     return hits
+
+
+def block(colour, area=None):
+    """The rectangle around everything in exactly this colour, and how many of its four corners have the colour as well."""
+    raw, w, h, start = screen()
+    x0, y0, x1, y1 = area or (0, 0, w, h)
+    dot, rows = bytes((*colour, 255)), []
+    for y in range(max(0, y0), min(h, y1)):
+        line = raw[start + (y * w + x0) * 4:start + (y * w + x1) * 4]
+        hits = [i for i in range(0, len(line), 4) if line[i:i + 4] == dot] if dot in line else []
+        if hits:
+            rows.append((y, x0 + hits[0] // 4, x0 + hits[-1] // 4))
+    if not rows:
+        return None, 0
+    a, b, c, d = min(r[1] for r in rows), rows[0][0], max(r[2] for r in rows), rows[-1][0]
+    at = lambda x, y: raw[start + (y * w + x) * 4:start + (y * w + x) * 4 + 4] == dot
+    return (a, b, c, d), sum(at(x, y) for x in (a + 1, c - 1) for y in (b + 1, d - 1))
 
 
 def note_colours():
@@ -455,5 +493,187 @@ def note_colours():
     sh("input keyevent 4"); time.sleep(1)
 
 
-MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, launcher, access_lost, note_colours, themes, schedule, restart]
+def saved():
+    """The app's saved settings."""
+    return sh(f"cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"')
+
+
+def faces():
+    """The look of every widget, by its number."""
+    return {int(k): json.loads(v) for k, v in re.findall(r'name="face_(\d+)">(.*?)</string>', saved())}
+
+
+def number(name, value):
+    """Types into the box next to a slider. Returns what the box shows afterwards."""
+    seek(desc=name, cls="SeekBar"); label = find(text=name, cls="TextView", wait=1.5)
+    if label is None:   # just behind the picture of the widget
+        sh("input swipe 540 1300 540 1600 300"); time.sleep(.8); label = find(text=name, cls="TextView", wait=3)
+    def there():
+        y = middle(label)[1]
+        return next(n for n in nodes() if n.get("class", "").endswith("EditText") and abs(middle(n)[1] - y) < 45)
+    x, y = middle(there()); sh(f"input tap {x} {y}"); time.sleep(1.2)
+    sh(f"input text {value}"); time.sleep(.5)
+    if name == "Text size" and value == "500": shot("style-typing")
+    sh("input keyevent 66"); time.sleep(1.2)
+    label = find(text=name, cls="TextView", wait=3)
+    return there().get("text")
+
+
+CLOCK = re.compile(r"^\d{1,2}:\d\d(\s?[AP]M)?$")
+
+
+def stamps():
+    return [n for n in nodes() if CLOCK.match(n.get("text", "").replace("\u202f", " ")) and "systemui" not in n.get("package", "")]
+
+
+def updated():
+    """When each widget was last brought up to date."""
+    return {int(k): int(v.split(",")[3]) for k, v in re.findall(r'name="seen_(\d+)">([^<]*)<', saved()) if v.count(",") == 3}
+
+
+ORANGE = (255, 149, 0)
+
+
+def style():
+    """Changes a widget's style: typed numbers, corners, margins, the time"""
+    write(NOTE.replace("To-do", "Style"), "- [ ] First task\\n- [ ] Second task\\n- [x] Third task\\n"); time.sleep(2)
+    old = set(faces())
+    sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3); pick("Style.md"); time.sleep(1); shot("style-start")
+    me = (set(faces()) - old).pop()
+    got = [number("Text size", "500"), number("Text size", "1"), number("Text size", "22")]
+    note("a typed text size is kept inside the limits", got == ["120", "4", "22"] and faces()[me]["size"] == 22, f"{got}, saved {faces()[me]['size']}")
+    got = [number("Line spacing", "9"), number("Line spacing", "0.1"), number("Line spacing", "1.35")]
+    note("and so is the line spacing", got == ["4", "0.6", "1.35"] and faces()[me]["lead"] == 135, f"{got}, saved {faces()[me]['lead']}")
+    shot("style-numbers")
+    seek(desc="Background colour: Orange"); tap(desc="Background colour: Orange"); number("Transparency", "0")
+
+    wide = f"am start -W -n {PROBE}/.Host --es sizes " + ",".join(["380x60"] * len(old) + ["300x300"])
+    def corners(name, more=""):
+        sh(wide + more); time.sleep(2.5); shot("corners-" + name)
+        where, hits = block(ORANGE); return hits, where
+    def back():
+        sh(f"am start -W -n {APP}/.WidgetPage --ei appWidgetId {me}"); time.sleep(1.5)
+    number("Corner roundness", "0"); square = corners("square"); forced = corners("square-in-a-home-screen-that-rounds", " --ei clip 28")
+    back(); number("Corner roundness", "60"); round_ = corners("round")
+    note("corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round", (square[0], forced[0], round_[0]) == (4, 4, 0), f"filled corners: {square}, {forced}, {round_}")
+
+    back(); number("Corner roundness", "26"); seek(text="Same on all sides"); shot("style-margins-one"); tap(text="Same on all sides"); time.sleep(1); shot("style-margins-four")
+    got = [number("Top", "4"), number("Bottom", "90"), number("Left", "60"), number("Right", "999")]
+    f = faces()[me]
+    note("each side has its own margin", [f[k] for k in ("top", "bottom", "left", "right")] == [4, 90, 60, 150], f"{got}")
+    number("Right", "0"); number("Left", "60")
+    sh(wide); time.sleep(2.5); shot("margins")
+    where, _ = block(ORANGE); title = box(find(text="Style", wait=4))
+    note("the note stands that far from the edges", abs(title[0] - where[0] - 60 * 2.625) < 8 and abs(title[1] - where[1] - 4 * 2.625) < 8, f"card {where}, title {title}")
+
+    def tap_at(x, y): sh(f"input tap {x} {y}"); time.sleep(3)
+    before = updated()[me]; tap_at(*middle(find(text="First task", wait=4))); mid = updated()[me]
+    tap_at((where[0] + where[2]) // 2, where[1] + int(188 * 2.625)); after = updated()[me]   # between the last line and the margin
+    words = [n.get("text", "") for n in nodes()]
+    note("a tap on the note updates the time, also below the last line", before < mid < after, f"{before}, {mid}, {after}")
+    note("and nothing says Checked", not any("hecked" in w for w in words) and bool(stamps()), words)
+    left_time = max(box(n)[0] for n in stamps()) if stamps() else 0
+    back(); seek(text="Right", cls="Button"); tap(text="Right", cls="Button"); sh(wide); time.sleep(2.5); shot("right-aligned")
+    title = box(find(text="Style", wait=4)); times = [box(n) for n in stamps() if abs(box(n)[1] - title[1]) < 60]
+    note("with the note on the right, the time is on the left", len(times) == 1 and times[0][2] <= title[2] and times[0][0] - where[0] < 70 * 2.625, f"time {times}, title {title}, was at {left_time}")
+    back(); seek(text="Show update time"); tap(text="Show update time"); time.sleep(1); off = faces()[me]["showTime"] is False
+    sh(wide); time.sleep(2.5); tap_at(*middle(find(text="First task", wait=4))); shot("no-time")
+    title = box(find(text="Style", wait=4)); times = [box(n) for n in stamps() if abs(box(n)[1] - title[1]) < 60]
+    note("without the update time, a tap shows no time at all", off and not times, f"{times}")
+
+    back(); [number(k, v) for k, v in (("Text size", "13"), ("Line spacing", "0.7"))]; sh(wide); time.sleep(2.5); shot("tight-lines")
+    back(); [number(k, v) for k, v in (("Text size", "60"), ("Line spacing", "1"))]; sh(wide); time.sleep(2.5); shot("huge-text")
+
+
+def copy_style():
+    """Copies a style to one chosen widget"""
+    before = faces(); me = max(before)
+    sh(f"am start -W -n {APP}/.WidgetPage --ei appWidgetId {me}"); time.sleep(1.5)
+    seek(text="Copy style to other widgets"); tap(text="Copy style to other widgets"); time.sleep(1.5); shot("copy-style")
+    n = [n for n in nodes() if n.get("text") == "Shopping"]
+    x, y = middle(n[0]); sh(f"input tap {x} {y}"); time.sleep(1); shot("copy-style-picked"); tap(text="Copy style", cls="Button"); time.sleep(2)
+    after = faces()
+    changed = [k for k in before if before[k] != after[k]]
+    look = lambda f: {k: v for k, v in f.items() if k not in ("uri", "name")}
+    note("only the chosen widget gets the style, and it keeps its own note", len(changed) == 1 and look(after[changed[0]]) == look(after[me]) and after[changed[0]]["name"] == "Shopping.md", f"changed {changed} of {sorted(before)}")
+
+
+def menu():
+    """Adds a widget from the home screen's own menu"""
+    sh("input keyevent 3"); time.sleep(2)
+    for x, y in ((540, 1450), (540, 900), (200, 1250), (540, 1100)):
+        sh(f"input swipe {x} {y} {x} {y} 1400"); time.sleep(1.8)
+        if find(text="Widgets", wait=1): break
+        sh("input keyevent 4"); time.sleep(1); sh("input swipe 900 1000 150 1000 250"); time.sleep(1.5)
+    shot("home-menu"); tap(text="Widgets"); time.sleep(2.5)
+    n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
+    n = find(has="Note", wait=3, last=True); n = next((m for m in nodes() if "4 " in m.get("content-desc", "") + m.get("text", "") and ("×" in m.get("content-desc", "") + m.get("text", "") or "by" in m.get("content-desc", ""))), n)
+    x, y = middle(n); sh(f"input tap {x} {y - 120}"); time.sleep(1.5); shot("widgets-list-add")
+    add = find(text="Add", wait=2) or find(desc="Add", wait=1) or find(has="Add", cls="Button", wait=1)
+    if add:
+        x, y = middle(add); sh(f"input tap {x} {y}")
+    else:
+        sh(f"input draganddrop {x} {y - 120} 540 1100 2500")
+    time.sleep(4); shot("home-after-adding")
+    note("the widget stands on the home screen right away", find(text="Tap to choose a note", wait=4) is not None and find(text="Widget settings", wait=1) is None)
+    tap(text="Tap to choose a note"); time.sleep(2.5); pick("Shopping.md"); time.sleep(1); shot("home-settings-done"); tap(text="Done", cls="Button"); time.sleep(2)
+    if not find(text="Rice", wait=2): sh("input keyevent 3"); time.sleep(2)
+    shot("home-from-menu"); note("and shows the chosen note", find(text="Rice", wait=4) is not None)
+
+
+def bulk():
+    """Selects several notifications and acts on them together"""
+    for k in ("one", "two", "three"):
+        make(f"Bulk {k}", "Some text"); tap(text="Save", cls="Button"); time.sleep(.8)
+    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.8); shot("bulk-first")
+    note("holding one starts selecting", find(text="1 selected", wait=3) is not None)
+    tap(text="Bulk two"); time.sleep(.5); shot("bulk-two"); note("a tap adds another", find(text="2 selected", wait=3) is not None)
+    tap(desc="Send"); time.sleep(2.5); note("both are sent", titled("Bulk one") is not None and titled("Bulk two") is not None and titled("Bulk three") is None)
+    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
+    note("both are taken down", titled("Bulk one") is None and titled("Bulk two") is None)
+    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); sh("input keyevent 4"); time.sleep(1)
+    note("Back only stops selecting", find(text="Notifications", wait=3) is not None and find(text="1 selected", wait=1) is None)
+    seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6)
+    for k in ("two", "three"): seek(text=f"Bulk {k}"); tap(text=f"Bulk {k}")
+    tap(desc="Copy"); time.sleep(1.5); copies = saved().count('"title":"Bulk ')
+    note("three copies are made", copies == 6, copies)
+    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6)
+    tap(desc="Select all"); time.sleep(.6); shot("bulk-all"); sh("input keyevent 4"); time.sleep(1)
+    most = 0
+    for k in range(6):
+        front()
+        if not seek(tries=4, has="Bulk "): break
+        tap(has="Bulk ", hold=True); time.sleep(.6)
+        here = [m for m in nodes() if m.get("text", "").startswith("Bulk ") and middle(m)[1] < 1900]
+        for m in here[1:]:
+            x, y = middle(m); sh(f"input tap {x} {y}"); time.sleep(.6)
+        most = max(most, len(here)); tap(desc="Delete"); time.sleep(.8)
+        if k == 0: shot("bulk-delete")
+        tap(text="Delete", cls="Button"); time.sleep(1)
+    note("Delete removes them, several at a time", '"title":"Bulk ' not in saved() and most > 1, f"up to {most} at once")
+
+
+def update():
+    """Updates version 2.0 to this one, with a widget and notifications on it"""
+    if not os.path.exists("old.apk"):
+        return print("no old version here")
+    print(adb("uninstall", APP).strip(), adb("install", "old.apk", timeout=180).strip())
+    sh(f"am start -W -n {APP}/.MainPage")
+    if find(text="Allow", wait=10): tap(text="Allow")
+    make("Old reminder", "Written in 2.0"); seek(desc="Background colour: Mint"); tap(desc="Background colour: Mint"); tap(text="Send now", cls="Button"); time.sleep(2)
+    make("Old saved one", "Only saved"); tap(text="Save", cls="Button"); time.sleep(1)
+    sh(f"am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3); pick("To-do.md"); time.sleep(1); shot("old-widget-settings"); sh("input keyevent 4"); time.sleep(1)
+    old = max(faces()); before = faces()[old]
+    print(adb("install", "-r", "app.apk", timeout=180).strip()); time.sleep(6)
+    note("the update keeps the widget's look", faces().get(old) == before, before)
+    sh(f"am start -W -n {PROBE}/.Host --es sizes " + ",".join(["300x40"] * 30)); time.sleep(3)
+    write(NOTE, "## Today\\n- [ ] Written after the update\\n"); time.sleep(4); shot("after-update-widget")
+    note("the widget still follows its note", "Written after the update" in sh(f"cat /data/data/{APP}/files/note_{old}.md"))
+    granted = "POST_NOTIFICATIONS: granted=true" in sh(f"dumpsys package {APP}")
+    note("notifications are still allowed, and the one on screen is still there", granted and titled("Old reminder") is not None, granted)
+    front(); shot("after-update-front"); note("nothing is lost", find(text="Old saved one", wait=4) is not None and find(text="Old reminder", wait=2) is not None)
+    shade(); shot("after-update-bar"); shade(False)
+
+
+MORE = [editor, edit_in_bar, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, themes, schedule, restart, update]
 EXTRA = [edit_kinds]   # only when asked for by name

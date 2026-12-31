@@ -25,6 +25,7 @@ import android.os.SystemClock
 import android.service.quicksettings.TileService
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.format.DateFormat
 import android.text.style.StrikethroughSpan
 import android.util.TypedValue
 import android.view.View
@@ -34,6 +35,7 @@ import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.util.Date
 
 /** Which buttons a notification shows: its own, or the ones for editing or snoozing it. */
 enum class Mode { NORMAL, EDIT, SNOOZE }
@@ -44,13 +46,21 @@ object Poster {
 
     fun allowed(c: Context) = manager(c).areNotificationsEnabled()
 
+    /** Android asks whether this app may show notifications as soon as there is a category for them. */
+    fun prepare(c: Context) { channel(c, Store.fresh(c)) }
+
     fun canPin(c: Context) = Build.VERSION.SDK_INT >= 36 && runCatching { manager(c).canPostPromotedNotifications() }.getOrDefault(false)
 
+    private fun pinned(c: Context, item: Item) = item.pin && canPin(c)
+
+    /** Whether the icon stands where the app's logo would be. Only a pinned notification has to show the logo there. */
+    fun swapped(c: Context, item: Item) = Store.swap(c) && !pinned(c, item)
+
     /**
-     * Whether the icon can stand where the app's logo would be. Android does that only for chats, where the
-     * icon is somebody's profile picture. A chat cannot be pinned, have a background or carry a picture.
+     * Whether the app draws the whole card itself. Android's own layouts take no colours, and the one with the
+     * icon on the left, which is meant for chats, has no room for a picture.
      */
-    fun chat(c: Context, item: Item) = Store.swap(c) && !(item.pin && canPin(c)) && item.ink == 0 && item.ground == 0 && item.picture.isEmpty()
+    fun drawn(c: Context, item: Item) = !pinned(c, item) && (item.ink != 0 || item.ground != 0 || Store.swap(c) && item.picture.isNotEmpty())
 
     /** Sends the notification now, with its sound. */
     fun send(c: Context, id: Int) {
@@ -76,6 +86,9 @@ object Poster {
 
     /** Its countdown is over: says so, with its sound. */
     fun timeUp(c: Context, id: Int) { Store.change(c, id) { it.copy(live = it.live?.copy(over = true)) }?.let { show(c, it, quiet = false, again = true) } }
+
+    /** Deletes it, along with its schedule. */
+    fun delete(c: Context, id: Int) { done(c, id); Alarms.clear(c, Inbox.DUE, id); Store.remove(c, id) }
 
     /** Takes it off the screen for good. */
     fun done(c: Context, id: Int) {
@@ -142,7 +155,8 @@ object Poster {
         }
         val short: CharSequence = if (item.checklist) progress(item) else body.toString().substringBefore('\n')
         // Android shows no text boxes in a pinned notification, so it is not pinned while it is edited.
-        val pinned = item.pin && canPin(c) && mode != Mode.EDIT
+        val pinned = pinned(c, item) && mode != Mode.EDIT
+        val drawn = drawn(c, item) && mode != Mode.EDIT   // Android's own layouts have the text boxes for editing
         // Android 17's own notification bar crashes when one text box is used a second time. So there, a notification
         // has a plain layout while it is edited, which makes Android build a new text box for every edit.
         val renew = mode == Mode.EDIT && Build.VERSION.SDK_INT >= 37
@@ -171,8 +185,20 @@ object Poster {
             else b.setSubText("Time is up").setWhen(live.timerAt)
         }
 
+        val buttons = when (mode) {
+            Mode.NORMAL -> item.acts.mapNotNull { button(c, item, it) }
+            Mode.EDIT -> listOf(typed(c, item.id, Inbox.SET_TEXT, "Text", item.text), typed(c, item.id, Inbox.SET_TITLE, "Title", item.title), action(c, "Cancel", Inbox.of(c, Inbox.BACK, item.id)))
+            Mode.SNOOZE -> snoozes(c).map { (name, minutes) -> action(c, name, Inbox.of(c, Inbox.SNOOZE_FOR, item.id, minutes)) }
+        }
+        buttons.forEach(b::addAction)
+
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
-        if (!renew && chat(c, item) && talk(c, b, item, title, lines, live.since)) {
+        if (drawn) {
+            b.setStyle(null)
+            b.setCustomContentView(card(c, item, title, lines, buttons, Fold.SHUT))
+            b.setCustomBigContentView(card(c, item, title, lines, buttons, Fold.OPEN))
+            b.setCustomHeadsUpContentView(card(c, item, title, lines, buttons, Fold.POPUP))
+        } else if (!renew && swapped(c, item) && talk(c, b, item, title, lines, live.since)) {
             // The icon is on the left.
         } else Images.load(c, item.picture).let { picture ->
             b.setLargeIcon(Icon.createWithBitmap(picture?.let { Images.fit(it, 256) } ?: Images.face(c, item, spare = false)))
@@ -182,20 +208,6 @@ object Poster {
         if (pinned) {
             b.addExtras(Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
             if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(brief(title))
-        } else if (item.ink != 0 || item.ground != 0) {
-            b.setStyle(Notification.DecoratedCustomViewStyle())
-            b.setCustomContentView(card(c, item, title, short, 1))
-            if (body.isNotEmpty()) b.setCustomBigContentView(card(c, item, title, body, 9))
-        }
-
-        when (mode) {
-            Mode.NORMAL -> item.acts.forEach { act -> button(c, item, act)?.let(b::addAction) }
-            Mode.EDIT -> {
-                b.addAction(typed(c, item.id, Inbox.SET_TEXT, "Text", item.text))
-                b.addAction(typed(c, item.id, Inbox.SET_TITLE, "Title", item.title))
-                b.addAction(action(c, "Cancel", Inbox.of(c, Inbox.BACK, item.id)))
-            }
-            Mode.SNOOZE -> snoozes(c).forEach { (name, minutes) -> b.addAction(action(c, name, Inbox.of(c, Inbox.SNOOZE_FOR, item.id, minutes))) }
         }
         times[item.id] = SystemClock.elapsedRealtime()
         manager(c).notify(item.id, b.build())
@@ -290,19 +302,55 @@ object Poster {
         return "${ticks.size} of ${item.lines.size}" + if (next == null) ", all done" else ". Next: $next"
     }
 
-    private fun card(c: Context, item: Item, title: CharSequence, text: CharSequence, most: Int): RemoteViews {
-        val v = RemoteViews(c.packageName, R.layout.note_card)
+    /** The three sizes of a notification: one line, everything, and the one that pops up. */
+    private enum class Fold { SHUT, OPEN, POPUP }
+
+    /**
+     * A notification from edge to edge, in its own colours. Android only shows it like this for apps that say
+     * they are made for Android 11 or older. In newer ones it would squeeze the colour into a box inside its own card.
+     */
+    private fun card(c: Context, item: Item, title: CharSequence, lines: List<CharSequence>, buttons: List<Notification.Action>, fold: Fold): RemoteViews {
+        val v = RemoteViews(c.packageName, R.layout.card)
+        val live = item.live!!
+        val now = System.currentTimeMillis()
+        fun see(id: Int, on: Boolean) = v.setViewVisibility(id, if (on) View.VISIBLE else View.GONE)
+        fun round(id: Int, radius: Float) = v.setViewOutlinePreferredRadius(id, radius, TypedValue.COMPLEX_UNIT_DIP)
+        val ink = if (item.ink != 0) item.ink else if (item.ground != 0) Tone.on(item.ground) else 0   // 0 leaves the phone's own colours
+        if (item.ground != 0) for (id in listOf(R.id.card, R.id.fill)) v.setInt(id, "setBackgroundColor", item.ground)
+
+        val logo = Icon.createWithResource(c, R.mipmap.launcher)
+        val swap = Store.swap(c)
+        v.setImageViewIcon(R.id.face, if (swap) Icon.createWithAdaptiveBitmap(Images.face(c, item)) else logo)
+        if (swap) v.setImageViewIcon(R.id.badge, logo) else see(R.id.badge, false)
+
         v.setTextViewText(R.id.title, title)
-        v.setTextViewText(R.id.text, text)
-        v.setInt(R.id.text, "setMaxLines", most)
-        v.setViewVisibility(R.id.text, if (text.isEmpty()) View.GONE else View.VISIBLE)
-        val ink = if (item.ink != 0) item.ink else if (item.ground != 0) Tone.on(item.ground) else 0
-        if (item.ground != 0) {
-            v.setInt(R.id.root, "setBackgroundColor", item.ground)
-            v.setViewOutlinePreferredRadius(R.id.root, 14f, TypedValue.COMPLEX_UNIT_DIP)
-            if (most == 1) { val dp = c.resources.displayMetrics.density; v.setViewPadding(R.id.root, (12 * dp).toInt(), dp.toInt(), (12 * dp).toInt(), dp.toInt()) }   // folded, there is only just room for two lines
-        } else v.setViewPadding(R.id.root, 0, 0, 0, 0)
-        if (ink != 0) { v.setTextColor(R.id.title, ink); v.setTextColor(R.id.text, ink) }
+        val words = SpannableStringBuilder()
+        if (fold == Fold.SHUT) lines.firstOrNull()?.let { line -> words.append(line.subSequence(0, line.indexOf('\n').let { if (it < 0) line.length else it })) }
+        else lines.forEach { if (words.isNotEmpty()) words.append('\n'); words.append(it) }
+        v.setTextViewText(R.id.text, words)
+        v.setInt(R.id.text, "setMaxLines", when (fold) { Fold.SHUT -> 1; Fold.OPEN -> 14; Fold.POPUP -> 2 })
+        see(R.id.text, words.isNotEmpty())
+
+        val runs = live.timerAt > 0 && (item.timer == Timer.STOPWATCH || item.timer == Timer.COUNTDOWN && live.timerAt > now)
+        see(R.id.time, !runs); see(R.id.timer, runs)
+        v.setTextViewText(R.id.time, DateFormat.getTimeFormat(c).format(Date(live.since)))
+        if (runs) { v.setChronometer(R.id.timer, SystemClock.elapsedRealtime() + live.timerAt - now, null, true); v.setChronometerCountDown(R.id.timer, item.timer == Timer.COUNTDOWN) }
+
+        val picture = Images.load(c, item.picture)
+        val large = fold == Fold.OPEN && item.bigPicture && picture != null
+        val thumb = if (large) null else picture?.let { Images.fit(it, 200) } ?: if (swap) null else Images.face(c, item, spare = false)
+        if (thumb != null) { see(R.id.thumb, true); v.setImageViewBitmap(R.id.thumb, thumb); round(R.id.thumb, 11f) }
+        if (large) { see(R.id.picture, true); v.setImageViewBitmap(R.id.picture, Images.fit(picture, 720)); round(R.id.picture, 16f) }
+
+        if (fold != Fold.SHUT && buttons.isNotEmpty()) {
+            see(R.id.buttons, true)
+            listOf(R.id.button1, R.id.button2, R.id.button3).zip(buttons).forEach { (id, button) ->
+                see(id, true); round(id, 20f)
+                v.setTextViewText(id, button.title); v.setOnClickPendingIntent(id, button.actionIntent)
+                if (ink != 0) { v.setTextColor(id, ink); v.setInt(id, "setBackgroundColor", Tone.alpha(ink, .14f)) }
+            }
+        }
+        if (ink != 0) { for (id in listOf(R.id.title, R.id.text, R.id.timer)) v.setTextColor(id, ink); v.setTextColor(R.id.time, Tone.alpha(ink, .78f)) }
         return v
     }
 
@@ -336,13 +384,12 @@ object Poster {
 
 /** Planned times, handed to Android's alarm clock. */
 object Alarms {
-    fun exact(c: Context) = c.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
-
     private const val TWIN = -1
 
     /**
-     * Without the exact alarm permission, Android may hold an alarm back for up to an hour. So there is
-     * a second one with the shortest wait it allows, ten minutes. The first of the two to come does the work.
+     * An app that says it is made for Android 11 may set exact alarms without asking. If a phone refuses all the
+     * same, it may hold an alarm back for up to an hour. So then there is a second one with the shortest wait
+     * Android allows, ten minutes. The first of the two to come does the work.
      */
     fun set(c: Context, at: Long, what: String, id: Int) {
         val m = c.getSystemService(AlarmManager::class.java)
@@ -464,7 +511,7 @@ class Wake : BroadcastReceiver() {
                         Notes.check(c, redraw = true)
                         Watch.arm(c)
                     }
-                    Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> Alarms.armAll(c, late = false)
+                    Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> Alarms.armAll(c, late = false)
                 }
             } finally { pending.finish() }
         }

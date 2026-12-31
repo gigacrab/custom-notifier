@@ -147,7 +147,7 @@ def setup():
     time.sleep(3)
     note("test note written", "To-do.md" in sh("ls /storage/emulated/0/Documents/Vault"), sh("ls -la /storage/emulated/0/Documents/Vault").strip()[-200:])
     perms = re.findall(r"android\.permission\.(\w+)", sh(f"dumpsys package {APP} | sed -n '/requested permissions/,/install permissions/p'"))
-    note("only the four agreed permissions", sorted(set(perms)) == ["POST_NOTIFICATIONS", "POST_PROMOTED_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "SCHEDULE_EXACT_ALARM"], sorted(set(perms)))
+    note("only three permissions", sorted(set(perms)) == ["POST_NOTIFICATIONS", "POST_PROMOTED_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED"], sorted(set(perms)))
 
 
 def first_look():

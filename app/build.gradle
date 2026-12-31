@@ -10,9 +10,11 @@ android {
     defaultConfig {
         applicationId 'com.littlecrabby.notifier'
         minSdk 31
-        targetSdk 36
-        versionCode 2
-        versionName '2.0'
+        // Android 11. From 12 on, Android puts its own card around every notification, and then an app
+        // can only colour a box inside it. Nothing else here depends on this number.
+        targetSdk 30
+        versionCode 3
+        versionName '2.1'
     }
 
     buildTypes {

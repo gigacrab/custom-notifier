@@ -89,12 +89,28 @@ data class Face(
     /** 0 left, 1 centre, 2 right. */
     val align: Int = 0,
     val radius: Int = 26,
-    val pad: Int = 14,
+    /** The space between the note and each edge. */
+    val top: Int = 14,
+    val right: Int = 14,
+    val bottom: Int = 14,
+    val left: Int = 14,
     /** The colour of links, or 0 to match the headings. */
     val link: Int = 0,
     /** The colour of done tasks, or 0 for faded text. */
     val done: Int = 0,
-)
+) {
+    val even get() = top == right && right == bottom && bottom == left
+
+    /** This look for another widget, which keeps its own note. */
+    fun on(other: Face) = copy(uri = other.uri, name = other.name)
+
+    companion object {
+        val SIZE = 4..120
+        val LEAD = 60..400
+        val RADIUS = 0..100
+        val MARGIN = 0..150
+    }
+}
 
 object Json {
     fun write(p: Plan): JSONObject = JSONObject()
@@ -142,15 +158,19 @@ object Json {
     fun write(f: Face): JSONObject = JSONObject()
         .put("uri", f.uri).put("name", f.name).put("showTitle", f.showTitle).put("showTime", f.showTime).put("showDone", f.showDone).put("shadow", f.shadow)
         .put("text", f.text).put("head", f.head).put("ground", f.ground).put("clear", f.clear).put("font", f.font).put("size", f.size)
-        .put("lead", f.lead).put("align", f.align).put("radius", f.radius).put("pad", f.pad).put("link", f.link).put("done", f.done)
+        .put("lead", f.lead).put("align", f.align).put("radius", f.radius)
+        .put("top", f.top).put("right", f.right).put("bottom", f.bottom).put("left", f.left).put("link", f.link).put("done", f.done)
 
     fun face(o: JSONObject): Face {
         val d = Face()
+        val pad = o.optInt("pad", d.top)   // version 2.0 had one margin for all sides
+        fun margin(side: String) = o.optInt(side, pad).coerceIn(Face.MARGIN)
         return Face(
             o.optString("uri"), o.optString("name"), o.optBoolean("showTitle", d.showTitle), o.optBoolean("showTime", d.showTime), o.optBoolean("showDone", d.showDone),
             o.optBoolean("shadow", d.shadow), o.optInt("text", d.text), o.optInt("head", d.head), o.optInt("ground", d.ground), o.optInt("clear", d.clear).coerceIn(0, 100),
-            o.optString("font"), o.optInt("size", d.size).coerceIn(8, 40), o.optInt("lead", d.lead).coerceIn(80, 260),
-            o.optInt("align", d.align).coerceIn(0, 2), o.optInt("radius", d.radius).coerceIn(0, 60), o.optInt("pad", d.pad).coerceIn(0, 48),
+            o.optString("font"), o.optInt("size", d.size).coerceIn(Face.SIZE), o.optInt("lead", d.lead).coerceIn(Face.LEAD),
+            o.optInt("align", d.align).coerceIn(0, 2), o.optInt("radius", d.radius).coerceIn(Face.RADIUS),
+            margin("top"), margin("right"), margin("bottom"), margin("left"),
             o.optInt("link"), o.optInt("done"),
         )
     }

@@ -24,6 +24,7 @@ jobs:
           java-version: 17
           cache: gradle
       - name: Test the logic and build the app
+        env: { MESSAGE: '${{ github.event.head_commit.message }}' }
         run: |
           chmod +x gradlew
           ./gradlew --console=plain :app:testReleaseUnitTest :app:assembleRelease :probe:assembleDebug :app:lintRelease
@@ -34,6 +35,12 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           keytool -genkeypair -keystore test.jks -storepass testing -keypass testing -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
           $BT/apksigner sign --ks test.jks --ks-pass pass:testing --out apks/app.apk apks/unsigned.apk
+          # Version 2.0, to test updating from it. Skipped when only other steps were asked for.
+          case "$MESSAGE" in *'[steps:'*' update'*) go=yes;; *'[steps:'*) go=;; *) go=yes;; esac
+          if [ -n "$go" ]; then
+            git fetch -q --depth 1 origin e4072f2e529dc9f9709400b5dd2f51251cb78a7e && git worktree add -q ../old FETCH_HEAD
+            (cd ../old && ./gradlew --console=plain -q :app:assembleRelease) && $BT/apksigner sign --ks test.jks --ks-pass pass:testing --out apks/old.apk ../old/app/build/outputs/apk/release/app-release-unsigned.apk
+          fi
           ls -la apks; $BT/aapt2 dump permissions apks/unsigned.apk
           grep -E "(error|warning):" apks/lint-results-release.txt | head -40 || true
       - uses: actions/upload-artifact@v4
@@ -81,7 +88,7 @@ jobs:
           for i in 1 2 3 4 5 6; do adb root && break; sleep 6; done
           sleep 4; adb wait-for-device
           export STEPS=$(echo "$MESSAGE" | sed -n 's/.*\[steps: \([a-z_ ]*\)\].*/\1/p')   # "[steps: a b]" in the message runs only those
-          cd ci && ln -s ../app.apk ../probe.apk . && OUT=../out python3 phone.py 2>&1 | tee ../phone.log || true; cp ../phone.log ../out/
+          cd ci && ln -s ../app.apk ../probe.apk . && { [ ! -f ../old.apk ] || ln -s ../old.apk .; } && OUT=../out python3 phone.py 2>&1 | tee ../phone.log || true; cp ../phone.log ../out/
       # Screenshots and the built app go to a temporary branch, where they are easy to look at.
       - if: always()
         env: { REPO: '${{ github.repository }}', TOKEN: '${{ github.token }}', SHA: '${{ github.sha }}' }

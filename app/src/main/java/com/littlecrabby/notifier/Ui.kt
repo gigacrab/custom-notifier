@@ -9,6 +9,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ComposeShader
 import android.graphics.LinearGradient
+import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.Shader
@@ -21,6 +22,7 @@ import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.text.Editable
+import android.text.InputFilter
 import android.text.InputType
 import android.text.TextUtils
 import android.text.TextWatcher
@@ -28,8 +30,10 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.GridLayout
@@ -92,6 +96,11 @@ fun <T : View> T.sized(w: Int = FILL, h: Int = WRAP, weight: Float = 0f, l: Int 
 /** A piece of text that screen readers announce as a button. */
 class Press(c: Context) : TextView(c) {
     override fun getAccessibilityClassName(): CharSequence = "android.widget.Button"
+}
+
+/** Round corners for a view of any size. */
+class Round(private val radius: Float) : ViewOutlineProvider() {
+    override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, radius)
 }
 
 /** Makes the parts that every screen is built from. */
@@ -272,20 +281,58 @@ class Ui(val c: Activity, val s: Skin) {
         return box
     }
 
-    fun slider(name: String, from: Int, to: Int, now: Int, show: (Int) -> String, change: (Int) -> Unit): View {
-        val label = text(show(now), 16, s.accent, 600)
-        val bar = SeekBar(c).apply {
-            min = from; max = to; progress = now
+    /**
+     * A slider, with a box for typing the exact number. A number outside [limits] becomes the nearest one inside.
+     * One with decimals is kept as a whole number: with [whole] 100, 135 stands for 1.35. The slider itself moves by [step].
+     */
+    fun slider(name: String, limits: IntRange, now: Int, unit: String = "", whole: Int = 1, step: Int = 1, change: (Int) -> Unit): View {
+        var value = now.coerceIn(limits)
+        var writing = false   // the box is being filled in here, not by the person
+        fun show(v: Int): String = java.math.BigDecimal(v).divide(java.math.BigDecimal(whole)).stripTrailingZeros().toPlainString()
+        val box = EditText(c)
+        val bar = SeekBar(c)
+        fun write() { if (box.text.toString() != show(value)) { writing = true; box.setText(show(value)); writing = false } }
+        fun told() { bar.stateDescription = show(value) + unit }
+        bar.apply {
+            min = (limits.first + step - 1) / step; max = limits.last / step; progress = value / step
             progressTintList = ColorStateList.valueOf(s.fill); thumbTintList = ColorStateList.valueOf(s.fill); progressBackgroundTintList = ColorStateList.valueOf(if (s.dark) 0xFF77777F.toInt() else 0xFFA9A9B2.toInt())
             contentDescription = name; minimumHeight = dp(44)
             setPadding(dp(12), dp(10), dp(12), dp(10))
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(b: SeekBar, v: Int, user: Boolean) { label.text = show(v); b.stateDescription = show(v); if (user) change(v) }
-                override fun onStartTrackingTouch(b: SeekBar) { b.parent?.requestDisallowInterceptTouchEvent(true) }
+                override fun onProgressChanged(b: SeekBar, v: Int, user: Boolean) { if (user) { value = (v * step).coerceIn(limits); write(); change(value) }; told() }
+                override fun onStartTrackingTouch(b: SeekBar) { b.parent?.requestDisallowInterceptTouchEvent(true); box.clearFocus() }
                 override fun onStopTrackingTouch(b: SeekBar) {}
             })
         }
-        return column(line(text(name).sized(0, WRAP, 1f), label), bar.sized(l = -dp(8), r = -dp(8)))
+        box.apply {
+            id = View.generateViewId(); style(16, s.accent, 600); setText(show(value)); gravity = Gravity.CENTER
+            background = round(s.chip, 14); setPadding(dp(10), 0, dp(10), 0); minWidth = dp(64); minHeight = dp(40); maxLines = 1
+            inputType = InputType.TYPE_CLASS_NUMBER or if (whole > 1) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0
+            imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+            filters = arrayOf(InputFilter.LengthFilter(5)); setSelectAllOnFocus(true)
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
+                override fun onTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
+                override fun afterTextChanged(t: Editable) {
+                    if (writing) return
+                    val typed = t.toString().replace(',', '.').toDoubleOrNull() ?: return
+                    val v = (typed * whole).coerceIn(limits.first.toDouble(), limits.last.toDouble()).roundToInt()
+                    if (v != value) { value = v; bar.progress = v / step; told(); change(v) }
+                }
+            })
+            setOnFocusChangeListener { _, has -> if (!has) write() }   // a number that was too big or too small shows what it became
+            setOnEditorActionListener { v, _, _ -> v.clearFocus(); c.window.insetsController?.hide(WindowInsets.Type.ime()); true }
+        }
+        told()
+        val label = text(name).apply { labelFor = box.id }
+        return column(line(label.sized(0, WRAP, 1f), box.sized(WRAP, dp(40)), text(unit, 16, s.sub).apply { if (unit.isEmpty()) visibility = View.GONE }.sized(WRAP, l = dp(6))), bar.sized(l = -dp(8), r = -dp(8)))
+    }
+
+    /** A round mark that shows whether something is picked. */
+    fun check(on: Boolean, size: Int = 26): View = ImageView(c).apply {
+        background = if (on) ring(s.fill, 0, 0) else ring(Color.TRANSPARENT, s.sub, dp(2))
+        if (on) { setImageResource(R.drawable.ic_tick); setColorFilter(s.ink, PorterDuff.Mode.SRC_IN); setPadding(dp(5), dp(5), dp(5), dp(5)) }
+        sized(dp(size), dp(size))
     }
 
     fun field(name: String, now: String, lines: Int = 1, type: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, change: (String) -> Unit) = EditText(c).apply {

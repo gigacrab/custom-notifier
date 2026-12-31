@@ -1,6 +1,5 @@
 package com.littlecrabby.notifier
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.PendingIntent
@@ -43,7 +42,6 @@ class EditPage : Page() {
     private lateinit var form: LinearLayout
     private lateinit var start: Item
     private var allIcons = false
-    private var sendAfterAsking = false
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -135,19 +133,25 @@ class EditPage : Page() {
         val card = ui.column().apply { background = ui.round(ground, 26); setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(12)) }
         val main = ui.column(ui.text(item.title.ifBlank { "Title" }, 17, if (item.title.isBlank()) Tone.alpha(ink, .55f) else ink, 700))
         if (words.isNotEmpty() || item.title.isBlank()) main.addView(ui.text(words.ifEmpty { "Text" }, 16, if (words.isEmpty()) Tone.alpha(ink, .55f) else ink).apply { maxLines = 8 }.sized(t = ui.dp(3)))
-        val chat = Poster.chat(this, item)
-        val left = if (!chat) ui.logo(40) else FrameLayout(this).apply {   // the icon, with the app's logo as a small mark on its corner
+        val swapped = Poster.swapped(this, item)
+        val drawn = Poster.drawn(this, item)
+        val left = if (!swapped) ui.logo(40) else FrameLayout(this).apply {   // the icon, with the app's logo as a small mark on its corner
             addView(ui.badge(item, 40), FrameLayout.LayoutParams(ui.dp(40), ui.dp(40)))
             addView(ui.logo(16), FrameLayout.LayoutParams(ui.dp(16), ui.dp(16), Gravity.BOTTOM or Gravity.END))
         }
         val line = LinearLayout(this).apply { addView(left.sized(ui.dp(43), ui.dp(43), r = ui.dp(12))); addView(main.sized(0, WRAP, 1f)) }
-        if (!chat) (Images.load(this, item.picture) ?: Images.face(this, item, spare = false)).let { p ->
-            line.addView(ImageView(this).apply { setImageBitmap(p); scaleType = ImageView.ScaleType.CENTER_CROP; background = ui.round(0, 12); outlineProvider = object : android.view.ViewOutlineProvider() { override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, ui.dp(12).toFloat()) }; clipToOutline = true }.sized(ui.dp(48), ui.dp(48), l = ui.dp(12)))
-        }
+        fun image(p: android.graphics.Bitmap, corner: Int) = ImageView(this).apply { setImageBitmap(p); scaleType = ImageView.ScaleType.CENTER_CROP; outlineProvider = Round(ui.dp(corner).toFloat()); clipToOutline = true }
+        val picture = Images.load(this, item.picture)
+        val large = item.bigPicture && picture != null
+        (if (large) null else picture ?: if (swapped) null else Images.face(this, item, spare = false))?.let { line.addView(image(it, 12).sized(ui.dp(48), ui.dp(48), l = ui.dp(12))) }
         card.addView(line)
-        if (item.acts.isNotEmpty()) card.addView(LinearLayout(this).apply { setPadding(ui.dp(54), ui.dp(12), 0, ui.dp(4)); item.acts.forEach { addView(ui.text(names[it]!!, 16, ink, 700).sized(WRAP, r = ui.dp(22))) } })
+        if (large) card.addView(image(picture, 16).sized(FILL, ui.dp(170), t = ui.dp(12)))
+        if (item.acts.isNotEmpty()) card.addView(LinearLayout(this).apply {
+            if (drawn) { setPadding(0, ui.dp(12), 0, ui.dp(4)); item.acts.forEachIndexed { i, a -> addView(ui.text(names[a]!!, 14, ink, 700).apply { gravity = Gravity.CENTER; maxLines = 1; background = ui.round(Tone.alpha(ink, .14f), 20) }.sized(0, ui.dp(40), 1f, l = if (i > 0) ui.dp(8) else 0)) } }
+            else { setPadding(ui.dp(54), ui.dp(12), 0, ui.dp(4)); item.acts.forEach { addView(ui.text(names[it]!!, 16, ink, 700).sized(WRAP, r = ui.dp(22))) } }
+        })
         val all = ui.column(card)
-        if (Store.swap(this) && !chat) all.addView(ui.text("The app’s logo is on the left when a notification is pinned, coloured or has a picture.", 14, s.sub).sized(l = ui.dp(12), t = ui.dp(8), r = ui.dp(12)))
+        if (Store.swap(this) && !swapped) all.addView(ui.text("A pinned notification shows the app’s logo on the left. Android doesn’t let apps change that.", 14, s.sub).sized(l = ui.dp(12), t = ui.dp(8), r = ui.dp(12)))
         preview.removeAllViews(); preview.addView(all, FrameLayout.LayoutParams(FILL, WRAP))
         preview.contentDescription = "Preview"
         guard()
@@ -320,17 +324,7 @@ class EditPage : Page() {
 
     private fun send() {
         if (!ready()) return
-        if (!Poster.allowed(this)) {
-            keep()
-            if (Build.VERSION.SDK_INT >= 33) { sendAfterAsking = true; requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) } else go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
-            return
-        }
-        keep(); Poster.send(this, item.id); finish()
-    }
-
-    override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) {
-        if (!sendAfterAsking) return
-        sendAfterAsking = false
+        keep()
         if (Poster.allowed(this)) { Poster.send(this, item.id); finish() }
         else ui.ask("Notifications are off", "It's saved, but Android won't show it until you allow notifications.", "Open settings") { go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
     }
@@ -344,9 +338,7 @@ class EditPage : Page() {
     }
 
     private fun delete() = ui.ask("Delete this notification?", "It will be removed from your saved list, along with its schedule.", "Delete") {
-        Poster.done(this, item.id)
-        Alarms.clear(this, Inbox.DUE, item.id)
-        Store.remove(this, item.id)
+        Poster.delete(this, item.id)
         finish()
     }
 
@@ -424,9 +416,6 @@ class PlanPage : Page() {
         val next = ui.card(ui.head("It will arrive"), pad = 16, gap = 8)
         arrive = next
         page.addView(next)
-        if (!Alarms.exact(this)) page.addView(ui.rows(ui.next("This could arrive late", "Tap to allow exact alarms, so it arrives on the minute") {
-            go(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-        }))
         val foot = ui.line(*listOfNotNull(
             if (old) ui.button("Remove") { finish(null) }.sized(0, ui.dp(56), 1f) else null,
             ui.button("Save schedule", true) { finish(plan) }.sized(0, ui.dp(56), 2f),

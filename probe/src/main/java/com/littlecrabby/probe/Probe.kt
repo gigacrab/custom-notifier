@@ -9,11 +9,14 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Outline
 import android.media.MediaScannerConnection
 import android.os.Bundle
 import android.util.Log
 import android.util.SizeF
+import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RemoteViews
@@ -41,7 +44,7 @@ class Host : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); show(i) }
 
-    /** Extras: "add" makes a new widget and opens its settings. "sizes" is a list such as 380x300,180x180. */
+    /** Extras: "add" makes a new widget and opens its settings. "sizes" is a list such as 380x300,180x180. "clip" cuts round corners into every widget, whatever it asks for. */
     private fun show(i: Intent) {
         val manager = AppWidgetManager.getInstance(this)
         val widget = ComponentName("com.littlecrabby.notifier", "com.littlecrabby.notifier.NoteWidget")
@@ -59,6 +62,12 @@ class Host : Activity() {
             val (w, h) = sizes[k % sizes.size]
             val view = host.createView(applicationContext, id, info)
             view.updateAppWidgetSize(Bundle(), listOf(SizeF(w.toFloat(), h.toFloat())))
+            view.setPadding(0, 0, 0, 0)
+            val clip = i.getIntExtra("clip", 0) * dp
+            if (clip > 0) {
+                view.outlineProvider = object : ViewOutlineProvider() { override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, clip) }
+                view.clipToOutline = true
+            }
             page.addView(FrameLayout(this).apply { addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)) }, LinearLayout.LayoutParams((w * dp).toInt(), (h * dp).toInt()).apply { bottomMargin = (12 * dp).toInt() })
         }
         Log.i(TAG, "SHOWN ${host.appWidgetIds.toList()}")

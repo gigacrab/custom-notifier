@@ -23,9 +23,25 @@ class JsonTest {
     }
 
     @Test fun faceSurvivesSaving() {
-        val f = Face("content://n", "To-do.md", false, false, false, false, 1, 2, 3, 40, "serif", 22, 180, 2, 0, 30, 4, 5)
+        val f = Face("content://n", "To-do.md", false, false, false, false, 1, 2, 3, 40, "serif", 22, 180, 2, 0, 1, 2, 3, 4, 5, 6)
         assertEquals(f, Json.face(JSONObject(Json.write(f).toString())))
         assertEquals(Face(), Json.face(JSONObject("{}")))
+    }
+
+    @Test fun oldMarginGoesToEverySide() {   // version 2.0 had one margin for all four
+        val f = Json.face(JSONObject("""{"size":18,"pad":30}"""))
+        assertEquals(listOf(30, 30, 30, 30), listOf(f.top, f.right, f.bottom, f.left))
+        assertEquals(true, f.even)
+    }
+
+    @Test fun numbersStayInsideTheirLimits() {
+        val f = Json.face(JSONObject("""{"size":500,"lead":10,"radius":-5,"left":999}"""))
+        assertEquals(listOf(120, 60, 0, 150, 14), listOf(f.size, f.lead, f.radius, f.left, f.top))
+    }
+
+    @Test fun aStyleTravelsWithoutItsNote() {
+        val f = Face("content://a", "A.md", size = 30, left = 40).on(Face("content://b", "B.md", size = 8))
+        assertEquals(Face("content://b", "B.md", size = 30, left = 40), f)
     }
 
     @Test fun missingOrUnknownValuesFallBack() {
