@@ -152,7 +152,7 @@ def setup():
 
 def first_look():
     """Opens the app for the first time"""
-    sh(f"am start -W -n {APP}/.MainPage")
+    sh(f"am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainPage")   # as the home screen does. Android only asks then
     if find(text="Allow", wait=10):
         shot("asks-for-notifications")
         tap(text="Allow")

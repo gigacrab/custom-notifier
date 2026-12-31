@@ -85,17 +85,17 @@ class WidgetPage : Page() {
 
     /** Draws the widget exactly as the home screen will. */
     private fun show() {
-        val view = picture(id, face, sample)
+        val view = picture(id, face, sample, resources.configuration.screenWidthDp - 52)
         val at = (stage.getChildAt(0)?.findViewById<android.widget.ListView>(R.id.list))?.firstVisiblePosition ?: 0
         stage.removeAllViews(); stage.addView(view, FrameLayout.LayoutParams(FILL, FILL))
         if (at > 0) view.post { view.findViewById<android.widget.ListView>(R.id.list)?.setSelection(at) }
     }
 
-    private fun picture(widget: Int, look: Face, words: String) = AppWidgetHostView(this).apply {
+    private fun picture(widget: Int, look: Face, words: String, wide: Int) = AppWidgetHostView(this).apply {
         runCatching {
             setAppWidget(widget, AppWidgetManager.getInstance(this@WidgetPage).getAppWidgetInfo(widget))
             setPadding(0, 0, 0, 0)
-            updateAppWidget(Notes.views(this@WidgetPage, widget, look, words, Store.seen(this@WidgetPage, widget), 24))
+            updateAppWidget(Notes.views(this@WidgetPage, widget, look, words, Store.seen(this@WidgetPage, widget), 24, wide))
         }
     }
 
@@ -182,7 +182,8 @@ class WidgetPage : Page() {
                 if (others.size > 1) row("All of them", null, picked.size == others.size, null) { if (picked.size == others.size) picked.clear() else picked += others }
                 others.forEach { o ->
                     val f = Store.face(this, o)
-                    row(if (f.uri.isEmpty()) "No note yet" else Notes.title(f.name), Notes.folders(this, f.uri).lastOrNull(), o in picked, Small(this, picture(o, f, copy(o)), Notes.size(this, o)).sized(ui.dp(112), ui.dp(76))) { if (!picked.remove(o)) picked += o }
+                    val size = Notes.size(this, o)
+                    row(if (f.uri.isEmpty()) "No note yet" else Notes.title(f.name), Notes.folders(this, f.uri).lastOrNull(), o in picked, Small(this, picture(o, f, copy(o), (size.first / resources.displayMetrics.density).toInt()), size).sized(ui.dp(112), ui.dp(76))) { if (!picked.remove(o)) picked += o }
                 }
             }
             fill()

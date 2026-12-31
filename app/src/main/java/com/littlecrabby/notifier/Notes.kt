@@ -159,8 +159,8 @@ object Notes {
         val room = if (wide == 0) Float.MAX_VALUE else wide * dp - margin(face.left) - margin(face.right) - 2 * gap
         val titleLong = length(face, name, size * 1.35f, bold = true)
         val timeLong = length(face, time, size * .78f) + 8 * dp
-        // The time stands opposite the title: on the right, or on the left when the note is on the right.
-        val timed = bad || face.showTime && (wide >= 220 || titleLong + timeLong <= room)
+        // The time stands opposite the title: on the right, or on the left when the note is on the right. It never takes the title's room.
+        val timed = bad || face.showTime && (titleLong + timeLong <= room || wide >= 220 && timeLong <= room * .45f)
         val left = timed && face.align == 2
         v.setViewVisibility(R.id.head, if (head) View.VISIBLE else View.GONE)
         v.setTextViewText(R.id.title, styled(face, name, emptyList(), bold = true))
@@ -310,7 +310,7 @@ object Notes {
     /** How large the widget is on the home screen, in points of the screen. */
     fun size(c: Context, id: Int): Pair<Int, Int> {
         val dp = c.resources.displayMetrics.density
-        val o = AppWidgetManager.getInstance(c).getAppWidgetOptions(id)
+        val o = AppWidgetManager.getInstance(c).getAppWidgetOptions(id) ?: Bundle()
         fun side(key: String, other: Int) = ((o.getInt(key).takeIf { it > 0 } ?: other) * dp).roundToInt()
         return side(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320) to side(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 220)
     }

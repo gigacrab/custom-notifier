@@ -1,7 +1,7 @@
 """Checks against the real Obsidian app: which link opens a note, and how fast an edit made there reaches the widget."""
 import re, time
 import phone
-from phone import APP, NOTE, adb, add_widget, find, middle, nodes, note, setup, sh, shot, tap
+from phone import APP, NOTE, PROBE, adb, add_widget, find, middle, nodes, note, setup, sh, shot, tap
 
 OBS = "md.obsidian"
 VAULT = "/storage/emulated/0/Documents/Vault"
@@ -37,7 +37,7 @@ def begin():
 
 def button():
     """Presses "Open in Obsidian" in the app"""
-    sh(f"am force-stop {OBS}; am start -W -n {APP}/.MainPage"); time.sleep(2)
+    sh(f"am force-stop {OBS}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainPage"); time.sleep(2)
     if find(text="Allow", wait=4): tap(text="Allow")
     tap(desc="Widgets"); tap(text="To-do"); time.sleep(1.5); tap(text="Open in Obsidian"); time.sleep(1); shot("which-vault")
     note("it asks which folder is the vault", find(has="Which folder", wait=3) is not None)
@@ -71,5 +71,29 @@ def typing():
     look("typed")
 
 
-for f in (setup, begin, add_widget, button, typing):
+def without_vault():
+    """Opens a note by its name alone, with Obsidian closed and with it open"""
+    for name, first in (("closed", f"am force-stop {OBS}; "), ("open", "")):
+        file, inside = ("Other", "Another note") if first else ("To-do", "Finish lab report")
+        sh(first + f"am start -W -a android.intent.action.VIEW -d 'obsidian://open?file={file}'"); time.sleep(14 if first else 6); look(f"by-name-{name}")
+        note(f"a note opens by its name alone, with Obsidian {name}", any(inside in w for w in words()))
+
+
+def recent():
+    """Picks notes from the lists that hide their folder, and opens them in Obsidian"""
+    for place, file, inside in (("Recent", "Other.md", "Another note"), ("Documents", "Deep plan.md", "Deep note")):
+        sh(f"am force-stop {OBS}; am start -W -n {PROBE}/.Host --ez add true"); time.sleep(3)
+        tap(desc="Show roots"); time.sleep(1.2); shot(f"roots-{place}"); tap(text=place); time.sleep(3); look(f"list-{place}")
+        if find(text=file, wait=3) is None:
+            note(f"the note is in the list {place}", False, "not listed, so it can't be picked there"); sh("input keyevent 4; input keyevent 4"); time.sleep(1); continue
+        tap(text=file); time.sleep(2.5); look(f"picked-from-{place}")
+        uri = re.findall(r'"uri":"([^"]*)"', sh(f"cat /data/data/{APP}/shared_prefs/store.xml").replace("&quot;", '"').replace("\\/", "/"))
+        note(f"a note from {place} shows its folder", any("Documents/Vault" in w for w in words()), uri[-1:])
+        tap(text="Open in Obsidian"); time.sleep(1.5)
+        if find(has="Which folder", wait=2): shot(f"vault-for-{place}"); tap(text="Vault")
+        time.sleep(12); look(f"opened-from-{place}")
+        note(f"and opens in Obsidian", any(inside in w for w in words()), place)
+
+
+for f in (setup, begin, add_widget, button, without_vault, recent, typing):
     phone.step(f)
