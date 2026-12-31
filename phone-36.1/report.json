@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a212 media_rw  54 2026-12-31 17:24 Shopping.md\n-rw-rw---- 1 u0_a212 media_rw 398 2026-12-31 17:24 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a199 media_rw  54 2026-12-31 17:45 Shopping.md\n-rw-rw---- 1 u0_a199 media_rw 398 2026-12-31 17:45 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -25,13 +25,33 @@
   "detail": ""
  },
  {
+  "check": "the widget stands on the home screen right away",
+  "ok": true,
+  "detail": ""
+ },
+ {
   "check": "menu ran to the end",
   "ok": false,
-  "detail": "RuntimeError('not on screen: Custom Notifier')"
+  "detail": "RuntimeError('not on screen: Show roots')"
  },
  {
   "check": "cards ran to the end",
   "ok": false,
   "detail": "RuntimeError('not on screen: Snooze')"
+ },
+ {
+  "check": "the next times are shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the number of hours can be typed, and stays inside its limits",
+  "ok": false,
+  "detail": "['Take vitamins', 'Take vitamins18']"
+ },
+ {
+  "check": "schedule ran to the end",
+  "ok": false,
+  "detail": "RuntimeError('not on screen: Daily')"
  }
 ]

@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a212 media_rw  54 2026-12-31 17:24 Shopping.md
--rw-rw---- 1 u0_a212 media_rw 398 2026-12-31 17:24 To-do.md]
+-rw-rw---- 1 u0_a199 media_rw  54 2026-12-31 17:45 Shopping.md
+-rw-rw---- 1 u0_a199 media_rw 398 2026-12-31 17:45 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -21,31 +21,57 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == menu: Adds a widget from the home screen's own menu
-FAIL  menu ran to the end  [RuntimeError('not on screen: Custom Notifier')]
+PASS  the widget stands on the home screen right away
+FAIL  menu ran to the end  [RuntimeError('not on screen: Show roots')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 610, in menu
-    n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
-                                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 633, in menu
+    tap(text="Tap to choose a note"); time.sleep(2.5); pick("Shopping.md"); time.sleep(1); shot("home-settings-done"); tap(text="Done", cls="Button"); time.sleep(2)
+                                                       ~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 172, in pick
+    tap(desc="Show roots"); tap(has="sdk_gphone", wait=6); tap(text="Documents")
+    ~~~^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Custom Notifier
+RuntimeError: not on screen: Show roots
 
 == cards: Looks at every kind of card that the app draws itself
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+   the bar is not being read, try 4
+   the bar is not being read, try 5
 FAIL  cards ran to the end  [RuntimeError('not on screen: Snooze')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 659, in cards
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 672, in cards
     shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze"); note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
              ~~~^^^^^^^^^^^^^^^
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
 RuntimeError: not on screen: Snooze
 
-5 of 7 checks passed
- - menu ran to the end RuntimeError('not on screen: Custom Notifier')
+== schedule: Schedules a notification and moves the clock to that time
+PASS  the next times are shown
+FAIL  the number of hours can be typed, and stays inside its limits  [['Take vitamins', 'Take vitamins18']]
+FAIL  schedule ran to the end  [RuntimeError('not on screen: Daily')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 293, in schedule
+    tap(text="Daily"); time.sleep(.6)
+    ~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Daily
+
+7 of 11 checks passed
+ - menu ran to the end RuntimeError('not on screen: Show roots')
  - cards ran to the end RuntimeError('not on screen: Snooze')
+ - the number of hours can be typed, and stays inside its limits ['Take vitamins', 'Take vitamins18']
+ - schedule ran to the end RuntimeError('not on screen: Daily')
