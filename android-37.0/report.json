@@ -7,12 +7,12 @@
  {
   "what": "opens",
   "ok": true,
-  "more": "7542 ms"
+  "more": "3267 ms"
  },
  {
   "what": "leaves room for the status and navigation bars",
   "ok": true,
-  "more": "55px 24px"
+  "more": "24px 24px"
  },
  {
   "what": "its own fonts load",
@@ -60,39 +60,144 @@
   "more": ""
  },
  {
-  "what": "updating keeps progress: ran to the end",
-  "ok": false,
-  "more": "page.waitForSelector: Target page, context or browser has been closed\nCall log:\n  - waiting for locator('.tabs, .session') to be visible\n\n    at launch (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:33:14)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:108:3\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:101:1"
+  "what": "every answer from before the update is still there",
+  "ok": true,
+  "more": "8 before, 8 after"
  },
  {
-  "what": "export and import through the file picker: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:123:23\n    at async step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:9)\n    at async file:///home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:122:1"
+  "what": "there is a wrong answer to look back at",
+  "ok": true,
+  "more": "poly.operator"
  },
  {
-  "what": "the back gesture: ran to the end",
-  "ok": false,
-  "more": "locator.count: Target page, context or browser has been closed\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:141:58\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:140:7"
+  "what": "tapping a topic lists the questions done in it",
+  "ok": true,
+  "more": "1"
  },
  {
-  "what": "typing a written answer: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:148:9\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:147:7"
+  "what": "an old answer opens with the right answer shown",
+  "ok": true,
+  "more": ""
  },
  {
-  "what": "the timed mock survives closing the app: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:163:9\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:162:7"
+  "what": "\"I know this\" counts it right and drops it from the retry list",
+  "ok": true,
+  "more": "1"
  },
  {
-  "what": "turned sideways, light colours, big text: ran to the end",
-  "ok": false,
-  "more": "locator.waitFor: Target page, context or browser has been closed\n    at tap (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:23:13)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:181:9\n    at step (/home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:12:15)\n    at /home/runner/work/custom-notifier/custom-notifier/ci/phone.mjs:180:7"
+  "what": "back returns to Progress",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the system picker opens to save the file",
+  "ok": true,
+  "more": "SAVE"
+ },
+ {
+  "what": "the file is saved",
+  "ok": true,
+  "more": "Saved. Keep the file somewhere safe, like Drive or a USB stick."
+ },
+ {
+  "what": "it is on the phone",
+  "ok": true,
+  "more": "passplus-progress-2026-12-31-1622.json"
+ },
+ {
+  "what": "erased for the test",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the picker shows the exported file",
+  "ok": true,
+  "more": "passplus-progress-2026-12-31-1622.json"
+ },
+ {
+  "what": "import asks before replacing",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "import brings every answer back",
+  "ok": true,
+  "more": "8 of 8"
+ },
+ {
+  "what": "leaves the session",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "goes back to Today",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "then to the home screen",
+  "ok": true,
+  "more": "topResumedActivity=ActivityRecord{77704054 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}"
+ },
+ {
+  "what": "comes back to the same place",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the keyboard opens",
+  "ok": true,
+  "more": "mInputShown=true"
+ },
+ {
+  "what": "typed text and symbol keys land in the answer",
+  "ok": true,
+  "more": "\"class Box{\\n    int w;\""
+ },
+ {
+  "what": "the answer is saved as you type",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "a written answer's mark is saved",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the clock keeps its start time",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the mock is still running",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "back returns to the paper, not Today",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "the mock is marked out of 100",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "turning the phone keeps everything",
+  "ok": true,
+  "more": ""
+ },
+ {
+  "what": "big text still fits the screen",
+  "ok": true,
+  "more": ""
  },
  {
   "what": "nothing breaks",
   "ok": true,
-  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=58361ms (0ms mobile, 0ms wifi, 58361ms not connected) // Monkey finished"
+  "more": ":Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0 ## Network stats: elapsed time=32791ms (0ms mobile, 0ms wifi, 32791ms not connected) // Monkey finished"
  },
  {
   "what": "no page errors",
