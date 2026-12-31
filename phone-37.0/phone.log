@@ -9,9 +9,9 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a206 media_rw  54 2026-12-24 17:28 Shopping.md
--rw-rw---- 1 u0_a206 media_rw 398 2026-12-24 17:28 To-do.md]
-PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
+-rw-rw---- 1 u0_a219 media_rw  54 2026-12-31 16:19 Shopping.md
+-rw-rw---- 1 u0_a219 media_rw 398 2026-12-31 16:19 To-do.md]
+PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
 PASS  front page opens
@@ -20,148 +20,72 @@ PASS  front page opens
 PASS  widget settings show the note
 PASS  widget shows the formatted note
 
-== refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a234/1: c38c99e com.littlecrabby.notifier/.WatchJob
-    u0a234 tag=*job*r/com.littlecrabby.notifier/.WatchJob
-    Source: uid=u0a234 user=0 pkg=com.littlecrabby.notifier
-    JobInfo:
-      Service: com.littlecrabby.notifier/.WatchJob
-      Priority: 300 [DEFAULT]
-      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
-      Requires: charging=false batteryNotLow=false deviceIdle=false
-      Trigger content URIs:
-        1 content://media/external_primary/file
-        1 content://media/external/file
-      Trigger update delay: +500ms
-      Trigger max delay: +1s500ms
-      Has media backup exemption=false 
-      Backoff: policy=1 initial=+30s0ms
-    Required constraints: FLEXIBILITY CONTENT_TRIGGER [0x4200000]
-    Dynamic constraints:
-    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-    Unsatisfied constraints: CONTENT_TRIGGER [0x4000000]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -43s327ms = FLEXIBILITY [0x200000]
-      -43s327ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -43s327ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -43s327ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-    Uid: active
-    Tracking: CONTENT QUOTA
-    Implicit constraints:
-
-PASS  refresh, sync 1  [572 ms, app was closed]
-PASS  refresh, sync 2  [573 ms, app was closed]
-PASS  refresh, sync 3  [565 ms, app was closed]
-PASS  refresh, sync 4  [587 ms, app was closed]
-PASS  refresh, sync 5  [532 ms, app was running]
-PASS  refresh, sync 6  [589 ms, app was closed]
-PASS  refresh, noscan 1  [568 ms, app was closed]
-PASS  refresh, noscan 2  [596 ms, app was closed]
-PASS  refresh, noscan 3  [578 ms, app was closed]
-PASS  refresh, edit 1  [12825 ms, app was closed]
-PASS  refresh, edit 2  [45277 ms, app was closed]
-PASS  refresh, hidden 1  [578 ms, app was closed]
-PASS  refresh, hidden 2  [616 ms, app was closed]
-PASS  refresh, hidden 3  [603 ms, app was closed]
-refresh times: {'sync': [572, 573, 565, 587, 532, 589], 'noscan': [568, 596, 578], 'edit': [12825, 45277], 'hidden': [578, 616, 603]}
-
-== asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [430 ms after waking]
-
 == editor: Writes a notification and sends it
-PASS  a notification is sent
-PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
-PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
-PASS  it has Edit, Snooze and Done
-
-== edit_in_bar: Edits the notification inside the notification bar
-   the bar is not being read, try 1
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
-PASS  the current text is offered as a starting point
-PASS  text edited in the bar, four times  [[{'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]]
-PASS  title edited in the bar
-PASS  its own buttons come back
-
-== snooze_and_done: Snoozes, comes back, and is finished with Done
-PASS  snooze hides it
-PASS  the app says when it returns
-PASS  it comes back after the snooze, without the exact alarm permission  [about 0.1 s late]
-PASS  Done removes it
-PASS  the front page keeps up with the bar
-PASS  nothing is left planned
-
-== leaving: Leaves the editor with changes that are not saved
-PASS  it asks before throwing words away
-PASS  Save keeps them
-PASS  it doesn't ask when nothing changed
-
-== duplicate: Makes a copy of a saved notification
-PASS  a copy opens as a new one with the same contents
-PASS  the copy is saved next to the first one
-
-== share: Shares text from another app into a notification
-PASS  shared words are filled in
-PASS  a shared link gets an Open button
+FAIL  a notification is sent
+FAIL  it counts as a chat, so the icon takes the logo's place  [None]
+FAIL  it makes a sound and pops up  [None]
+FAIL  it has Edit, Snooze and Done
 
 == looks: Colours, pictures, checklists, pinning and coming back
-PASS  Tick next ticks two items
-PASS  it comes back after a swipe
-PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
+FAIL  looks ran to the end  [RuntimeError('not on screen: Tick next')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 308, in looks
+    tap(text="Send now"); time.sleep(1.5); shade(); tap(text="Tick next"); time.sleep(1); tap(text="Tick next"); time.sleep(1.2); shot("bar-checklist")
+                                                    ~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Tick next
 
-== short_and_long: A title alone, and a long text
-PASS  both arrive
+== style: Changes a widget's style: typed numbers, corners, margins, the time
+PASS  a typed text size is kept inside the limits  [['120', '4', '22'], saved 22]
+PASS  and so is the line spacing  [['4', '0.6', '1.35'], saved 135]
+PASS  corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round  [filled corners: (4, (47, 370, 788, 1111)), (4, (47, 370, 788, 1111)), (0, (25, 348, 810, 1133))]
+PASS  each side has its own margin  [['4', '90', '60', '150']]
+PASS  the note stands that far from the edges  [card (25, 348, 810, 1133), title [182, 359, 626, 464]]
+PASS  a tap on the note updates the time, also below the last line  [1798734165695, 1798734446158, 1798734449124]
+PASS  and nothing says Checked  [['', '', '', '', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', 'Style', '4:27 PM', '', '', '', '', '', 'First task', '', '', '', 'Second task', '', '', '', 'Third task']]
+PASS  with the note on the right, the time is on the left  [time [[182, 394, 367, 455]], title [367, 359, 811, 464], was at 626]
+PASS  without the update time, a tap shows no time at all  [[]]
 
-== countdown: Sends a notification with a countdown
-   the bar is not being read, try 1
-   the bar is not being read, try 2
-   the bar is not being read, try 3
-   the bar is not being read, try 4
-   the bar is not being read, try 5
-PASS  the notification counts down
-PASS  it says when time is up  [about 0.2 s late]
-PASS  Done in the app removes it
+== copy_style: Copies a style to one chosen widget
+FAIL  copy_style ran to the end  [IndexError('list index out of range')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 594, in copy_style
+    x, y = middle(n[0]); sh(f"input tap {x} {y}"); time.sleep(1); shot("copy-style-picked"); tap(text="Copy style", cls="Button"); time.sleep(2)
+                  ~^^^
+IndexError: list index out of range
 
-== own_icon: Uses a picture from the phone as the icon
-PASS  the own icon is used
+== bulk: Selects several notifications and acts on them together
+PASS  holding one starts selecting
+PASS  a tap adds another
+FAIL  both are sent
+FAIL  bulk ran to the end  [RuntimeError('not on screen: Notifications')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 632, in bulk
+    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
+    ~~~~~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 56, in front
+    tap(desc="Notifications", wait=6)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Notifications
 
-== backup: Exports everything and imports it again
-PASS  a backup file is made  [['/storage/emulated/0/Download/custom-notifier-backup.json']]
-PASS  it holds the notifications and the own icon  [12558]
-PASS  importing adds them
-
-== tile: Uses the Quick Settings button
-PASS  the Quick Settings button opens a new notification
-
-== sizes: Widgets in several sizes and styles
-PASS  four widgets at once
-
-== launcher: Adds a widget from the app to the phone's real home screen
-PASS  the widget lands on the real home screen
-PASS  it shows the note there
-
-== access_lost: Takes away access to the note, and deletes a note
-PASS  a missing note keeps its last copy and says so
-
-== note_colours: Gives links and done tasks their own colours in a widget
-PASS  links and done tasks get their own colours  [[[0, 0], [638, 0], [638, 1304]]]
-
-== themes: Looks at every screen in other themes
-
-== schedule: Schedules a notification and moves the clock to that time
-PASS  the next times are shown
-PASS  an exact alarm is set  [    RTC_WAKEUP #13: Alarm{e8d912c type 0 origWhen 1798138800000 whenElapsed 3471855 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-24 19:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5       policyWhenElapsed: requester=+35m]
-PASS  the app knows the next time  [[1798138800000]]
-PASS  it arrives at the planned time, with the app closed  [1014 ms after the minute]
-PASS  the next day is planned  [[1798225200000]]
-
-== restart: Restarts the phone
-PASS  notifications come back after a restart  [[5, 6, 7, 8, 12, 25] -> [5, 6, 7, 8, 12, 25]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #17: Alarm{78aa284 type 0 origWhen 1798138800000 whenElapsed 4188670 com.littlecrabby.notifier}]
-PASS  the note is watched again after a restart
-
-66 of 66 checks passed
+16 of 24 checks passed
+ - a notification is sent 
+ - it counts as a chat, so the icon takes the logo's place None
+ - it makes a sound and pops up None
+ - it has Edit, Snooze and Done 
+ - looks ran to the end RuntimeError('not on screen: Tick next')
+ - copy_style ran to the end IndexError('list index out of range')
+ - both are sent 
+ - bulk ran to the end RuntimeError('not on screen: Notifications')
