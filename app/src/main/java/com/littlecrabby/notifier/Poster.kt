@@ -62,6 +62,15 @@ object Poster {
      */
     fun drawn(c: Context, item: Item) = !pinned(c, item) && (item.ink != 0 || item.ground != 0 || Store.swap(c) && item.picture.isNotEmpty())
 
+    /** The tag of the notification that stands for a group, see [standIn]. */
+    private const val GROUP = "group"
+
+    /** Whether it needs a group of its own, to stay out of Android's stacks. Those leave chats alone, and pinned notifications too. */
+    private fun alone(c: Context, item: Item) = !pinned(c, item) && (drawn(c, item) || !swapped(c, item))
+
+    /** Takes it off the screen, along with the notification that stands for its group. */
+    private fun hide(c: Context, id: Int) = manager(c).run { cancel(GROUP, id); cancel(id) }
+
     /** Sends the notification now, with its sound. */
     fun send(c: Context, id: Int) {
         val now = System.currentTimeMillis()
@@ -93,7 +102,7 @@ object Poster {
     /** Takes it off the screen for good. */
     fun done(c: Context, id: Int) {
         Store.change(c, id) { it.copy(live = null) }
-        manager(c).cancel(id)
+        hide(c, id)
         runCatching { c.getSystemService(ShortcutManager::class.java).removeLongLivedShortcuts(listOf("item_$id")) }
         forget(c, id)
     }
@@ -113,7 +122,7 @@ object Poster {
 
     fun snooze(c: Context, id: Int, until: Long) {
         Store.change(c, id) { it.copy(live = (it.live ?: Live(System.currentTimeMillis())).copy(snoozedUntil = until)) } ?: return
-        manager(c).cancel(id)
+        hide(c, id)
         Alarms.set(c, until, Inbox.WAKE, id)
     }
 
@@ -133,12 +142,14 @@ object Poster {
     /** Puts back everything that should be on screen, without a sound. Used after a restart, and whenever the app is opened. */
     fun restore(c: Context) {
         val now = System.currentTimeMillis()
-        val shown = manager(c).activeNotifications.map { it.id }.toSet()
+        val all = manager(c).activeNotifications
+        val shown = all.filter { it.tag == null }.map { it.id }.toSet()
+        val grouped = all.filter { it.tag == GROUP }.map { it.id }.toSet()
         for (item in Store.items(c)) {
             val live = item.live ?: continue
             when {
                 live.removeAt in 1..now -> Store.change(c, item.id) { it.copy(live = null) }
-                live.showing && item.id !in shown && !fresh(item.id) -> show(c, item, quiet = true)
+                live.showing && (item.id !in shown || alone(c, item) && item.id !in grouped) && !fresh(item.id) -> show(c, item, quiet = true)
             }
         }
     }
@@ -173,9 +184,13 @@ object Poster {
             .setOnlyAlertOnce(!again)
             .setShowWhen(true).setWhen(live.since)
             .setLocalOnly(false)
-        // A "quiet" group keeps Android from playing a sound. One that is already on screen keeps the group it has, so it does not fold shut.
-        val posted = manager(c).activeNotifications.firstOrNull { it.id == item.id }?.notification
-        if (quiet && (posted == null || posted.group != null)) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+        val here = manager(c).activeNotifications.filter { it.id == item.id }
+        val posted = here.firstOrNull { it.tag == null }?.notification
+        val leader = here.firstOrNull { it.tag == GROUP }?.notification
+        val alone = alone(c, item)
+        // In a group where only the leader may make a sound, this one stays quiet. One that is already on screen keeps the group it has, so it does not fold shut.
+        if (alone) b.setGroup("item_${item.id}").setGroupAlertBehavior(if (quiet) Notification.GROUP_ALERT_SUMMARY else Notification.GROUP_ALERT_CHILDREN)
+        else if (quiet && (posted == null || posted.group != null)) b.setGroup("quiet_${item.id}").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
         if (live.removeAt > 0) b.setTimeoutAfter((live.removeAt - now).coerceAtLeast(1000))
 
         val over = item.timer == Timer.COUNTDOWN && live.timerAt in 1..now
@@ -194,7 +209,7 @@ object Poster {
 
         val lines = listOfNotNull(if (over) "Time is up" else null, if (item.checklist) short else null, body.ifEmpty { null })
         if (drawn) {
-            talk(c, b, item, title, lines, live.since)   // Android folds several notifications of one app into a grey stack, but never chats
+            b.setStyle(null).setContentText(SpannableStringBuilder().also { all -> lines.forEach { if (all.isNotEmpty()) all.append('\n'); all.append(it) } })   // for a watch, which shows no cards of its own
             b.setCustomContentView(card(c, item, title, lines, buttons, Fold.SHUT))
             b.setCustomBigContentView(card(c, item, title, lines, buttons, Fold.OPEN))
             b.setCustomHeadsUpContentView(card(c, item, title, lines, buttons, Fold.POPUP))
@@ -210,7 +225,35 @@ object Poster {
             if (Build.VERSION.SDK_INT >= 36 && item.timer != Timer.COUNTDOWN) b.setShortCriticalText(brief(title))
         }
         times[item.id] = SystemClock.elapsedRealtime()
+        if (leader != null && !alone) manager(c).cancel(GROUP, item.id)
         manager(c).notify(item.id, b.build())
+        if (alone) standIn(c, item, title, short, lines, leader)
+    }
+
+    /**
+     * From an app's second notification on, Android folds them all into one grey stack, unless each has a group of its
+     * own. A group needs a notification that stands for all of it. As long as there is just one other in the group,
+     * Android shows only that other one. This one never makes a sound.
+     * From the sixth group on, Android would make a stack all the same, but only if both in a group are of one kind.
+     * So this one is silent when the other may make a sound, and a chat when the other is silent.
+     */
+    private fun standIn(c: Context, item: Item, title: String, short: CharSequence, lines: List<CharSequence>, old: Notification?) {
+        val live = item.live ?: return
+        val like = listOf(title, short, item.icon, item.lock, item.pin || item.back, item.alert, live.removeAt).joinToString("|")
+        if (old?.extras?.getString("like") == like) return
+        val b = Notification.Builder(c, channel(c, item.copy(alert = Alert.SILENT)))
+            .setSmallIcon(Images.icon(c, item.icon)).setColor(Images.tone(c, item))
+            .setContentTitle(title).setContentText(short)
+            .setContentIntent(edit(c, item.id))
+            .setVisibility(if (item.lock) Notification.VISIBILITY_PUBLIC else Notification.VISIBILITY_SECRET)
+            .setOngoing(item.pin || item.back)
+            .setShowWhen(true).setWhen(live.since)
+            .setGroup("item_${item.id}").setGroupSummary(true).setGroupAlertBehavior(Notification.GROUP_ALERT_CHILDREN)
+            .setLocalOnly(true)
+            .addExtras(Bundle().apply { putString("like", like) })
+        if (live.removeAt > 0) b.setTimeoutAfter((live.removeAt - System.currentTimeMillis()).coerceAtLeast(1000))
+        if (item.alert == Alert.SILENT) talk(c, b, item, title, lines, live.since)
+        manager(c).notify(GROUP, item.id, b.build())
     }
 
     /** Turns it into a chat with one message, from somebody whose name is the title and whose picture is the icon. */

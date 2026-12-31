@@ -282,50 +282,61 @@ class Ui(val c: Activity, val s: Skin) {
     }
 
     /**
-     * A slider, with a box for typing the exact number. A number outside [limits] becomes the nearest one inside.
-     * One with decimals is kept as a whole number: with [whole] 100, 135 stands for 1.35. The slider itself moves by [step].
+     * A box for typing a number. One outside [limits] becomes the nearest one inside.
+     * A number with decimals is kept as a whole one: with [whole] 100, 135 stands for 1.35.
      */
+    inner class NumberBox(private val limits: IntRange, now: Int, private val whole: Int = 1, change: (Int) -> Unit) {
+        private var value = now.coerceIn(limits)
+        private var writing = false   // the box is being filled in here, not by the person
+        val view = EditText(c)
+
+        init {
+            view.apply {
+                id = View.generateViewId(); style(16, s.accent, 600); setText(words(value)); gravity = Gravity.CENTER
+                background = round(s.chip, 14); setPadding(dp(10), 0, dp(10), 0); minWidth = dp(64); minHeight = dp(40); maxLines = 1
+                inputType = InputType.TYPE_CLASS_NUMBER or if (whole > 1) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0
+                imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+                filters = arrayOf(InputFilter.LengthFilter(5)); setSelectAllOnFocus(true)
+                addTextChangedListener(object : TextWatcher {
+                    override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
+                    override fun onTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
+                    override fun afterTextChanged(t: Editable) {
+                        if (writing) return
+                        val typed = t.toString().replace(',', '.').toDoubleOrNull() ?: return
+                        val v = (typed * whole).coerceIn(limits.first.toDouble(), limits.last.toDouble()).roundToInt()
+                        if (v != value) { value = v; change(v) }
+                    }
+                })
+                setOnFocusChangeListener { _, has -> if (!has) show(value) }   // a number that was too big or too small shows what it became
+                setOnEditorActionListener { v, _, _ -> v.clearFocus(); c.window.insetsController?.hide(WindowInsets.Type.ime()); true }
+            }
+        }
+
+        fun words(v: Int): String = java.math.BigDecimal(v).divide(java.math.BigDecimal(whole)).stripTrailingZeros().toPlainString()
+
+        fun show(v: Int) { value = v; if (view.text.toString() != words(v)) { writing = true; view.setText(words(v)); writing = false } }
+    }
+
+    /** A slider with a box for the exact number. The slider itself moves by [step]. */
     fun slider(name: String, limits: IntRange, now: Int, unit: String = "", whole: Int = 1, step: Int = 1, change: (Int) -> Unit): View {
-        var value = now.coerceIn(limits)
-        var writing = false   // the box is being filled in here, not by the person
-        fun show(v: Int): String = java.math.BigDecimal(v).divide(java.math.BigDecimal(whole)).stripTrailingZeros().toPlainString()
-        val box = EditText(c)
         val bar = SeekBar(c)
-        fun write() { if (box.text.toString() != show(value)) { writing = true; box.setText(show(value)); writing = false } }
-        fun told() { bar.stateDescription = show(value) + unit }
+        lateinit var box: NumberBox
+        fun told(v: Int) { bar.stateDescription = box.words(v) + unit }
+        box = NumberBox(limits, now, whole) { v -> bar.progress = v / step; told(v); change(v) }
         bar.apply {
-            min = (limits.first + step - 1) / step; max = limits.last / step; progress = value / step
+            min = (limits.first + step - 1) / step; max = limits.last / step; progress = now.coerceIn(limits) / step
             progressTintList = ColorStateList.valueOf(s.fill); thumbTintList = ColorStateList.valueOf(s.fill); progressBackgroundTintList = ColorStateList.valueOf(if (s.dark) 0xFF77777F.toInt() else 0xFFA9A9B2.toInt())
             contentDescription = name; minimumHeight = dp(44)
             setPadding(dp(12), dp(10), dp(12), dp(10))
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(b: SeekBar, v: Int, user: Boolean) { if (user) { value = (v * step).coerceIn(limits); write(); change(value) }; told() }
-                override fun onStartTrackingTouch(b: SeekBar) { b.parent?.requestDisallowInterceptTouchEvent(true); box.clearFocus() }
+                override fun onProgressChanged(b: SeekBar, v: Int, user: Boolean) { if (user) (v * step).coerceIn(limits).let { box.show(it); told(it); change(it) } }
+                override fun onStartTrackingTouch(b: SeekBar) { b.parent?.requestDisallowInterceptTouchEvent(true); box.view.clearFocus() }
                 override fun onStopTrackingTouch(b: SeekBar) {}
             })
         }
-        box.apply {
-            id = View.generateViewId(); style(16, s.accent, 600); setText(show(value)); gravity = Gravity.CENTER
-            background = round(s.chip, 14); setPadding(dp(10), 0, dp(10), 0); minWidth = dp(64); minHeight = dp(40); maxLines = 1
-            inputType = InputType.TYPE_CLASS_NUMBER or if (whole > 1) InputType.TYPE_NUMBER_FLAG_DECIMAL else 0
-            imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
-            filters = arrayOf(InputFilter.LengthFilter(5)); setSelectAllOnFocus(true)
-            addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
-                override fun onTextChanged(t: CharSequence?, a: Int, b: Int, n: Int) {}
-                override fun afterTextChanged(t: Editable) {
-                    if (writing) return
-                    val typed = t.toString().replace(',', '.').toDoubleOrNull() ?: return
-                    val v = (typed * whole).coerceIn(limits.first.toDouble(), limits.last.toDouble()).roundToInt()
-                    if (v != value) { value = v; bar.progress = v / step; told(); change(v) }
-                }
-            })
-            setOnFocusChangeListener { _, has -> if (!has) write() }   // a number that was too big or too small shows what it became
-            setOnEditorActionListener { v, _, _ -> v.clearFocus(); c.window.insetsController?.hide(WindowInsets.Type.ime()); true }
-        }
-        told()
-        val label = text(name).apply { labelFor = box.id }
-        return column(line(label.sized(0, WRAP, 1f), box.sized(WRAP, dp(40)), text(unit, 16, s.sub).apply { if (unit.isEmpty()) visibility = View.GONE }.sized(WRAP, l = dp(6))), bar.sized(l = -dp(8), r = -dp(8)))
+        told(now.coerceIn(limits))
+        val label = text(name).apply { labelFor = box.view.id }
+        return column(line(label.sized(0, WRAP, 1f), box.view.sized(WRAP, dp(40)), text(unit, 16, s.sub).apply { if (unit.isEmpty()) visibility = View.GONE }.sized(WRAP, l = dp(6))), bar.sized(l = -dp(8), r = -dp(8)))
     }
 
     /** A round mark that shows whether something is picked. */

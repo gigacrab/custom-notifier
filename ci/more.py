@@ -3,12 +3,12 @@ import json, os, re, struct, time, zlib
 from __main__ import APP, OUT, PROBE, NOTE, adb, find, middle, nodes, note, pick, seek, sh, shot, swipe, tap, write
 
 
-def records():
-    """The app's notifications as Android sees them: id -> text of the record."""
+def records(tag="null"):
+    """The app's notifications as Android sees them: id -> text of the record. Those with the tag "group" only stand for a group."""
     out = {}
     for part in sh("dumpsys notification --noredact", 90).split("NotificationRecord(")[1:]:
         if f"pkg={APP} " in part[:300]:
-            m = re.search(r" id=(-?\d+)", part[:400])
+            m = re.search(rf" id=(-?\d+) tag={tag} ", part[:400])
             if m and int(m[1]) not in out:
                 out[int(m[1])] = part[:9000]
     return out
@@ -16,6 +16,13 @@ def records():
 
 def titled(word):
     return next((r for r in records().values() if word in r), None)
+
+
+def stacked():
+    """The notifications that Android has folded into a stack of its own making."""
+    keys = {k: (re.search(r"groupKey=(\S*)", r) or ["", ""])[1] for k, r in records().items()}
+    print("   groups:", keys, flush=True)
+    return [k for k, g in keys.items() if "Aggregate" in g]
 
 
 def shade(open_=True):
@@ -277,6 +284,12 @@ def schedule():
     tap(text="Weekdays"); time.sleep(.8); shot("schedule-weekdays")
     note("the next times are shown", find(has=", ", wait=2) is not None)
     tap(text="Every…"); time.sleep(.8); shot("schedule-every")
+    got = []
+    for typed_ in ("500", "18"):   # hours, at most 72
+        n = find(cls="EditText", wait=3); x, y = middle(n); sh(f"input tap {x} {y}"); time.sleep(1.2); sh(f"input text {typed_}"); time.sleep(.5)
+        if typed_ == "18": shot("schedule-typing")
+        sh("input keyevent 66"); time.sleep(1); got.append(find(cls="EditText", wait=3).get("text"))
+    note("the number of hours can be typed, and stays inside its limits", got == ["72", "18"], got)
     tap(text="Daily"); time.sleep(.6)
     seek(text="Save schedule"); tap(text="Save schedule"); time.sleep(2)
     alarms = sh(f"dumpsys alarm | grep -A8 'RTC_WAKEUP.*{APP}' | head -60")
@@ -606,7 +619,7 @@ def menu():
         if find(text="Widgets", wait=1): break
         sh("input keyevent 4"); time.sleep(1); sh("input swipe 900 1000 150 1000 250"); time.sleep(1.5)
     shot("home-menu"); tap(text="Widgets"); time.sleep(2.5)
-    if find(text="Browse", wait=2): tap(text="Browse"); time.sleep(1.5)
+    if find(text="Browse", wait=10): tap(text="Browse"); time.sleep(1.5)
     n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
     sh("input swipe 540 1700 540 1000 400"); time.sleep(1.2); n = find(text="Custom Notifier", wait=3)
     x, y = 540, (box(n)[3] if n else 700) + 260; sh(f"input tap {x} {y}"); time.sleep(1.8); shot("widgets-list-add")   # the picture of the widget, below the app's name
@@ -660,8 +673,20 @@ def cards():
     sh("cmd uimode night yes"); time.sleep(2); shade(); shot("cards-at-night"); swipe(part=.3); shot("cards-at-night-2"); sh("cmd uimode night no"); shade(False)
     kinds = ("Only a text colour", "With a picture", "Large picture", "Own accent", "Tea on black"); gone = [w for w in kinds if titled(w) is None]
     note("all kinds of cards are shown", not gone, gone)
-    shade(); seen = {n.get("text") for n in nodes()}; swipe(part=.3); seen |= {n.get("text") for n in nodes()}; shade(False)
-    note("Android doesn't fold them into one stack", sum(w in seen for w in kinds) >= 4, [w for w in kinds if w in seen])
+    note("Android doesn't fold them into one stack", not stacked())
+    def everything(what):
+        front(); seek(text="Tea on black"); tap(text="Tea on black", hold=True); time.sleep(.6); tap(desc="Select all"); time.sleep(.6); tap(desc=what); time.sleep(2)
+    everything("Copy"); everything("Send"); time.sleep(8); many = len(records()); folded = stacked()
+    note("and not when there are ten of them", many >= 10 and not folded, f"{many} on screen, {len(folded)} folded")
+    shade(); shot("cards-ten"); swipe(part=.4); shot("cards-ten-2"); shade(False)
+    sh(f"am force-stop {APP}"); store = sh(f"cat /data/data/{APP}/shared_prefs/store.xml"); quiet = store.replace("&quot;alert&quot;:&quot;POPUP&quot;", "&quot;alert&quot;:&quot;SILENT&quot;")
+    with open("store.xml", "w", encoding="utf8") as f: f.write(quiet)
+    adb("push", "store.xml", "/data/local/tmp/store.xml"); sh(f"cat /data/local/tmp/store.xml > /data/data/{APP}/shared_prefs/store.xml")
+    everything("Send"); time.sleep(8); many = len(records()); folded = stacked()
+    note("and not when ten are silent", quiet != store and many >= 10 and not folded, f"{many} on screen, {len(folded)} folded")
+    shade(); shot("cards-silent"); shade(False); pairs = len(records("group"))
+    everything("Done"); time.sleep(2); left = (list(records()), list(records("group")))
+    note("taking them down leaves nothing behind", pairs >= 10 and left == ([], []), f"{pairs} before, {left} after")
 
 
 def bulk():

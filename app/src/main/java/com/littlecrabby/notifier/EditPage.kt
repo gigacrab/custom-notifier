@@ -403,7 +403,7 @@ class PlanPage : Page() {
             fun fit(n: Int, step: Step) = n.coerceIn(limits[step]!!)
             repeat.addView(ui.line(
                 ui.small("−", color = s.text) { edit(true) { it.copy(every = fit(it.every - if (it.step == Step.MINUTES) 5 else 1, it.step)) } }.apply { contentDescription = "Less" },
-                ui.text("${plan.every}", 22, weight = 700).apply { gravity = Gravity.CENTER; minWidth = ui.dp(56) },
+                ui.NumberBox(limits[plan.step]!!, plan.every) { n -> edit { it.copy(every = n) } }.view.apply { textSize = 20f }.sized(WRAP, ui.dp(44)),
                 ui.small("+", color = s.text) { edit(true) { it.copy(every = fit(it.every + if (it.step == Step.MINUTES) 5 else 1, it.step)) } }.apply { contentDescription = "More" }, gap = 8,
             ).apply { gravity = Gravity.CENTER }.sized(t = ui.dp(12)))
             repeat.addView(ui.choose(listOf("Minutes", "Hours", "Days"), plan.step.ordinal) { i -> edit(true) { it.copy(step = Step.entries[i], every = if (Step.entries[i] == Step.MINUTES) 30 else fit(it.every, Step.entries[i])) } }.sized(t = ui.dp(12)))
@@ -424,7 +424,8 @@ class PlanPage : Page() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(scroll.sized(FILL, 0, 1f)); addView(foot) }
         root.setOnApplyWindowInsetsListener { _, all ->
             val i = all.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-            foot.setPadding(i.left + ui.dp(16), ui.dp(10), i.right + ui.dp(16), i.bottom + ui.dp(12))
+            val keys = all.getInsets(WindowInsets.Type.ime()).bottom
+            foot.setPadding(i.left + ui.dp(16), ui.dp(10), i.right + ui.dp(16), maxOf(i.bottom, keys) + ui.dp(if (keys > 0) 8 else 12))
             scroll.setPadding(i.left, i.top, i.right, 0)
             WindowInsets.CONSUMED
         }
@@ -451,6 +452,7 @@ class PlanPage : Page() {
     ).show()
 
     private fun finish(p: Plan?) {
+        currentFocus?.clearFocus()
         if (p != null && times().isEmpty()) { say("Choose a time that hasn't passed"); return }
         setResult(RESULT_OK, Intent().putExtra("plan", p?.let { Json.write(it).toString() }))
         finish()

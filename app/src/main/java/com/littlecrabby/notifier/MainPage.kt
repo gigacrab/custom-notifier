@@ -292,7 +292,7 @@ class MainPage : Page() {
         fun part(title: String, words: String) = ui.column(ui.text(title, 17, weight = 700), ui.text(words, 16, s.sub).sized(t = ui.dp(4)))
         listOf(
             ui.text("Send notifications to yourself, now or later, and keep your notes on your home screen.", 16),
-            part("Notifications", "Tap New to write one. Save keeps it for later, and Schedule sends it when you choose. Hold one in the list to select several."),
+            part("Notifications", "Tap New to write one. Save keeps it for later, and Schedule sends it when you choose. Hold one in the list to select several. When one is on screen, pull it down to see all of it."),
             part("Widgets", "Hold an empty spot on your home screen, choose Widgets and add a note. Tap the note to refresh it. Hold it to change its style or open it in Obsidian."),
             part("Privacy", "Everything stays on your phone, and the app can’t go online."),
             ui.button("Close", onCard = true) { d.dismiss() },
