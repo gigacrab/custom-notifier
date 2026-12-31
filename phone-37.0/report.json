@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a233 media_rw  54 2026-12-31 17:45 Shopping.md\n-rw-rw---- 1 u0_a233 media_rw 398 2026-12-31 17:45 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a228 media_rw  54 2026-12-31 18:02 Shopping.md\n-rw-rw---- 1 u0_a228 media_rw 398 2026-12-31 18:02 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -45,9 +45,39 @@
   "detail": "0 filled corners, card (50, 975, 1029, 1751), widget [50, 975, 1030, 1752]"
  },
  {
-  "check": "cards ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Snooze')"
+  "check": "snoozing offers three times on the card itself",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "all kinds of cards are shown",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Android doesn't fold them into one stack",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "and not when there are eight of them",
+  "ok": true,
+  "detail": "8 on screen, 0 folded"
+ },
+ {
+  "check": "and not when eight are silent",
+  "ok": true,
+  "detail": "8 on screen, 0 folded"
+ },
+ {
+  "check": "taking them down leaves nothing behind",
+  "ok": true,
+  "detail": "8 before, ([], []) after"
+ },
+ {
+  "check": "the card with a timer has working buttons",
+  "ok": true,
+  "detail": ""
  },
  {
   "check": "the next times are shown",
@@ -56,12 +86,27 @@
  },
  {
   "check": "the number of hours can be typed, and stays inside its limits",
-  "ok": false,
-  "detail": "['Take vitamins', 'Take vitamins18']"
+  "ok": true,
+  "detail": "['72', '18']"
  },
  {
-  "check": "schedule ran to the end",
-  "ok": false,
-  "detail": "RuntimeError('not on screen: Daily')"
+  "check": "an exact alarm is set",
+  "ok": true,
+  "detail": "    RTC_WAKEUP #13: Alarm{5321ef3 type 0 origWhen 1798743600000 whenElapsed 3559811 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-31 19:00:00.000 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x21       policyWhenElapsed: requester=+46m8s1"
+ },
+ {
+  "check": "the app knows the next time",
+  "ok": true,
+  "detail": "[1798743600000]"
+ },
+ {
+  "check": "it arrives at the planned time, with the app closed",
+  "ok": true,
+  "detail": "1029 ms after the minute"
+ },
+ {
+  "check": "the next day is planned",
+  "ok": true,
+  "detail": "[1798830000000]"
  }
 ]
