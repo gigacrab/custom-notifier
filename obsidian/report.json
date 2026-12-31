@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a219 media_rw  54 2026-12-31 16:37 Shopping.md\n-rw-rw---- 1 u0_a219 media_rw 398 2026-12-31 16:37 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a202 media_rw  54 2026-12-31 18:28 Shopping.md\n-rw-rw---- 1 u0_a202 media_rw 398 2026-12-31 18:28 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -35,6 +35,26 @@
   "detail": ""
  },
  {
+  "check": "edit in Obsidian 1",
+  "ok": true,
+  "detail": "note saved 18:31:42.652, widget updated 18:31:43.332, noticed after 0.0 s"
+ },
+ {
+  "check": "edit in Obsidian 2",
+  "ok": true,
+  "detail": "note saved 18:31:53.100, widget updated 18:31:53.616, noticed after 0.4 s"
+ },
+ {
+  "check": "edit in Obsidian 3",
+  "ok": true,
+  "detail": "note saved 18:32:02.496, widget updated 18:32:03.012, noticed after 0.4 s"
+ },
+ {
+  "check": "edit in Obsidian 4",
+  "ok": true,
+  "detail": "note saved 18:32:11.924, widget updated 18:32:12.596, noticed after 0.7 s"
+ },
+ {
   "check": "a note opens by its name alone, with Obsidian closed",
   "ok": true,
   "detail": ""
@@ -47,7 +67,7 @@
  {
   "check": "a note from Recent shows its folder",
   "ok": true,
-  "detail": "['content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md']"
+  "detail": "['com.android.externalstorage.documents primary%3ADocuments%2FVault%2FTo-do.md', 'com.android.providers.media.documents document%3A25']"
  },
  {
   "check": "and opens in Obsidian",
@@ -57,31 +77,11 @@
  {
   "check": "a note from Documents shows its folder",
   "ok": true,
-  "detail": "['content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md']"
+  "detail": "['com.android.externalstorage.documents primary%3ADocuments%2FVault%2FTo-do.md', 'com.android.providers.media.documents document%3A24', 'com.android.providers.media.documents document%3A25']"
  },
  {
   "check": "and opens in Obsidian",
   "ok": true,
   "detail": "Documents"
- },
- {
-  "check": "edit in Obsidian 1",
-  "ok": false,
-  "detail": "note saved 16:37:19.076, widget updated 16:42:58.868, noticed after 0.0 s"
- },
- {
-  "check": "edit in Obsidian 2",
-  "ok": false,
-  "detail": "note saved 16:37:19.076, widget updated 16:43:38.776, noticed after 0.0 s"
- },
- {
-  "check": "edit in Obsidian 3",
-  "ok": false,
-  "detail": "note saved 16:37:19.076, widget updated 16:44:18.520, noticed after 0.0 s"
- },
- {
-  "check": "edit in Obsidian 4",
-  "ok": false,
-  "detail": "note saved 16:37:19.076, widget updated 16:44:58.148, noticed after 0.0 s"
  }
 ]
