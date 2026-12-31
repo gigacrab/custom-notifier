@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a202 media_rw  54 2026-12-31 16:20 Shopping.md
--rw-rw---- 1 u0_a202 media_rw 398 2026-12-31 16:20 To-do.md]
+-rw-rw---- 1 u0_a199 media_rw  54 2026-12-31 16:37 Shopping.md
+-rw-rw---- 1 u0_a199 media_rw 398 2026-12-31 16:37 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -21,71 +21,76 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == editor: Writes a notification and sends it
-FAIL  a notification is sent
-FAIL  it counts as a chat, so the icon takes the logo's place  [None]
-FAIL  it makes a sound and pops up  [None]
-FAIL  it has Edit, Snooze and Done
+PASS  a notification is sent
+PASS  it counts as a chat, so the icon takes the logo's place  [shortcut=item_1 contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0xffff9500 actions=3 vis=PUBLIC))]
+PASS  it makes a sound and pops up  [channel=v2_POPUP_SHORT_default]
+PASS  it has Edit, Snooze and Done
+
+== edit_in_bar: Edits the notification inside the notification bar
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+PASS  the current text is offered as a starting point
+PASS  text edited in the bar, four times  [[{'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}, {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}]]
+PASS  title edited in the bar
+PASS  its own buttons come back
+
+== snooze_and_done: Snoozes, comes back, and is finished with Done
+PASS  snooze hides it
+PASS  the app says when it returns
+PASS  it comes back after the snooze, without the exact alarm permission  [about 0.3 s late]
+PASS  Done removes it
+PASS  the front page keeps up with the bar
+PASS  nothing is left planned
 
 == looks: Colours, pictures, checklists, pinning and coming back
-FAIL  looks ran to the end  [RuntimeError('not on screen: Tick next')]
-Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
-    f()
-    ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 308, in looks
-    tap(text="Send now"); time.sleep(1.5); shade(); tap(text="Tick next"); time.sleep(1); tap(text="Tick next"); time.sleep(1.2); shot("bar-checklist")
-                                                    ~~~^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Tick next
+PASS  Tick next ticks two items
+PASS  the colour fills the whole card, to every edge  [[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1380, 1038, 1645], [42, 1480, 1038, 1531], [42, 1552, 1038, 1603], [42, 1650, 1038, 1839]]]
+PASS  the icon stays on the left  [[232, 682, 857, 739]]
+PASS  it comes back after a swipe
+PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
 
-== style: Changes a widget's style: typed numbers, corners, margins, the time
-PASS  a typed text size is kept inside the limits  [['120', '4', '22'], saved 22]
-PASS  and so is the line spacing  [['4', '0.6', '1.35'], saved 135]
-PASS  corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round  [filled corners: (4, (47, 370, 788, 1111)), (4, (47, 370, 788, 1111)), (0, (25, 348, 810, 1133))]
-PASS  each side has its own margin  [['4', '90', '60', '150']]
-PASS  the note stands that far from the edges  [card (25, 348, 810, 1133), title [182, 359, 626, 464]]
-PASS  a tap on the note updates the time, also below the last line  [1798734186198, 1798734471366, 1798734474328]
-PASS  and nothing says Checked  [['', '', '', '', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', 'Style', '4:27 PM', '', '', '', '', '', 'First task', '', '', '', 'Second task', '', '', '', 'Third task']]
-PASS  with the note on the right, the time is on the left  [time [[182, 394, 367, 455]], title [367, 359, 811, 464], was at 626]
-PASS  without the update time, a tap shows no time at all  [[]]
+== countdown: Sends a notification with a countdown
+   the bar is not being read, try 1
+   the bar is not being read, try 2
+   the bar is not being read, try 3
+   the bar is not being read, try 4
+   the bar is not being read, try 5
+PASS  the notification counts down
+PASS  it says when time is up  [about 0.1 s late]
+PASS  Done in the app removes it
+
+== sizes: Widgets in several sizes and styles
+PASS  four widgets at once
 
 == copy_style: Copies a style to one chosen widget
-FAIL  copy_style ran to the end  [IndexError('list index out of range')]
+PASS  only the chosen widget gets the style, and it keeps its own note  [changed [3] of [2, 3, 4, 5]]
+
+== menu: Adds a widget from the home screen's own menu
+FAIL  menu ran to the end  [RuntimeError('not on screen: Custom Notifier')]
 Traceback (most recent call last):
   File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 594, in copy_style
-    x, y = middle(n[0]); sh(f"input tap {x} {y}"); time.sleep(1); shot("copy-style-picked"); tap(text="Copy style", cls="Button"); time.sleep(2)
-                  ~^^^
-IndexError: list index out of range
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 609, in menu
+    n = seek(text="Custom Notifier"); shot("widgets-list"); tap(text="Custom Notifier"); time.sleep(2); shot("widgets-list-open")
+                                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Custom Notifier
 
 == bulk: Selects several notifications and acts on them together
 PASS  holding one starts selecting
 PASS  a tap adds another
-FAIL  both are sent
-FAIL  bulk ran to the end  [RuntimeError('not on screen: Notifications')]
-Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
-    f()
-    ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 632, in bulk
-    front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
-    ~~~~~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 56, in front
-    tap(desc="Notifications", wait=6)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Notifications
+PASS  both are sent
+PASS  both are taken down
+PASS  Back only stops selecting
+PASS  three copies are made  [6]
+PASS  Delete removes them, several at a time  [up to 3 at once]
 
-16 of 24 checks passed
- - a notification is sent 
- - it counts as a chat, so the icon takes the logo's place None
- - it makes a sound and pops up None
- - it has Edit, Snooze and Done 
- - looks ran to the end RuntimeError('not on screen: Tick next')
- - copy_style ran to the end IndexError('list index out of range')
- - both are sent 
- - bulk ran to the end RuntimeError('not on screen: Notifications')
+== update: Updates version 2.0 to this one, with a widget and notifications on it
+no old version here
+
+36 of 37 checks passed
+ - menu ran to the end RuntimeError('not on screen: Custom Notifier')
