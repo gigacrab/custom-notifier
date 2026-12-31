@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a224 media_rw  54 2026-12-31 18:28 Shopping.md
--rw-rw---- 1 u0_a224 media_rw 398 2026-12-31 18:28 To-do.md]
+-rw-rw---- 1 u0_a213 media_rw  54 2026-12-31 19:32 Shopping.md
+-rw-rw---- 1 u0_a213 media_rw 398 2026-12-31 19:32 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == first_look: Opens the app for the first time
@@ -21,7 +21,7 @@ PASS  widget settings show the note
 PASS  widget shows the formatted note
 
 == refresh: Changes the note from another app while this app is closed, and times the widget
-jobs:   JOB #u0a226/1: 12b797 com.littlecrabby.notifier/.WatchJob
+jobs:   JOB #u0a226/1: 69f6976 com.littlecrabby.notifier/.WatchJob
     u0a226 tag=*job*r/com.littlecrabby.notifier/.WatchJob
     Source: uid=u0a226 user=0 pkg=com.littlecrabby.notifier
     JobInfo:
@@ -43,32 +43,32 @@ jobs:   JOB #u0a226/1: 12b797 com.littlecrabby.notifier/.WatchJob
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -47s897ms = FLEXIBILITY [0x200000]
-      -47s897ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -47s886ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -47s886ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -46s111ms = FLEXIBILITY [0x200000]
+      -46s111ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -46s111ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -46s111ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
     Uid: active
     Tracking: CONTENT QUOTA
     Implicit constraints:
 
-PASS  refresh, sync 1  [759 ms, app was closed]
-PASS  refresh, sync 2  [708 ms, app was closed]
-PASS  refresh, sync 3  [588 ms, app was closed]
-PASS  refresh, sync 4  [588 ms, app was closed]
-PASS  refresh, sync 5  [575 ms, app was closed]
-PASS  refresh, sync 6  [564 ms, app was closed]
-PASS  refresh, noscan 1  [585 ms, app was closed]
-PASS  refresh, noscan 2  [555 ms, app was closed]
-PASS  refresh, noscan 3  [559 ms, app was closed]
-PASS  refresh, edit 1  [31980 ms, app was closed]
-PASS  refresh, edit 2  [45292 ms, app was closed]
-PASS  refresh, hidden 1  [565 ms, app was closed]
-PASS  refresh, hidden 2  [573 ms, app was closed]
-PASS  refresh, hidden 3  [563 ms, app was closed]
-refresh times: {'sync': [759, 708, 588, 588, 575, 564], 'noscan': [585, 555, 559], 'edit': [31980, 45292], 'hidden': [565, 573, 563]}
+PASS  refresh, sync 1  [575 ms, app was closed]
+PASS  refresh, sync 2  [561 ms, app was closed]
+PASS  refresh, sync 3  [573 ms, app was closed]
+PASS  refresh, sync 4  [575 ms, app was closed]
+PASS  refresh, sync 5  [590 ms, app was closed]
+PASS  refresh, sync 6  [585 ms, app was closed]
+PASS  refresh, noscan 1  [553 ms, app was closed]
+PASS  refresh, noscan 2  [561 ms, app was closed]
+PASS  refresh, noscan 3  [587 ms, app was closed]
+PASS  refresh, edit 1  [8990 ms, app was closed]
+PASS  refresh, edit 2  [28058 ms, app was closed]
+PASS  refresh, hidden 1  [572 ms, app was closed]
+PASS  refresh, hidden 2  [575 ms, app was closed]
+PASS  refresh, hidden 3  [577 ms, app was closed]
+refresh times: {'sync': [575, 561, 573, 575, 590, 585], 'noscan': [553, 561, 587], 'edit': [8990, 28058], 'hidden': [572, 575, 577]}
 
 == asleep: Changes the note while the phone sleeps, then wakes it
-PASS  refresh after waking  [180 ms after waking]
+PASS  refresh after waking  [232 ms after waking]
 
 == editor: Writes a notification and sends it
 PASS  a notification is sent
@@ -87,7 +87,7 @@ PASS  title edited in the bar
 PASS  its own buttons come back
 
 == edit_kinds: Edits each kind of notification several times in a row, which used to crash Android 17's own bar
-   Chat one 1 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
+   Chat one 1 {'offered': True, 'keyboard': False, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    Chat one 2 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
    Chat one 3 {'offered': True, 'keyboard': True, 'typed': True, 'crashed': False, 'shown': True, 'saved': True}
 PASS  Chat one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
@@ -105,17 +105,12 @@ PASS  Coloured one: edited four times in a row  [3 of 3 texts right, 0 crashes o
 PASS  Logo one: edited four times in a row  [3 of 3 texts right, 0 crashes of the phone's own bar]
 
 == snooze_and_done: Snoozes, comes back, and is finished with Done
-FAIL  snooze_and_done ran to the end  [RuntimeError('not on screen: Snooze')]
-Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
-    f()
-    ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 167, in snooze_and_done
-    shade(); tap(text="Snooze"); time.sleep(1.2); shot("bar-snooze-mode")
-             ~~~^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Snooze
+PASS  snooze hides it
+PASS  the app says when it returns
+PASS  it comes back after the snooze, without the exact alarm permission  [about 0.2 s late]
+PASS  Done removes it
+PASS  the front page keeps up with the bar
+PASS  nothing is left planned
 
 == leaving: Leaves the editor with changes that are not saved
 PASS  it asks before throwing words away
@@ -132,7 +127,7 @@ PASS  a shared link gets an Open button
 
 == looks: Colours, pictures, checklists, pinning and coming back
 PASS  Tick next ticks two items
-PASS  the colour fills the whole card, to every edge  [[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1207, 1038, 1396], [42, 1401, 1038, 1590], [42, 1595, 1038, 1784], [42, 1962, 1038, 2227], [42, 2062, 1038, 2113]]]
+PASS  the colour fills the whole card, to every edge  [[(168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180), (168, 224, 180)], card [42, 648, 1038, 966], rows [[42, 648, 1038, 966], [42, 1013, 1038, 1202], [42, 1207, 1038, 1396], [42, 1574, 1038, 1839], [42, 1674, 1038, 1725], [42, 1746, 1038, 1797], [42, 1844, 1038, 2033]]]
 PASS  the icon stays on the left  [[232, 682, 857, 739]]
 PASS  it comes back after a swipe
 PASS  Android accepts it as pinned  [flags=ONGOING_EVENT|ONLY_ALERT_ONCE|PROMOTED_ONGOING]
@@ -167,17 +162,14 @@ PASS  four widgets at once
 == style: Changes a widget's style: typed numbers, corners, margins, the time
 PASS  a typed text size is kept inside the limits  [['120', '4', '22'], saved 22]
 PASS  and so is the line spacing  [['4', '0.6', '1.35'], saved 135]
-FAIL  style ran to the end  [RuntimeError('not on screen: Background colour: Orange')]
-Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
-    f()
-    ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 564, in style
-    seek(desc="Background colour: Orange"); tap(desc="Background colour: Orange"); number("Transparency", "0")
-                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
-    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Background colour: Orange
+PASS  corner roundness 0 is square, even where the home screen cuts round corners, and 60 is round  [filled corners: (4, (47, 934, 788, 1675)), (4, (47, 934, 788, 1675)), (0, (25, 912, 810, 1697))]
+PASS  each side has its own margin  [['4', '90', '60', '150']]
+PASS  the note stands that far from the edges  [card (25, 912, 810, 1697), title [182, 923, 626, 1028]]
+PASS  a tap on the note updates the time, also below the last line  [1798749375942, 1798749680076, 1798749683041]
+PASS  and nothing says Checked  [['', '', '', '', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', '', '', '', 'Shopping', '', '', '•', 'Rice', '', '', '', '', '', '', '', '', 'Today', '', '', '', 'Finish lab report', '', '', '', '', '', '', '', '', 'Shopping', '', '', '•', 'Rice', '', '', '', '', '', 'Style', '8:41 PM', '', '', '', '', '', 'First task', '', '', '', 'Second task', '', '', '', 'Third task']]
+PASS  with the note on the right, the time is on the left  [time [[182, 958, 367, 1019]], title [367, 923, 811, 1028], was at 626]
+PASS  without the update time, a tap shows no time at all  [[]]
+PASS  without a background, the corner setting doesn't move the text  [[[182, 923], [182, 923]]]
 
 == copy_style: Copies a style to one chosen widget
 PASS  only the chosen widget gets the style, and it keeps its own note  [changed [3] of [2, 3, 4, 5, 6]]
@@ -199,53 +191,52 @@ PASS  a missing note keeps its last copy and says so
 PASS  links and done tasks get their own colours  [[[0, 0], [638, 0], [638, 1304]]]
 
 == bulk: Selects several notifications and acts on them together
-FAIL  holding one starts selecting
-FAIL  a tap adds another
+PASS  holding one starts selecting
+PASS  a tap adds another
 PASS  both are sent
-FAIL  bulk ran to the end  [RuntimeError('not on screen: Bulk one')]
+FAIL  bulk ran to the end  [RuntimeError('not on screen: Done')]
 Traceback (most recent call last):
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 107, in step
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 125, in step
     f()
     ~^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 726, in bulk
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 738, in bulk
     front(); seek(text="Bulk one"); tap(text="Bulk one", hold=True); time.sleep(.6); seek(text="Bulk two"); tap(text="Bulk two"); time.sleep(.5); shot("bulk-showing"); tap(desc="Done"); time.sleep(1.5)
-                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 70, in tap
+                                                                                                                                                                        ~~~^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 76, in tap
     raise RuntimeError(f"not on screen: {text or desc or has or cls}")
-RuntimeError: not on screen: Bulk one
-
-== cards: Looks at every kind of card that the app draws itself
-PASS  a coloured card pops up in its own colour  [(42, 165, 1037, 485)]
-PASS  snoozing offers three times on the card itself
-PASS  all kinds of cards are shown  [[]]
-   groups: {41: 'item_41', 40: 'item_40', 39: 'item_39', 38: 'item_38', 35: '0|com.littlecrabby.notifier|35|null|10226', 36: '0|com.littlecrabby.notifier|36|null|10226', 17: '0|com.littlecrabby.notifier|17|null|10226', 13: '0|com.littlecrabby.notifier|13|null|10226', 12: 'item_12', 11: '0|com.littlecrabby.notifier|11|null|10226', 10: '0|com.littlecrabby.notifier|10|null|10226', 6: '0|com.littlecrabby.notifier|6|null|10226', 1: 'quiet_1'}
-PASS  Android doesn't fold them into one stack
-   groups: {35: '0|com.littlecrabby.notifier|35|null|10226', 36: '0|com.littlecrabby.notifier|36|null|10226', 38: 'item_38', 39: 'item_39', 40: 'item_40', 41: 'item_41', 55: '0|com.littlecrabby.notifier|55|null|10226', 59: '0|com.littlecrabby.notifier|59|null|10226', 60: '0|com.littlecrabby.notifier|60|null|10226', 61: '0|com.littlecrabby.notifier|g:Aggregate_AlertingSection', 71: '0|com.littlecrabby.notifier|g:Aggregate_AlertingSection', 13: '0|com.littlecrabby.notifier|g:Aggregate_AlertingSection', 62: 'item_62', 63: '0|com.littlecrabby.notifier|63|null|10226', 64: '0|com.littlecrabby.notifier|64|null|10226', 65: '0|com.littlecrabby.notifier|65|null|10226', 66: '0|com.littlecrabby.notifier|66|null|10226', 67: '0|com.littlecrabby.notifier|67|null|10226', 68: '0|com.littlecrabby.notifier|68|null|10226', 69: '0|com.littlecrabby.notifier|69|null|10226', 70: 'item_70', 72: '0|com.littlecrabby.notifier|72|null|10226', 73: '0|com.littlecrabby.notifier|73|null|10226', 74: '0|com.littlecrabby.notifier|74|null|10226', 75: '0|com.littlecrabby.notifier|75|null|10226', 76: '0|com.littlecrabby.notifier|76|null|10226', 77: '0|com.littlecrabby.notifier|77|null|10226', 78: '0|com.littlecrabby.notifier|78|null|10226', 79: 'item_79', 80: 'item_80', 81: 'item_81', 82: 'item_82', 17: '0|com.littlecrabby.notifier|17|null|10226', 12: 'item_12', 11: '0|com.littlecrabby.notifier|11|null|10226', 10: '0|com.littlecrabby.notifier|10|null|10226', 6: '0|com.littlecrabby.notifier|6|null|10226', 1: 'quiet_1'}
-FAIL  and not when there are eight of them  [38 on screen, 3 folded]
-   groups: {40: 'item_40', 41: 'item_41', 42: '0|com.littlecrabby.notifier|42|null|10226', 43: '0|com.littlecrabby.notifier|43|null|10226', 44: '0|com.littlecrabby.notifier|g:Aggregate_SilentSection', 54: '0|com.littlecrabby.notifier|g:Aggregate_SilentSection', 61: '0|com.littlecrabby.notifier|g:Aggregate_SilentSection', 71: '0|com.littlecrabby.notifier|g:Aggregate_SilentSection', 45: 'item_45', 46: '0|com.littlecrabby.notifier|46|null|10226', 47: '0|com.littlecrabby.notifier|47|null|10226', 48: '0|com.littlecrabby.notifier|48|null|10226', 49: '0|com.littlecrabby.notifier|49|null|10226', 50: '0|com.littlecrabby.notifier|50|null|10226', 51: '0|com.littlecrabby.notifier|51|null|10226', 52: '0|com.littlecrabby.notifier|52|null|10226', 53: 'item_53', 55: '0|com.littlecrabby.notifier|55|null|10226', 56: '0|com.littlecrabby.notifier|56|null|10226', 57: '0|com.littlecrabby.notifier|57|null|10226', 58: '0|com.littlecrabby.notifier|58|null|10226', 59: '0|com.littlecrabby.notifier|59|null|10226', 60: '0|com.littlecrabby.notifier|60|null|10226', 62: 'item_62', 63: '0|com.littlecrabby.notifier|63|null|10226', 64: '0|com.littlecrabby.notifier|64|null|10226', 65: '0|com.littlecrabby.notifier|65|null|10226', 68: '0|com.littlecrabby.notifier|68|null|10226', 69: '0|com.littlecrabby.notifier|69|null|10226', 70: 'item_70', 72: '0|com.littlecrabby.notifier|72|null|10226', 73: '0|com.littlecrabby.notifier|73|null|10226', 74: '0|com.littlecrabby.notifier|74|null|10226', 75: '0|com.littlecrabby.notifier|75|null|10226', 76: '0|com.littlecrabby.notifier|76|null|10226', 77: '0|com.littlecrabby.notifier|77|null|10226', 78: '0|com.littlecrabby.notifier|78|null|10226', 79: 'item_79', 80: 'item_80'}
-FAIL  and not when eight are silent  [39 on screen, 4 folded]
-PASS  taking them down leaves nothing behind  [10 before, ([], []) after]
-FAIL  the card with a timer has working buttons
+RuntimeError: not on screen: Done
 
 == themes: Looks at every screen in other themes
+
+== cards: Looks at every kind of card that the app draws itself
+FAIL  cards ran to the end  [RuntimeError('not on screen: Select all')]
+Traceback (most recent call last):
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 125, in step
+    f()
+    ~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 682, in cards
+    clear(); note("everything can be deleted at once", find(text="Nothing here yet", wait=4) is not None and not records())
+    ~~~~~^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/more.py", line 677, in clear
+    tap(desc="Select all"); time.sleep(.6); tap(desc="Delete"); time.sleep(.8); tap(text="Delete", cls="Button"); time.sleep(1.5)
+    ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/custom-notifier/custom-notifier/ci/phone.py", line 76, in tap
+    raise RuntimeError(f"not on screen: {text or desc or has or cls}")
+RuntimeError: not on screen: Select all
 
 == schedule: Schedules a notification and moves the clock to that time
 PASS  the next times are shown
 PASS  the number of hours can be typed, and stays inside its limits  [['72', '18']]
-PASS  an exact alarm is set  [    RTC_WAKEUP #6: Alarm{2125014 type 0 origWhen 1798744891684 whenElapsed 2984911 com.littlecrabby.notifier}       tag=*walarm*:time_up       type=RTC_WAKEUP origWhen=2026-12-31 19:21:31.684 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x21       policyWhenElapsed: requester=+1m5]
-PASS  the app knows the next time  [[1798747200000]]
-PASS  it arrives at the planned time, with the app closed  [1071 ms after the minute]
-PASS  the next day is planned  [[1798833600000]]
+PASS  an exact alarm is set  [    RTC_WAKEUP #6: Alarm{b1b221a type 0 origWhen 1798750800000 whenElapsed 3194852 com.littlecrabby.notifier}       tag=*walarm*:due       type=RTC_WAKEUP origWhen=2026-12-31 21:00:00.000 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x21       policyWhenElapsed: requester=+4m10s41]
+PASS  the app knows the next time  [[1798750800000]]
+PASS  it arrives at the planned time, with the app closed  [1008 ms after the minute]
+PASS  the next day is planned  [[1798837200000]]
 
 == restart: Restarts the phone
-PASS  notifications come back after a restart  [[83, 84] -> [83, 84]]
-PASS  schedules come back after a restart  [RTC_WAKEUP #17: Alarm{622e834 type 0 origWhen 1798747200000 whenElapsed 2675772 com.littlecrabby.notifier}]
+PASS  notifications come back after a restart  [[10, 11, 12, 13, 17, 35, 36, 38] -> [10, 11, 12, 13, 17, 35, 36, 38]]
+PASS  schedules come back after a restart  [RTC_WAKEUP #17: Alarm{d98d5b4 type 0 origWhen 1798750800000 whenElapsed 2320647 com.littlecrabby.notifier}]
 PASS  the note is watched again after a restart
    the bar is not being read, try 1
-   the bar is not being read, try 2
-   the bar is not being read, try 3
-   the bar is not being read, try 4
-   the bar is not being read, try 5
 
 == update: Updates version 2.0 to this one, with a widget and notifications on it
 Success Performing Streamed Install
@@ -257,12 +248,6 @@ PASS  the widget still follows its note
 PASS  notifications are still allowed, and the one on screen is still there  [True]
 PASS  nothing is lost
 
-84 of 92 checks passed
- - snooze_and_done ran to the end RuntimeError('not on screen: Snooze')
- - style ran to the end RuntimeError('not on screen: Background colour: Orange')
- - holding one starts selecting 
- - a tap adds another 
- - bulk ran to the end RuntimeError('not on screen: Bulk one')
- - and not when there are eight of them 38 on screen, 3 folded
- - and not when eight are silent 39 on screen, 4 folded
- - the card with a timer has working buttons 
+95 of 97 checks passed
+ - bulk ran to the end RuntimeError('not on screen: Done')
+ - cards ran to the end RuntimeError('not on screen: Select all')
