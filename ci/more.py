@@ -599,6 +599,10 @@ def style():
 
     back(); [number(k, v) for k, v in (("Text size", "13"), ("Line spacing", "0.7"))]; sh(wide); time.sleep(2.5); shot("tight-lines")
     back(); [number(k, v) for k, v in (("Text size", "60"), ("Line spacing", "1"))]; sh(wide); time.sleep(2.5); shot("huge-text")
+    spots = []
+    for r in ("0", "40"):
+        back(); [number(k, v) for k, v in (("Text size", "22"), ("Transparency", "100"), ("Corner roundness", r))]; sh(wide); time.sleep(2.5); spots.append(box(find(text="Style", wait=4))[:2])
+    note("without a background, the corner setting doesn't move the text", spots[0] == spots[1], spots)
 
 
 def copy_style():

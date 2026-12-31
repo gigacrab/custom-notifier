@@ -207,10 +207,11 @@ object Notes {
     /**
      * Home screens cut their own round corners into every widget. This widget asks them not to, and not every
      * home screen listens. So a card with sharper corners stands a little further in, where the cut can't reach it.
+     * Without a background there are no corners to save, and the text stands exactly where the margins say.
      */
     private fun inset(c: Context, face: Face, dp: Float): Int {
         val theirs = maxOf(c.resources.getDimension(android.R.dimen.system_app_widget_background_radius) / dp, 28f)
-        return if (face.radius >= theirs - 2) 0 else ((theirs - face.radius) * .3f * dp).roundToInt()
+        return if (face.clear == 100 || face.radius >= theirs - 2) 0 else ((theirs - face.radius) * .3f * dp).roundToInt()
     }
 
     /** How long a piece of text is when it is drawn. */
