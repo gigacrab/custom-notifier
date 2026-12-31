@@ -2,7 +2,7 @@
  {
   "check": "test note written",
   "ok": true,
-  "detail": "total 16\n-rw-rw---- 1 u0_a202 media_rw  54 2026-12-31 18:28 Shopping.md\n-rw-rw---- 1 u0_a202 media_rw 398 2026-12-31 18:28 To-do.md"
+  "detail": "total 16\n-rw-rw---- 1 u0_a204 media_rw  54 2026-12-31 19:33 Shopping.md\n-rw-rw---- 1 u0_a204 media_rw 398 2026-12-31 19:33 To-do.md"
  },
  {
   "check": "only three permissions",
@@ -37,22 +37,22 @@
  {
   "check": "edit in Obsidian 1",
   "ok": true,
-  "detail": "note saved 18:31:42.652, widget updated 18:31:43.332, noticed after 0.0 s"
+  "detail": "note saved 19:37:02.912, widget updated 19:37:03.440, noticed after 0.0 s"
  },
  {
   "check": "edit in Obsidian 2",
   "ok": true,
-  "detail": "note saved 18:31:53.100, widget updated 18:31:53.616, noticed after 0.4 s"
+  "detail": "note saved 19:37:13.312, widget updated 19:37:13.828, noticed after 0.4 s"
  },
  {
   "check": "edit in Obsidian 3",
   "ok": true,
-  "detail": "note saved 18:32:02.496, widget updated 18:32:03.012, noticed after 0.4 s"
+  "detail": "note saved 19:37:22.576, widget updated 19:37:23.092, noticed after 0.5 s"
  },
  {
   "check": "edit in Obsidian 4",
   "ok": true,
-  "detail": "note saved 18:32:11.924, widget updated 18:32:12.596, noticed after 0.7 s"
+  "detail": "note saved 19:37:31.844, widget updated 19:37:32.356, noticed after 0.5 s"
  },
  {
   "check": "a note opens by its name alone, with Obsidian closed",

@@ -9,8 +9,8 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a202 media_rw  54 2026-12-31 18:28 Shopping.md
--rw-rw---- 1 u0_a202 media_rw 398 2026-12-31 18:28 To-do.md]
+-rw-rw---- 1 u0_a204 media_rw  54 2026-12-31 19:33 Shopping.md
+-rw-rw---- 1 u0_a204 media_rw 398 2026-12-31 19:33 To-do.md]
 PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == begin: Gives Obsidian the test vault
@@ -22,14 +22,13 @@ Success
       android.permission.MANAGE_EXTERNAL_STORAGE
       android.permission.READ_EXTERNAL_STORAGE
       android.permission.WRITE_EXTERNAL_STORAGE
-MANAGE_EXTERNAL_STORAGE: allow; time=+15s269ms ago
+MANAGE_EXTERNAL_STORAGE: allow; time=+15s156ms ago
       targetUserId=0 sourcePkg=com.android.externalstorage targetPkg=md.obsidian
-      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798741765042
+      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798745686983
       readOwners:
-        * ActivityRecord{126745035 u0 md.obsidian/.MainActivity t8}
+        * ActivityRecord{204441567 u0 md.obsidian/.MainActivity t8}
       writeOwners:
-        * ActivityRecord{126745035 u0 md.obsidian/.MainActivity t8}
-Failed to write while dumping service package: Broken pipe
+        * ActivityRecord{204441567 u0 md.obsidian/.MainActivity t8}
 
 
 == add_widget: Adds a widget, chooses the note and looks at the settings
@@ -46,10 +45,10 @@ PASS  and it does so again without asking
 
 == typing: Types into the note in Obsidian, and times the widget
 --- typing: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0', '1. Back up photos', '2.', 'Call', 'home', '\u200b']
-PASS  edit in Obsidian 1  [note saved 18:31:42.652, widget updated 18:31:43.332, noticed after 0.0 s]
-PASS  edit in Obsidian 2  [note saved 18:31:53.100, widget updated 18:31:53.616, noticed after 0.4 s]
-PASS  edit in Obsidian 3  [note saved 18:32:02.496, widget updated 18:32:03.012, noticed after 0.4 s]
-PASS  edit in Obsidian 4  [note saved 18:32:11.924, widget updated 18:32:12.596, noticed after 0.7 s]
+PASS  edit in Obsidian 1  [note saved 19:37:02.912, widget updated 19:37:03.440, noticed after 0.0 s]
+PASS  edit in Obsidian 2  [note saved 19:37:13.312, widget updated 19:37:13.828, noticed after 0.4 s]
+PASS  edit in Obsidian 3  [note saved 19:37:22.576, widget updated 19:37:23.092, noticed after 0.5 s]
+PASS  edit in Obsidian 4  [note saved 19:37:31.844, widget updated 19:37:32.356, noticed after 0.5 s]
 --- typed: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0x1x2x3', '1. Back up photos', '2.', 'Call', 'home', '\u200b']
 
 == without_vault: Opens a note by its name alone, with Obsidian closed and with it open
@@ -59,13 +58,13 @@ PASS  a note opens by its name alone, with Obsidian closed
 PASS  a note opens by its name alone, with Obsidian open
 
 == recent: Picks notes from the lists that hide their folder, and opens them in Obsidian
---- list-Recent: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'To-do.md', '6:32\u202fPM, 406 B, MD document', 'Preview the file To-do.md', 'Deep plan.md', '6:28\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '6:28\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'Shopping.md', '6:28\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
---- picked-from-Recent: ['Back', 'Widget settings', 'Done', 'Note', 'Other', '6:33 PM', 'Another note', 'Open in Obsidian', 'Refresh now', 'Other.md', 'Documents/Vault  ·  Updated 6:33 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
+--- list-Recent: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'To-do.md', '7:37\u202fPM, 406 B, MD document', 'Preview the file To-do.md', 'u.xml', '7:34\u202fPM, 5.97 kB, XML document', 'Preview the file u.xml', 'Deep plan.md', '7:33\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '7:33\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'Shopping.md', '7:33\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
+--- picked-from-Recent: ['Back', 'Widget settings', 'Done', 'Note', 'Other', '7:38 PM', 'Another note', 'Open in Obsidian', 'Refresh now', 'Other.md', 'Documents/Vault  ·  Updated 7:38 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
 PASS  a note from Recent shows its folder  [['com.android.externalstorage.documents primary%3ADocuments%2FVault%2FTo-do.md', 'com.android.providers.media.documents document%3A25']]
 --- opened-from-Recent: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'Other - Obsidian', 'Other', 'Another note']
 PASS  and opens in Obsidian  [Recent]
---- list-Documents: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'To-do.md', '6:32\u202fPM, 406 B, MD document', 'Preview the file To-do.md', 'Deep plan.md', '6:28\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '6:28\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'Shopping.md', '6:28\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
---- picked-from-Documents: ['Back', 'Widget settings', 'Done', 'Note', 'Deep plan', '6:34 PM', 'Deep note', 'Open in Obsidian', 'Refresh now', 'Deep plan.md', 'Documents/Vault/Projects  ·  Updated 6:34 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
+--- list-Documents: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'To-do.md', '7:37\u202fPM, 406 B, MD document', 'Preview the file To-do.md', 'u.xml', '7:34\u202fPM, 5.97 kB, XML document', 'Preview the file u.xml', 'Deep plan.md', '7:33\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '7:33\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'Shopping.md', '7:33\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
+--- picked-from-Documents: ['Back', 'Widget settings', 'Done', 'Note', 'Deep plan', '7:39 PM', 'Deep note', 'Open in Obsidian', 'Refresh now', 'Deep plan.md', 'Documents/Vault/Projects  ·  Updated 7:39 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
 PASS  a note from Documents shows its folder  [['com.android.externalstorage.documents primary%3ADocuments%2FVault%2FTo-do.md', 'com.android.providers.media.documents document%3A24', 'com.android.providers.media.documents document%3A25']]
 --- opened-from-Documents: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'Deep plan - Obsidian', 'Deep plan', 'Deep note']
 PASS  and opens in Obsidian  [Documents]
