@@ -27,10 +27,17 @@ async function tap(loc) {
   await send(`input tap ${Math.round((b.x + b.width / 2) * dpr)} ${Math.round((b.y + b.height / 2) * dpr)}`); await sleep(350);
 }
 async function launch() {
-  const t = sh(`am start -W -n ${APP}/.MainActivity`);
-  web = await device.webView({ pkg: APP }, { timeout: 40000 }); page = await web.page(); page.errors ||= [];
-  page.on('pageerror', (e) => { page.errors.push(e.message); console.log('PAGE ERROR', e.stack); });
-  await page.waitForSelector('.tabs, .session', { timeout: 20000 }); dpr = await page.evaluate(() => devicePixelRatio);
+  let t = '';
+  // right after an update the old WebView can still be listed for a moment, so a closed one is looked up again
+  for (let k = 0; k < 4; k++) {
+    t = sh(`am start -W -n ${APP}/.MainActivity`);
+    try {
+      web = await device.webView({ pkg: APP }, { timeout: 40000 }); page = await web.page(); page.errors ||= [];
+      page.on('pageerror', (e) => { page.errors.push(e.message); console.log('PAGE ERROR', e.stack); });
+      await page.waitForSelector('.tabs, .session', { timeout: 20000 }); dpr = await page.evaluate(() => devicePixelRatio);
+      return t;
+    } catch (e) { if (k === 3 || !/closed/.test(String(e))) throw e; console.log('looking for the WebView again'); await sleep(4000); }
+  }
   return t;
 }
 const saved = (f = 'progress') => { try { return JSON.parse(sh(`run-as ${APP} cat files/${f}.json`)); } catch { return null; } };
@@ -102,6 +109,7 @@ await step('updating keeps progress', async () => {
   const before = saved(); const n0 = before ? before.log.length : 0;
   await web.close?.().catch(() => {});
   console.log(adb('install', '-r', '-t', 'passplus-test.apk').toString().trim());
+  await sleep(8000); await send('input keyevent 3'); await sleep(1500);
   note('installs over the old version', /versionCode=2/.test(sh(`dumpsys package ${APP} | grep versionCode`)));
   const p = sh(`dumpsys package ${APP}`); const asked = (/requested permissions:([\s\S]*?)(install permissions|User 0)/.exec(p) || [])[1] || '';
   note('still asks for no permissions', !/android\.permission/.test(asked), asked.trim().slice(0, 200));
