@@ -9,9 +9,9 @@ Success
 Performing Streamed Install
 Success
 PASS  test note written  [total 16
--rw-rw---- 1 u0_a210 media_rw  54 2026-12-24 17:28 Shopping.md
--rw-rw---- 1 u0_a210 media_rw 398 2026-12-24 17:28 To-do.md]
-PASS  only the four agreed permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM']]
+-rw-rw---- 1 u0_a219 media_rw  54 2026-12-31 16:37 Shopping.md
+-rw-rw---- 1 u0_a219 media_rw 398 2026-12-31 16:37 To-do.md]
+PASS  only three permissions  [['POST_NOTIFICATIONS', 'POST_PROMOTED_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED']]
 
 == begin: Gives Obsidian the test vault
 Performing Streamed Install
@@ -22,13 +22,13 @@ Success
       android.permission.MANAGE_EXTERNAL_STORAGE
       android.permission.READ_EXTERNAL_STORAGE
       android.permission.WRITE_EXTERNAL_STORAGE
-MANAGE_EXTERNAL_STORAGE: allow; time=+15s536ms ago
+MANAGE_EXTERNAL_STORAGE: allow; time=+14s905ms ago
       targetUserId=0 sourcePkg=com.android.externalstorage targetPkg=md.obsidian
-      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798133354939
+      mode=0x3 owned=0x3 global=0x0 persistable=0x3 persisted=0x3 persistedCreate=1798735102591
       readOwners:
-        * ActivityRecord{106856081 u0 md.obsidian/.MainActivity t8}
+        * ActivityRecord{38018145 u0 md.obsidian/.MainActivity t8}
       writeOwners:
-        * ActivityRecord{106856081 u0 md.obsidian/.MainActivity t8}
+        * ActivityRecord{38018145 u0 md.obsidian/.MainActivity t8}
 
 
 == add_widget: Adds a widget, chooses the note and looks at the settings
@@ -43,10 +43,28 @@ PASS  the button opens the note in Obsidian, from closed
 --- opened-again: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train pass', '1. Back up photos', '2.', 'Call', 'home', '\u200b', '>']
 PASS  and it does so again without asking
 
+== without_vault: Opens a note by its name alone, with Obsidian closed and with it open
+--- by-name-closed: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note']
+PASS  a note opens by its name alone, with Obsidian closed
+--- by-name-open: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train pass', '1. Back up photos', '2.', 'Call', 'home', '\u200b', '>']
+PASS  a note opens by its name alone, with Obsidian open
+
+== recent: Picks notes from the lists that hide their folder, and opens them in Obsidian
+--- list-Recent: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'Deep plan.md', '4:37\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '4:37\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'To-do.md', '4:37\u202fPM, 398 B, MD document', 'Preview the file To-do.md', 'Shopping.md', '4:37\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
+--- picked-from-Recent: ['Back', 'Widget settings', 'Done', 'Note', 'Other', '4:41 PM', 'Another note', 'Open in Obsidian', 'Refresh now', 'Other.md', 'Documents/Vault  ·  Updated 4:41 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
+PASS  a note from Recent shows its folder  [['content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md']]
+--- opened-from-Recent: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'Other - Obsidian', 'Other', 'Another note']
+PASS  and opens in Obsidian  [Recent]
+--- list-Documents: ['Images', 'Audio', 'Videos', 'Documents', 'Recent files', 'Grid view', 'Show roots', 'Recent', 'Search', 'More options', 'Deep plan.md', '4:37\u202fPM, 10 B, MD document', 'Preview the file Deep plan.md', 'Other.md', '4:37\u202fPM, 13 B, MD document', 'Preview the file Other.md', 'To-do.md', '4:37\u202fPM, 398 B, MD document', 'Preview the file To-do.md', 'Shopping.md', '4:37\u202fPM, 54 B, MD document', 'Preview the file Shopping.md']
+--- picked-from-Documents: ['Back', 'Widget settings', 'Done', 'Note', 'Deep plan', '4:42 PM', 'Deep note', 'Open in Obsidian', 'Refresh now', 'Deep plan.md', 'Documents/Vault/Projects  ·  Updated 4:42 PM', 'Change', 'Obsidian vault', 'Vault', 'Show title', 'Show title', 'Show update time', 'Show update time', 'Show done tasks', 'Show done tasks', 'Text', 'Text colour', 'Text colour: White, picked', 'Text colour: Sand', 'Text colour: Orange', 'Text colour: Sky', 'Text colour: Mint', 'Text colour: Navy', 'Text colour: Black', 'Text colour: any colour']
+PASS  a note from Documents shows its folder  [['content://com.android.externalstorage.documents/document/primary%3ADocuments%2FVault%2FTo-do.md']]
+--- opened-from-Documents: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Show tab overview', '1', 'Open quick switcher', 'Navigate back', 'New note', 'Deep plan - Obsidian', 'Deep plan', 'Deep note']
+PASS  and opens in Obsidian  [Documents]
+
 == typing: Types into the note in Obsidian, and times the widget
---- typing: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0', '1. Back up photos', '2.', 'Call', 'home', '\u200b']
-PASS  edit in Obsidian 1  [note saved 17:31:31.024, widget updated 17:31:31.748, noticed after 0.0 s]
-PASS  edit in Obsidian 2  [note saved 17:31:42.300, widget updated 17:31:42.836, noticed after 0.7 s]
-PASS  edit in Obsidian 3  [note saved 17:31:51.704, widget updated 17:31:52.232, noticed after 0.7 s]
-PASS  edit in Obsidian 4  [note saved 17:32:01.120, widget updated 17:32:01.640, noticed after 0.7 s]
---- typed: ['Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Indent list item', 'Toggle keyboard', 'To-do - Obsidian', 'To-do', '\u200b', 'Properties', '\u200b', 'tags', 'todo', 'Add property', '\u200b\n\u200b\n\nToday\n\n Finish lab report\n\n Reply to Mei\n\u200b\n\u200b\n', '\u200b', '\u200b', 'Today', 'Finish lab report', 'Reply to Mei', '\u200b', '\u200b', 'Pick up', 'parcel', 'by 20:00', '\u200b', 'Bring ID', '\u200b', '\u200b', 'This week', 'Book dentist', 'Renew train passx0x1x2x3', '1. Back up photos', '2.', 'Call', 'home', '\u200b']
+--- typing: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Toggle keyboard', 'Deep plan - Obsidian', 'Deep plan', 'Deep note\nx0']
+FAIL  edit in Obsidian 1  [note saved 16:37:19.076, widget updated 16:42:58.868, noticed after 0.0 s]
+FAIL  edit in Obsidian 2  [note saved 16:37:19.076, widget updated 16:43:38.776, noticed after 0.0 s]
+FAIL  edit in Obsidian 3  [note saved 16:37:19.076, widget updated 16:44:18.520, noticed after 0.0 s]
+FAIL  edit in Obsidian 4  [note saved 16:37:19.076, widget updated 16:44:58.148, noticed after 0.0 s]
+--- typed: ['Expand left sidebar', 'More options', 'Expand right sidebar', 'Insert attachment', 'Commands', 'Add link', 'Undo', 'Redo', 'Formatting keyboard', 'Block keyboard', 'Toggle keyboard', 'Deep plan - Obsidian', 'Deep plan', 'Deep note\nx0x1x2x3']
