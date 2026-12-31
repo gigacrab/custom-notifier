@@ -159,7 +159,7 @@ def edit_kinds():
     except Exception as e: shot("kind-stopped"); note("Logo one: edited four times in a row", False, repr(e)[:200])
     front(); tap(desc="Settings"); seek(text="My icon instead of the app’s logo"); tap(text="My icon instead of the app’s logo"); tap(desc="Notifications")
     sh("cmd uimode night yes"); time.sleep(2); make("Dark one", "Locker 14 before 20:00"); tap(text="Send now", cls="Button"); time.sleep(2.5); shade(); shot("dark-normal"); tap(text="Edit"); time.sleep(1.5); shot("dark-edit")
-    sh("cmd uimode night no"); shade(False)
+    sh("cmd uimode night no"); shade(False); front(); tap(text="Done", cls="Button")   # the next step needs the other one at the top
 
 
 def snooze_and_done():
@@ -669,8 +669,17 @@ def photo():
     return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b"")
 
 
+def clear():
+    """Deletes everything in the app's list."""
+    front(); n = find(text="Send", cls="Button", wait=3) or find(text="Done", cls="Button", wait=1)
+    if n is None: return
+    y = middle(n)[1]; sh(f"input swipe 400 {y} 400 {y} 900"); time.sleep(.8)
+    tap(desc="Select all"); time.sleep(.6); tap(desc="Delete"); time.sleep(.8); tap(text="Delete", cls="Button"); time.sleep(1.5)
+
+
 def cards():
     """Looks at every kind of card that the app draws itself"""
+    clear(); note("everything can be deleted at once", find(text="Nothing here yet", wait=4) is not None and not records())
     with open("photo.png", "wb") as f: f.write(photo())
     adb("push", "photo.png", "/sdcard/Pictures/photo.png"); sh("content call --method scan_file --uri content://media --arg /storage/emulated/0/Pictures/photo.png"); time.sleep(2)
     def pick_photo():
@@ -682,7 +691,9 @@ def cards():
     def go(name, popup=None):
         tap(text="Send now", cls="Button")
         if popup:   # seen over the home screen, where nothing else has this colour
-            sh("input keyevent 3"); time.sleep(.8); where = block(popup, (0, 40, 1080, 900))[0]; shot("card-popup")
+            sh("input keyevent 3"); where, end = None, time.time() + 5
+            while time.time() < end and (where is None or where[2] - where[0] < 800): where = block(popup, (0, 40, 1080, 900))[0]
+            shot("card-popup")
             note("a coloured card pops up in its own colour", where is not None and where[2] - where[0] > 800 and where[3] - where[1] > 120, where)
         time.sleep(9); shade(); shot(f"card-{name}"); shade(False)   # after the pop-up has gone
     long = "First line of a longer text that does not fit on one line of the screen\\nSecond line\\nThird line"
@@ -690,7 +701,7 @@ def cards():
     make("With a picture", "And nothing else"); pick_photo(); go("picture")
     make("Large picture", "Sand on navy"); pick_photo(); seek(text="Show it large when opened"); tap(text="Show it large when opened"); colour("Text", "Sand") if find(desc="Text colour: Sand", wait=1) else None; colour("Background", "Navy"); sh("input swipe 540 700 540 1900 200"); time.sleep(1); sh("input swipe 540 700 540 1900 200"); time.sleep(1); shot("card-large-editor"); go("large", popup=(0x1B, 0x2F, 0x45))
     make("Own accent", "An orange card with an orange icon"); colour("Background", "Orange"); go("orange")
-    shade(); at = {k: middle(find(text=k, wait=4)) for k in ("Snooze", "Done")}; tap(text="Snooze"); time.sleep(1.5); shot("card-snooze")
+    shade(); tap(text="Snooze"); time.sleep(1.5); shot("card-snooze")
     note("snoozing offers three times on the card itself", find(text="30 min", wait=2) is not None and find(text="1 hour", wait=1) is not None); shade(False)
     sh("cmd uimode night yes"); time.sleep(2); shade(); shot("cards-at-night"); sh("cmd uimode night no"); shade(False)
     kinds = ("Only a text colour", "With a picture", "Large picture", "Own accent"); gone = [w for w in kinds if titled(w) is None]
@@ -710,8 +721,9 @@ def cards():
     everything("Done"); time.sleep(2); left = (list(records()), list(records("group")))
     note("taking them down leaves nothing behind", pairs >= 8 and left == ([], []), f"{pairs} before, {left} after")
     # Android's screen reader waits for a screen that stands still, and a running timer never does. So this one is only looked at.
+    make("Black", "For the place of its buttons"); colour("Background", "Black"); tap(text="Send now", cls="Button"); time.sleep(9); shade(); x, y = middle(find(text="Done", wait=4)); tap(text="Done"); shade(False)
     make("Tea on black", "Counts down"); colour("Background", "Black"); seek(text="Countdown or timer"); tap(text="Countdown or timer"); tap(text="Count down"); tap(text="5 min"); tap(text="Send now", cls="Button"); time.sleep(9)
-    sh("cmd statusbar expand-notifications"); time.sleep(3); shot("card-timer"); x, y = at["Done"]; sh(f"input tap {x} {y}"); time.sleep(2.5); sh("cmd statusbar collapse"); time.sleep(1.5)
+    sh("cmd statusbar expand-notifications"); time.sleep(3); shot("card-timer"); sh(f"input tap {x} {y}"); time.sleep(2.5); sh("cmd statusbar collapse"); time.sleep(1.5)
     note("the card with a timer has working buttons", titled("Tea on black") is None)
 
 
@@ -736,7 +748,7 @@ def bulk():
     most = 0
     for k in range(6):
         front()
-        if not seek(tries=4, has="Bulk "): break
+        if not seek(has="Bulk "): break
         tap(has="Bulk ", hold=True); time.sleep(.6)
         here = [m for m in nodes() if m.get("text", "").startswith("Bulk ") and middle(m)[1] < 1900]
         for m in here[1:]:
@@ -769,4 +781,4 @@ def update():
     shade(); shot("after-update-bar"); shade(False)
 
 
-MORE = [editor, edit_in_bar, edit_kinds, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, cards, themes, schedule, restart, update]
+MORE = [editor, edit_in_bar, edit_kinds, snooze_and_done, leaving, duplicate, share, looks, short_and_long, countdown, own_icon, backup, tile, sizes, style, copy_style, launcher, menu, access_lost, note_colours, bulk, themes, cards, schedule, restart, update]

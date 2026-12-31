@@ -430,9 +430,9 @@ class PlanPage : Page() {
             WindowInsets.CONSUMED
         }
         body = scroll
+        scroll.startAt(at)
         setContentView(root)
         tell()
-        if (at > 0) scroll.post { scroll.scrollTo(0, at) }
     }
 
     private fun times() = plan.upcoming(Instant.now(), ZoneId.systemDefault(), 3)

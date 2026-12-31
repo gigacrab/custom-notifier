@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -108,8 +109,18 @@ class MainPage : Page() {
         over.addView(if (picked != null) actions() else tabs())
         root.addView(over, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         over.setOnApplyWindowInsetsListener { v, i -> val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); v.setPadding(b.left + ui.dp(16), 0, b.right + ui.dp(16), b.bottom + ui.dp(14)); i }
+        if (tab == 0 && picked != null) root.addView(stay(page), FrameLayout.LayoutParams(FILL, WRAP, Gravity.TOP))
+        page.startAt(at)
         setContentView(root)
-        if (at > 0) page.post { page.scrollTo(0, at) }
+    }
+
+    /** A low bar that takes over when the big title, with the number of selected ones, scrolls out of sight. */
+    private fun stay(page: ScrollView) = FrameLayout(this).apply {
+        addView(count(small = true))
+        background = GradientDrawable().apply { orientation = GradientDrawable.Orientation.TOP_BOTTOM; setColors(intArrayOf(s.bg, s.bg, Tone.alpha(s.bg, 0f)), floatArrayOf(0f, .84f, 1f)) }
+        visibility = View.INVISIBLE; isClickable = true
+        setOnApplyWindowInsetsListener { v, i -> val b = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); v.setPadding(b.left + ui.dp(16), b.top + ui.dp(4), b.right + ui.dp(16), ui.dp(14)); i }
+        page.setOnScrollChangeListener { _, _, y, _, _ -> alpha = ((y - ui.dp(30)) / ui.dp(22).toFloat()).coerceIn(0f, 1f); visibility = if (alpha > 0) View.VISIBLE else View.INVISIBLE }
     }
 
     private fun tabs() = bar(listOf("Notifications" to R.drawable.ic_bell, "Widgets" to R.drawable.ui_notes, "Settings" to R.drawable.ui_tune).mapIndexed { i, (name, pic) -> cell(name, pic, i == tab) { if (i != tab) open(i) } })
@@ -129,17 +140,27 @@ class MainPage : Page() {
 
     // Notifications
 
+    /** All notifications, or the ones that match the search. */
+    private fun matches(): List<Item> { val f = find; return Store.items(this).filter { f.isNullOrBlank() || it.title.contains(f, true) || it.text.contains(f, true) } }
+
+    private fun head(words: String, vararg end: View) = ui.line(ui.title(words).sized(0, WRAP, 1f, l = ui.dp(12), t = ui.dp(36), b = ui.dp(14)), *end).apply { gravity = Gravity.TOP }
+
+    /** How many are selected, with a way to select all or none, and one to stop. */
+    private fun count(small: Boolean): View {
+        val all = matches()
+        val some = picked.orEmpty()
+        val whole = some.size == all.size && all.isNotEmpty()
+        val words = if (some.isEmpty()) "Select" else "${some.size} selected"
+        val every = ui.line(ui.check(whole, 22), ui.text("All", 16, weight = 600), gap = 8).apply { setPadding(ui.dp(12), 0, ui.dp(12), 0); background = ui.touch(null, 24); contentDescription = if (whole) "Select none" else "Select all"; setOnClickListener { select(if (whole) emptySet() else all.map { it.id }.toSet()) } }
+        val stop = ui.tap(R.drawable.ui_close, "Stop selecting") { select(null) }
+        val drop = if (small) 0 else ui.dp(32)
+        val ends = arrayOf(every.sized(WRAP, ui.dp(48), t = drop), stop.sized(ui.dp(48), ui.dp(48), t = drop))
+        return if (small) ui.line(ui.text(words, 21, weight = 700).sized(0, WRAP, 1f, l = ui.dp(12)), *ends) else head(words, *ends)
+    }
+
     private fun notifications(): View {
-        val all = Store.items(this).filter { val f = find; f.isNullOrBlank() || it.title.contains(f, true) || it.text.contains(f, true) }
-        val some = picked
-        fun head(words: String, vararg end: View) = ui.line(ui.title(words).sized(0, WRAP, 1f, l = ui.dp(12), t = ui.dp(36), b = ui.dp(14)), *end).apply { gravity = Gravity.TOP }
-        if (some != null) {
-            val whole = some.size == all.size && all.isNotEmpty()
-            val every = ui.line(ui.check(whole, 22), ui.text("All", 16, weight = 600), gap = 8).apply { setPadding(ui.dp(12), 0, ui.dp(12), 0); background = ui.touch(null, 24); contentDescription = if (whole) "Select none" else "Select all"; setOnClickListener { select(if (whole) emptySet() else all.map { it.id }.toSet()) } }
-            val page = ui.column(head(if (some.isEmpty()) "Select" else "${some.size} selected", every.sized(WRAP, ui.dp(48), t = ui.dp(32)), ui.tap(R.drawable.ui_close, "Stop selecting") { select(null) }.sized(ui.dp(48), ui.dp(48), t = ui.dp(32))))
-            fill(page, all)
-            return page
-        }
+        val all = matches()
+        if (picked != null) return ui.column(count(small = false)).also { fill(it, all) }
         val page = ui.column(head("Notifications", ui.tap(R.drawable.ui_find, "Search") { find = if (find == null) "" else null; draw() }.sized(ui.dp(48), ui.dp(48), t = ui.dp(32))))
         if (find != null) page.addView(ui.field("Search", find!!) { find = it; page.post { refill(page) } }.apply { tag = "find"; requestFocus() }.sized(b = ui.dp(4)))
         fill(page, all)
@@ -149,8 +170,7 @@ class MainPage : Page() {
     /** Shows the search results without losing the keyboard. */
     private fun refill(page: LinearLayout) {
         while (page.childCount > 2) page.removeViewAt(2)
-        val f = find ?: return
-        fill(page, Store.items(this).filter { f.isBlank() || it.title.contains(f, true) || it.text.contains(f, true) })
+        if (find != null) fill(page, matches())
     }
 
     private fun fill(page: LinearLayout, all: List<Item>) {

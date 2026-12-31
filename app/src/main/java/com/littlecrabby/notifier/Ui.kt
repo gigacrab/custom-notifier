@@ -503,6 +503,13 @@ abstract class Page : Activity() {
         }
     }
 
+    /** Starts a page at the place where the one before it stood. That happens before it is drawn, so nothing jumps. */
+    protected fun ScrollView.startAt(y: Int) {
+        if (y > 0) addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+            override fun onLayoutChange(v: View, l: Int, t: Int, r: Int, b: Int, l0: Int, t0: Int, r0: Int, b0: Int) { v.removeOnLayoutChangeListener(this); v.scrollTo(0, y) }
+        })
+    }
+
     /** What the Back arrow and the Back gesture do. */
     protected open fun leave() = finish()
 

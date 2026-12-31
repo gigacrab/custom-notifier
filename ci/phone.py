@@ -39,9 +39,15 @@ def nodes():
         at = out.find("<?xml")
         if at >= 0:
             try:
-                return [n.attrib for n in ET.fromstring(out[at:]).iter("node")]
+                found = [n.attrib for n in ET.fromstring(out[at:]).iter("node")]
             except ET.ParseError:
-                pass
+                found = None
+            hold = next((n for n in found or [] if n.get("text") == "Wait"), None)
+            if hold and any(n.get("text", "").endswith("responding") for n in found):   # the simulated phone is slow, and says so
+                print("   the phone says that something isn't responding, waiting", flush=True)
+                x, y = middle(hold); sh(f"input tap {x} {y}"); time.sleep(8); continue
+            if found is not None:
+                return found
         time.sleep(1)
     return []
 
@@ -80,13 +86,25 @@ def swipe(up=True, part=.45):
     time.sleep(.8)
 
 
-def seek(tries=9, **kw):
+def drag(part=.4):
+    """Scrolls down by just this part of the screen. The finger rests before it lets go, so the page doesn't roll on."""
+    a, b = 1700, 1700 - int(2340 * part)
+    moves = "; ".join(f"input motionevent MOVE 540 {a + (b - a) * k // 6}" for k in range(1, 7))
+    sh(f"input motionevent DOWN 540 {a}; {moves}; sleep .2; input motionevent MOVE 540 {b}; input motionevent UP 540 {b}")
+    time.sleep(.4)
+
+
+def seek(tries=14, **kw):
     """Scrolls down until something is on screen."""
+    last = None
     for _ in range(tries):
         n = find(wait=1, **kw)
         if n and middle(n)[1] < 2000:
             return n
-        swipe()
+        drag()
+        here = [(m.get("text"), m.get("bounds")) for m in nodes()]
+        if here == last: break   # the end of the page
+        last = here
     return find(wait=2, **kw)
 
 
